@@ -1,0 +1,16 @@
+# Etapa 14 — Professor e sincronização
+
+**Objetivo:** papel de professor no app e progresso sincronizado com o servidor.
+**Depende de:** etapas 13, 8 e 10. **Decisões que bloqueiam:** 4, 8, 9. **Branch:** `etapa-14/professor-e-sincronizacao`.
+
+## Tarefas
+
+- [ ] Telas do professor: entrar, criar turma, ver e compartilhar o código, escolher módulos, acompanhar progresso (por apelido e agregado), apagar a turma.
+- [ ] Modo de apresentação para aula com projetor (texto grande, sem dados de alunos na tela).
+- [ ] Enviar a fila de sincronização ao servidor quando a rede voltar; conflito "vale o maior progresso"; reenvio idempotente.
+- [ ] Meta coletiva da turma (sem ranking individual).
+- [ ] Testes de sincronização com rede caindo e com dois aparelhos.
+
+## Critério de pronto
+
+Sincronização testada com queda de rede; professor só vê a própria turma; meta coletiva sem dados individuais expostos a outros alunos.
