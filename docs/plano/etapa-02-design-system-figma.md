@@ -1,7 +1,7 @@
 # Etapa 2 — Design system no Figma
 
 **Objetivo:** tokens e componentes acessíveis, desenhados no Figma, prontos para virar código na etapa 9.
-**Depende de:** etapa 1. **Decisões que bloqueiam:** 2 (tecnologia, para os tokens casarem com o tema do Flutter), 8 (se o professor usa o mesmo app), 10 (plataformas e tamanhos de tela), 12 (nome e marca). **Branch:** `etapa-02/design-system-figma`.
+**Depende de:** etapa 1. **Decisões que bloqueiam:** 2 (tecnologia, para os tokens casarem com o tema do Flutter), 8 (se o professor usa o mesmo app), 10 (plataformas e tamanhos de tela), todas fechadas. A decisão 12 (nome) está adiada: a etapa começa sem ela, e o logo e o ícone esperam o nome. **Branch:** `etapa-02/design-system-figma`.
 
 ## Tarefas
 
@@ -12,6 +12,7 @@
 - [ ] Componentes: botão, opção de resposta (normal, selecionada, certa, errada, desabilitada), cartão de módulo, cartão de lição, barra de progresso, medalha, painel de retorno, campo de texto (código da turma e apelido), barra de navegação.
 - [ ] Estado certo/errado sempre com ícone e texto, nunca só cor.
 - [ ] Áreas de toque de no mínimo 48 × 48 dp.
+- [ ] Componente de medalha genérico (a lista de medalhas é a pergunta P-05 das RN).
 - [ ] Diretrizes de ilustração com personagens diversos (as ilustrações em si podem vir depois).
 - [ ] Exportar os tokens num formato que a etapa 9 leia (por exemplo, JSON de variáveis) e versionar em `design/tokens/`.
 

@@ -1,7 +1,7 @@
 # Etapa 17 — Site e web
 
 **Objetivo:** site em HTML (apresentação, guia do professor, política de privacidade) e o app Flutter em `/app`, testados nos computadores do laboratório.
-**Depende de:** etapas 12 e 14. **Decisões que bloqueiam:** 1, 10, 12 (nome e domínio). **Branch:** `etapa-17/site-e-web`.
+**Depende de:** etapas 12 e 14. **Decisões que bloqueiam:** 12 (nome e domínio, adiada). As decisões 1 e 10 estão fechadas. **Branch:** `etapa-17/site-e-web`.
 
 ## Tarefas
 

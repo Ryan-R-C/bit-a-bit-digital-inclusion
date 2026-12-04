@@ -1,7 +1,7 @@
 # Etapa 9 — Design system em código
 
 **Objetivo:** o pacote `design_system` espelhando os tokens e componentes do Figma.
-**Depende de:** etapas 2 e 6. **Decisões que bloqueiam:** 2, 12. **Branch:** `etapa-09/design-system-codigo`.
+**Depende de:** etapas 2 e 6. **Decisões que bloqueiam:** 2, fechada; 12 (nome, adiada) só para o logo e o ícone. **Branch:** `etapa-09/design-system-codigo`.
 
 ## Tarefas
 

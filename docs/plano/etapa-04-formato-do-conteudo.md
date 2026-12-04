@@ -1,7 +1,7 @@
 # Etapa 4 — Formato do conteúdo
 
 **Objetivo:** definir o pacote de módulo como dado versionado, separado do código, e um validador.
-**Depende de:** etapa 1. **Decisões que bloqueiam:** 6 (quantos módulos e quais tipos de desafio), 7 (IA na autoria: como marcar texto e áudio gerados e revisados), 9 (pacote baixado de uma vez). **Branch:** `etapa-04/formato-do-conteudo`.
+**Depende de:** etapa 1. **Decisões que bloqueiam:** 6 (quantos módulos e quais tipos de desafio), 7 (IA na autoria: como marcar texto e áudio gerados e revisados), 9 (pacote baixado de uma vez), fechadas. Regras: RN-05 a RN-19 (estrutura, versões, fontes, validação por professor, imagens, IA, áudio, tipos de pergunta e explicação). **Branch:** `etapa-04/formato-do-conteudo`.
 
 ## Tarefas
 
