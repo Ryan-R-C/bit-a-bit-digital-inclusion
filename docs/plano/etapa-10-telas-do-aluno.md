@@ -6,7 +6,7 @@
 ## Tarefas
 
 - [ ] Conferir se os resultados do teste com alunos (etapa 3) chegaram e aplicar as mudanças.
-- [ ] Entrada: código da turma e apelido (com servidor simulado até a etapa 13), sem nenhum outro dado pessoal.
+- [ ] Entrada: código da turma e apelido (com servidor simulado até a etapa 13), sem nenhum outro dado pessoal. O apelido segue `Nickname` do domínio (2 a 20 caracteres, letras com acento, números e espaço; único na turma sem diferenciar maiúsculas). A tela orienta o aluno a não usar o nome completo e normaliza o texto em NFC antes de validar.
 - [ ] Trilha de módulos com progresso; download do módulo.
 - [ ] Lição: texto, imagens com texto alternativo, glossário.
 - [ ] Desafios dos três tipos, com retorno por texto e ícone.

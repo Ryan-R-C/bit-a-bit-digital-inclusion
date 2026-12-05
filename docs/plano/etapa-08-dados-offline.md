@@ -9,7 +9,9 @@
 - [ ] Implementar os repositórios do domínio sobre o banco local.
 - [ ] Download do pacote de módulo: retomada após queda, verificação de integridade (hash), espaço livre, atualização de versão sem perder progresso.
 - [ ] Armazenamento de imagens e áudio do pacote.
-- [ ] Fila de sincronização local (sem servidor ainda): eventos de progresso persistidos, idempotentes, com id único.
+- [ ] Fila de sincronização local (sem servidor ainda), na porta `SyncQueue` do domínio: como a junção de progresso (RN-35) é comutativa e idempotente, a fila pode guardar um só retrato do progresso já juntado, que sobrevive ao fechamento do app.
+- [ ] `content/rules.json` com os números do `GameRules` (70%, 10 pontos, 1 ponto por acerto, 50 pontos por nível), com esquema e conferido pelo validador de `packages/content` (decisão da etapa 7; RN-29).
+- [ ] Serializar `StudentProgress` (lições, melhor tentativa, conclusão, narração e medalhas guardadas).
 - [ ] Testes com rede simulada caindo no meio do download.
 
 ## Critério de pronto

@@ -7,7 +7,7 @@
 
 - [ ] Esquema: professor, turma (código, ano letivo, módulos escolhidos), aluno (apelido, sem dado pessoal), progresso, eventos de sincronização.
 - [ ] Regras de acesso no banco: aluno só lê e escreve o próprio progresso; professor só vê as próprias turmas.
-- [ ] Login do professor; entrada do aluno por código da turma e apelido, com sessão anônima vinculada à turma.
+- [ ] Login do professor; entrada do aluno por código da turma e apelido, com sessão anônima vinculada à turma. Definir o formato do código da turma (aberto na etapa 7). Apelido único na turma sem diferenciar maiúsculas, também no banco (RN-04).
 - [ ] Expiração: apagar dados da turma no fim do ano letivo ou a pedido da escola (tarefa agendada e teste).
 - [ ] Migrações versionadas no repositório e testes das regras de acesso.
 - [ ] Hospedagem em região que atenda à LGPD; registrar na memória.
