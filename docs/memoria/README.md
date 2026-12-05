@@ -19,14 +19,16 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 04/12/2026 | Repositório público `Ryan-R-C/bit-a-bit-digital-inclusion`, separado dos repos do TCC | Segue o padrão dos outros projetos do portfólio; o nome pode mudar com a decisão 12 | Ryan, ao criar o projeto |
 | 04/12/2026 | Fluxo por etapas com memória em `docs/memoria/` e `/compact` ao fim de cada etapa | Manter o contexto pequeno sem perder decisões | Ryan, ao criar o projeto |
 | 04/12/2026 | Plano com 24 etapas em `docs/plano/` (as 11 originais divididas) | Cada etapa cabe numa sessão; esperas externas separadas das correções | Claude, etapa 0 |
-| 04/12/2026 | Decisões 1 a 11 fechadas como recomendado: portfólio com piloto; Flutter; Riverpod; Supabase com entrada anônima vinculada à turma; código da turma + apelido; offline após download; professor no app; IA só para o autor; web e Android primeiro; Google Play pessoal | Detalhes e porquês em `etapa-01.md` | Ryan, etapa 1 |
-| 04/12/2026 | Decisão 6 com corte: 3 módulos revisados + Pensamento Computacional + Segurança e Golpes. "Internet e dados" e "IA no dia a dia" depois do lançamento | Conteúdo é o gargalo; o banco do TCC não foi recuperado | Ryan, etapa 1 |
+| 04/12/2026 | Decisões 1 a 11 fechadas como recomendado: portfólio com piloto; Flutter; Riverpod; Supabase com entrada anônima vinculada à turma; código da turma + apelido; offline após download; professor no app; IA só para o autor; web e Android primeiro; Google Play pessoal | Detalhes e porquês em `etapa-01.md` | stakeholder, em nome do Ryan, etapa 1 |
+| 04/12/2026 | Decisão 6 com corte: 3 módulos revisados + Pensamento Computacional + Segurança e Golpes. "Internet e dados" e "IA no dia a dia" depois do lançamento | Conteúdo é o gargalo; o banco do TCC não foi recuperado | stakeholder, em nome do Ryan, etapa 1 |
 | 04/12/2026 | Decisão 12 adiada: "Bit a Bit" e "Trilha Digital" têm conflito (Google Play e INPI). "Bit a Bit" fica só como nome de trabalho | Checagem em `etapa-01.md` | Claude, pela regra do Ryan |
-| 04/12/2026 | Lição concluída com ≥ 70% de acertos; refazer à vontade; vale a melhor tentativa; erro não tira pontos; explicação após cada erro | RN-19, RN-21 a RN-25; validar com professor | Ryan, etapa 1 |
-| 05/12/2026 | Código em inglês (identificadores, pacotes, pastas, chaves do conteúdo, comentários, testes); texto para o usuário, docs, commits e PRs em português. Regra 7 do CLAUDE.md | Pedido do Ryan | Ryan, depois da etapa 1 |
-| 04/12/2026 | Conteúdo do TCC reescrito das capturas e de fontes oficiais (o dump, se aparecer, é só referência); nenhuma imagem do TCC; ordem conta em "montar a resposta" | RN-08, RN-11, RN-16 | Ryan, etapa 1 |
-| 05/12/2026 | Respostas às P-01 a P-08 aceitas como propostas, com ajustes: medalha "chegou a 100% numa lição" (P-05) e aviso ao professor 7 dias antes de apagar a turma (P-08) | RN-04, RN-27 a RN-30, RN-32, RN-39, RN-41 | Ryan, etapa 4 |
-| 05/12/2026 | Formato do conteúdo em JSON, com JSON Schema para o editor e validador em Dart puro como fonte da verdade; limites: 15 MB por módulo, WebP até 200 KB, narração mono a 32 kbps; lição `draft`/`ready` | Celular de entrada e rede da escola; detalhes em `etapa-04.md` e `content/README.md` | Ryan, etapa 4 |
+| 04/12/2026 | Lição concluída com ≥ 70% de acertos; refazer à vontade; vale a melhor tentativa; erro não tira pontos; explicação após cada erro | RN-19, RN-21 a RN-25; validar com professor | stakeholder, em nome do Ryan, etapa 1 |
+| 05/12/2026 | Código em inglês (identificadores, pacotes, pastas, chaves do conteúdo, comentários, testes); texto para o usuário, docs, commits e PRs em português. Regra 7 do CLAUDE.md | Pedido do stakeholder, em nome do Ryan | stakeholder, em nome do Ryan, depois da etapa 1 |
+| 04/12/2026 | Conteúdo do TCC reescrito das capturas e de fontes oficiais (o dump, se aparecer, é só referência); nenhuma imagem do TCC; ordem conta em "montar a resposta" | RN-08, RN-11, RN-16 | stakeholder, em nome do Ryan, etapa 1 |
+| 05/12/2026 | Respostas às P-01 a P-08 aceitas como propostas, com ajustes: medalha "chegou a 100% numa lição" (P-05) e aviso ao professor 7 dias antes de apagar a turma (P-08) | RN-04, RN-27 a RN-30, RN-32, RN-39, RN-41 | stakeholder, em nome do Ryan, etapa 4 |
+| 05/12/2026 | Formato do conteúdo em JSON, com JSON Schema para o editor e validador em Dart puro como fonte da verdade; limites: 15 MB por módulo, WebP até 200 KB, narração mono a 32 kbps; lição `draft`/`ready` | Celular de entrada e rede da escola; detalhes em `etapa-04.md` e `content/README.md` | stakeholder, em nome do Ryan, etapa 4 |
+| 05/12/2026 | Workspace do Dart na raiz (`app/`, `packages/domain`, `packages/design_system`, `packages/content`), Flutter fixado em 3.50.1, Riverpod; nomes provisórios: pacote `app`, `applicationId` `io.github.ryanrc.digitalinclusion`, título "Inclusão Digital (provisório)"; CanvasKit empacotado na web | Laboratório com internet fraca e privacidade; o `applicationId` é revisto quando a decisão 12 fechar, antes de qualquer envio ao Google Play (etapa 18) | stakeholder, em nome do Ryan, etapa 6 |
+| 05/12/2026 | As respostas e aprovações desde 04/12/2026 foram dadas pelo stakeholder, em nome do Ryan; as origens nas RN e na memória dizem isso | Pedido do stakeholder | stakeholder, em nome do Ryan, etapa 6 |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
@@ -37,11 +39,14 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - 04/12/2026: **o conteúdo do TCC não está nos repos**, só no MongoDB (sem seed nem dump). Inventário em `docs/inventario-tcc.md`.
 - 04/12/2026: **Flutter na nuvem:** ambiente pessoal `bit-a-bit-digital-inclusion` instala o Flutter 3.50.1 em `/opt/flutter` com links em `/usr/local/bin`. No ambiente Default, instalar à mão (comandos em `etapa-00.md`). Sem Android SDK por enquanto.
 - 05/12/2026: o `sizeBytes` do `content/catalog.json` depende dos bytes exatos dos arquivos; por isso o `.gitattributes` desliga a conversão de fim de linha em `content/`. Mudou um campo do formato? Atualize o esquema e `packages/content/lib/src/fields.dart` juntos (há teste de sincronia).
+- 05/12/2026: no Flutter 3.50, `package:flutter/material.dart` está obsoleto; use `package:material_ui/material_ui.dart`. Os comandos do workspace estão em "Comandos" no CLAUDE.md (`flutter build` roda dentro de `app/`). Sem Android SDK na nuvem: o APK só é construído no CI.
 - 04/12/2026: nas sessões do Claude Code na nuvem o GraphQL do GitHub não está disponível; use `gh api` (REST) para PRs e issues (aprendido no projeto Gradus).
 
 ## Pendências
 
 - Decisão 12 (nome): escolher antes do logo (etapas 2 e 9), no máximo antes da etapa 17.
+- `applicationId` definitivo (decisão 12) antes de qualquer envio ao Google Play: etapa 18.
+- Fonte própria embutida no app (a web ainda busca a fonte de reserva em `fonts.gstatic.com`; o CI avisa): etapa 9.
 - Integridade do download dos módulos (hash) e aviso de atualização: etapa 8. Formato de áudio (Opus ou MP3): etapa 11.
 - Com o Ryan: export do MongoDB do TCC (opcional, só referência) e registro do uso na escola em 2024 (até lá, não citar números de 2024).
 - Validação jurídica (ECA Digital e LGPD) antes do lançamento.
@@ -54,6 +59,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 | 0 | `etapa-00.md` (PR #1) | 04/12/2026 | Fundação: inventário do TCC, plano de 24 etapas, ambiente com Flutter |
 | 1 | `etapa-01.md` (PR #3; o #2 foi mesclado por engano em `etapa-00/fundacao`) | 04/12/2026 | Decisões 1 a 11 fechadas, 12 adiada; RN-01 a RN-49 e P-01 a P-08; plano com 26 etapas |
 | 4 | `etapa-04.md` (PR #4) | 05/12/2026 | Formato do conteúdo (JSON Schema e validador em `packages/content`, 79 testes); respostas às P-01 a P-08 |
+| 6 | `etapa-06.md` (PR #5) | 05/12/2026 | Workspace Flutter (`app/` web e Android, `domain`, `design_system`, `content`), lints estritos, teste de dependências proibidas e CI |
 
 ## Modelo de `etapa-NN.md`
 

@@ -16,7 +16,7 @@ Período: 04/12/2026. PR: #3, para `main`. O #2 (empilhado sobre o #1) foi mescl
 
 ## Decisões (e por quê)
 
-Respostas do Ryan em 04/12/2026 (origem: Ryan, na etapa 1).
+Respostas de 04/12/2026 (origem: stakeholder, em nome do Ryan, na etapa 1).
 
 1. **Objetivo:** portfólio com piloto real numa turma, sem compromisso de suporte longo.
 2. **Tecnologia:** Flutter.
@@ -35,7 +35,7 @@ Respostas do Ryan em 04/12/2026 (origem: Ryan, na etapa 1).
     - "Bit a Bit" segue só como nome de trabalho do repositório.
     - Escolher antes do logo (etapas 2 e 9) e no máximo antes da etapa 17.
 
-Regra nova de conclusão de lição (Ryan), marcada "validar com professor":
+Regra nova de conclusão de lição (stakeholder, em nome do Ryan), marcada "validar com professor":
 - conclui com pelo menos 70% de acertos;
 - refazer é ilimitado e vale a melhor tentativa;
 - errar nunca tira pontos;
@@ -43,7 +43,7 @@ Regra nova de conclusão de lição (Ryan), marcada "validar com professor":
 
 Está nas RN-19 e RN-21 a RN-25.
 
-Pendências do inventário respondidas pelo Ryan:
+Pendências do inventário respondidas pelo stakeholder, em nome do Ryan:
 - **MongoDB:** pendente com ele. O plano não depende do banco: o conteúdo é reescrito das capturas e das fontes oficiais, e o dump, se aparecer, é só referência (RN-08).
 - **Imagens do TCC:** origem desconhecida, nenhuma é reaproveitada (RN-11).
 - **"Montar a resposta":** a ordem conta (RN-16).
@@ -51,8 +51,8 @@ Pendências do inventário respondidas pelo Ryan:
 
 Decisões do Claude nesta etapa (revisar no PR):
 - Dividir a etapa 5 em três, porque reescrever 14 lições numa sessão não cabe.
-- RN propostas: RN-15 (exatamente uma opção correta), RN-18, RN-21 e RN-42. **Aprovadas pelo Ryan em 05/12/2026.**
-- 05/12/2026: o Ryan concordou em adiar a decisão 12, com "Bit a Bit" só como nome de trabalho. A busca de novos nomes fica para depois. As P-01 a P-08 ele responde antes da etapa 7.
+- RN propostas: RN-15 (exatamente uma opção correta), RN-18, RN-21 e RN-42. **Aprovadas pelo stakeholder, em nome do Ryan, em 05/12/2026.**
+- 05/12/2026: o stakeholder, em nome do Ryan concordou em adiar a decisão 12, com "Bit a Bit" só como nome de trabalho. A busca de novos nomes fica para depois. As P-01 a P-08 ele responde antes da etapa 7.
 
 ## Achados sobre o ambiente, as ferramentas e as fontes
 
