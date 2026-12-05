@@ -52,6 +52,12 @@ Cada item da "Ordem de implementação" é uma etapa. Use `/proxima-etapa` para 
 
 Ainda não há projeto Flutter (nasce na etapa 6). O Flutter 3.50.1 vem do ambiente na nuvem `bit-a-bit-digital-inclusion` (script de configuração); no ambiente Default, instale à mão com os comandos de `docs/memoria/etapa-00.md`. Confira com `flutter --version`.
 
+Pacote de conteúdo (Dart puro), dentro de `packages/content`:
+
+- `dart test`: testes do validador.
+- `dart analyze` e `dart format --set-exit-if-changed .`: análise e formatação.
+- `dart run content:validate ../../content`: valida o catálogo e os módulos de `content/`.
+
 ## Ordem de implementação
 
 Refinada na etapa 0 em 24 etapas e ajustada na etapa 1 (26, com a etapa 5 dividida por módulo); a tabela com dependências, decisões que bloqueiam e status está em `docs/plano/README.md`, e as tarefas em `docs/plano/etapa-NN-<slug>.md`.
@@ -68,5 +74,8 @@ Fora de escopo agora: tutor de IA para alunos, chat, ranking público, compras e
   - Pendente: as 12 decisões e o export do banco do TCC.
   - Próximo passo: etapa 1 (decisões e regras de negócio).
 - 04/12/2026: etapa 1 feita. Decisões 1 a 11 fechadas e 12 (nome) adiada, porque "Bit a Bit" e "Trilha Digital" têm conflito. Regras em `docs/regras-de-negocio.md` (RN-01 a RN-49). Plano ajustado para 26 etapas. Nenhum código do app.
-  - Pendente: revisão das RN pelo Ryan; perguntas P-01 a P-08; nome; merge do PR #3 (etapa 1).
+  - Pendente: revisão das RN pelo Ryan; nome. (O PR #3 entrou na `main` em 05/12/2026.)
   - Próximo passo: etapa 4 (formato do conteúdo); as etapas 2 e 6 podem andar em paralelo.
+- 05/12/2026: etapa 4 feita. Formato do conteúdo em `content/` (JSON Schema, catálogo e `content/README.md`) e validador em Dart puro em `packages/content` (79 testes, comando `content:validate`). Respostas do Ryan às P-01 a P-08 registradas nas RN; as etapas 7, 11, 13 e 14 não estão mais bloqueadas por elas.
+  - Pendente: revisão das RN pelo Ryan; nome; hash do download e aviso de atualização (etapa 8).
+  - Próximo passo: etapa 5a (História da Computação) ou etapa 6 (projeto Flutter e CI); a etapa 2 pode andar em paralelo.

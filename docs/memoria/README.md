@@ -25,6 +25,8 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 04/12/2026 | Lição concluída com ≥ 70% de acertos; refazer à vontade; vale a melhor tentativa; erro não tira pontos; explicação após cada erro | RN-19, RN-21 a RN-25; validar com professor | Ryan, etapa 1 |
 | 05/12/2026 | Código em inglês (identificadores, pacotes, pastas, chaves do conteúdo, comentários, testes); texto para o usuário, docs, commits e PRs em português. Regra 7 do CLAUDE.md | Pedido do Ryan | Ryan, depois da etapa 1 |
 | 04/12/2026 | Conteúdo do TCC reescrito das capturas e de fontes oficiais (o dump, se aparecer, é só referência); nenhuma imagem do TCC; ordem conta em "montar a resposta" | RN-08, RN-11, RN-16 | Ryan, etapa 1 |
+| 05/12/2026 | Respostas às P-01 a P-08 aceitas como propostas, com ajustes: medalha "chegou a 100% numa lição" (P-05) e aviso ao professor 7 dias antes de apagar a turma (P-08) | RN-04, RN-27 a RN-30, RN-32, RN-39, RN-41 | Ryan, etapa 4 |
+| 05/12/2026 | Formato do conteúdo em JSON, com JSON Schema para o editor e validador em Dart puro como fonte da verdade; limites: 15 MB por módulo, WebP até 200 KB, narração mono a 32 kbps; lição `draft`/`ready` | Celular de entrada e rede da escola; detalhes em `etapa-04.md` e `content/README.md` | Ryan, etapa 4 |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
@@ -34,12 +36,13 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - 04/12/2026: o diagrama de arquitetura do documento de produto no Claude (e a cópia em `docs/questoes-de-produto.md`) ainda mostra FastAPI. Está **desatualizado**: o backend é Supabase (decisão 4). A tabela de módulos do documento também ainda lista 4 módulos novos; valem as RN.
 - 04/12/2026: **o conteúdo do TCC não está nos repos**, só no MongoDB (sem seed nem dump). Inventário em `docs/inventario-tcc.md`.
 - 04/12/2026: **Flutter na nuvem:** ambiente pessoal `bit-a-bit-digital-inclusion` instala o Flutter 3.50.1 em `/opt/flutter` com links em `/usr/local/bin`. No ambiente Default, instalar à mão (comandos em `etapa-00.md`). Sem Android SDK por enquanto.
+- 05/12/2026: o `sizeBytes` do `content/catalog.json` depende dos bytes exatos dos arquivos; por isso o `.gitattributes` desliga a conversão de fim de linha em `content/`. Mudou um campo do formato? Atualize o esquema e `packages/content/lib/src/fields.dart` juntos (há teste de sincronia).
 - 04/12/2026: nas sessões do Claude Code na nuvem o GraphQL do GitHub não está disponível; use `gh api` (REST) para PRs e issues (aprendido no projeto Gradus).
 
 ## Pendências
 
 - Decisão 12 (nome): escolher antes do logo (etapas 2 e 9), no máximo antes da etapa 17.
-- Perguntas P-01 a P-08 de `docs/regras-de-negocio.md` (bloqueiam as etapas 7, 11, 13 e 14).
+- Integridade do download dos módulos (hash) e aviso de atualização: etapa 8. Formato de áudio (Opus ou MP3): etapa 11.
 - Com o Ryan: export do MongoDB do TCC (opcional, só referência) e registro do uso na escola em 2024 (até lá, não citar números de 2024).
 - Validação jurídica (ECA Digital e LGPD) antes do lançamento.
 - Validação do mapeamento da BNCC Computação com um professor.
@@ -50,6 +53,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 |---|---|---|---|
 | 0 | `etapa-00.md` (PR #1) | 04/12/2026 | Fundação: inventário do TCC, plano de 24 etapas, ambiente com Flutter |
 | 1 | `etapa-01.md` (PR #3; o #2 foi mesclado por engano em `etapa-00/fundacao`) | 04/12/2026 | Decisões 1 a 11 fechadas, 12 adiada; RN-01 a RN-49 e P-01 a P-08; plano com 26 etapas |
+| 4 | `etapa-04.md` (PR #4) | 05/12/2026 | Formato do conteúdo (JSON Schema e validador em `packages/content`, 79 testes); respostas às P-01 a P-08 |
 
 ## Modelo de `etapa-NN.md`
 
