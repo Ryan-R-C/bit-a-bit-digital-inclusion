@@ -18,6 +18,7 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 |---|---|---|---|
 | 04/12/2026 | Repositório público `Ryan-R-C/bit-a-bit-digital-inclusion`, separado dos repos do TCC | Segue o padrão dos outros projetos do portfólio; o nome pode mudar com a decisão 12 | Ryan, ao criar o projeto |
 | 04/12/2026 | Fluxo por etapas com memória em `docs/memoria/` e `/compact` ao fim de cada etapa | Manter o contexto pequeno sem perder decisões | Ryan, ao criar o projeto |
+| 04/12/2026 | Plano com 24 etapas em `docs/plano/` (as 11 originais divididas) | Cada etapa cabe numa sessão; esperas externas separadas das correções | Claude, etapa 0 |
 
 As 12 decisões bloqueantes de produto estão em `docs/questoes-de-produto.md`, todas abertas em 04/12/2026. Quando uma for fechada, registre aqui.
 
@@ -25,11 +26,14 @@ As 12 decisões bloqueantes de produto estão em `docs/questoes-de-produto.md`, 
 
 - 04/12/2026: a versão do TCC está em dois repositórios públicos: `computer-education-for-teenagers-app` (React + TypeScript, Create React App, styled-components) e `computer-education-backend` (Node + Express). O WebFetch no GitHub foi bloqueado na conversa do claude.ai, mas `git clone --depth 1` funcionou numa sessão na nuvem.
 - 04/12/2026: inconsistência no documento de produto: a tabela recomenda Supabase como backend (decisão 4), e o diagrama de arquitetura mostra API em Python (FastAPI) com PostgreSQL. Resolver ao fechar a decisão 4.
+- 04/12/2026: **o conteúdo do TCC não está nos repos**, só no MongoDB (sem seed nem dump). Inventário em `docs/inventario-tcc.md`.
+- 04/12/2026: **Flutter na nuvem:** ambiente pessoal `bit-a-bit-digital-inclusion` instala o Flutter 3.50.1 em `/opt/flutter` com links em `/usr/local/bin`. No ambiente Default, instalar à mão (comandos em `etapa-00.md`). Sem Android SDK por enquanto.
 - 04/12/2026: nas sessões do Claude Code na nuvem o GraphQL do GitHub não está disponível; use `gh api` (REST) para PRs e issues (aprendido no projeto Gradus).
 
 ## Pendências
 
 - As 12 decisões bloqueantes (`docs/questoes-de-produto.md`).
+- Export do MongoDB do TCC (`tasks`, `subtasks`, `questions`, `options`); licença das imagens; ordem no tipo "montar a resposta"; registros do uso na escola em 2024.
 - Validação jurídica (ECA Digital e LGPD) antes do lançamento.
 - Validação do mapeamento da BNCC Computação com um professor.
 
@@ -37,7 +41,7 @@ As 12 decisões bloqueantes de produto estão em `docs/questoes-de-produto.md`, 
 
 | Etapa | Memória | Data | Resumo |
 |---|---|---|---|
-| 0 | `etapa-00.md` | — | Fundação (pendente) |
+| 0 | `etapa-00.md` | 04/12/2026 | Fundação: inventário do TCC, plano de 24 etapas, ambiente com Flutter |
 
 ## Modelo de `etapa-NN.md`
 

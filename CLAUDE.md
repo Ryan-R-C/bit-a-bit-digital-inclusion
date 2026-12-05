@@ -49,24 +49,13 @@ Cada item da "Ordem de implementação" é uma etapa. Use `/proxima-etapa` para 
 
 ## Comandos
 
-A preencher quando o projeto Flutter existir (etapa 0 registra como instalar o SDK na nuvem).
+Ainda não há projeto Flutter (nasce na etapa 6). O Flutter 3.50.1 vem do ambiente na nuvem `bit-a-bit-digital-inclusion` (script de configuração); no ambiente Default, instale à mão com os comandos de `docs/memoria/etapa-00.md`. Confira com `flutter --version`.
 
 ## Ordem de implementação
 
-Preliminar, tirada de `docs/questoes-de-produto.md`. A etapa 0 refina esta lista e cria `docs/plano/`.
+Refinada na etapa 0 em 24 etapas; a tabela com dependências, decisões que bloqueiam e status está em `docs/plano/README.md`, e as tarefas em `docs/plano/etapa-NN-<slug>.md`.
 
-0. Fundação: entender o projeto, inventário da versão do TCC, plano das etapas e memória.
-1. Fechamento das 12 decisões e regras de negócio (`docs/regras-de-negocio.md`).
-2. Design system e protótipo no Figma, com teste rápido com alguns alunos, mediado pela escola.
-3. Formato do conteúdo como dado e migração dos três módulos.
-4. App Flutter: domínio, dados offline e pacotes de conteúdo.
-5. Telas, gamificação e narração.
-6. Acessibilidade e testes (widget, layout e diretrizes de acessibilidade).
-7. Papel de professor, turmas e sincronização.
-8. Web: site em HTML e app em `/app`, testados nos computadores do laboratório.
-9. Beta fechado: 12 testadores adultos no Google Play por 14 dias e TestFlight.
-10. Piloto com uma turma e correções.
-11. Publicação, estudo de caso e post.
+0. Fundação (feita). 1. Decisões e regras de negócio. 2. Design system no Figma. 3. Protótipo e teste com alunos. 4. Formato do conteúdo. 5. Migração dos três módulos. 6. Projeto Flutter e CI. 7. Domínio. 8. Dados offline. 9. Design system em código. 10. Telas do aluno. 11. Gamificação e narração. 12. Acessibilidade e testes. 13. Backend e turmas. 14. Professor e sincronização. 15 e 16. Módulos novos. 17. Site e web. 18. Preparação das lojas. 19. Beta fechado. 20. Correções do beta. 21. Piloto. 22. Correções do piloto. 23. Publicação e estudo de caso.
 
 Fora de escopo agora: tutor de IA para alunos, chat, ranking público, compras e outros idiomas.
 
@@ -74,3 +63,6 @@ Fora de escopo agora: tutor de IA para alunos, chat, ranking público, compras e
 
 - 04/12/2026: repositório criado com a base: questões de produto, este arquivo, memória compartilhada, skills `/proxima-etapa` e `/registrar-memoria` e hook `SessionStart`. As 12 decisões estão abertas.
   - Próximo passo: etapa 0 (fundação).
+- 04/12/2026: etapa 0 feita. Inventário do TCC (`docs/inventario-tcc.md`), plano em 24 etapas (`docs/plano/`), memória `docs/memoria/etapa-00.md` e ambiente na nuvem com Flutter 3.50.1. Achado principal: o conteúdo do TCC só existe no MongoDB. Nenhum código do app.
+  - Pendente: as 12 decisões e o export do banco do TCC.
+  - Próximo passo: etapa 1 (decisões e regras de negócio).

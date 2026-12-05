@@ -1,0 +1,19 @@
+# Etapa 10 — Telas do aluno
+
+**Objetivo:** o fluxo principal do aluno, funcionando offline.
+**Depende de:** etapas 3 (resultados do teste), 7, 8 e 9. **Decisões que bloqueiam:** 3 (estado), 5 (entrada). **Branch:** `etapa-10/telas-do-aluno`.
+
+## Tarefas
+
+- [ ] Conferir se os resultados do teste com alunos (etapa 3) chegaram e aplicar as mudanças.
+- [ ] Entrada: código da turma e apelido (com servidor simulado até a etapa 13), sem nenhum outro dado pessoal.
+- [ ] Trilha de módulos com progresso; download do módulo.
+- [ ] Lição: texto, imagens com texto alternativo, glossário.
+- [ ] Desafios dos três tipos, com retorno por texto e ícone.
+- [ ] Fim da lição com resumo.
+- [ ] Estado com a solução da decisão 3; navegação.
+- [ ] Testes de widget de cada tela e um teste do fluxo completo sem rede.
+
+## Critério de pronto
+
+Fluxo completo entrada → lição → desafios → fim em teste de widget sem rede; análise e formatação limpas.
