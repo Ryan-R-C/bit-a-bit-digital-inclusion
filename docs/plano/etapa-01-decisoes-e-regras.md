@@ -1,7 +1,7 @@
 # Etapa 1 — Decisões e regras de negócio
 
 **Objetivo:** fechar as 12 decisões bloqueantes e escrever as regras de negócio (RN) que o domínio vai implementar.
-**Depende de:** etapa 0. **Decisões que bloqueiam:** esta etapa fecha todas. **Branch:** `etapa-01/decisoes-e-regras`.
+**Depende de:** etapa 0. **Decisões que bloqueiam:** esta etapa fecha todas. **Branch:** `etapa-01/decisoes-e-regras`. **Status:** feita (04/12/2026), com a decisão 12 adiada.
 
 ## Tarefas
 

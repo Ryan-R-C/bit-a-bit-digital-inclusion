@@ -1,6 +1,6 @@
 # Bit a Bit — Inclusão Digital (TCC 2.0)
 
-Versão final do app de ensino de computação do TCC do Ryan (fev. 2024, React + Node/Express + MongoDB, usado por alunos do ensino médio da Escola Monsenhor Seckler, em Porto Feliz/SP): novo layout, código reescrito em Flutter e publicação na web, no Google Play e na App Store. Reaproveita o propósito e o conteúdo, não o código. "Bit a Bit" é o nome provisório (decisão 12, em aberto).
+Versão final do app de ensino de computação do TCC do Ryan (fev. 2024, React + Node/Express + MongoDB, usado por alunos do ensino médio da Escola Monsenhor Seckler, em Porto Feliz/SP): novo layout, código reescrito em Flutter e publicação na web e no Google Play (iOS depois do lançamento). Reaproveita o propósito e o conteúdo, não o código. "Bit a Bit" é só o nome de trabalho do repositório: na etapa 1 ele e "Trilha Digital" tiveram conflito de marca, e a decisão 12 está adiada.
 
 ## Fontes da verdade
 
@@ -10,7 +10,7 @@ Leia nesta ordem quando precisar de contexto:
 2. `docs/memoria/etapa-NN.md`: o que cada etapa deixou para as próximas.
 3. `docs/questoes-de-produto.md`: questões de produto, com as 12 decisões bloqueantes. Cópia do documento no Claude; não edite sem pedido.
 4. `docs/plano/`: plano de implementação por etapa (criado na etapa 0).
-5. `docs/regras-de-negocio.md`: regras de negócio (RN), escritas depois do fechamento das decisões.
+5. `docs/regras-de-negocio.md`: regras de negócio (RN-01 a RN-49) e perguntas abertas (P-01 a P-08).
 6. Versão do TCC (só leitura): `github.com/Ryan-R-C/computer-education-for-teenagers-app` e `github.com/Ryan-R-C/computer-education-backend`. Clone em `/tmp` com `git clone --depth 1`; nunca versione esse código aqui.
 
 ## Regras que não se negociam
@@ -19,16 +19,17 @@ Leia nesta ordem quando precisar de contexto:
 2. **Acessibilidade é requisito, não extra.** Leitor de tela, texto escalável sem quebrar layout, contraste, nada só por cor, áreas de toque grandes, narração em áudio e leitura simplificada.
 3. **Pior cenário da escola pública.** Celular Android de entrada, computador antigo de laboratório e internet que cai: app leve e offline depois de baixar o módulo.
 4. **Conteúdo é dado.** Lições, desafios, glossário e áudio ficam em arquivos versionados, separados do código.
-5. **Não invente regra nem decisão.** Enquanto uma das 12 decisões bloqueantes estiver aberta, não implemente o que depende dela. Ambiguidade vira pergunta para o Ryan e entra em "Pendências" na memória.
+5. **Não invente regra nem decisão.** Enquanto uma decisão bloqueante ou uma pergunta aberta das RN estiver aberta, não implemente o que depende dela. Ambiguidade vira pergunta para o Ryan e entra em "Pendências" na memória.
 6. **Nunca escreva conteúdo didático ou habilidade da BNCC de memória.** Confira na fonte oficial e marque o que precisa de validação por professor.
+7. **Código em inglês.** Identificadores, nomes de pacotes, pastas e arquivos de código, chaves dos arquivos de conteúdo, comentários, testes e mensagens de log ficam em inglês. Ficam em português: o texto que o aluno e o professor veem (conteúdo e interface), a documentação em `docs/`, as mensagens de commit e os PRs.
 
-## Arquitetura proposta (pendente das decisões 2, 3 e 4)
+## Arquitetura (decisões 2, 3, 4, 9 e 10, fechadas na etapa 1)
 
-- Flutter (Android, iOS e web em `/app`), Clean Architecture por funcionalidade (lições, desafios, turma), domínio em Dart puro testado sem Flutter, estado com Riverpod, banco local com fila de sincronização (em conflito, vale o maior progresso).
+- Flutter (Android e web em `/app` no lançamento; iOS depois), Clean Architecture por funcionalidade (`lessons`, `challenges`, `classroom`), domínio em Dart puro testado sem Flutter, estado com Riverpod, banco local com fila de sincronização (em conflito, vale o maior progresso).
 - Design system como pacote separado no repositório, espelhando tokens do Figma, com tema claro e escuro.
 - Site em HTML (apresentação, guia do professor, privacidade) fora do Flutter, por SEO e acessibilidade.
-- Backend: a tabela de decisões recomenda Supabase, mas o diagrama do documento mostra API em Python (FastAPI) com PostgreSQL. Resolver na decisão 4.
-- Testes: unitários do domínio, widget, golden (layout), diretrizes de acessibilidade (contraste e área de toque), integração dos fluxos principais. CI no GitHub Actions, com macOS para o build do iOS.
+- Backend: Supabase (PostgreSQL), com regras de acesso por turma no banco, login do professor e entrada anônima do aluno vinculada à turma. Não há API própria. O diagrama do documento de produto no Claude ainda mostra FastAPI e está desatualizado.
+- Testes: unitários do domínio, widget, golden (layout), diretrizes de acessibilidade (contraste e área de toque), integração dos fluxos principais. CI no GitHub Actions; o build do iOS em macOS entra depois do lançamento.
 
 ## Como trabalhar: uma etapa por vez, com memória e compactação
 
@@ -44,7 +45,7 @@ Cada item da "Ordem de implementação" é uma etapa. Use `/proxima-etapa` para 
 ## Git e GitHub
 
 - Um branch por etapa, `etapa-NN/<slug>`, e um PR para `main` por etapa. Nunca faça push direto em `main` nem merge de PR: o Ryan revisa e faz o merge.
-- Commits no padrão `tipo(escopo): resumo`, em português (ex.: `feat(dominio): pontos por lição concluída`).
+- Commits no padrão `tipo(escopo): resumo`, em português (ex.: `feat(domain): pontos por lição concluída`).
 - Nas sessões na nuvem o GraphQL do GitHub não está disponível, então `gh pr create` e `gh issue create` falham. Use REST: `gh api repos/{owner}/{repo}/pulls -f title='...' -f head="$(git branch --show-current)" -f base=main -F body=@/tmp/pr.md`.
 
 ## Comandos
@@ -53,11 +54,11 @@ Ainda não há projeto Flutter (nasce na etapa 6). O Flutter 3.50.1 vem do ambie
 
 ## Ordem de implementação
 
-Refinada na etapa 0 em 24 etapas; a tabela com dependências, decisões que bloqueiam e status está em `docs/plano/README.md`, e as tarefas em `docs/plano/etapa-NN-<slug>.md`.
+Refinada na etapa 0 em 24 etapas e ajustada na etapa 1 (26, com a etapa 5 dividida por módulo); a tabela com dependências, decisões que bloqueiam e status está em `docs/plano/README.md`, e as tarefas em `docs/plano/etapa-NN-<slug>.md`.
 
-0. Fundação (feita). 1. Decisões e regras de negócio. 2. Design system no Figma. 3. Protótipo e teste com alunos. 4. Formato do conteúdo. 5. Migração dos três módulos. 6. Projeto Flutter e CI. 7. Domínio. 8. Dados offline. 9. Design system em código. 10. Telas do aluno. 11. Gamificação e narração. 12. Acessibilidade e testes. 13. Backend e turmas. 14. Professor e sincronização. 15 e 16. Módulos novos. 17. Site e web. 18. Preparação das lojas. 19. Beta fechado. 20. Correções do beta. 21. Piloto. 22. Correções do piloto. 23. Publicação e estudo de caso.
+0. Fundação (feita). 1. Decisões e regras de negócio (feita). 2. Design system no Figma. 3. Protótipo e teste com alunos. 4. Formato do conteúdo. 5a, 5b e 5c. Reescrita dos três módulos do TCC, um por etapa. 6. Projeto Flutter e CI. 7. Domínio. 8. Dados offline. 9. Design system em código. 10. Telas do aluno. 11. Gamificação e narração. 12. Acessibilidade e testes. 13. Backend e turmas. 14. Professor e sincronização. 15. Módulo Pensamento Computacional. 16. Módulo Segurança e Golpes. 17. Site e web. 18. Preparação do Google Play. 19. Beta fechado. 20. Correções do beta. 21. Piloto. 22. Correções do piloto. 23. Publicação e estudo de caso.
 
-Fora de escopo agora: tutor de IA para alunos, chat, ranking público, compras e outros idiomas.
+Fora de escopo agora: tutor de IA para alunos, chat, ranking público, compras e outros idiomas. Depois do lançamento: iOS e os módulos "Como a internet e os dados funcionam" e "IA no dia a dia".
 
 ## Estado atual
 
@@ -66,3 +67,6 @@ Fora de escopo agora: tutor de IA para alunos, chat, ranking público, compras e
 - 04/12/2026: etapa 0 feita. Inventário do TCC (`docs/inventario-tcc.md`), plano em 24 etapas (`docs/plano/`), memória `docs/memoria/etapa-00.md` e ambiente na nuvem com Flutter 3.50.1. Achado principal: o conteúdo do TCC só existe no MongoDB. Nenhum código do app.
   - Pendente: as 12 decisões e o export do banco do TCC.
   - Próximo passo: etapa 1 (decisões e regras de negócio).
+- 04/12/2026: etapa 1 feita. Decisões 1 a 11 fechadas e 12 (nome) adiada, porque "Bit a Bit" e "Trilha Digital" têm conflito. Regras em `docs/regras-de-negocio.md` (RN-01 a RN-49). Plano ajustado para 26 etapas. Nenhum código do app.
+  - Pendente: revisão das RN pelo Ryan; perguntas P-01 a P-08; nome; merge dos PRs #1 e #2 (o #2 está empilhado sobre o #1).
+  - Próximo passo: etapa 4 (formato do conteúdo); as etapas 2 e 6 podem andar em paralelo.

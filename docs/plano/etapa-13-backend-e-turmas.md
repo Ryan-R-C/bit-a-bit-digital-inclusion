@@ -1,7 +1,7 @@
 # Etapa 13 — Backend e turmas
 
 **Objetivo:** servidor mínimo para turmas, código da turma, conta de professor e progresso, com acesso restrito por turma.
-**Depende de:** etapa 7. **Decisões que bloqueiam:** 1 (escopo e suporte), 4 (Supabase, Firebase ou outro), 5 (entrada do aluno), 8 (papel do professor). **Branch:** `etapa-13/backend-e-turmas`.
+**Depende de:** etapa 7. **Decisões que bloqueiam:** 1, 4 (Supabase), 5 e 8, fechadas. **Perguntas das RN que bloqueiam:** P-01 (troca de aparelho), P-08 (fim do ano letivo e exclusão). **Branch:** `etapa-13/backend-e-turmas`.
 
 ## Tarefas
 

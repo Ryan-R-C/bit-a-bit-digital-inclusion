@@ -1,18 +1,18 @@
 # Etapa 7 — Domínio
 
 **Objetivo:** as regras do app em Dart puro, testadas sem Flutter.
-**Depende de:** etapa 6 e as RN da etapa 1. **Decisões que bloqueiam:** 5 (identidade do aluno), 9 (offline e conflito). **Branch:** `etapa-07/dominio`.
+**Depende de:** etapa 6 e as RN da etapa 1. **Decisões que bloqueiam:** 5 e 9, fechadas. **Perguntas das RN que bloqueiam:** P-02 (ordem das lições), P-03 (pontos), P-04 (níveis). **Branch:** `etapa-07/dominio`.
 
 ## Tarefas (cada uma com teste primeiro)
 
 - [ ] Entidades: módulo, lição, desafio, opção, tentativa, progresso, medalha, aluno (apelido e turma), turma.
-- [ ] Correção de cada tipo de desafio (escolha única, escolha com imagem, montar a resposta, conforme a RN sobre a ordem).
-- [ ] Conclusão de lição, pontos, níveis e medalhas conforme as RN.
+- [ ] Correção de cada tipo de desafio (escolha única, escolha com imagem, montar a resposta, com a ordem das palavras conferida, RN-16).
+- [ ] Tentativa, conclusão com 70% e melhor tentativa (RN-21 a RN-26); pontos e níveis (RN-28 e RN-29); medalhas (RN-30), com a lista da P-05 se já respondida.
 - [ ] Progresso por módulo e da trilha.
-- [ ] Junção de progresso em conflito: vale o maior, sem perder tentativas (RN de sincronização).
+- [ ] Junção de progresso em conflito: vale o maior, lição por lição (RN-35).
 - [ ] Casos de teste a partir dos defeitos do TCC (`docs/inventario-tcc.md`): placar zerado entre lições, última resposta contada, sem resposta não conta como acerto, progresso sem passar do total.
 - [ ] Interfaces (portas) de repositório para a camada de dados, sem implementação.
 
 ## Critério de pronto
 
-Toda RN do domínio citada em pelo menos um teste (com o número da RN no nome do teste); cobertura do pacote `dominio` ≥ 90%.
+Toda RN do domínio citada em pelo menos um teste (com o número da RN no nome do teste); cobertura do pacote `domain` ≥ 90%.

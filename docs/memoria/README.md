@@ -19,21 +19,28 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 04/12/2026 | Repositório público `Ryan-R-C/bit-a-bit-digital-inclusion`, separado dos repos do TCC | Segue o padrão dos outros projetos do portfólio; o nome pode mudar com a decisão 12 | Ryan, ao criar o projeto |
 | 04/12/2026 | Fluxo por etapas com memória em `docs/memoria/` e `/compact` ao fim de cada etapa | Manter o contexto pequeno sem perder decisões | Ryan, ao criar o projeto |
 | 04/12/2026 | Plano com 24 etapas em `docs/plano/` (as 11 originais divididas) | Cada etapa cabe numa sessão; esperas externas separadas das correções | Claude, etapa 0 |
+| 04/12/2026 | Decisões 1 a 11 fechadas como recomendado: portfólio com piloto; Flutter; Riverpod; Supabase com entrada anônima vinculada à turma; código da turma + apelido; offline após download; professor no app; IA só para o autor; web e Android primeiro; Google Play pessoal | Detalhes e porquês em `etapa-01.md` | Ryan, etapa 1 |
+| 04/12/2026 | Decisão 6 com corte: 3 módulos revisados + Pensamento Computacional + Segurança e Golpes. "Internet e dados" e "IA no dia a dia" depois do lançamento | Conteúdo é o gargalo; o banco do TCC não foi recuperado | Ryan, etapa 1 |
+| 04/12/2026 | Decisão 12 adiada: "Bit a Bit" e "Trilha Digital" têm conflito (Google Play e INPI). "Bit a Bit" fica só como nome de trabalho | Checagem em `etapa-01.md` | Claude, pela regra do Ryan |
+| 04/12/2026 | Lição concluída com ≥ 70% de acertos; refazer à vontade; vale a melhor tentativa; erro não tira pontos; explicação após cada erro | RN-19, RN-21 a RN-25; validar com professor | Ryan, etapa 1 |
+| 05/12/2026 | Código em inglês (identificadores, pacotes, pastas, chaves do conteúdo, comentários, testes); texto para o usuário, docs, commits e PRs em português. Regra 7 do CLAUDE.md | Pedido do Ryan | Ryan, depois da etapa 1 |
+| 04/12/2026 | Conteúdo do TCC reescrito das capturas e de fontes oficiais (o dump, se aparecer, é só referência); nenhuma imagem do TCC; ordem conta em "montar a resposta" | RN-08, RN-11, RN-16 | Ryan, etapa 1 |
 
-As 12 decisões bloqueantes de produto estão em `docs/questoes-de-produto.md`, todas abertas em 04/12/2026. Quando uma for fechada, registre aqui.
+As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
 ## Achados e armadilhas
 
 - 04/12/2026: a versão do TCC está em dois repositórios públicos: `computer-education-for-teenagers-app` (React + TypeScript, Create React App, styled-components) e `computer-education-backend` (Node + Express). O WebFetch no GitHub foi bloqueado na conversa do claude.ai, mas `git clone --depth 1` funcionou numa sessão na nuvem.
-- 04/12/2026: inconsistência no documento de produto: a tabela recomenda Supabase como backend (decisão 4), e o diagrama de arquitetura mostra API em Python (FastAPI) com PostgreSQL. Resolver ao fechar a decisão 4.
+- 04/12/2026: o diagrama de arquitetura do documento de produto no Claude (e a cópia em `docs/questoes-de-produto.md`) ainda mostra FastAPI. Está **desatualizado**: o backend é Supabase (decisão 4). A tabela de módulos do documento também ainda lista 4 módulos novos; valem as RN.
 - 04/12/2026: **o conteúdo do TCC não está nos repos**, só no MongoDB (sem seed nem dump). Inventário em `docs/inventario-tcc.md`.
 - 04/12/2026: **Flutter na nuvem:** ambiente pessoal `bit-a-bit-digital-inclusion` instala o Flutter 3.50.1 em `/opt/flutter` com links em `/usr/local/bin`. No ambiente Default, instalar à mão (comandos em `etapa-00.md`). Sem Android SDK por enquanto.
 - 04/12/2026: nas sessões do Claude Code na nuvem o GraphQL do GitHub não está disponível; use `gh api` (REST) para PRs e issues (aprendido no projeto Gradus).
 
 ## Pendências
 
-- As 12 decisões bloqueantes (`docs/questoes-de-produto.md`).
-- Export do MongoDB do TCC (`tasks`, `subtasks`, `questions`, `options`); licença das imagens; ordem no tipo "montar a resposta"; registros do uso na escola em 2024.
+- Decisão 12 (nome): escolher antes do logo (etapas 2 e 9), no máximo antes da etapa 17.
+- Perguntas P-01 a P-08 de `docs/regras-de-negocio.md` (bloqueiam as etapas 7, 11, 13 e 14).
+- Com o Ryan: export do MongoDB do TCC (opcional, só referência) e registro do uso na escola em 2024 (até lá, não citar números de 2024).
 - Validação jurídica (ECA Digital e LGPD) antes do lançamento.
 - Validação do mapeamento da BNCC Computação com um professor.
 
@@ -41,7 +48,8 @@ As 12 decisões bloqueantes de produto estão em `docs/questoes-de-produto.md`, 
 
 | Etapa | Memória | Data | Resumo |
 |---|---|---|---|
-| 0 | `etapa-00.md` | 04/12/2026 | Fundação: inventário do TCC, plano de 24 etapas, ambiente com Flutter |
+| 0 | `etapa-00.md` (PR #1) | 04/12/2026 | Fundação: inventário do TCC, plano de 24 etapas, ambiente com Flutter |
+| 1 | `etapa-01.md` (PR #2, empilhado sobre o #1) | 04/12/2026 | Decisões 1 a 11 fechadas, 12 adiada; RN-01 a RN-49 e P-01 a P-08; plano com 26 etapas |
 
 ## Modelo de `etapa-NN.md`
 

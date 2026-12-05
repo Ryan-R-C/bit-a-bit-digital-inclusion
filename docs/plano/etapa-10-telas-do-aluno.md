@@ -1,7 +1,7 @@
 # Etapa 10 — Telas do aluno
 
 **Objetivo:** o fluxo principal do aluno, funcionando offline.
-**Depende de:** etapas 3 (resultados do teste), 7, 8 e 9. **Decisões que bloqueiam:** 3 (estado), 5 (entrada). **Branch:** `etapa-10/telas-do-aluno`.
+**Depende de:** etapas 3 (resultados do teste), 7, 8 e 9. **Decisões que bloqueiam:** 3 (estado), 5 (entrada), fechadas. **Branch:** `etapa-10/telas-do-aluno`.
 
 ## Tarefas
 

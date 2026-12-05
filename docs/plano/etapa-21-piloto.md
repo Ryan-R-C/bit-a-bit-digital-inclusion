@@ -1,7 +1,7 @@
 # Etapa 21 — Piloto com uma turma
 
 **Objetivo:** usar o app numa turma real, com autorização da escola, e medir aprendizado em números agregados.
-**Depende de:** etapa 20 (e 15 e 16, se os módulos novos entrarem). **Decisões que bloqueiam:** 1, 6. **Branch:** `etapa-21/piloto`. **Espera externa:** o piloto na escola.
+**Depende de:** etapas 20, 15 e 16. **Decisões que bloqueiam:** 1 e 6, fechadas. **Branch:** `etapa-21/piloto`. **Espera externa:** o piloto na escola.
 
 ## Tarefas
 

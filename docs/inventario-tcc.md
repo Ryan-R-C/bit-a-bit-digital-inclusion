@@ -126,6 +126,8 @@ No navegador (`localStorage`): `userId`, `userScore` e `taskId`.
 
 ## Pendências levantadas
 
+Respondidas na etapa 1 (04/12/2026, ver `docs/memoria/etapa-01.md`): o banco segue pendente e o conteúdo será reescrito sem ele; nenhuma imagem do TCC é reaproveitada; a ordem conta em "montar a resposta"; os registros de 2024 seguem pendentes.
+
 - **Recuperar o conteúdo:** o Ryan ainda tem acesso ao MongoDB do TCC? Se tiver, exportar as coleções `tasks`, `subtasks`, `questions` e `options` com `mongoexport` (JSON) e guardar fora do repositório público até a revisão. Sem isso, só restam as capturas de tela e a lembrança do Ryan, e os três módulos viram conteúdo novo.
 - **Origem e licença das imagens** usadas nas lições e perguntas.
 - **Tipo `select`:** a ordem das palavras deve contar na versão nova?
