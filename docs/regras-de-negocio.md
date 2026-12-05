@@ -9,7 +9,7 @@ Escritas na etapa 1 (04/12/2026), depois do fechamento das decisões. O domínio
   - `Produto`: o próprio documento de produto.
   - `Ryan`: resposta do Ryan em 04/12/2026, registrada em `docs/memoria/etapa-01.md`.
   - `Inventário`: comportamento do TCC descrito em `docs/inventario-tcc.md`.
-  - `Proposta`: regra proposta pelo Claude, que precisa do ok do Ryan na revisão do PR.
+  - `Proposta`: regra proposta pelo Claude. Só vale depois do ok do Ryan, registrado na própria linha.
 - **Validar:** `professor` (validar com um professor antes do piloto), `jurídico` (validar com alguém da área jurídica antes do lançamento).
 - **Perguntas abertas** ficam no fim, com o número da etapa que bloqueiam. Uma regra que depende de pergunta aberta diz isso.
 - Mudar uma RN exige registrar a mudança na memória, com data e origem. Não reaproveite números de regras apagadas.
@@ -42,10 +42,10 @@ Escritas na etapa 1 (04/12/2026), depois do fechamento das decisões. O domínio
 | RN | Regra | Origem | Validar |
 |---|---|---|---|
 | RN-14 | Há três tipos de pergunta: escolha única com texto, escolha única com imagem e montar a resposta com palavras. Um tipo novo exige mudar estas regras. | Inventário | — |
-| RN-15 | Na escolha única (texto ou imagem), a resposta está certa quando a opção escolhida é a opção correta. Cada pergunta tem exatamente uma opção correta. | Inventário; Proposta (exatamente uma) | — |
+| RN-15 | Na escolha única (texto ou imagem), a resposta está certa quando a opção escolhida é a opção correta. Cada pergunta tem exatamente uma opção correta. | Inventário; Proposta do Claude, aprovada pelo Ryan em 05/12/2026 (exatamente uma) | — |
 | RN-16 | Em "montar a resposta", a resposta está certa só quando as palavras escolhidas são exatamente as da resposta, **na mesma ordem**. Palavras a mais (distratores) ou a menos tornam a resposta errada. | Ryan; Inventário (distratores) | professor |
 | RN-17 | Cada resposta está certa ou errada; não há acerto parcial. | Inventário | professor |
-| RN-18 | Não dá para enviar uma resposta vazia. O resultado de uma pergunta nunca é herdado da pergunta anterior. | Proposta (corrige o defeito 3 do inventário) | — |
+| RN-18 | Não dá para enviar uma resposta vazia. O resultado de uma pergunta nunca é herdado da pergunta anterior. | Proposta do Claude, aprovada pelo Ryan em 05/12/2026 (corrige o defeito 3 do inventário) | — |
 | RN-19 | Depois de cada erro, o app mostra a resposta certa e uma explicação curta. Por isso, toda pergunta tem explicação no pacote. | Ryan; Inventário (campo `description` existia e não era usado) | professor |
 | RN-20 | O resultado de cada resposta é indicado por texto e ícone, nunca só por cor, e é anunciado ao leitor de tela. | CLAUDE.md, regra 2; Inventário (layout) | — |
 
@@ -53,7 +53,7 @@ Escritas na etapa 1 (04/12/2026), depois do fechamento das decisões. O domínio
 
 | RN | Regra | Origem | Validar |
 |---|---|---|---|
-| RN-21 | Uma tentativa é responder uma vez cada pergunta da lição, do começo ao fim. O placar da tentativa começa zerado e conta todas as respostas, inclusive a última. | Proposta (corrige os defeitos 1 e 2 do inventário) | — |
+| RN-21 | Uma tentativa é responder uma vez cada pergunta da lição, do começo ao fim. O placar da tentativa começa zerado e conta todas as respostas, inclusive a última. | Proposta do Claude, aprovada pelo Ryan em 05/12/2026 (corrige os defeitos 1 e 2 do inventário) | — |
 | RN-22 | A lição é concluída quando uma tentativa tem pelo menos 70% de acertos, ou seja, acertos ÷ perguntas ≥ 0,70. Exemplos: 7 de 10 conclui; 4 de 6 (66,7%) não conclui; 5 de 6 conclui. | Ryan | professor |
 | RN-23 | O aluno pode refazer qualquer lição quantas vezes quiser, concluída ou não. | Ryan | professor |
 | RN-24 | Vale a melhor tentativa: o resultado guardado da lição é o maior percentual de acertos já obtido, e uma lição concluída nunca deixa de estar concluída. | Ryan | professor |
@@ -99,7 +99,7 @@ Escritas na etapa 1 (04/12/2026), depois do fechamento das decisões. O domínio
 | RN | Regra | Origem | Validar |
 |---|---|---|---|
 | RN-41 | O progresso fica guardado por turma e é apagado ao fim do ano letivo, ou antes, se a escola pedir. Como se define a data e quem pede a exclusão: **pergunta P-08**. | Produto (privacidade, decisão de desenho 5) | jurídico |
-| RN-42 | Apagar uma turma apaga as sessões, os apelidos e o progresso dos alunos dela, no servidor. | Produto (privacidade); Proposta (escopo da exclusão) | jurídico |
+| RN-42 | Apagar uma turma apaga as sessões, os apelidos e o progresso dos alunos dela, no servidor. | Produto (privacidade); Proposta do Claude, aprovada pelo Ryan em 05/12/2026 (escopo da exclusão) | jurídico |
 
 ## Proibições
 

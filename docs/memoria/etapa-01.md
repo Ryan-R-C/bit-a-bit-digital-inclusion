@@ -51,7 +51,8 @@ Pendências do inventário respondidas pelo Ryan:
 
 Decisões do Claude nesta etapa (revisar no PR):
 - Dividir a etapa 5 em três, porque reescrever 14 lições numa sessão não cabe.
-- RN marcadas como "Proposta": RN-15 (exatamente uma opção correta), RN-18, RN-21 e RN-42.
+- RN propostas: RN-15 (exatamente uma opção correta), RN-18, RN-21 e RN-42. **Aprovadas pelo Ryan em 05/12/2026.**
+- 05/12/2026: o Ryan concordou em adiar a decisão 12, com "Bit a Bit" só como nome de trabalho. A busca de novos nomes fica para depois. As P-01 a P-08 ele responde antes da etapa 7.
 
 ## Achados sobre o ambiente, as ferramentas e as fontes
 
