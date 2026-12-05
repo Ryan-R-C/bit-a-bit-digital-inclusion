@@ -1,0 +1,17 @@
+name: workspace
+description: Pub workspace root. Holds the shared lock file and the pinned Flutter version.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  # Pinned on purpose: CI reads this value (subosito/flutter-action).
+  flutter: 3.50.1
+
+workspace:
+  - app
+  - packages/content
+  - packages/design_system
+  - packages/domain
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
