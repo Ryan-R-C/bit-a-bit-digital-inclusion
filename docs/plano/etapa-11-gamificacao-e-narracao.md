@@ -1,7 +1,7 @@
 # Etapa 11 — Gamificação e narração
 
 **Objetivo:** recompensa por aprender, sem prender por ansiedade; áudio de cada lição offline; leitura simplificada.
-**Depende de:** etapas 10 e 5. **Decisões que bloqueiam:** 7, fechada. **Perguntas das RN que bloqueiam:** P-05 (lista de medalhas). **Branch:** `etapa-11/gamificacao-e-narracao`.
+**Depende de:** etapas 10 e 5. **Decisões que bloqueiam:** 7, fechada. **Perguntas das RN:** P-05 (lista de medalhas), respondida em 05/12/2026 (RN-30). **Branch:** `etapa-11/gamificacao-e-narracao`.
 
 ## Tarefas
 

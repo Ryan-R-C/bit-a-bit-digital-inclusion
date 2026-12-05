@@ -10,7 +10,7 @@ Leia nesta ordem quando precisar de contexto:
 2. `docs/memoria/etapa-NN.md`: o que cada etapa deixou para as próximas.
 3. `docs/questoes-de-produto.md`: questões de produto, com as 12 decisões bloqueantes. Cópia do documento no Claude; não edite sem pedido.
 4. `docs/plano/`: plano de implementação por etapa (criado na etapa 0).
-5. `docs/regras-de-negocio.md`: regras de negócio (RN-01 a RN-49) e perguntas abertas (P-01 a P-08).
+5. `docs/regras-de-negocio.md`: regras de negócio (RN-01 a RN-49) e as perguntas P-01 a P-08, respondidas em 05/12/2026.
 6. Versão do TCC (só leitura): `github.com/Ryan-R-C/computer-education-for-teenagers-app` e `github.com/Ryan-R-C/computer-education-backend`. Clone em `/tmp` com `git clone --depth 1`; nunca versione esse código aqui.
 
 ## Regras que não se negociam

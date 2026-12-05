@@ -11,7 +11,7 @@ Escritas na etapa 1 (04/12/2026), depois do fechamento das decisões. O domínio
   - `Inventário`: comportamento do TCC descrito em `docs/inventario-tcc.md`.
   - `Proposta`: regra proposta pelo Claude. Só vale depois do ok do Ryan, registrado na própria linha.
 - **Validar:** `professor` (validar com um professor antes do piloto), `jurídico` (validar com alguém da área jurídica antes do lançamento).
-- **Perguntas abertas** ficam no fim, com o número da etapa que bloqueiam. Uma regra que depende de pergunta aberta diz isso.
+- **Perguntas** ficam no fim, com a etapa que bloqueavam e a resposta. Uma regra que depende de pergunta aberta diz isso.
 - Mudar uma RN exige registrar a mudança na memória, com data e origem. Não reaproveite números de regras apagadas.
 
 ## Entrada do aluno
@@ -21,7 +21,7 @@ Escritas na etapa 1 (04/12/2026), depois do fechamento das decisões. O domínio
 | RN-01 | O aluno entra no app só com o código da turma e um apelido. O app não pede nem guarda e-mail, telefone, foto, nome completo, data de nascimento ou localização. | D5; Produto (privacidade, decisão de desenho 1); CLAUDE.md, regra 1 | jurídico |
 | RN-02 | A entrada cria uma sessão anônima no backend, vinculada a uma única turma. Sem código de turma válido, o aluno não entra. | D4 (Ryan) | — |
 | RN-03 | O apelido do aluno é visível só para o professor da turma. Nenhum aluno vê o apelido, o progresso ou as respostas de outro aluno. | Produto (privacidade, decisão de desenho 2) | jurídico |
-| RN-04 | O que acontece quando o aluno troca de aparelho ou apaga os dados do app: **pergunta P-01**. Até a resposta, o progresso fica só no aparelho e na sessão anônima. | — | — |
+| RN-04 | Quando o aluno troca de aparelho ou apaga os dados do app, ele entra de novo com o código da turma e o professor vincula a sessão nova ao mesmo apelido. O aluno não tem senha. | Ryan, resposta à P-01 em 05/12/2026 | jurídico |
 
 ## Conteúdo
 
@@ -59,22 +59,22 @@ Escritas na etapa 1 (04/12/2026), depois do fechamento das decisões. O domínio
 | RN-24 | Vale a melhor tentativa: o resultado guardado da lição é o maior percentual de acertos já obtido, e uma lição concluída nunca deixa de estar concluída. | Ryan | professor |
 | RN-25 | Errar nunca tira pontos já ganhos. Uma tentativa pior que a melhor não muda pontos, nível, medalhas nem progresso. | Ryan | professor |
 | RN-26 | O módulo é concluído quando todas as suas lições estão concluídas. O progresso do módulo é lições concluídas ÷ lições do módulo e nunca passa de 100%. | Inventário (corrige o defeito 4) | — |
-| RN-27 | Se as lições do módulo precisam ser feitas em ordem: **pergunta P-02**. | — | — |
+| RN-27 | As lições de um módulo são feitas em ordem: a próxima lição só abre quando a anterior é concluída. Os módulos ficam livres entre si. A trava é regra do domínio; o pacote de conteúdo só guarda a ordem das lições. | Ryan, resposta à P-02 em 05/12/2026 | professor |
 
 ## Pontos, níveis e medalhas
 
 | RN | Regra | Origem | Validar |
 |---|---|---|---|
-| RN-28 | O aluno ganha pontos por lição concluída. Refazer uma lição só rende pontos se a nova tentativa for melhor que a melhor anterior. Repetir uma lição não acumula pontos. Quantos pontos: **pergunta P-03**. | Produto (gamificação: "pontos e níveis por lição concluída"); Ryan (melhor tentativa) | professor |
-| RN-29 | O nível do aluno vem dos pontos acumulados e nunca diminui. As faixas de nível: **pergunta P-04**. | Produto (gamificação); RN-25 | — |
-| RN-30 | Medalhas premiam conquistas claras e previsíveis, como "terminou o módulo de Internet". Toda medalha mostra antes como se ganha. Não há medalha aleatória. A lista de medalhas: **pergunta P-05**. | Produto (gamificação) | professor |
+| RN-28 | O aluno ganha pontos por lição concluída. Refazer uma lição só rende pontos se a nova tentativa for melhor que a melhor anterior. Repetir uma lição não acumula pontos. Uma lição concluída vale 10 pontos, mais 1 ponto por acerto na melhor tentativa. | Produto (gamificação: "pontos e níveis por lição concluída"); Ryan (melhor tentativa); Ryan, resposta à P-03 em 05/12/2026 | professor |
+| RN-29 | O nível do aluno vem dos pontos acumulados e nunca diminui. O aluno sobe um nível a cada 50 pontos. As faixas ficam no pacote de regras, não no código. | Produto (gamificação); RN-25; Ryan, resposta à P-04 em 05/12/2026 | — |
+| RN-30 | Medalhas premiam conquistas claras e previsíveis, como "terminou o módulo de Internet". Toda medalha mostra antes como se ganha. Não há medalha aleatória. As medalhas são três: uma por módulo concluído; uma por chegar a 100% de acertos numa lição, em qualquer tentativa (premia a persistência, não o acerto de primeira); e uma por usar a narração em áudio numa lição inteira. | Produto (gamificação); Ryan, resposta à P-05 em 05/12/2026 (com o ajuste dos 100%) | professor |
 | RN-31 | Pontos, nível e medalhas são vistos só pelo próprio aluno e pelo professor da turma. | Produto (privacidade); CLAUDE.md, regra 1 | jurídico |
 
 ## Turma e meta coletiva
 
 | RN | Regra | Origem | Validar |
 |---|---|---|---|
-| RN-32 | A turma tem desafios com meta coletiva. O que os alunos veem do desafio é só o total da turma, sem identificar nenhum aluno. Qual é a meta e quem a define: **pergunta P-06**. | Produto (gamificação); RN-03 | jurídico |
+| RN-32 | A turma tem desafios com meta coletiva. O que os alunos veem do desafio é só o total da turma, sem identificar nenhum aluno. O professor define a meta: um número de lições concluídas pela turma até uma data. Os alunos veem só a barra da turma. | Produto (gamificação); RN-03; Ryan, resposta à P-06 em 05/12/2026 | jurídico |
 
 ## Offline e sincronização
 
@@ -91,14 +91,14 @@ Escritas na etapa 1 (04/12/2026), depois do fechamento das decisões. O domínio
 | RN-36 | O professor usa o mesmo app que o aluno (Android e web), com um papel de professor. Ele entra com conta própria e é o adulto responsável pela turma no app. | D8; D4; Produto (privacidade, decisão de desenho 4) | jurídico |
 | RN-37 | O professor cria a turma, recebe o código da turma e escolhe quais módulos a turma usa. | Produto (público) | — |
 | RN-38 | O professor vê o progresso só das suas turmas. Um professor ou aluno de uma turma nunca lê dados de outra; essa regra é aplicada no banco, não só no app. | D4; Produto (privacidade) | jurídico |
-| RN-39 | Se o professor vê o progresso por apelido ou só agregado: **pergunta P-07**. | — | jurídico |
+| RN-39 | O professor vê o progresso de cada aluno pelo apelido, porque é o adulto responsável e precisa saber quem está com dificuldade. Essa tela é só do professor e nunca é projetada para a turma. | Ryan, resposta à P-07 em 05/12/2026 | jurídico |
 | RN-40 | A escola informa os responsáveis antes do uso. O app não coleta autorização dos responsáveis. | Produto (privacidade, decisão de desenho 4) | jurídico |
 
 ## Retenção e exclusão de dados
 
 | RN | Regra | Origem | Validar |
 |---|---|---|---|
-| RN-41 | O progresso fica guardado por turma e é apagado ao fim do ano letivo, ou antes, se a escola pedir. Como se define a data e quem pede a exclusão: **pergunta P-08**. | Produto (privacidade, decisão de desenho 5) | jurídico |
+| RN-41 | O progresso fica guardado por turma e é apagado ao fim do ano letivo, ou antes, se a escola pedir. O professor informa a data de fim ao criar a turma; ao chegar a data, a turma é apagada. O app avisa o professor 7 dias antes de apagar. A escola pede a exclusão antecipada ao professor, e o professor apaga a turma. | Produto (privacidade, decisão de desenho 5); Ryan, resposta à P-08 em 05/12/2026 (com o aviso de 7 dias) | jurídico |
 | RN-42 | Apagar uma turma apaga as sessões, os apelidos e o progresso dos alunos dela, no servidor. | Produto (privacidade); Proposta do Claude, aprovada pelo Ryan em 05/12/2026 (escopo da exclusão) | jurídico |
 
 ## Proibições
@@ -118,17 +118,17 @@ Escritas na etapa 1 (04/12/2026), depois do fechamento das decisões. O domínio
 | RN-48 | A publicação no Google Play usa a conta pessoal do Ryan; o iOS virá por parceria. O Ryan cria as contas e faz os pagamentos na etapa do beta; nenhuma etapa antes disso cria conta ou paga. | D11; Ryan | — |
 | RN-49 | Nenhum documento cita números do uso do TCC na escola em 2024 até o Ryan trazer o registro (texto do TCC). | Ryan | — |
 
-## Perguntas abertas
+## Perguntas
 
-Nenhuma bloqueia as etapas 2, 4 e 6.
+Todas respondidas pelo Ryan em 05/12/2026; nenhuma está aberta. As respostas já estão nas RN indicadas.
 
-| # | Pergunta | Bloqueia | Proposta do Claude |
-|---|---|---|---|
-| P-01 | O que acontece com o progresso quando o aluno troca de aparelho ou apaga os dados do app? | Etapa 13 | O professor vê o apelido na turma e pode vincular uma sessão nova ao mesmo aluno, sem que o aluno precise de senha |
-| P-02 | As lições de um módulo precisam ser feitas em ordem? | Etapa 7 | Em ordem: a próxima lição só abre quando a anterior é concluída, porque o conteúdo se apoia na lição anterior |
-| P-03 | Quantos pontos vale uma lição concluída? Muda com o percentual de acertos? | Etapa 7 | 10 pontos por lição concluída, mais 1 ponto por acerto na melhor tentativa |
-| P-04 | Quais são as faixas de nível? | Etapa 7 | Faixas fixas e curtas (por exemplo, um nível a cada 50 pontos), definidas no pacote de regras e não no código |
-| P-05 | Quais medalhas existem? | Etapa 11 | Uma por módulo concluído, uma por lição feita sem erro e uma por usar a narração em áudio numa lição inteira |
-| P-06 | Qual é a meta coletiva da turma e quem a define? | Etapa 14 | O professor escolhe um número de lições concluídas pela turma até uma data; os alunos veem só a barra da turma |
-| P-07 | O professor vê o progresso de cada aluno, pelo apelido, ou só o agregado da turma? | Etapa 14 | Por apelido, porque o professor é o adulto responsável e precisa saber quem está com dificuldade; nunca projetado para a turma |
-| P-08 | Como se define o fim do ano letivo para apagar os dados, e quem pede a exclusão antecipada? | Etapa 13 | O professor informa a data de fim ao criar a turma; ao chegar a data, a turma é apagada. A escola pede a exclusão antecipada ao professor, e o professor apaga a turma |
+| # | Pergunta | Bloqueava | Proposta do Claude | Resposta do Ryan |
+|---|---|---|---|---|
+| P-01 | O que acontece com o progresso quando o aluno troca de aparelho ou apaga os dados do app? | Etapa 13 | O professor vê o apelido na turma e pode vincular uma sessão nova ao mesmo aluno, sem que o aluno precise de senha | Aceita (RN-04) |
+| P-02 | As lições de um módulo precisam ser feitas em ordem? | Etapa 7 | Em ordem: a próxima lição só abre quando a anterior é concluída, porque o conteúdo se apoia na lição anterior | Em ordem dentro do módulo; módulos livres entre si (RN-27) |
+| P-03 | Quantos pontos vale uma lição concluída? Muda com o percentual de acertos? | Etapa 7 | 10 pontos por lição concluída, mais 1 ponto por acerto na melhor tentativa | Aceita (RN-28) |
+| P-04 | Quais são as faixas de nível? | Etapa 7 | Faixas fixas e curtas (por exemplo, um nível a cada 50 pontos), definidas no pacote de regras e não no código | Aceita (RN-29) |
+| P-05 | Quais medalhas existem? | Etapa 11 | Uma por módulo concluído, uma por lição feita sem erro e uma por usar a narração em áudio numa lição inteira | Aceita com ajuste: em vez de "lição feita sem erro", "chegou a 100% numa lição", em qualquer tentativa (RN-30) |
+| P-06 | Qual é a meta coletiva da turma e quem a define? | Etapa 14 | O professor escolhe um número de lições concluídas pela turma até uma data; os alunos veem só a barra da turma | Aceita (RN-32) |
+| P-07 | O professor vê o progresso de cada aluno, pelo apelido, ou só o agregado da turma? | Etapa 14 | Por apelido, porque o professor é o adulto responsável e precisa saber quem está com dificuldade; nunca projetado para a turma | Aceita; continua "validar com jurídico" (RN-39) |
+| P-08 | Como se define o fim do ano letivo para apagar os dados, e quem pede a exclusão antecipada? | Etapa 13 | O professor informa a data de fim ao criar a turma; ao chegar a data, a turma é apagada. A escola pede a exclusão antecipada ao professor, e o professor apaga a turma | Aceita, com aviso ao professor 7 dias antes de apagar (RN-41) |

@@ -1,7 +1,7 @@
 # Etapa 13 — Backend e turmas
 
 **Objetivo:** servidor mínimo para turmas, código da turma, conta de professor e progresso, com acesso restrito por turma.
-**Depende de:** etapa 7. **Decisões que bloqueiam:** 1, 4 (Supabase), 5 e 8, fechadas. **Perguntas das RN que bloqueiam:** P-01 (troca de aparelho), P-08 (fim do ano letivo e exclusão). **Branch:** `etapa-13/backend-e-turmas`.
+**Depende de:** etapa 7. **Decisões que bloqueiam:** 1, 4 (Supabase), 5 e 8, fechadas. **Perguntas das RN:** P-01 (troca de aparelho) e P-08 (fim do ano letivo, aviso de 7 dias e exclusão), respondidas em 05/12/2026 (RN-04 e RN-41). **Branch:** `etapa-13/backend-e-turmas`.
 
 ## Tarefas
 
