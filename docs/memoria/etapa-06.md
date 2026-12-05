@@ -44,7 +44,7 @@ Aprovadas pelo stakeholder, em nome do Ryan, em 05/12/2026:
   - hash do catálogo com `crypto` na etapa 8;
   - mensagens do validador em inglês.
 
-Decisões do Claude nesta etapa (revisar no PR):
+Decisões do Claude nesta etapa, aprovadas pelo stakeholder, em nome do Ryan, depois do merge do PR #5 (registro em `etapa-07.md`):
 - **`material_ui`:** no Flutter 3.50, `package:flutter/material.dart` está obsoleto (desde a 3.47) e o Material passou para o pacote `material_ui`. Ele é publicado por flutter.dev e é o que o `flutter create` já coloca. Não estava na lista aprovada; tirá-lo obrigaria a usar uma API obsoleta.
 - **Teste de dependências proibidas:** procura por trechos do nome no `pubspec.lock`, inclusive nas dependências indiretas: `analytics`, `firebase`, `crashlytics`, anúncios, compras, `google_fonts`, `mixpanel`, `amplitude`, `appsflyer`, `adjust_sdk`, `facebook` e `segment_`.
 - **Temas provisórios:** derivados da cor-semente `#1B5E8C`, só para haver tema claro e escuro testados; os tokens vêm do Figma na etapa 9.

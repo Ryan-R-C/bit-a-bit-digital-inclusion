@@ -60,6 +60,7 @@ Na raiz:
 Testes, cada um na pasta do pacote:
 
 - `packages/content` e `packages/domain`: `dart test`.
+- Cobertura do domínio: em `packages/domain`, `dart test --coverage-path=coverage/lcov.info`; depois, na raiz, `tool/check_coverage.sh packages/domain/coverage/lcov.info 90` (o CI exige 90%).
 - `packages/design_system` e `app`: `flutter test`.
 - `packages/content`: `dart run content:validate ../../content` valida o catálogo e os módulos.
 
@@ -80,17 +81,10 @@ Fora de escopo agora: tutor de IA para alunos, chat, ranking público, compras e
 
 ## Estado atual
 
-- 04/12/2026: repositório criado com a base: questões de produto, este arquivo, memória compartilhada, skills `/proxima-etapa` e `/registrar-memoria` e hook `SessionStart`. As 12 decisões estão abertas.
-  - Próximo passo: etapa 0 (fundação).
-- 04/12/2026: etapa 0 feita. Inventário do TCC (`docs/inventario-tcc.md`), plano em 24 etapas (`docs/plano/`), memória `docs/memoria/etapa-00.md` e ambiente na nuvem com Flutter 3.50.1. Achado principal: o conteúdo do TCC só existe no MongoDB. Nenhum código do app.
-  - Pendente: as 12 decisões e o export do banco do TCC.
-  - Próximo passo: etapa 1 (decisões e regras de negócio).
-- 04/12/2026: etapa 1 feita. Decisões 1 a 11 fechadas e 12 (nome) adiada, porque "Bit a Bit" e "Trilha Digital" têm conflito. Regras em `docs/regras-de-negocio.md` (RN-01 a RN-49). Plano ajustado para 26 etapas. Nenhum código do app.
-  - Pendente: revisão das RN pelo Ryan; nome. (O PR #3 entrou na `main` em 05/12/2026.)
-  - Próximo passo: etapa 4 (formato do conteúdo); as etapas 2 e 6 podem andar em paralelo.
-- 05/12/2026: etapa 4 feita. Formato do conteúdo em `content/` (JSON Schema, catálogo e `content/README.md`) e validador em Dart puro em `packages/content` (79 testes, comando `content:validate`). Respostas do Ryan às P-01 a P-08 registradas nas RN; as etapas 7, 11, 13 e 14 não estão mais bloqueadas por elas.
-  - Pendente: revisão das RN pelo Ryan; nome; hash do download e aviso de atualização (etapa 8).
-  - Próximo passo: etapa 5a (História da Computação) ou etapa 6 (projeto Flutter e CI); a etapa 2 pode andar em paralelo.
-- 05/12/2026: etapa 6 feita. Workspace do Dart com `app/` (Flutter, web e Android, Riverpod, pastas por funcionalidade), `packages/domain`, `packages/design_system` (temas provisórios) e `packages/content`; lints estritos; teste de dependências proibidas; CI no GitHub Actions. Nome e `applicationId` provisórios (`io.github.ryanrc.digitalinclusion`).
-  - Pendente: revisão das RN pelo Ryan; nome (rever o `applicationId` antes de qualquer envio ao Google Play); fonte própria do app na web (etapa 9); hash do download (etapa 8).
-  - Próximo passo: etapa 7 (domínio) ou 5a (História da Computação); a etapa 2 pode andar em paralelo.
+Histórico resumido; os detalhes de cada etapa estão em `docs/memoria/etapa-NN.md`.
+
+- 04/12/2026: etapas 0 e 1 feitas (PRs #1 e #3). Inventário do TCC, plano em 26 etapas, decisões 1 a 11 fechadas, decisão 12 (nome) adiada e RN-01 a RN-49.
+- 05/12/2026: etapas 4 e 6 feitas (PRs #4 e #5). Formato do conteúdo com validador em `packages/content`; workspace Flutter (`app/` web e Android, `domain`, `design_system`, `content`) com CI.
+- 05/12/2026: etapa 7 feita. Domínio em Dart puro em `packages/domain`: correção, tentativa, progresso, trava das lições, pontos, níveis, medalhas, junção "maior progresso", apelido e portas de repositório. 112 testes, cobertura de 95% (mínimo de 90% no CI).
+  - Pendente: revisão das RN pelo Ryan; nome e `applicationId` (antes da etapa 18); pontos após atualização de módulo e RN do apelido (com o Ryan); `content/rules.json`, hash do download e portas (etapa 8); fonte própria na web (etapa 9).
+  - Próximo passo: etapa 8 (dados offline) ou 5a (História da Computação); a etapa 2 pode andar em paralelo.

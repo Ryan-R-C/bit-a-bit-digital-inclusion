@@ -7,7 +7,7 @@
 
 - [ ] Texto de autorização para a escola e aviso aos responsáveis.
 - [ ] Pré-teste e pós-teste curtos por módulo, no próprio app ou em papel, só com resultados agregados por turma; marcar para validação por professor.
-- [ ] Plano de coleta: módulos concluídos, tempo por lição, ponto de desistência (sem analytics de terceiros, só dados da turma).
+- [ ] Plano de coleta: módulos concluídos, tempo por lição, ponto de desistência (sem analytics de terceiros, só dados da turma). O domínio descarta a tentativa abandonada (etapa 7): para saber "em qual lição os alunos desistem", o início da tentativa precisa ser registrado à parte e publicado só em números agregados por turma (RN-45), sem afetar progresso nem pontos.
 - [ ] Criar a turma e o material de apoio ao professor.
 - [ ] Roteiro da entrevista com o professor depois do piloto.
 
