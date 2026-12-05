@@ -1,0 +1,60 @@
+{
+  "id": "example-lesson-1",
+  "title": "Lição de exemplo 1",
+  "status": "ready",
+  "teacherValidation": {
+    "validatedBy": "EX",
+    "validatedOn": "2026-12-05"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Parágrafo de exemplo com um termo de exemplo.",
+      "sourceIds": ["example-source"],
+      "glossaryIds": ["example-term"]
+    },
+    { "type": "image", "imageId": "example-gray-square" }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "Parágrafo de exemplo, mais curto.",
+      "sourceIds": ["example-source"]
+    }
+  ],
+  "audio": {
+    "file": "media/example-lesson-1.opus",
+    "durationSeconds": 3
+  },
+  "questions": [
+    {
+      "id": "example-q1",
+      "type": "singleChoiceText",
+      "prompt": "Pergunta de exemplo com texto?",
+      "options": [
+        { "id": "a", "text": "Opção certa de exemplo", "isCorrect": true },
+        { "id": "b", "text": "Opção errada de exemplo", "isCorrect": false }
+      ],
+      "explanation": "Explicação de exemplo.",
+      "sourceIds": ["example-source"]
+    },
+    {
+      "id": "example-q2",
+      "type": "singleChoiceImage",
+      "prompt": "Qual é o quadrado cinza?",
+      "options": [
+        { "id": "a", "imageId": "example-gray-square", "isCorrect": true },
+        { "id": "b", "imageId": "example-dark-square", "isCorrect": false }
+      ],
+      "explanation": "Explicação de exemplo."
+    },
+    {
+      "id": "example-q3",
+      "type": "buildAnswer",
+      "prompt": "Monte a frase de exemplo.",
+      "words": ["frase", "de", "exemplo", "sobrando"],
+      "answer": ["frase", "de", "exemplo"],
+      "explanation": "Explicação de exemplo."
+    }
+  ]
+}

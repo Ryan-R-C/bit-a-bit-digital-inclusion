@@ -12,7 +12,7 @@
 - [ ] Componentes: botão, opção de resposta (normal, selecionada, certa, errada, desabilitada), cartão de módulo, cartão de lição, barra de progresso, medalha, painel de retorno, campo de texto (código da turma e apelido), barra de navegação.
 - [ ] Estado certo/errado sempre com ícone e texto, nunca só cor.
 - [ ] Áreas de toque de no mínimo 48 × 48 dp.
-- [ ] Componente de medalha genérico (a lista de medalhas é a pergunta P-05 das RN).
+- [ ] Componente de medalha genérico (as três medalhas estão na RN-30).
 - [ ] Diretrizes de ilustração com personagens diversos (as ilustrações em si podem vir depois).
 - [ ] Exportar os tokens num formato que a etapa 9 leia (por exemplo, JSON de variáveis) e versionar em `design/tokens/`.
 

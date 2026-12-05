@@ -1,0 +1,15 @@
+name: content
+description: Content package format (modules, lessons, questions) and its validator, in pure Dart.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  path: ^1.9.0
+
+dev_dependencies:
+  test: ^1.25.0
+
+executables:
+  validate:

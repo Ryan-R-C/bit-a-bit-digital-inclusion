@@ -1,0 +1,4 @@
+# O tamanho dos pacotes de conteúdo (sizeBytes do catálogo) depende dos bytes
+# exatos: sem conversão de fim de linha.
+content/** -text
+packages/content/test/fixtures/** -text

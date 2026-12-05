@@ -5,12 +5,16 @@
 
 ## Tarefas
 
-- [ ] Esquema do pacote (JSON ou YAML com JSON Schema) em `content/schema/`, com chaves em inglês (o texto do conteúdo fica em português): módulo (id estável, versão, eixo e habilidades da BNCC, créditos), lições (texto normal e simplificado, glossário, imagens com texto alternativo e licença, áudio), desafios (tipos herdados do TCC: escolha única, escolha com imagem, montar a resposta; explicação ao errar).
-- [ ] Campos de revisão: fonte de cada afirmação, "precisa de validação por professor", "gerado com IA e revisado por" (se a decisão 7 permitir).
-- [ ] Regras de versão do pacote e como o app sabe que há atualização.
-- [ ] Validador em Dart puro (pacote `packages/content`, sem Flutter), com testes primeiro: estrutura, ids únicos, uma resposta certa nas escolhas únicas, imagens com `alt` e licença, tamanho máximo do pacote.
-- [ ] Módulo de exemplo mínimo, só para os testes (sem conteúdo didático inventado: texto marcado como exemplo).
-- [ ] Limite de tamanho por módulo pensando no celular de entrada (imagens comprimidas, áudio em taxa baixa).
+- [x] Esquema do pacote (JSON ou YAML com JSON Schema) em `content/schema/`, com chaves em inglês (o texto do conteúdo fica em português): módulo (id estável, versão, eixo e habilidades da BNCC, créditos), lições (texto normal e simplificado, glossário, imagens com texto alternativo e licença, áudio), desafios (tipos herdados do TCC: escolha única, escolha com imagem, montar a resposta; explicação ao errar).
+- [x] Campos de revisão: fonte de cada afirmação, "precisa de validação por professor", "gerado com IA e revisado por" (se a decisão 7 permitir).
+- [x] Regras de versão do pacote e como o app sabe que há atualização.
+- [x] Validador em Dart puro (pacote `packages/content`, sem Flutter), com testes primeiro: estrutura, ids únicos, uma resposta certa nas escolhas únicas, imagens com `alt` e licença, tamanho máximo do pacote.
+- [x] Módulo de exemplo mínimo, só para os testes (sem conteúdo didático inventado: texto marcado como exemplo).
+- [x] Limite de tamanho por módulo pensando no celular de entrada (imagens comprimidas, áudio em taxa baixa).
+
+## Resultado
+
+Feita em 05/12/2026. Ver `docs/memoria/etapa-04.md` e `content/README.md`. O hash do pacote ficou para a etapa 8, porque pediria a dependência `crypto`.
 
 ## Critério de pronto
 
