@@ -50,13 +50,25 @@ Cada item da "Ordem de implementação" é uma etapa. Use `/proxima-etapa` para 
 
 ## Comandos
 
-Ainda não há projeto Flutter (nasce na etapa 6). O Flutter 3.50.1 vem do ambiente na nuvem `bit-a-bit-digital-inclusion` (script de configuração); no ambiente Default, instale à mão com os comandos de `docs/memoria/etapa-00.md`. Confira com `flutter --version`.
+O repositório é um workspace do Dart (`pubspec.yaml` na raiz) com `app/`, `packages/domain`, `packages/design_system` e `packages/content`. O Flutter fica fixado em 3.50.1 no `pubspec.yaml` da raiz, e o CI lê a versão de lá. Ele vem do ambiente na nuvem `bit-a-bit-digital-inclusion` (script de configuração); no ambiente Default, instale à mão com os comandos de `docs/memoria/etapa-00.md`. Confira com `flutter --version`.
 
-Pacote de conteúdo (Dart puro), dentro de `packages/content`:
+Na raiz:
 
-- `dart test`: testes do validador.
-- `dart analyze` e `dart format --set-exit-if-changed .`: análise e formatação.
-- `dart run content:validate ../../content`: valida o catálogo e os módulos de `content/`.
+- `flutter pub get`: resolve todos os pacotes (um só `pubspec.lock`, versionado).
+- `dart format --set-exit-if-changed .` e `flutter analyze`: formatação e análise de todos os pacotes (lints em `analysis_options.yaml`).
+
+Testes, cada um na pasta do pacote:
+
+- `packages/content` e `packages/domain`: `dart test`.
+- `packages/design_system` e `app`: `flutter test`.
+- `packages/content`: `dart run content:validate ../../content` valida o catálogo e os módulos.
+
+Builds, dentro de `app/`:
+
+- `flutter build web --release --no-web-resources-cdn`, e depois, na raiz, `tool/check_web_build.sh` (erro se o CanvasKit vier de CDN; aviso se houver `fonts.gstatic.com`).
+- `flutter build apk --debug`: precisa do Android SDK, que este ambiente na nuvem não tem; roda no CI.
+
+O CI (`.github/workflows/ci.yml`) roda tudo isso em cada PR para `main`.
 
 ## Ordem de implementação
 
@@ -79,3 +91,6 @@ Fora de escopo agora: tutor de IA para alunos, chat, ranking público, compras e
 - 05/12/2026: etapa 4 feita. Formato do conteúdo em `content/` (JSON Schema, catálogo e `content/README.md`) e validador em Dart puro em `packages/content` (79 testes, comando `content:validate`). Respostas do Ryan às P-01 a P-08 registradas nas RN; as etapas 7, 11, 13 e 14 não estão mais bloqueadas por elas.
   - Pendente: revisão das RN pelo Ryan; nome; hash do download e aviso de atualização (etapa 8).
   - Próximo passo: etapa 5a (História da Computação) ou etapa 6 (projeto Flutter e CI); a etapa 2 pode andar em paralelo.
+- 05/12/2026: etapa 6 feita. Workspace do Dart com `app/` (Flutter, web e Android, Riverpod, pastas por funcionalidade), `packages/domain`, `packages/design_system` (temas provisórios) e `packages/content`; lints estritos; teste de dependências proibidas; CI no GitHub Actions. Nome e `applicationId` provisórios (`io.github.ryanrc.digitalinclusion`).
+  - Pendente: revisão das RN pelo Ryan; nome (rever o `applicationId` antes de qualquer envio ao Google Play); fonte própria do app na web (etapa 9); hash do download (etapa 8).
+  - Próximo passo: etapa 7 (domínio) ou 5a (História da Computação); a etapa 2 pode andar em paralelo.

@@ -11,7 +11,7 @@
 - [ ] Assinatura do Android com segredo no GitHub (nunca no repositório).
 - [ ] CI de release: Android (AAB).
 - [ ] Conta pessoal no Google Play criada e paga pelo Ryan (RN-48). Nenhuma conta da Apple agora.
-- [ ] `applicationId` definitivo, com o nome da decisão 12.
+- [ ] `applicationId` definitivo, com o nome da decisão 12. O provisório, `io.github.ryanrc.digitalinclusion` (etapa 6), precisa ser revisto assim que a decisão 12 fechar e **antes de qualquer envio ao Google Play**, porque depois do primeiro envio ele não muda mais (pedido do stakeholder, em nome do Ryan, em 05/12/2026).
 
 ## Critério de pronto
 

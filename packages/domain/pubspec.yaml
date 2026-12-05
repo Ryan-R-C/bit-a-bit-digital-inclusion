@@ -1,0 +1,11 @@
+name: domain
+description: Business rules of the app (lessons, challenges, classroom), in pure Dart.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+resolution: workspace
+
+dev_dependencies:
+  test: ^1.25.0

@@ -23,23 +23,23 @@ Período: 05/12/2026. PR: #4.
 
 ## Decisões (e por quê)
 
-Aprovadas pelo Ryan em 05/12/2026:
+Aprovadas pelo stakeholder, em nome do Ryan, em 05/12/2026:
 - **Limites:** até 15 MB por módulo, imagens WebP de até 200 KB e narração mono a 32 kbps. O motivo é o celular de entrada e a rede da escola.
 - **Status da lição:** `status: draft | ready`. Em `draft`, a falta de narração só gera aviso; em `ready`, é erro. A narração só é gerada nas etapas 5 e 11.
 - **Validação por professor:** `teacherValidation.validatedBy` guarda só o nome ou as iniciais escolhidos pelo professor, com até 40 caracteres. Não há outro dado pessoal.
 - **Dependências:** só `test` e `path`. Não há biblioteca de JSON Schema: o esquema serve para o editor, e o validador é a fonte da verdade. Um teste (`schema_sync_test.dart`) garante que os dois têm os mesmos objetos e campos.
 
-Respostas do Ryan às perguntas, em 05/12/2026:
+Respostas às perguntas, dadas pelo stakeholder, em nome do Ryan, em 05/12/2026:
 - **P-01:** o professor vincula a sessão nova ao mesmo apelido, sem senha para o aluno.
 - **P-02:** as lições de um módulo são feitas em ordem; os módulos ficam livres entre si. A trava é do domínio; o pacote só guarda a ordem.
 - **P-03:** 10 pontos por lição concluída, mais 1 por acerto na melhor tentativa.
 - **P-04:** um nível a cada 50 pontos, definido no pacote de regras.
-- **P-05:** são três medalhas: módulo concluído; "chegou a 100% numa lição", em qualquer tentativa (é o ajuste do Ryan, para premiar a persistência); e narração ouvida numa lição inteira.
+- **P-05:** são três medalhas: módulo concluído; "chegou a 100% numa lição", em qualquer tentativa (é o ajuste do stakeholder, para premiar a persistência); e narração ouvida numa lição inteira.
 - **P-06:** o professor define a meta (lições concluídas pela turma até uma data), e os alunos veem só a barra da turma.
 - **P-07:** progresso por apelido, só para o professor e nunca projetado para a turma; segue "validar com jurídico".
 - **P-08:** o professor informa a data de fim; o app avisa 7 dias antes de apagar a turma.
 
-Decisões do Claude no formato (revisar no PR):
+Decisões do Claude no formato, aprovadas pelo stakeholder, em nome do Ryan, depois do merge do PR #4 (05/12/2026): fonte obrigatória em parágrafos e verbetes, campo desconhecido é erro, hash do catálogo com `crypto` na etapa 8 e mensagens do validador em inglês.
 - **Fontes:** ficam no `module.json` e são citadas por id. Todo parágrafo e todo verbete do glossário exigem pelo menos uma fonte (RN-09). Nas perguntas, a fonte é opcional.
 - **Ids:** em kebab-case. O id do módulo é o nome da pasta, e o id da lição é o nome do arquivo. Os ids das perguntas são únicos no módulo inteiro, pensando no progresso por pergunta.
 - **Campos desconhecidos** são erro, para pegar erros de digitação. `$schema` é aceito.
