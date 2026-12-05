@@ -68,5 +68,5 @@ Fora de escopo agora: tutor de IA para alunos, chat, ranking público, compras e
   - Pendente: as 12 decisões e o export do banco do TCC.
   - Próximo passo: etapa 1 (decisões e regras de negócio).
 - 04/12/2026: etapa 1 feita. Decisões 1 a 11 fechadas e 12 (nome) adiada, porque "Bit a Bit" e "Trilha Digital" têm conflito. Regras em `docs/regras-de-negocio.md` (RN-01 a RN-49). Plano ajustado para 26 etapas. Nenhum código do app.
-  - Pendente: revisão das RN pelo Ryan; perguntas P-01 a P-08; nome; merge dos PRs #1 e #2 (o #2 está empilhado sobre o #1).
+  - Pendente: revisão das RN pelo Ryan; perguntas P-01 a P-08; nome; merge do PR #3 (etapa 1).
   - Próximo passo: etapa 4 (formato do conteúdo); as etapas 2 e 6 podem andar em paralelo.

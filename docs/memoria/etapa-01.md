@@ -1,6 +1,6 @@
 # Memória — Etapa 01: Decisões e regras de negócio
 
-Período: 04/12/2026. PR: #2, empilhado sobre o #1 da etapa 0 (base `etapa-00/fundacao`).
+Período: 04/12/2026. PR: #3, para `main`. O #2 (empilhado sobre o #1) foi mesclado em `etapa-00/fundacao` antes de a base mudar para `main`, e por isso foi substituído.
 
 ## Resultado
 

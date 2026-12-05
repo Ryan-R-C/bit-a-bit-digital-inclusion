@@ -49,7 +49,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 | Etapa | Memória | Data | Resumo |
 |---|---|---|---|
 | 0 | `etapa-00.md` (PR #1) | 04/12/2026 | Fundação: inventário do TCC, plano de 24 etapas, ambiente com Flutter |
-| 1 | `etapa-01.md` (PR #2, empilhado sobre o #1) | 04/12/2026 | Decisões 1 a 11 fechadas, 12 adiada; RN-01 a RN-49 e P-01 a P-08; plano com 26 etapas |
+| 1 | `etapa-01.md` (PR #3; o #2 foi mesclado por engano em `etapa-00/fundacao`) | 04/12/2026 | Decisões 1 a 11 fechadas, 12 adiada; RN-01 a RN-49 e P-01 a P-08; plano com 26 etapas |
 
 ## Modelo de `etapa-NN.md`
 
