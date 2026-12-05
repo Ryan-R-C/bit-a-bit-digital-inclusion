@@ -176,18 +176,18 @@ Doze decisões travam o resto. A 2 já tem a sua preferência (Flutter); as opç
 
 | # | Decisão | Opções | Recomendação | Status |
 |---|---|---|---|---|
-| 1 | Objetivo | Só portfólio · produto para escolas · os dois | Portfólio com piloto real numa escola, sem compromisso de suporte de longo prazo | Aberta |
-| 2 | Tecnologia | Flutter · React Native (Expo) · PWA | Flutter, como você propôs: um código para as três plataformas e uma stack nova no portfólio. React Native aproveitaria seu React; PWA seria mais barato, mas sem lojas | Aberta |
-| 3 | Gerência de estado | Riverpod · Bloc | Riverpod: menos código repetido e fácil de testar | Aberta |
-| 4 | Backend | Node e MongoDB atuais · Supabase · Firebase | Supabase: PostgreSQL com regras por turma no banco e login de professor pronto. O backend é pequeno, então o esforço vai para o app | Aberta |
-| 5 | Conta de aluno | Cadastro com e-mail · código da turma e apelido · sem conta | Código da turma e apelido | Aberta |
-| 6 | Conteúdo no lançamento | Só os 3 módulos · os 3 e mais 4 novos · currículo completo | Os 3 revisados e os 4 novos | Aberta |
-| 7 | IA | Sem IA · tutor restrito ao conteúdo · IA só para o autor | IA só do lado do autor (rascunho de desafios e narração, revisados por você). Tutor para alunos só numa segunda versão, depois de revisão jurídica | Aberta |
-| 8 | Painel do professor | Sem painel · painel separado · papel de professor no próprio app | Papel de professor no próprio app, também na web | Aberta |
-| 9 | Offline | Sempre online · offline depois do download do módulo | Offline depois do download do módulo | Aberta |
-| 10 | Plataformas no lançamento | Web e Android · web, Android e iOS | Web e Android primeiro (taxa única, sem Mac); iOS em seguida | Aberta |
-| 11 | Conta nas lojas | Pessoal · da escola ou de uma ONG parceira | Pessoal no Google Play; no iOS, avaliar parceria que permita a dispensa da taxa | Aberta |
-| 12 | Nome | Inclusão Digital · Bit a Bit · Trilha Digital | Bit a Bit: curto, fácil de lembrar e fala de aprender aos poucos | Aberta |
+| 1 | Objetivo | Só portfólio · produto para escolas · os dois | Portfólio com piloto real numa escola, sem compromisso de suporte de longo prazo | Fechada em 04/12/2026, como recomendado |
+| 2 | Tecnologia | Flutter · React Native (Expo) · PWA | Flutter, como você propôs: um código para as três plataformas e uma stack nova no portfólio. React Native aproveitaria seu React; PWA seria mais barato, mas sem lojas | Fechada em 04/12/2026: Flutter |
+| 3 | Gerência de estado | Riverpod · Bloc | Riverpod: menos código repetido e fácil de testar | Fechada em 04/12/2026: Riverpod |
+| 4 | Backend | Node e MongoDB atuais · Supabase · Firebase | Supabase: PostgreSQL com regras por turma no banco e login de professor pronto. O backend é pequeno, então o esforço vai para o app | Fechada em 04/12/2026: Supabase, com entrada anônima do aluno vinculada à turma. O diagrama da seção de arquitetura (FastAPI) ficou desatualizado |
+| 5 | Conta de aluno | Cadastro com e-mail · código da turma e apelido · sem conta | Código da turma e apelido | Fechada em 04/12/2026: código da turma e apelido |
+| 6 | Conteúdo no lançamento | Só os 3 módulos · os 3 e mais 4 novos · currículo completo | Os 3 revisados e os 4 novos | Fechada em 04/12/2026, com corte: os 3 revisados e 2 novos (pensamento computacional; segurança e golpes). "Como a internet e os dados funcionam" e "IA no dia a dia" ficam para depois do lançamento |
+| 7 | IA | Sem IA · tutor restrito ao conteúdo · IA só para o autor | IA só do lado do autor (rascunho de desafios e narração, revisados por você). Tutor para alunos só numa segunda versão, depois de revisão jurídica | Fechada em 04/12/2026: IA só do lado do autor, sempre com revisão humana |
+| 8 | Painel do professor | Sem painel · painel separado · papel de professor no próprio app | Papel de professor no próprio app, também na web | Fechada em 04/12/2026: papel de professor no próprio app, também na web |
+| 9 | Offline | Sempre online · offline depois do download do módulo | Offline depois do download do módulo | Fechada em 04/12/2026: offline depois do download do módulo |
+| 10 | Plataformas no lançamento | Web e Android · web, Android e iOS | Web e Android primeiro (taxa única, sem Mac); iOS em seguida | Fechada em 04/12/2026: web e Android primeiro; iOS depois |
+| 11 | Conta nas lojas | Pessoal · da escola ou de uma ONG parceira | Pessoal no Google Play; no iOS, avaliar parceria que permita a dispensa da taxa | Fechada em 04/12/2026: pessoal no Google Play; iOS por parceria. Contas e pagamento ficam com o Ryan na etapa do beta |
+| 12 | Nome | Inclusão Digital · Bit a Bit · Trilha Digital | Bit a Bit: curto, fácil de lembrar e fala de aprender aos poucos | Adiada em 04/12/2026: "Bit a Bit" e "Trilha Digital" têm conflito (ver `docs/memoria/etapa-01.md`). Escolher antes do logo (etapa 2) e no máximo antes da etapa 17 |
 
 ## Avaliação
 

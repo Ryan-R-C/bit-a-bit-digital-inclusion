@@ -1,7 +1,7 @@
 # Etapa 3 — Protótipo e teste com alunos
 
 **Objetivo:** validar o fluxo do aluno com alguns alunos antes de escrever as telas.
-**Depende de:** etapa 2. **Decisões que bloqueiam:** 5 (como o aluno entra), 8 (onde fica o professor). **Branch:** `etapa-03/prototipo-e-teste`. **Espera externa:** o teste é feito pela escola.
+**Depende de:** etapa 2. **Decisões que bloqueiam:** 5 (como o aluno entra), 8 (onde fica o professor), fechadas. **Branch:** `etapa-03/prototipo-e-teste`. **Espera externa:** o teste é feito pela escola.
 
 ## Tarefas
 
