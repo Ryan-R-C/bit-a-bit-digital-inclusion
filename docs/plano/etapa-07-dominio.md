@@ -15,4 +15,4 @@
 
 ## Critério de pronto
 
-Toda RN do domínio citada em pelo menos um teste (com o número da RN no nome do teste); cobertura do pacote `dominio` ≥ 90%.
+Toda RN do domínio citada em pelo menos um teste (com o número da RN no nome do teste); cobertura do pacote `domain` ≥ 90%.

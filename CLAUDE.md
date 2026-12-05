@@ -21,10 +21,11 @@ Leia nesta ordem quando precisar de contexto:
 4. **Conteúdo é dado.** Lições, desafios, glossário e áudio ficam em arquivos versionados, separados do código.
 5. **Não invente regra nem decisão.** Enquanto uma decisão bloqueante ou uma pergunta aberta das RN estiver aberta, não implemente o que depende dela. Ambiguidade vira pergunta para o Ryan e entra em "Pendências" na memória.
 6. **Nunca escreva conteúdo didático ou habilidade da BNCC de memória.** Confira na fonte oficial e marque o que precisa de validação por professor.
+7. **Código em inglês.** Identificadores, nomes de pacotes, pastas e arquivos de código, chaves dos arquivos de conteúdo, comentários, testes e mensagens de log ficam em inglês. Ficam em português: o texto que o aluno e o professor veem (conteúdo e interface), a documentação em `docs/`, as mensagens de commit e os PRs.
 
 ## Arquitetura (decisões 2, 3, 4, 9 e 10, fechadas na etapa 1)
 
-- Flutter (Android e web em `/app` no lançamento; iOS depois), Clean Architecture por funcionalidade (lições, desafios, turma), domínio em Dart puro testado sem Flutter, estado com Riverpod, banco local com fila de sincronização (em conflito, vale o maior progresso).
+- Flutter (Android e web em `/app` no lançamento; iOS depois), Clean Architecture por funcionalidade (`lessons`, `challenges`, `classroom`), domínio em Dart puro testado sem Flutter, estado com Riverpod, banco local com fila de sincronização (em conflito, vale o maior progresso).
 - Design system como pacote separado no repositório, espelhando tokens do Figma, com tema claro e escuro.
 - Site em HTML (apresentação, guia do professor, privacidade) fora do Flutter, por SEO e acessibilidade.
 - Backend: Supabase (PostgreSQL), com regras de acesso por turma no banco, login do professor e entrada anônima do aluno vinculada à turma. Não há API própria. O diagrama do documento de produto no Claude ainda mostra FastAPI e está desatualizado.
@@ -44,7 +45,7 @@ Cada item da "Ordem de implementação" é uma etapa. Use `/proxima-etapa` para 
 ## Git e GitHub
 
 - Um branch por etapa, `etapa-NN/<slug>`, e um PR para `main` por etapa. Nunca faça push direto em `main` nem merge de PR: o Ryan revisa e faz o merge.
-- Commits no padrão `tipo(escopo): resumo`, em português (ex.: `feat(dominio): pontos por lição concluída`).
+- Commits no padrão `tipo(escopo): resumo`, em português (ex.: `feat(domain): pontos por lição concluída`).
 - Nas sessões na nuvem o GraphQL do GitHub não está disponível, então `gh pr create` e `gh issue create` falham. Use REST: `gh api repos/{owner}/{repo}/pulls -f title='...' -f head="$(git branch --show-current)" -f base=main -F body=@/tmp/pr.md`.
 
 ## Comandos

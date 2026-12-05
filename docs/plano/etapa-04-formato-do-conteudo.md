@@ -5,10 +5,10 @@
 
 ## Tarefas
 
-- [ ] Esquema do pacote (JSON ou YAML com JSON Schema) em `conteudo/esquema/`: módulo (id estável, versão, eixo e habilidades da BNCC, créditos), lições (texto normal e simplificado, glossário, imagens com texto alternativo e licença, áudio), desafios (tipos herdados do TCC: escolha única, escolha com imagem, montar a resposta; explicação ao errar).
+- [ ] Esquema do pacote (JSON ou YAML com JSON Schema) em `content/schema/`, com chaves em inglês (o texto do conteúdo fica em português): módulo (id estável, versão, eixo e habilidades da BNCC, créditos), lições (texto normal e simplificado, glossário, imagens com texto alternativo e licença, áudio), desafios (tipos herdados do TCC: escolha única, escolha com imagem, montar a resposta; explicação ao errar).
 - [ ] Campos de revisão: fonte de cada afirmação, "precisa de validação por professor", "gerado com IA e revisado por" (se a decisão 7 permitir).
 - [ ] Regras de versão do pacote e como o app sabe que há atualização.
-- [ ] Validador em Dart puro (pacote `packages/conteudo`, sem Flutter), com testes primeiro: estrutura, ids únicos, uma resposta certa nas escolhas únicas, imagens com `alt` e licença, tamanho máximo do pacote.
+- [ ] Validador em Dart puro (pacote `packages/content`, sem Flutter), com testes primeiro: estrutura, ids únicos, uma resposta certa nas escolhas únicas, imagens com `alt` e licença, tamanho máximo do pacote.
 - [ ] Módulo de exemplo mínimo, só para os testes (sem conteúdo didático inventado: texto marcado como exemplo).
 - [ ] Limite de tamanho por módulo pensando no celular de entrada (imagens comprimidas, áudio em taxa baixa).
 
@@ -18,4 +18,4 @@
 
 ## Observação
 
-Esta etapa usa só o Dart do SDK do Flutter (ver "Ambiente" na memória). Se a etapa 6 ainda não existir, o pacote `conteudo` nasce sozinho e a etapa 6 o integra ao workspace.
+Esta etapa usa só o Dart do SDK do Flutter (ver "Ambiente" na memória). Se a etapa 6 ainda não existir, o pacote `content` nasce sozinho e a etapa 6 o integra ao workspace.

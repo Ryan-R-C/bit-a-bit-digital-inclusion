@@ -23,6 +23,7 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 04/12/2026 | Decisão 6 com corte: 3 módulos revisados + Pensamento Computacional + Segurança e Golpes. "Internet e dados" e "IA no dia a dia" depois do lançamento | Conteúdo é o gargalo; o banco do TCC não foi recuperado | Ryan, etapa 1 |
 | 04/12/2026 | Decisão 12 adiada: "Bit a Bit" e "Trilha Digital" têm conflito (Google Play e INPI). "Bit a Bit" fica só como nome de trabalho | Checagem em `etapa-01.md` | Claude, pela regra do Ryan |
 | 04/12/2026 | Lição concluída com ≥ 70% de acertos; refazer à vontade; vale a melhor tentativa; erro não tira pontos; explicação após cada erro | RN-19, RN-21 a RN-25; validar com professor | Ryan, etapa 1 |
+| 05/12/2026 | Código em inglês (identificadores, pacotes, pastas, chaves do conteúdo, comentários, testes); texto para o usuário, docs, commits e PRs em português. Regra 7 do CLAUDE.md | Pedido do Ryan | Ryan, depois da etapa 1 |
 | 04/12/2026 | Conteúdo do TCC reescrito das capturas e de fontes oficiais (o dump, se aparecer, é só referência); nenhuma imagem do TCC; ordem conta em "montar a resposta" | RN-08, RN-11, RN-16 | Ryan, etapa 1 |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
