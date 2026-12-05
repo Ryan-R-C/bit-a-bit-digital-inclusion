@@ -1,6 +1,6 @@
 # Memória — Etapa 01: Decisões e regras de negócio
 
-Período: 04/12/2026. PR: empilhado sobre o da etapa 0 (base `etapa-00/fundacao`); número no índice do `docs/memoria/README.md` quando for aberto.
+Período: 04/12/2026. PR: #2, empilhado sobre o #1 da etapa 0 (base `etapa-00/fundacao`).
 
 ## Resultado
 

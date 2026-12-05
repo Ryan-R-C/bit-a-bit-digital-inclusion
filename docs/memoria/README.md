@@ -40,7 +40,6 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - Decisão 12 (nome): escolher antes do logo (etapas 2 e 9), no máximo antes da etapa 17.
 - Perguntas P-01 a P-08 de `docs/regras-de-negocio.md` (bloqueiam as etapas 7, 11, 13 e 14).
 - Com o Ryan: export do MongoDB do TCC (opcional, só referência) e registro do uso na escola em 2024 (até lá, não citar números de 2024).
-- GitHub: push dos branches das etapas 0 e 1 e abertura dos PRs quando o acesso de escrita do app Claude for liberado.
 - Validação jurídica (ECA Digital e LGPD) antes do lançamento.
 - Validação do mapeamento da BNCC Computação com um professor.
 
@@ -48,8 +47,8 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 
 | Etapa | Memória | Data | Resumo |
 |---|---|---|---|
-| 0 | `etapa-00.md` | 04/12/2026 | Fundação: inventário do TCC, plano de 24 etapas, ambiente com Flutter |
-| 1 | `etapa-01.md` | 04/12/2026 | Decisões 1 a 11 fechadas, 12 adiada; RN-01 a RN-49 e P-01 a P-08; plano com 26 etapas |
+| 0 | `etapa-00.md` (PR #1) | 04/12/2026 | Fundação: inventário do TCC, plano de 24 etapas, ambiente com Flutter |
+| 1 | `etapa-01.md` (PR #2, empilhado sobre o #1) | 04/12/2026 | Decisões 1 a 11 fechadas, 12 adiada; RN-01 a RN-49 e P-01 a P-08; plano com 26 etapas |
 
 ## Modelo de `etapa-NN.md`
 
