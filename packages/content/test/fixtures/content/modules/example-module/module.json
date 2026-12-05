@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "example-module",
+  "version": 1,
+  "isExample": true,
+  "title": "Módulo de exemplo",
+  "description": "Pacote de exemplo para os testes do validador. Não é conteúdo didático.",
+  "bncc": [
+    {
+      "code": "EXEMPLO-01",
+      "description": "Habilidade de exemplo, só para os testes. Não é uma habilidade da BNCC.",
+      "sourceId": "example-source"
+    }
+  ],
+  "credits": [
+    { "role": "author", "name": "Exemplo" }
+  ],
+  "sources": [
+    {
+      "id": "example-source",
+      "title": "Fonte de exemplo",
+      "url": "https://example.org/fonte-de-exemplo",
+      "accessedOn": "2026-12-05"
+    }
+  ],
+  "images": [
+    {
+      "id": "example-gray-square",
+      "file": "media/example-gray-square.webp",
+      "alt": "Quadrado cinza de exemplo.",
+      "license": "CC0-1.0",
+      "credit": "Exemplo, gerado para os testes"
+    },
+    {
+      "id": "example-dark-square",
+      "file": "media/example-dark-square.webp",
+      "alt": "Quadrado quase preto de exemplo.",
+      "license": "CC0-1.0",
+      "credit": "Exemplo, gerado para os testes"
+    }
+  ],
+  "glossary": [
+    {
+      "id": "example-term",
+      "term": "Termo de exemplo",
+      "definition": "Definição de exemplo.",
+      "sourceIds": ["example-source"]
+    }
+  ],
+  "lessons": ["example-lesson-1", "example-lesson-2"]
+}

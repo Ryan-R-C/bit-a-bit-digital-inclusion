@@ -1,0 +1,37 @@
+{
+  "id": "example-lesson-2",
+  "title": "Lição de exemplo 2",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Ferramenta de exemplo",
+    "reviewedBy": "Exemplo",
+    "reviewedOn": "2026-12-05"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Rascunho de exemplo, ainda sem narração.",
+      "sourceIds": ["example-source"]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "Rascunho curto de exemplo.",
+      "sourceIds": ["example-source"]
+    }
+  ],
+  "questions": [
+    {
+      "id": "example-q4",
+      "type": "singleChoiceText",
+      "prompt": "Outra pergunta de exemplo?",
+      "options": [
+        { "id": "a", "text": "Opção errada de exemplo", "isCorrect": false },
+        { "id": "b", "text": "Opção certa de exemplo", "isCorrect": true },
+        { "id": "c", "text": "Outra opção errada", "isCorrect": false }
+      ],
+      "explanation": "Explicação de exemplo."
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lesson.schema.json",
+  "title": "Lição",
+  "description": "Ajuda do editor. A fonte da verdade é o validador em packages/content (dart run content:validate).",
+  "$ref": "#/$defs/lesson",
+  "$defs": {
+    "lesson": {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "ready"
+          ],
+          "description": "Em draft, a falta de narração só gera aviso; em ready, é erro."
+        },
+        "teacherValidation": {
+          "$ref": "#/$defs/teacherValidation"
+        },
+        "aiAssistance": {
+          "$ref": "#/$defs/aiAssistance"
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/paragraphBlock"
+              },
+              {
+                "$ref": "#/$defs/imageBlock"
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "simplifiedBody": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/paragraphBlock"
+              },
+              {
+                "$ref": "#/$defs/imageBlock"
+              }
+            ]
+          },
+          "minItems": 1,
+          "description": "Leitura simplificada (RN-05)."
+        },
+        "audio": {
+          "$ref": "#/$defs/audio"
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/singleChoiceTextQuestion"
+              },
+              {
+                "$ref": "#/$defs/singleChoiceImageQuestion"
+              },
+              {
+                "$ref": "#/$defs/buildAnswerQuestion"
+              }
+            ]
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status",
+        "body",
+        "simplifiedBody",
+        "questions"
+      ],
+      "additionalProperties": false
+    },
+    "teacherValidation": {
+      "type": "object",
+      "description": "Sem este campo, a lição está \"a validar com professor\" (RN-10).",
+      "properties": {
+        "validatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 40,
+          "description": "Só o nome ou as iniciais que a pessoa escolher, sem outro dado pessoal."
+        },
+        "validatedOn": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Data no formato AAAA-MM-DD."
+        }
+      },
+      "required": [
+        "validatedBy",
+        "validatedOn"
+      ],
+      "additionalProperties": false
+    },
+    "aiAssistance": {
+      "type": "object",
+      "description": "Feito com ajuda de IA e revisado por uma pessoa (RN-12).",
+      "properties": {
+        "tool": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reviewedBy": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "maxLength": 40,
+          "description": "Só o nome ou as iniciais que a pessoa escolher, sem outro dado pessoal."
+        },
+        "reviewedOn": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Data no formato AAAA-MM-DD."
+        }
+      },
+      "required": [
+        "tool",
+        "reviewedBy",
+        "reviewedOn"
+      ],
+      "additionalProperties": false
+    },
+    "audio": {
+      "type": "object",
+      "description": "Narração mono a 32 kbps (RN-13).",
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^media/[^\\\\]+\\.(opus|ogg|mp3|m4a)$"
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "aiAssistance": {
+          "$ref": "#/$defs/aiAssistance"
+        }
+      },
+      "required": [
+        "file",
+        "durationSeconds"
+      ],
+      "additionalProperties": false
+    },
+    "paragraphBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "paragraph"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "description": "Fontes do que o parágrafo afirma (RN-09)."
+        },
+        "glossaryIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "text",
+        "sourceIds"
+      ],
+      "additionalProperties": false
+    },
+    "imageBlock": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "image"
+        },
+        "imageId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        }
+      },
+      "required": [
+        "type",
+        "imageId"
+      ],
+      "additionalProperties": false
+    },
+    "singleChoiceTextQuestion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Mostrada depois de um erro (RN-19)."
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "type": {
+          "const": "singleChoiceText"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/textOption"
+          },
+          "minItems": 2,
+          "description": "Exatamente uma opção correta (RN-15)."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "prompt",
+        "options",
+        "explanation"
+      ],
+      "additionalProperties": false
+    },
+    "singleChoiceImageQuestion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Mostrada depois de um erro (RN-19)."
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "type": {
+          "const": "singleChoiceImage"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/imageOption"
+          },
+          "minItems": 2,
+          "description": "Exatamente uma opção correta (RN-15)."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "prompt",
+        "options",
+        "explanation"
+      ],
+      "additionalProperties": false
+    },
+    "buildAnswerQuestion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Mostrada depois de um erro (RN-19)."
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "type": {
+          "const": "buildAnswer"
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "description": "Palavras disponíveis, com os distratores."
+        },
+        "answer": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "description": "A resposta certa, na ordem (RN-16)."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "prompt",
+        "words",
+        "answer",
+        "explanation"
+      ],
+      "additionalProperties": false
+    },
+    "textOption": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "isCorrect": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "isCorrect"
+      ],
+      "additionalProperties": false
+    },
+    "imageOption": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "imageId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "isCorrect": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "imageId",
+        "isCorrect"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    { "id": "example-module", "version": 1, "sizeBytes": 4979 }
+  ]
+}
