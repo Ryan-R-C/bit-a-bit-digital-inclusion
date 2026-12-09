@@ -1,0 +1,328 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "algoritmos",
+  "title": "Algoritmos: sequência, decisão e repetição",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Um algoritmo é uma sequência finita de passos que resolve um problema.",
+      "sourceIds": [
+        "parecer-cne-ceb-2-2022"
+      ],
+      "glossaryIds": [
+        "algoritmo"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Quando você explica a alguém como fazer uma tarefa, está criando um algoritmo. Os passos podem ser falados, escritos ou desenhados, mas precisam ser descritos com precisão, para que outra pessoa ou uma máquina consiga seguir.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "algoritmo"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Sequência: os passos vêm um depois do outro, numa ordem. Achar a ordem certa dos passos faz parte de criar o algoritmo.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "sequencia"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Repetição: alguns passos são feitos várias vezes. Para andar 10 passos, virar à esquerda e andar mais 5, o algoritmo pode ser: \"ande um passo 10 vezes; vire à esquerda; ande um passo 5 vezes\".",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "repeticao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Às vezes não se sabe de antemão quantas vezes repetir. Então a repetição depende de uma condição: \"enquanto a próxima posição estiver vazia, ande um passo\". Quando a condição deixa de ser verdadeira, a repetição para.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "repeticao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Uma repetição pode ficar dentro de outra. Para lavar as janelas de um prédio de 10 andares, com 20 janelas por andar, a pessoa repete 10 vezes a tarefa de lavar as 20 janelas de um andar.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "repeticao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Veja a seta na figura abaixo. De um quadro para o seguinte, ela faz sempre o mesmo movimento: um quarto de volta. É um passo que se repete.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "repeticao",
+        "padrao"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "sequence-arrows"
+    },
+    {
+      "type": "paragraph",
+      "text": "Seleção, ou decisão: o algoritmo escolhe o próximo passo conforme uma condição. Uma condição é uma frase que pode ser verdadeira ou falsa, como \"cinco é maior que seis\", que é falsa.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "selecao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Um exemplo de seleção é atravessar a rua no semáforo: \"se o semáforo estiver vermelho ou amarelo, aguarde na calçada; caso contrário, atravesse a rua\".",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "selecao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Dois algoritmos podem dar a resposta certa e gastar recursos muito diferentes, como tempo, memória e energia. Há programas corretos que levariam tempo demais para terminar ou precisariam de mais memória do que o computador tem.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Isso importa no dia a dia: várias técnicas de criptografia usadas em bancos e em sistemas de eleição se baseiam em problemas para os quais não se conhece um algoritmo eficiente.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Organizar bem a informação também ajuda: a organização adequada pode facilitar a busca por um item. Por isso, achar um nome numa lista em ordem alfabética costuma ser mais rápido do que numa lista fora de ordem.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "Um algoritmo é uma lista de passos, com começo e fim, que resolve um problema.",
+      "sourceIds": [
+        "parecer-cne-ceb-2-2022"
+      ],
+      "glossaryIds": [
+        "algoritmo"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Sequência: fazer os passos um depois do outro, na ordem certa.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "sequencia"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Repetição: fazer os mesmos passos várias vezes, como \"ande um passo 10 vezes\".",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "repeticao"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "sequence-arrows"
+    },
+    {
+      "type": "paragraph",
+      "text": "Decisão: escolher o que fazer conforme uma condição, como \"se o semáforo estiver vermelho, espere\".",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "selecao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Duas soluções certas podem demorar tempos bem diferentes. Organizar a informação, como pôr uma lista em ordem alfabética, pode deixar a busca mais rápida.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "algorithm-card",
+      "type": "buildAnswer",
+      "prompt": "Monte, na ordem, o algoritmo para descobrir se há um ás numa pilha de cartas.",
+      "words": [
+        "olhe a primeira carta",
+        "se for um ás, diga que há ás",
+        "embaralhe as cartas",
+        "se a pilha estiver vazia, diga que não há ás",
+        "senão, tire essa carta e repita"
+      ],
+      "answer": [
+        "se a pilha estiver vazia, diga que não há ás",
+        "olhe a primeira carta",
+        "se for um ás, diga que há ás",
+        "senão, tire essa carta e repita"
+      ],
+      "explanation": "Primeiro, confira se a pilha está vazia: se estiver, não há ás. Senão, olhe a primeira carta. Se for um ás, achou. Se não for, tire essa carta e repita com o resto da pilha.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "pattern-arrows",
+      "type": "singleChoiceImage",
+      "prompt": "Na sequência da lição, a seta aponta para cima, para a direita, para baixo, para a esquerda e para cima de novo. Qual seta vem depois?",
+      "options": [
+        {
+          "id": "a",
+          "imageId": "arrow-up",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "imageId": "arrow-down",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "imageId": "arrow-left",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "imageId": "arrow-right",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "A cada quadro, a seta gira um quarto de volta no sentido dos ponteiros do relógio: cima, direita, baixo, esquerda e cima de novo. Depois de cima vem a direita.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "selection",
+      "type": "singleChoiceText",
+      "prompt": "Qual destes passos usa uma seleção (decisão)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Se estiver chovendo, leve o guarda-chuva.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Ande um passo 10 vezes.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Lave as 20 janelas de cada andar.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Ligue o computador.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Na seleção, o próximo passo depende de uma condição, que pode ser verdadeira ou falsa. \"Está chovendo\" é a condição que decide se o guarda-chuva vai junto.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "nested-repetition",
+      "type": "singleChoiceText",
+      "prompt": "Para lavar as janelas de um prédio de 10 andares, com 20 janelas por andar, quantas janelas a pessoa lava ao todo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "30",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "text": "200",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "20",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "10",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "É uma repetição dentro de outra: a pessoa repete 10 vezes a tarefa de lavar 20 janelas. São 10 vezes 20, ou seja, 200 janelas.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "efficiency",
+      "type": "singleChoiceText",
+      "prompt": "Dois programas dão a resposta certa para o mesmo problema. Um termina em um segundo e o outro levaria anos. O que isso mostra?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Algoritmos corretos podem gastar tempos muito diferentes.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "O programa mais lento está sempre errado.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Todo algoritmo correto leva o mesmo tempo.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "O tempo só depende da cor da tela.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Estar correto não basta: algoritmos diferentes gastam recursos diferentes, como tempo, memória e energia. Há soluções corretas que levariam tempo demais para terminar.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "padroes-e-generalizacao",
+  "title": "Padrões e generalização",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Achar padrões é perceber o que se repete ou o que é parecido entre coisas diferentes. Identificar padrões ajuda a fazer generalizações e a criar algoritmos.",
+      "sourceIds": [
+        "parecer-cne-ceb-2-2022"
+      ],
+      "glossaryIds": [
+        "padrao",
+        "generalizacao",
+        "algoritmo"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Veja a sequência de figuras abaixo. Elas se repetem sempre na mesma ordem: esse é o padrão. Quem descobre o padrão consegue saber qual figura vem depois, mesmo sem vê-la.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "padrao"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "sequence-shapes"
+    },
+    {
+      "type": "paragraph",
+      "text": "Padrões também aparecem em números. Na próxima figura, conte os pontos de cada quadro e procure a regra que vale de um quadro para o seguinte. Você vai usá-la numa pergunta.",
+      "sourceIds": [
+        "parecer-cne-ceb-2-2022"
+      ],
+      "glossaryIds": [
+        "padrao"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "sequence-dots"
+    },
+    {
+      "type": "paragraph",
+      "text": "Generalizar é comparar vários casos de um mesmo problema, ver o que é igual e o que muda entre eles, e criar uma solução que sirva para todos.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "generalizacao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Por exemplo, calcular a área de um retângulo. De um retângulo para outro, o que muda são as medidas da base e da altura. Então dá para criar um só algoritmo, que calcula a área de qualquer retângulo.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "generalizacao",
+        "algoritmo"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Para descrever a solução de forma geral, damos nomes às entradas do algoritmo, aquilo que muda de um caso para outro. Esses nomes se chamam variáveis ou parâmetros. No exemplo, base e altura são as variáveis.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "variavel"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Um algoritmo que calcula a média de dois números serve para qualquer par de números. Cada par é um caso, ou instância, do mesmo problema.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "algoritmo"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Generalizar abre caminho para o reúso: comparar o problema novo com problemas que já foram resolvidos e reaproveitar, às vezes adaptando, as soluções que já existem. Programadores fazem isso quando usam bibliotecas de código.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "reuso"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "Um padrão é algo que se repete. Achando o padrão, dá para saber o que vem depois.",
+      "sourceIds": [
+        "bncc-computacao",
+        "parecer-cne-ceb-2-2022"
+      ],
+      "glossaryIds": [
+        "padrao"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "sequence-shapes"
+    },
+    {
+      "type": "image",
+      "imageId": "sequence-dots"
+    },
+    {
+      "type": "paragraph",
+      "text": "Generalizar é ver o que muda entre vários casos e criar uma solução que serve para todos.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "generalizacao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Exemplo: a área de qualquer retângulo é calculada do mesmo jeito. O que muda são a base e a altura, que chamamos de variáveis.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "variavel"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Reaproveitar uma solução que já existe, adaptando se precisar, se chama reúso.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "reuso"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pattern-shapes",
+      "type": "singleChoiceImage",
+      "prompt": "Na sequência da lição, as figuras são: círculo, quadrado, triângulo, círculo, quadrado, triângulo, círculo, quadrado. Qual figura vem depois?",
+      "options": [
+        {
+          "id": "a",
+          "imageId": "shape-circle",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "imageId": "shape-triangle",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "imageId": "shape-square",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "As figuras se repetem sempre na ordem círculo, quadrado, triângulo. Depois do quadrado vem o triângulo.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "pattern-dots",
+      "type": "singleChoiceText",
+      "prompt": "Na figura da lição, os quadros têm 1, 3, 5 e 7 pontos. Seguindo o padrão, quantos pontos tem o próximo quadro?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "text": "9",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "10",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "14",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "De um quadro para o seguinte, a quantidade aumenta 2 pontos: 1, 3, 5, 7. Depois do 7 vem o 9.",
+      "sourceIds": [
+        "parecer-cne-ceb-2-2022"
+      ]
+    },
+    {
+      "id": "generalize-rectangle",
+      "type": "singleChoiceText",
+      "prompt": "Para criar um algoritmo que calcula a área de qualquer retângulo, o que muda de um caso para outro?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As medidas da base e da altura.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A conta: cada retângulo tem uma conta diferente.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Nada: todos os retângulos têm a mesma área.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "O nome do retângulo.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Comparando os casos, o que varia são as medidas da base e da altura. Por isso elas viram as variáveis do algoritmo, e a mesma solução serve para qualquer retângulo.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "generalize-steps",
+      "type": "buildAnswer",
+      "prompt": "Coloque na ordem os passos para generalizar a solução de um problema.",
+      "words": [
+        "criar uma solução para todos",
+        "comparar os casos",
+        "resolver cada caso do zero",
+        "achar o que muda"
+      ],
+      "answer": [
+        "comparar os casos",
+        "achar o que muda",
+        "criar uma solução para todos"
+      ],
+      "explanation": "Para generalizar, compare os casos do problema, veja o que é igual e o que muda entre eles e crie um algoritmo que use variáveis para resolver todos.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "reuse",
+      "type": "singleChoiceText",
+      "prompt": "Você tem um algoritmo que calcula a média das notas da sua turma e precisa da média de outra turma. O que faz mais sentido?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reaproveitar o algoritmo, trocando só as notas, que são as entradas.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Criar um algoritmo totalmente novo, do zero.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Usar as notas da sua turma no lugar das da outra.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Desistir, porque o algoritmo só serve para uma turma.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "O problema é o mesmo; só mudam as entradas. Uma solução geral pode ser reaproveitada: isso é reúso.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    }
+  ]
+}

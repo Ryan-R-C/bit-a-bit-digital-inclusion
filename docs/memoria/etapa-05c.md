@@ -67,3 +67,8 @@ Do Claude:
 ## Próximo passo
 
 As três reescritas estão em rascunho. Pela trilha de conteúdo, a próxima é a etapa 15 (Pensamento Computacional), que depende só da 5c. A etapa 2 (Figma) pode andar em paralelo e destrava a 9. Nenhuma lição entra no catálogo antes da revisão humana, da validação por professor e da narração (etapa 11).
+
+## Aprovação
+
+- 09/12/2026: o stakeholder, em nome do Ryan, mesclou o PR #10 com o CI verde e aprovou as decisões do Claude na 5c: texto oficial das habilidades no campo `description`, monitor só como dispositivo de saída e foto do processador sujeita à preferência do professor. As 9 lições dos três módulos seguem em `draft`, sem campos de revisão.
+- Continua pendente com o Ryan: decidir com o professor se Arquitetura de Computadores entra no lançamento como recomposição.
