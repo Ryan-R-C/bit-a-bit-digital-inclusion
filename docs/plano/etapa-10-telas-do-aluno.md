@@ -5,7 +5,7 @@
 
 ## Tarefas
 
-- [ ] Usar os provedores de `app/lib/features/lessons/data/data_providers.dart` (etapa 8) e o aviso `ModuleUpdateNotice` (tamanho em MB, Wi-Fi da escola, versão antiga até terminar). Tratar `ContentUnavailableException`, `CorruptDownloadException` e `NotEnoughSpaceException` com mensagens para o aluno.
+- [ ] Usar os provedores de `app/lib/features/lessons/data/data_providers.dart` (etapa 8) e o aviso `ModuleUpdateNotice` (tamanho em MB, Wi-Fi da escola, versão antiga até terminar). Tratar `ContentUnavailableException`, `CorruptDownloadException` e `NotEnoughSpaceException` com mensagens para o aluno. Sem plugin de espaço livre (decisão de 09/12/2026): mostrar o tamanho antes de baixar e, com disco cheio, dizer com clareza quanto espaço falta e o que fazer.
 - [ ] Conferir se os resultados do teste com alunos (etapa 3) chegaram e aplicar as mudanças.
 - [ ] Entrada: código da turma e apelido (com servidor simulado até a etapa 13), sem nenhum outro dado pessoal. O apelido segue `Nickname` do domínio (2 a 20 caracteres, letras com acento, números e espaço; único na turma sem diferenciar maiúsculas). A tela orienta o aluno a não usar o nome completo e normaliza o texto em NFC antes de validar.
 - [ ] Trilha de módulos com progresso; download do módulo.

@@ -37,6 +37,8 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 09/12/2026 | Aprovadas as decisões do Claude na etapa 7: conclusão guardada à parte, medalhas guardadas (`keptMedals`), fila de sincronização com um só retrato juntado, apelido com letras do Latin-1 | Revisão do PR #6 | stakeholder, em nome do Ryan, depois do merge do PR #6 |
 | 09/12/2026 | Dados offline: sembast (IndexedDB na web) para progresso, fila, catálogo e regras; módulos em arquivos no Android e um banco por versão de módulo na web; catálogo com SHA-256 por arquivo; `rules.json` baixado com o catálogo; nenhum endereço fixo no código (origem em `CONTENT_BASE_URL`); dependências `sembast`, `sembast_web`, `crypto`, `http` e `path_provider` | Detalhes em `etapa-08.md` | stakeholder, em nome do Ryan (dependências), e Claude (desenho), etapa 8 |
 | 09/12/2026 | Atualização de módulo: o app só avisa, com o tamanho em MB e a sugestão do Wi-Fi da escola; o aluno escolhe quando baixar; o módulo antigo funciona até o novo terminar; o progresso fica, e a tentativa em andamento é descartada sem penalizar | Poupar o plano de dados; RN-35 | stakeholder, em nome do Ryan, etapa 8 |
+| 09/12/2026 | Aprovadas as decisões do Claude na etapa 8. Espaço livre: sem plugin novo; o app mostra o tamanho antes de baixar e a etapa 10 trata disco cheio (`NotEnoughSpaceException`) com mensagem clara | Revisão do PR #7 | stakeholder, em nome do Ryan, depois do merge do PR #7 |
+| 09/12/2026 | Módulo do catálogo só tem lições `ready`; fora do catálogo, só `draft` gera o aviso "rascunho não publicado" (com `ready`, erro). RN-12: "pacote" = módulo publicado; em `draft`, `aiAssistance` pode vir sem revisão (aviso). **`reviewedBy`/`reviewedOn` e `teacherValidation` só são preenchidos por quem revisou de fato (Ryan ou professor), nunca pelo Claude nem pelo stakeholder** | Rascunhos versionados sem publicar | stakeholder, em nome do Ryan, etapa 5a |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
@@ -62,8 +64,6 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - Validação jurídica (ECA Digital e LGPD) antes do lançamento.
 - Validação do mapeamento da BNCC Computação com um professor.
 - Formato do código da turma: etapa 13. Servir o conteúdo com CORS e `Range`, e definir o `CONTENT_BASE_URL` de cada build: etapa 13.
-- Espaço livre do aparelho antes do download: precisa de um plugin (pedir aprovação ao Ryan); hoje só o disco cheio ao gravar é detectado.
-- Pacote publicado pode ter lição `draft`? Decidir na etapa 5a (o app hoje lê todas as lições listadas).
 - "Em qual lição os alunos desistem", só agregado por turma (RN-45): registrar o início da tentativa à parte, na etapa 21 (o domínio descarta a tentativa abandonada).
 
 ## Índice das etapas
