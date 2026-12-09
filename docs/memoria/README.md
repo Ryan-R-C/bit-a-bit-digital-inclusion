@@ -45,6 +45,7 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 09/12/2026 | Aprovadas as decisões do Claude na 5c: texto oficial da habilidade em `description`, monitor só como saída, foto do processador sujeita à preferência do professor; lições seguem em `draft` | Revisão do PR #10 | stakeholder, em nome do Ryan, depois do merge do PR #10 |
 | 09/12/2026 | Pensamento Computacional: 3 lições; BNCC EM13CO01 a 03 como principais e EF15CO04, EF06CO06 e EF15CO02 como recomposição, a validar; figuras próprias em CC BY 4.0 desenhadas por script versionado (`tool/content/`), com texto alternativo que descreve o padrão sem dar a resposta e nada que dependa só de cor; sem tipo novo de pergunta; EM13CO04 e EM13CO05 ficam para um módulo futuro | Plano da etapa 15 | stakeholder, em nome do Ryan, etapa 15 |
 | 09/12/2026 | Aprovadas as decisões do Claude na etapa 15; as 12 lições dos quatro módulos seguem em `draft`, sem campos de revisão | Revisão do PR #11 | stakeholder, em nome do Ryan, depois do merge do PR #11 |
+| 09/12/2026 | Segurança e Golpes: só fontes oficiais (o detector de golpes não tem repositório; o catálogo entra na versão 2); BNCC EM13CO08, EM13CO14 e EM13CO25 como principais e EF07CO07, EF08CO08 e EF08CO10 como recomposição, a validar; EM13CO26 candidata; mensagens falsas desenhadas por script com nomes fictícios, links `.test`, sem telefone e com "EXEMPLO DE GOLPE"; exemplos datados com "revisar até" de 12 meses; tom sem alarmismo e sem culpar quem caiu, com adulto de confiança, professor e SaferNet | Plano da etapa 16 | stakeholder, em nome do Ryan, etapa 16 |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
@@ -61,6 +62,12 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - 09/12/2026: conteúdo: o PDF oficial da BNCC Computação no `gov.br/mec` respondeu "Acesso Temporariamente Interrompido" (cópias de secretarias não valem); a API do Wikimedia Commons dá 429, mas as páginas `File:` e `upload.wikimedia.org` funcionam; WebP com Pillow (sem `cwebp`). Detalhes em `etapa-05a.md`. Na 5b, o original de uma foto do Commons deu 429 várias vezes, mas a miniatura de tamanho padrão (a da página, ex. 960 px) baixou.
 - 09/12/2026: **PDF oficial da BNCC Computação** no endereço `https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ceb/2022/anexo-ao-parecer-cneceb-no-2-2022-bncc-computacao.pdf` (funcionou na 5c; os antigos dão 404/403). O texto extraído vem sem espaços entre as palavras: confira cada habilidade. Páginas de cada código em `etapa-05c.md`. No ensino médio, nenhuma habilidade trata de arquitetura nem de história da computação.
 - 09/12/2026: **Parecer CNE/CEB nº 2/2022** (texto do relator, não o anexo) em `https://www.gov.br/mec/pt-br/cne/pdf/bncc-ensino-medio/parecer-cne-ceb-no-2-2022-aprovado-em-17-de-fevereiro-de-2022`: definição oficial de pensamento computacional e dos três eixos na página 14. O BNCC+ (UFPA, 2026) foi avaliado só por um professor, sem alunos; notas em `etapa-15.md`.
+- 09/12/2026: **Segurança e golpes:**
+  - os fascículos da Cartilha do CERT.br estão em `cartilha.cert.br/fasciculos/<nome>/fasciculo-<nome>.pdf`, sob CC BY-NC-ND 4.0: cite e escreva com palavras próprias;
+  - o guia "Internet com Responsa" (NIC.br, 2025) traz os canais de ajuda para adolescentes;
+  - a página de golpes do Banco Central é um aplicativo em JavaScript, ilegível por `curl`;
+  - a fonte do Pillow não tem acentos: o script das mensagens usa a DejaVu Sans.
+  - Detalhes em `etapa-16.md`.
 - 04/12/2026: nas sessões do Claude Code na nuvem o GraphQL do GitHub não está disponível; use `gh api` (REST) para PRs e issues (aprendido no projeto Gradus).
 
 ## Pendências
@@ -71,9 +78,10 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - Formato de áudio (Opus ou MP3): etapa 11.
 - Com o Ryan: export do MongoDB do TCC (opcional, só referência) e registro do uso na escola em 2024 (até lá, não citar números de 2024).
 - Validação jurídica (ECA Digital e LGPD) antes do lançamento.
-- BNCC Computação: habilidades propostas para os quatro módulos a partir do PDF oficial (etapas 5c e 15); falta validar com um professor. **Com o Ryan e o professor:** o módulo Arquitetura de Computadores entra no lançamento como recomposição (não há habilidade do ensino médio)?
-- Módulos `historia-da-computacao`, `historia-da-internet`, `arquitetura-de-computadores` e `pensamento-computacional`: revisão humana do texto (Ryan), validação por professor (`docs/conteudo/revisao-professor.md`) e narração (etapa 11), antes de entrar no catálogo.
-- Candidatas a módulo futuro: EM13CO04 (metaprogramação) e EM13CO05 (limites da computação), deixadas de fora da etapa 15.
+- BNCC Computação: habilidades propostas para os cinco módulos a partir do PDF oficial (etapas 5c, 15 e 16); falta validar com um professor. **Com o Ryan e o professor:** o módulo Arquitetura de Computadores entra no lançamento como recomposição (não há habilidade do ensino médio)?
+- Módulos `historia-da-computacao`, `historia-da-internet`, `arquitetura-de-computadores`, `pensamento-computacional` e `seguranca-e-golpes`: revisão humana do texto (Ryan), validação por professor (`docs/conteudo/revisao-professor.md`) e narração (etapa 11), antes de entrar no catálogo.
+- Candidatas a módulo futuro: EM13CO04 (metaprogramação) e EM13CO05 (limites da computação), deixadas de fora da etapa 15, e EM13CO26 (direito digital), da etapa 16.
+- Segurança e Golpes: revisar os exemplos datados até 09/12/2027 (tabela em `docs/conteudo/revisao-professor.md`); encaixar o catálogo do detector de golpes numa versão 2 do módulo quando o projeto existir.
 - Crédito das figuras próprias diz "Projeto Bit a Bit" (nome de trabalho): atualizar quando a decisão 12 fechar.
 - Formato do código da turma: etapa 13. Servir o conteúdo com CORS e `Range`, e definir o `CONTENT_BASE_URL` de cada build: etapa 13.
 - "Em qual lição os alunos desistem", só agregado por turma (RN-45): registrar o início da tentativa à parte, na etapa 21 (o domínio descarta a tentativa abandonada).
@@ -92,6 +100,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 | 5b | `etapa-05b.md` (PR #9) | 09/12/2026 | Rascunho do módulo História da Internet (3 lições, 7 fontes, 2 imagens abertas); mito da guerra nuclear do TCC corrigido; BNCC ainda bloqueada |
 | 5c | `etapa-05c.md` (PR #10) | 09/12/2026 | Rascunho do módulo Arquitetura de Computadores (3 lições, 11 fontes, 3 fotos abertas); PDF oficial da BNCC acessível: habilidades propostas nos três módulos (Arquitetura só como recomposição); ~10 min pelo relógio do contêiner |
 | 15 | `etapa-15.md` (PR #11) | 09/12/2026 | Rascunho do módulo novo Pensamento Computacional (3 lições, 14 perguntas, 2 fontes oficiais, 10 figuras próprias por script); BNCC EM13CO01 a 03 e recomposição; ~5 min pelo relógio do contêiner |
+| 16 | `etapa-16.md` (PR #12) | 09/12/2026 | Rascunho do módulo novo Segurança Digital e Golpes (3 lições, 16 perguntas, 8 fontes do CERT.br, NIC.br, SaferNet e BNCC, 3 mensagens falsas por script); BNCC EM13CO08, 14 e 25 e recomposição; exemplos datados; ~5 min pelo relógio do contêiner |
 
 ## Modelo de `etapa-NN.md`
 
