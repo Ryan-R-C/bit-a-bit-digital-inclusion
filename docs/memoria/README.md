@@ -41,6 +41,7 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 09/12/2026 | Módulo do catálogo só tem lições `ready`; fora do catálogo, só `draft` gera o aviso "rascunho não publicado" (com `ready`, erro). RN-12: "pacote" = módulo publicado; em `draft`, `aiAssistance` pode vir sem revisão (aviso). **`reviewedBy`/`reviewedOn` e `teacherValidation` só são preenchidos por quem revisou de fato (Ryan ou professor), nunca pelo Claude nem pelo stakeholder** | Rascunhos versionados sem publicar | stakeholder, em nome do Ryan, etapa 5a |
 | 09/12/2026 | Aprovadas as decisões do Claude na 5a (frase do Patinho Feio atribuída à USP, imagem do SRI em CC BY-SA 3.0 com crédito, hook pela última linha do índice). BNCC fica pendente até o PDF do MEC responder; **tentar de novo em cada etapa de conteúdo** | Revisão do PR #8 | stakeholder, em nome do Ryan, depois do merge do PR #8 |
 | 09/12/2026 | Aprovado o trabalho da 5b, incluindo a correção do mito da guerra nuclear que estava no TCC (registrada em `docs/conteudo/revisao-professor.md`); lições seguem em `draft`, sem campos de revisão | Revisão do PR #9 | stakeholder, em nome do Ryan, depois do merge do PR #9 |
+| 09/12/2026 | BNCC: Arquitetura de Computadores cita EF05CO05, EF15CO06 e EF05CO07 como recomposição no ensino médio (não há habilidade do ensino médio sobre o tema); habilidades da 5a e da 5b propostas em commit separado; todas a validar com professor; o PDF não é versionado | PDF oficial voltou a responder na 5c | stakeholder, em nome do Ryan, etapa 5c |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
@@ -55,6 +56,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - 05/12/2026: o domínio (`packages/domain`) é imutável e calcula pontos, nível e medalhas a partir do progresso; nunca grave pontos à parte. A junção de progresso é comutativa e idempotente, por isso a fila de sincronização pode guardar um só retrato juntado. Cobertura com `dart test --coverage-path` e `tool/check_coverage.sh` (sem dependência nova).
 - 09/12/2026: `packages/data` é Dart puro e sem `dart:io` (há teste), porque o app web o importa. Cobertura dele com `--coverage-package='^data$'`, senão o relatório inclui o domínio. Mudou um arquivo de módulo? Atualize `sha256` e `sizeBytes` no catálogo (o validador mostra o hash certo).
 - 09/12/2026: conteúdo: o PDF oficial da BNCC Computação no `gov.br/mec` respondeu "Acesso Temporariamente Interrompido" (cópias de secretarias não valem); a API do Wikimedia Commons dá 429, mas as páginas `File:` e `upload.wikimedia.org` funcionam; WebP com Pillow (sem `cwebp`). Detalhes em `etapa-05a.md`. Na 5b, o original de uma foto do Commons deu 429 várias vezes, mas a miniatura de tamanho padrão (a da página, ex. 960 px) baixou.
+- 09/12/2026: **PDF oficial da BNCC Computação** no endereço `https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ceb/2022/anexo-ao-parecer-cneceb-no-2-2022-bncc-computacao.pdf` (funcionou na 5c; os antigos dão 404/403). O texto extraído vem sem espaços entre as palavras: confira cada habilidade. Páginas de cada código em `etapa-05c.md`. No ensino médio, nenhuma habilidade trata de arquitetura nem de história da computação.
 - 04/12/2026: nas sessões do Claude Code na nuvem o GraphQL do GitHub não está disponível; use `gh api` (REST) para PRs e issues (aprendido no projeto Gradus).
 
 ## Pendências
@@ -65,8 +67,8 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - Formato de áudio (Opus ou MP3): etapa 11.
 - Com o Ryan: export do MongoDB do TCC (opcional, só referência) e registro do uso na escola em 2024 (até lá, não citar números de 2024).
 - Validação jurídica (ECA Digital e LGPD) antes do lançamento.
-- BNCC Computação: mapear a partir do PDF oficial do MEC (bloqueado na 5a e na 5b, em 09/12/2026; tentar de novo em cada etapa de conteúdo) e validar com um professor.
-- Módulos `historia-da-computacao` e `historia-da-internet`: revisão humana do texto (Ryan), validação por professor (`docs/conteudo/revisao-professor.md`) e narração (etapa 11), antes de entrar no catálogo.
+- BNCC Computação: habilidades propostas para os três módulos a partir do PDF oficial (etapa 5c); falta validar com um professor. **Com o Ryan e o professor:** o módulo Arquitetura de Computadores entra no lançamento como recomposição (não há habilidade do ensino médio)?
+- Módulos `historia-da-computacao`, `historia-da-internet` e `arquitetura-de-computadores`: revisão humana do texto (Ryan), validação por professor (`docs/conteudo/revisao-professor.md`) e narração (etapa 11), antes de entrar no catálogo.
 - Formato do código da turma: etapa 13. Servir o conteúdo com CORS e `Range`, e definir o `CONTENT_BASE_URL` de cada build: etapa 13.
 - "Em qual lição os alunos desistem", só agregado por turma (RN-45): registrar o início da tentativa à parte, na etapa 21 (o domínio descarta a tentativa abandonada).
 
@@ -82,6 +84,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 | 8 | `etapa-08.md` (PR #7) | 09/12/2026 | RN-28 (maior número de acertos) e RN-50; `packages/data`: regras, catálogo com SHA-256, download com retomada e troca de versão, progresso e fila no sembast; origem por configuração; 60 testes, cobertura 94,6% |
 | 5a | `etapa-05a.md` (PR #8) | 09/12/2026 | Validador: catálogo só com `ready`, rascunho fora do catálogo, IA aguardando revisão; rascunho do módulo História da Computação (3 lições, 8 fontes, 2 imagens abertas); ~25 min de trabalho do Claude |
 | 5b | `etapa-05b.md` (PR #9) | 09/12/2026 | Rascunho do módulo História da Internet (3 lições, 7 fontes, 2 imagens abertas); mito da guerra nuclear do TCC corrigido; BNCC ainda bloqueada |
+| 5c | `etapa-05c.md` (PR #10) | 09/12/2026 | Rascunho do módulo Arquitetura de Computadores (3 lições, 11 fontes, 3 fotos abertas); PDF oficial da BNCC acessível: habilidades propostas nos três módulos (Arquitetura só como recomposição); ~10 min pelo relógio do contêiner |
 
 ## Modelo de `etapa-NN.md`
 
