@@ -8,7 +8,7 @@ Para uma lição ficar `ready`, falta também a narração (etapa 11). Um módul
 
 Rascunho feito com IA (Claude) na etapa 5a, em 09/12/2026, a partir das capturas de tela do TCC e das fontes listadas em `module.json`. Nenhuma frase foi escrita sem fonte, mas todas precisam de revisão humana.
 
-**Estado:** 3 lições `draft`, fora do catálogo, sem narração, sem revisão humana e sem habilidades da BNCC.
+**Estado:** 3 lições `draft`, fora do catálogo, sem narração, sem revisão humana. As habilidades da BNCC foram propostas na etapa 5c e precisam ser validadas.
 
 ### Para todas as lições
 
@@ -44,7 +44,10 @@ Rascunho feito com IA (Claude) na etapa 5a, em 09/12/2026, a partir das capturas
 
 ### BNCC Computação
 
-- [ ] **Pendente:** o documento oficial (Anexo ao Parecer CNE/CEB nº 2/2022, Computação — Complemento à BNCC) não pôde ser baixado do site do MEC em 09/12/2026 (resposta "Acesso Temporariamente Interrompido"). O campo `bncc` do módulo está vazio. Quando o documento estiver acessível, mapear as habilidades do ensino médio **a partir dele** e marcar cada uma como "validar com professor".
+Propostas na etapa 5c (09/12/2026), a partir do [anexo ao Parecer CNE/CEB nº 2/2022](https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ceb/2022/anexo-ao-parecer-cneceb-no-2-2022-bncc-computacao.pdf). Nenhuma habilidade do ensino médio trata da história da computação; as duas abaixo são as mais próximas.
+
+- [ ] **EF05CO10** (5º ano, eixo Cultura Digital, como recomposição): "Expressar-se crítica e criativamente na compreensão das mudanças tecnológicas no mundo do trabalho e sobre a evolução da sociedade." Página 36 do PDF.
+- [ ] **EM13CO09** (ensino médio): "Identificar tecnologias digitais, sua presença e formas de uso, nas diferentes atividades no mundo do trabalho." Página 68 do PDF. A ligação é fraca: as lições falam do ENIAC, das programadoras e do computador pessoal, não do mundo do trabalho de hoje. Decidir se fica.
 
 ### Imagens
 
@@ -59,7 +62,7 @@ Nenhuma das duas aparece nas capturas de tela do TCC (RN-11). As fotos do ENIAC 
 
 Rascunho feito com IA (Claude) na etapa 5b, em 09/12/2026, a partir da captura de tela do TCC ("Como surgiu a Internet?") e das fontes listadas em `module.json`. Nenhuma frase foi escrita sem fonte, mas todas precisam de revisão humana.
 
-**Estado:** 3 lições `draft`, fora do catálogo, sem narração, sem revisão humana e sem habilidades da BNCC.
+**Estado:** 3 lições `draft`, fora do catálogo, sem narração, sem revisão humana. As habilidades da BNCC foram propostas na etapa 5c e precisam ser validadas.
 
 Valem os mesmos itens de "Para todas as lições" do módulo História da Computação.
 
@@ -103,7 +106,11 @@ Só usa o que a RNP e o NIC.br dizem.
 
 ### BNCC Computação
 
-- [ ] **Pendente**, como no módulo anterior. Em 09/12/2026, na etapa 5b, os endereços do PDF no `gov.br/mec` responderam "não encontrado" e o `basenacionalcomum.mec.gov.br` respondeu 403.
+Propostas na etapa 5c (09/12/2026), a partir do mesmo PDF oficial.
+
+- [ ] **EM13CO07** (ensino médio): "Compreender as diferentes tecnologias, bem como equipamentos, protocolos e serviços envolvidos no funcionamento de redes de computadores, identificando suas possibilidades de escala e confiabilidade." Página 68 do PDF. O módulo toca em equipamentos (IMP, servidor), pacotes e serviços (e-mail, Web), mas pelo lado histórico.
+- [ ] **EF06CO07** (6º ano, como recomposição): "Entender o processo de transmissão de dados, como a informação é quebrada em pedaços, transmitida em pacotes através de múltiplos equipamentos, e reconstruída no destino." Página 44 do PDF. A lição 1 explica os pacotes em um parágrafo.
+- [ ] **EF08CO06** (8º ano, como recomposição): "Entender como é a estrutura e funcionamento da internet." Página 52 do PDF.
 
 ### Imagens
 

@@ -5,7 +5,23 @@
   "version": 1,
   "title": "História da Internet",
   "description": "Da ARPANET à internet no Brasil: a primeira rede, a criação da Web e a chegada da internet ao país.",
-  "bncc": [],
+  "bncc": [
+    {
+      "code": "EM13CO07",
+      "description": "Compreender as diferentes tecnologias, bem como equipamentos, protocolos e serviços envolvidos no funcionamento de redes de computadores, identificando suas possibilidades de escala e confiabilidade.",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EF06CO07",
+      "description": "Entender o processo de transmissão de dados, como a informação é quebrada em pedaços, transmitida em pacotes através de múltiplos equipamentos, e reconstruída no destino.",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EF08CO06",
+      "description": "Entender como é a estrutura e funcionamento da internet.",
+      "sourceId": "bncc-computacao"
+    }
+  ],
   "credits": [
     {
       "role": "Rascunho do texto com IA (aguardando revisão humana)",
@@ -53,6 +69,12 @@
       "id": "nicbr-historia",
       "title": "História do NIC.br (NIC.br, Núcleo de Informação e Coordenação do Ponto BR)",
       "url": "https://www.nic.br/historia/",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "bncc-computacao",
+      "title": "Computação: complemento à BNCC (anexo ao Parecer CNE/CEB nº 2/2022, MEC)",
+      "url": "https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ceb/2022/anexo-ao-parecer-cneceb-no-2-2022-bncc-computacao.pdf",
       "accessedOn": "2026-12-09"
     }
   ],

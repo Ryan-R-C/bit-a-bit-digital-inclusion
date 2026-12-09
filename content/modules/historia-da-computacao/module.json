@@ -5,7 +5,18 @@
   "version": 1,
   "title": "História da Computação",
   "description": "Do ENIAC ao computador pessoal: as primeiras máquinas, as mulheres que as programaram e o primeiro computador feito no Brasil.",
-  "bncc": [],
+  "bncc": [
+    {
+      "code": "EF05CO10",
+      "description": "Expressar-se crítica e criativamente na compreensão das mudanças tecnológicas no mundo do trabalho e sobre a evolução da sociedade.",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EM13CO09",
+      "description": "Identificar tecnologias digitais, sua presença e formas de uso, nas diferentes atividades no mundo do trabalho.",
+      "sourceId": "bncc-computacao"
+    }
+  ],
   "credits": [
     {
       "role": "Rascunho do texto com IA (aguardando revisão humana)",
@@ -59,6 +70,12 @@
       "id": "fapesp-patinho-feio",
       "title": "O legado do Patinho Feio (Revista Pesquisa FAPESP, ed. 322, dez. 2022)",
       "url": "https://revistapesquisa.fapesp.br/o-legado-do-patinho-feio/",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "bncc-computacao",
+      "title": "Computação: complemento à BNCC (anexo ao Parecer CNE/CEB nº 2/2022, MEC)",
+      "url": "https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ceb/2022/anexo-ao-parecer-cneceb-no-2-2022-bncc-computacao.pdf",
       "accessedOn": "2026-12-09"
     }
   ],
