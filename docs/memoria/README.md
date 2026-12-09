@@ -47,6 +47,7 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 09/12/2026 | Aprovadas as decisões do Claude na etapa 15; as 12 lições dos quatro módulos seguem em `draft`, sem campos de revisão | Revisão do PR #11 | stakeholder, em nome do Ryan, depois do merge do PR #11 |
 | 09/12/2026 | Segurança e Golpes: só fontes oficiais (o detector de golpes não tem repositório; o catálogo entra na versão 2); BNCC EM13CO08, EM13CO14 e EM13CO25 como principais e EF07CO07, EF08CO08 e EF08CO10 como recomposição, a validar; EM13CO26 candidata; mensagens falsas desenhadas por script com nomes fictícios, links `.test`, sem telefone e com "EXEMPLO DE GOLPE"; exemplos datados com "revisar até" de 12 meses; tom sem alarmismo e sem culpar quem caiu, com adulto de confiança, professor e SaferNet | Plano da etapa 16 | stakeholder, em nome do Ryan, etapa 16 |
 | 09/12/2026 | Aprovadas as decisões do Claude na etapa 16; os cinco módulos do lançamento seguem em `draft`, 15 lições sem campos de revisão; figuras de golpe com "EXEMPLO DE GOLPE" e domínio `.test` | Revisão do PR #12 | stakeholder, em nome do Ryan, depois do merge do PR #12 |
+| 09/12/2026 | Backend: código da turma com 6 caracteres sem ambíguos (`ABC-234`), válido só com a turma ativa e com limite de tentativas por sessão; troca de aparelho com janela de 15 minutos liberada pelo professor (RN-51); professor por e-mail e senha, só por convite, e **o e-mail do professor é o único dado pessoal guardado** (política de privacidade); turma de no máximo 13 meses; Supabase em `sa-east-1` com o conteúdo num bucket público; testes com imitação do `auth` no PostgreSQL 16 e no Supabase CLI do CI. O Ryan cria o projeto (`docs/backend.md`) | Plano da etapa 13; decisões do Claude em `etapa-13.md` | stakeholder, em nome do Ryan, etapa 13 |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
@@ -69,6 +70,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
   - a página de golpes do Banco Central é um aplicativo em JavaScript, ilegível por `curl`;
   - a fonte do Pillow não tem acentos: o script das mensagens usa a DejaVu Sans.
   - Detalhes em `etapa-16.md`.
+- 09/12/2026: **Banco:** testes com `runuser -u postgres -- tool/db/test.sh` (PostgreSQL 16 e pgTAP por `apt-get`; `initdb` recusa o root). Baixar o Supabase CLI neste contêiner foi recusado: não tente de novo; o job do CI roda o CLI. O Supabase limita entradas anônimas a 30 por hora por IP por padrão, e o laboratório sai por um só IP: o projeto usa 150. Detalhes em `etapa-13.md`.
 - 04/12/2026: nas sessões do Claude Code na nuvem o GraphQL do GitHub não está disponível; use `gh api` (REST) para PRs e issues (aprendido no projeto Gradus).
 
 ## Pendências
@@ -84,7 +86,9 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - Candidatas a módulo futuro: EM13CO04 (metaprogramação) e EM13CO05 (limites da computação), deixadas de fora da etapa 15, e EM13CO26 (direito digital), da etapa 16.
 - Segurança e Golpes: revisar os exemplos datados até 09/12/2027 (tabela em `docs/conteudo/revisao-professor.md`); encaixar o catálogo do detector de golpes numa versão 2 do módulo quando o projeto existir.
 - Crédito das figuras próprias diz "Projeto Bit a Bit" (nome de trabalho): atualizar quando a decisão 12 fechar.
-- Formato do código da turma: etapa 13. Servir o conteúdo com CORS e `Range`, e definir o `CONTENT_BASE_URL` de cada build: etapa 13.
+- **Com o Ryan (`docs/backend.md`):** criar o projeto Supabase em `sa-east-1`, configurar a autenticação, aplicar as migrações, convidar os professores, publicar o conteúdo no bucket `content`, rodar `tool/content/check_origin.sh` e criar a variável `CONTENT_BASE_URL` no GitHub. Conferir que a entrada anônima funciona com o cadastro por e-mail desligado.
+- Etapa 14: cliente `supabase_flutter` (dependência nova, pedir aprovação), sincronização com a junção RN-35 no servidor, medalhas guardadas e telas do professor (incluindo "liberar troca de aparelho" e o aviso de 7 dias).
+- Jurídico: RN-51 e o que o Supabase registra por conta própria (IP no log de autenticação), para a política de privacidade.
 - "Em qual lição os alunos desistem", só agregado por turma (RN-45): registrar o início da tentativa à parte, na etapa 21 (o domínio descarta a tentativa abandonada).
 
 ## Índice das etapas
@@ -102,6 +106,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 | 5c | `etapa-05c.md` (PR #10) | 09/12/2026 | Rascunho do módulo Arquitetura de Computadores (3 lições, 11 fontes, 3 fotos abertas); PDF oficial da BNCC acessível: habilidades propostas nos três módulos (Arquitetura só como recomposição); ~10 min pelo relógio do contêiner |
 | 15 | `etapa-15.md` (PR #11) | 09/12/2026 | Rascunho do módulo novo Pensamento Computacional (3 lições, 14 perguntas, 2 fontes oficiais, 10 figuras próprias por script); BNCC EM13CO01 a 03 e recomposição; ~5 min pelo relógio do contêiner |
 | 16 | `etapa-16.md` (PR #12) | 09/12/2026 | Rascunho do módulo novo Segurança Digital e Golpes (3 lições, 16 perguntas, 8 fontes do CERT.br, NIC.br, SaferNet e BNCC, 3 mensagens falsas por script); BNCC EM13CO08, 14 e 25 e recomposição; exemplos datados; ~5 min pelo relógio do contêiner |
+| 13 | `etapa-13.md` (PR #13) | 09/12/2026 | Backend no Supabase: migrações com turmas, alunos, progresso, RLS por turma, entrada anônima com código e apelido, troca de aparelho (RN-51) e expiração diária; 95 testes pgTAP (PostgreSQL 16 e Supabase CLI no CI); `ClassCode` no domínio; checagem de CORS e `Range`; `docs/backend.md` para o Ryan |
 
 ## Modelo de `etapa-NN.md`
 
