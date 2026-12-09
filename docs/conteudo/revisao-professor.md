@@ -112,3 +112,61 @@ Só usa o que a RNP e o NIC.br dizem.
 | `media/first-imp-front-panel.webp` | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg), FastLizard4; miniatura de 960 px (o original deu erro 429) |
 | `media/first-web-server.webp` | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg), Coolcaesar |
 Nenhuma aparece nas capturas de tela do TCC (RN-11). As duas têm texto em inglês na própria peça (placa do IMP e etiqueta do servidor); o texto alternativo traduz o que importa. Conferir se fica claro para o aluno.
+
+## Arquitetura de Computadores (`content/modules/arquitetura-de-computadores/`)
+
+Rascunho feito com IA (Claude) na etapa 5c, em 09/12/2026, a partir do texto da tela inicial do TCC ("Sabe o que faz a memória RAM, memória ROM e a CPU?") e das fontes listadas em `module.json`. Nenhuma frase foi escrita sem fonte, mas todas precisam de revisão humana.
+
+**Estado:** 3 lições `draft`, fora do catálogo, sem narração, sem revisão humana. As habilidades da BNCC estão propostas, mas precisam ser validadas (ver abaixo).
+
+Valem os mesmos itens de "Para todas as lições" do módulo História da Computação.
+
+### O que mudou em relação a 2024
+
+- [ ] No TCC, o módulo tinha 8 lições (o conteúdo não foi recuperado; só a tela inicial cita RAM, ROM e CPU). A versão nova tem 3 lições.
+- [ ] As imagens de HD, memória, placa-mãe, RAM, ROM, modem e circuito do TCC não foram usadas (RN-11).
+
+### Lição 1: As partes do computador (`partes-do-computador`)
+
+- [ ] **Hardware e software:** a definição segue a habilidade EF02CO04 da BNCC ("componentes físicos (hardware) e programas que fornecem as instruções (software) para o hardware").
+- [ ] **Componentes:** processador, memória principal e entrada e saída, como na aula 01 do IMD/UFRN. A fonte também chama o processador de "cérebro do computador"; a lição usa a palavra entre aspas.
+- [ ] **Exemplos de entrada:** a fonte do IMD lista o monitor também como entrada (provavelmente pensando em tela de toque). A lição deixou o monitor só como saída. Conferir.
+- [ ] **Placa-mãe:** a aula 05 do IMD/UFRN (de 2011) cita conexões para processador, RAM, HD e entrada e saída. A lição não fala de chipset nem de slots.
+- [ ] **Sistema operacional:** segue a explicação oficial da EF05CO07 na BNCC, inclusive os exemplos Windows, Linux e macOS. O Android não foi citado porque a fonte não o cita; o professor pode querer acrescentar, já que os alunos usam celular.
+
+### Lição 2: Memória RAM, ROM e armazenamento (`memorias-e-armazenamento`)
+
+- [ ] **Bit e byte:** "1 byte = 8 bits" vem do NIST (EUA). A diferença entre 1 MB = 1.048.576 bytes (memória) e 1 MB = 1.000.000 bytes (armazenamento) também vem do NIST, que diz que é o costume da maioria dos fabricantes. Decidir se esse parágrafo fica (ele não está na versão simplificada).
+- [ ] **RAM = memória principal:** a lição diz que é na RAM que ficam os programas e os dados em uso. As fontes do IMD falam de "memória principal" (aula 01) e de RAM como exemplo de memória volátil (aula 03); juntar as duas ideias é nosso.
+- [ ] **ROM e BIOS:** "a ROM guarda as instruções que dão a partida no sistema, como a BIOS" vem da apostila hospedada na UFES (Murilo Parreira Leal, 2008). Nos computadores atuais, essas instruções costumam ficar em memória flash regravável. A lição cita a flash no parágrafo seguinte, mas não diz isso. Conferir se precisa.
+- [ ] **ROM de fábrica:** a lição diz "na ROM do tipo original", porque a aula 03 do IMD explica que existem ROMs regraváveis (PROM, EEPROM, flash).
+- [ ] **HD de 1956:** IBM 350, 3,75 MB em 50 discos (Computer History Museum).
+- [ ] **SSD:** "confiável, gasta pouca energia e tem bom desempenho" é a nossa leitura do Computer History Museum ("reliability, low-power, and performance advantages"). A lição não diz que o SSD é sempre mais rápido.
+- [ ] A apostila da UFES é de outro autor hospedada na página de um professor da UFES. Se o professor preferir, ela pode ser trocada por outra fonte para a BIOS.
+
+### Lição 3: Como a CPU trabalha (`como-a-cpu-trabalha`)
+
+- [ ] **Buscar, decodificar e executar:** a aula 02 do IMD descreve 7 microinstruções (endereçar, ler, escrever no registrador de instruções, decodificar, ler operandos, executar, escrever o resultado). A lição resume em três passos. Conferir se o resumo é aceitável.
+- [ ] **Clock:** "cada instrução leva um ou mais ciclos" e "a velocidade não depende só da frequência" vêm da aula 15 de Sistemas Digitais do IMD. "Hertz = ciclos por segundo" e "giga = um bilhão" vêm do SI (Inmetro). A conta "2,9 GHz = 2,9 bilhões de ciclos por segundo" é nossa, a partir da foto.
+- [ ] **Binário:** "dois níveis de tensão" e o exemplo da letra "A" (65, ou 1000001) vêm da explicação oficial da habilidade EF04CO05 na BNCC.
+
+### BNCC Computação
+
+**Este módulo não tem habilidade própria do ensino médio.** As 26 habilidades do ensino médio (EM13CO01 a EM13CO26) não tratam de arquitetura de computadores; o tema está no ensino fundamental, no eixo Mundo Digital. Por decisão do stakeholder, as habilidades abaixo foram citadas como **recomposição no ensino médio**:
+
+- [ ] **EF05CO05** (5º ano): "Identificar os componentes principais de um computador (dispositivos de entrada/saída, processadores e armazenamento)." Página 34 do PDF.
+- [ ] **EF15CO06** (1º ao 5º ano): "Conhecer os componentes básicos de dispositivos computacionais, entendendo os princípios de seu funcionamento." Página 40 do PDF.
+- [ ] **EF05CO07** (5º ano): "Reconhecer a necessidade de um sistema operacional para a execução de programas e gerenciamento do hardware." Página 34 do PDF.
+- [ ] **Decisão para o Ryan, com o professor:** o módulo entra no lançamento como recomposição? Se não, ele fica fora do catálogo até haver uma habilidade do ensino médio que o justifique.
+
+Fonte: [anexo ao Parecer CNE/CEB nº 2/2022](https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ceb/2022/anexo-ao-parecer-cneceb-no-2-2022-bncc-computacao.pdf). As páginas são as do leitor de PDF.
+
+### Imagens
+
+| Imagem | Licença | Origem |
+|---|---|---|
+| `media/motherboard.webp` | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg), Evan-Amos; miniatura de 960 px |
+| `media/hard-drive-opened.webp` | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Laptop-hard-drive-exposed.jpg), Evan-Amos; miniatura de 960 px |
+| `media/cpu-celeron.webp` | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Intel_CPU_Celeron_G3930_Kaby_Lake_top.jpg), Eric Gaba (Sting); reduzida para 800 px |
+
+Nenhuma aparece no TCC (RN-11): as imagens do TCC eram ilustrações, e estas são fotos. As fotos de Evan-Amos também são oferecidas sob a GFDL; usamos a CC BY-SA. A foto do processador mostra marca e modelo (Intel Celeron); conferir se o professor prefere uma peça sem marca visível.

@@ -1,0 +1,250 @@
+{
+  "$schema": "../../schema/module.schema.json",
+  "schemaVersion": 1,
+  "id": "arquitetura-de-computadores",
+  "version": 1,
+  "title": "Arquitetura de Computadores",
+  "description": "As partes do computador, as memórias RAM e ROM, o armazenamento e como o processador trabalha.",
+  "bncc": [
+    {
+      "code": "EF05CO05",
+      "description": "Identificar os componentes principais de um computador (dispositivos de entrada/saída, processadores e armazenamento).",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EF15CO06",
+      "description": "Conhecer os componentes básicos de dispositivos computacionais, entendendo os princípios de seu funcionamento.",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EF05CO07",
+      "description": "Reconhecer a necessidade de um sistema operacional para a execução de programas e gerenciamento do hardware.",
+      "sourceId": "bncc-computacao"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Rascunho do texto com IA (aguardando revisão humana)",
+      "name": "Claude, da Anthropic"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bncc-computacao",
+      "title": "Computação: complemento à BNCC (anexo ao Parecer CNE/CEB nº 2/2022, MEC)",
+      "url": "https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ceb/2022/anexo-ao-parecer-cneceb-no-2-2022-bncc-computacao.pdf",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "imd-componentes",
+      "title": "Arquitetura de Computadores, aula 01: histórico da computação e principais componentes computacionais (Instituto Metrópole Digital, UFRN)",
+      "url": "https://hmateriais.imd.ufrn.br/materialV2/assets/download/arquitetura-de-computadores/01-historico-da-computacao-e-principais-componentes-computacionais-ARQUITETURA-DE-COMPUTADORES-IMD.pdf",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "imd-processadores",
+      "title": "Arquitetura de Computadores, aula 02: processadores (Instituto Metrópole Digital, UFRN)",
+      "url": "https://hmateriais.imd.ufrn.br/materialV2/assets/download/arquitetura-de-computadores/02-processadores-ARQUITETURA-DE-COMPUTADORES-IMD.pdf",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "imd-memorias",
+      "title": "Arquitetura de Computadores, aula 03: memórias (Instituto Metrópole Digital, UFRN)",
+      "url": "https://hmateriais.imd.ufrn.br/materialV2/assets/download/arquitetura-de-computadores/03-memorias-ARQUITETURA-DE-COMPUTADORES-IMD.pdf",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "imd-placa-mae",
+      "title": "Arquitetura de Computadores, aula 05: placa-mãe e componentes de computadores (Instituto Metrópole Digital, UFRN)",
+      "url": "https://hmateriais.imd.ufrn.br/materialV2/assets/download/arquitetura-de-computadores/05-placa-mae-e-componentes-de-computadores-ARQUITETURA-DE-COMPUTADORES-IMD.pdf",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "imd-microprocessadores",
+      "title": "Sistemas Digitais, aula 15: introdução a microprocessadores, microcontroladores e processadores digitais de sinais (Instituto Metrópole Digital, UFRN)",
+      "url": "https://hmateriais.imd.ufrn.br/materialV2/assets/download/sistemas-digitais/15-introducao-a-microprocessadores-microcontroladores-e-processadores-digitais-de-sinais-SISTEMAS-DIGITAIS-IMD.pdf",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "ufes-memoria",
+      "title": "Apostila 4: subsistema de memória, de Arquitetura e Organização de Computadores (Murilo Parreira Leal; material hospedado no Departamento de Informática da UFES)",
+      "url": "https://www.inf.ufes.br/~zegonc/material/Introducao_a_Computacao/Memoria.pdf",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "chm-first-hdd",
+      "title": "1956: First commercial hard disk drive shipped (The Storage Engine, Computer History Museum)",
+      "url": "https://www.computerhistory.org/storageengine/first-commercial-hard-disk-drive-shipped/",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "chm-ssd",
+      "title": "1991: Solid State Drive module demonstrated (The Storage Engine, Computer History Museum)",
+      "url": "https://www.computerhistory.org/storageengine/solid-state-drive-module-demonstrated/",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "nist-binary-prefixes",
+      "title": "Prefixes for binary multiples (NIST, Instituto Nacional de Padrões e Tecnologia dos EUA)",
+      "url": "https://physics.nist.gov/cuu/Units/binary.html",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "inmetro-si",
+      "title": "Sistema Internacional de Unidades (SI), tradução luso-brasileira da 9ª edição do BIPM (Inmetro e IPQ)",
+      "url": "https://www.gov.br/suframa/pt-br/centrais-de-conteudo/biblioteca/sistema-internaciona-de-unidades-inmetro.pdf",
+      "accessedOn": "2026-12-09"
+    }
+  ],
+  "images": [
+    {
+      "id": "motherboard",
+      "file": "media/motherboard.webp",
+      "alt": "Foto colorida de uma placa-mãe azul, vista de lado, sobre fundo branco. No meio, um encaixe quadrado e branco para o processador. Acima dele, fileiras de encaixes amarelos e laranja para a memória RAM. Embaixo, encaixes compridos coloridos para outras placas. À esquerda, as entradas para cabos, como USB, rede e som.",
+      "license": "CC BY-SA 3.0",
+      "credit": "Evan-Amos, via Wikimedia Commons. Reduzida e convertida para WebP.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg"
+    },
+    {
+      "id": "hard-drive-opened",
+      "file": "media/hard-drive-opened.webp",
+      "alt": "Foto colorida de um HD de notebook aberto, sem a tampa. Dentro dele aparece um disco prateado e brilhante, como um espelho, e um braço de metal que fica por cima do disco para ler e gravar os dados.",
+      "license": "CC BY-SA 3.0",
+      "credit": "Evan-Amos, via Wikimedia Commons. Reduzida e convertida para WebP.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laptop-hard-drive-exposed.jpg"
+    },
+    {
+      "id": "cpu-celeron",
+      "file": "media/cpu-celeron.webp",
+      "alt": "Foto colorida de um processador visto de cima: uma peça quadrada e pequena, com uma tampa de metal prateada sobre uma placa verde. Na tampa está escrito: \"Intel Celeron G3930\" e \"2.90GHZ\", que é a frequência do clock dele.",
+      "license": "CC BY-SA 4.0",
+      "credit": "Eric Gaba (Sting), via Wikimedia Commons. Reduzida e convertida para WebP.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intel_CPU_Celeron_G3930_Kaby_Lake_top.jpg"
+    }
+  ],
+  "glossary": [
+    {
+      "id": "hardware",
+      "term": "Hardware",
+      "definition": "As peças físicas do computador, que a gente pode tocar.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "software",
+      "term": "Software",
+      "definition": "Os programas, que dão as instruções para o hardware.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "processador",
+      "term": "Processador (CPU)",
+      "definition": "A peça que executa as instruções dos programas. CPU é a sigla, em inglês, de Unidade Central de Processamento.",
+      "sourceIds": [
+        "imd-componentes"
+      ]
+    },
+    {
+      "id": "placa-mae",
+      "term": "Placa-mãe",
+      "definition": "A placa que liga as peças do computador num lugar só, leva energia para elas e permite que se comuniquem.",
+      "sourceIds": [
+        "imd-placa-mae"
+      ]
+    },
+    {
+      "id": "sistema-operacional",
+      "term": "Sistema operacional",
+      "definition": "O software que controla o computador: decide qual programa usa o processador e gerencia a memória, os arquivos e os dispositivos.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "bit",
+      "term": "Bit",
+      "definition": "A menor informação que o computador guarda: um 0 ou um 1.",
+      "sourceIds": [
+        "bncc-computacao",
+        "ufes-memoria"
+      ]
+    },
+    {
+      "id": "byte",
+      "term": "Byte",
+      "definition": "Um grupo de 8 bits.",
+      "sourceIds": [
+        "nist-binary-prefixes"
+      ]
+    },
+    {
+      "id": "memoria-ram",
+      "term": "Memória RAM",
+      "definition": "Memória rápida que guarda os programas e os dados em uso. É volátil: perde tudo quando a energia acaba.",
+      "sourceIds": [
+        "imd-memorias",
+        "imd-componentes"
+      ]
+    },
+    {
+      "id": "memoria-rom",
+      "term": "Memória ROM",
+      "definition": "Memória \"apenas de leitura\". Não é volátil: guarda o conteúdo mesmo sem energia.",
+      "sourceIds": [
+        "imd-memorias"
+      ]
+    },
+    {
+      "id": "disco-rigido",
+      "term": "HD (disco rígido)",
+      "definition": "Peça que guarda os arquivos em discos magnéticos que giram. Não perde os dados quando o computador é desligado.",
+      "sourceIds": [
+        "imd-placa-mae",
+        "chm-first-hdd"
+      ]
+    },
+    {
+      "id": "ssd",
+      "term": "SSD",
+      "definition": "Peça que guarda os arquivos em memória flash, sem partes que se movem.",
+      "sourceIds": [
+        "chm-ssd"
+      ]
+    },
+    {
+      "id": "ula",
+      "term": "ULA",
+      "definition": "Unidade lógica e aritmética: a parte do processador que faz as contas e as operações lógicas.",
+      "sourceIds": [
+        "imd-componentes",
+        "imd-processadores"
+      ]
+    },
+    {
+      "id": "registrador",
+      "term": "Registrador",
+      "definition": "Memória pequena e muito rápida que fica dentro do processador.",
+      "sourceIds": [
+        "imd-processadores",
+        "imd-memorias"
+      ]
+    },
+    {
+      "id": "clock",
+      "term": "Clock",
+      "definition": "O relógio que dá o ritmo do processador. Sua frequência é medida em hertz (ciclos por segundo).",
+      "sourceIds": [
+        "imd-microprocessadores",
+        "inmetro-si"
+      ]
+    }
+  ],
+  "lessons": [
+    "partes-do-computador",
+    "memorias-e-armazenamento",
+    "como-a-cpu-trabalha"
+  ]
+}
