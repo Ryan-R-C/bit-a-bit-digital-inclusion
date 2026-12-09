@@ -54,6 +54,57 @@ void main() {
     );
   });
 
+  group('a module in the catalog has only ready lessons', () {
+    void setStatus(String file, String status) =>
+        editJson(source, file, (json) => json['status'] = status);
+
+    test('a draft lesson in a catalog module is rejected', () {
+      setStatus(lesson1File, 'draft');
+      expectReport(
+        validateContent(source),
+        hasIssue(
+          IssueCode.draftInCatalog,
+          severity: Severity.error,
+          at: lesson1File,
+        ),
+      );
+    });
+
+    test('a module with only ready lessons is accepted', () {
+      expectReport(validateContent(source), hasNoErrors());
+    });
+
+    test('a module outside the catalog with only drafts only warns', () {
+      editJson(source, catalogFile, (json) => json['modules'] = <Object?>[]);
+      setStatus(lesson1File, 'draft');
+      setStatus(lesson2File, 'draft');
+      final report = validateContent(source);
+      expectReport(
+        report,
+        hasIssue(
+          IssueCode.unpublishedDraft,
+          severity: Severity.warning,
+          at: moduleDir,
+        ),
+      );
+      expectReport(report, hasNoErrors());
+      expectReport(report, isNot(hasIssue(IssueCode.notInCatalog)));
+    });
+
+    test('a module outside the catalog with a ready lesson is rejected', () {
+      editJson(source, catalogFile, (json) => json['modules'] = <Object?>[]);
+      setStatus(lesson2File, 'draft');
+      expectReport(
+        validateContent(source),
+        hasIssue(
+          IssueCode.notInCatalog,
+          severity: Severity.error,
+          at: moduleDir,
+        ),
+      );
+    });
+  });
+
   test('module errors are reported by the content validation', () {
     editJson(source, lesson1File, (json) => json.remove('title'));
     expectReport(

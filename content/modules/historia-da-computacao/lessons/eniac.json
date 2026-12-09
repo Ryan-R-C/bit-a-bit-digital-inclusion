@@ -1,0 +1,178 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "eniac",
+  "title": "O ENIAC, um computador do tamanho de uma sala",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Durante a Segunda Guerra Mundial, o Exército dos Estados Unidos precisava calcular a trajetória de bombas e mísseis. As contas eram feitas por pessoas e por máquinas de calcular, e estavam atrasadas.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Para acelerar essas contas, a Escola Moore de Engenharia Elétrica, da Universidade da Pensilvânia, construiu o ENIAC, com um contrato do Exército. Os criadores foram John Mauchly e J. Presper Eckert.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ENIAC é a sigla, em inglês, de \"Electronic Numerical Integrator and Computer\". Em português: Integrador e Computador Numérico Eletrônico. Ele foi anunciado em 14 de fevereiro de 1946 e foi o primeiro computador eletrônico de uso geral.",
+      "sourceIds": [
+        "penn-eniac"
+      ],
+      "glossaryIds": [
+        "computador-de-uso-geral"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O ENIAC era enorme. Ocupava uma sala de cerca de 9 por 15 metros (30 por 50 pés) e pesava 30 toneladas. Tinha 40 painéis e 18 mil válvulas.",
+      "sourceIds": [
+        "penn-eniac"
+      ],
+      "glossaryIds": [
+        "valvula"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "eniac-changing-a-tube"
+    },
+    {
+      "type": "paragraph",
+      "text": "As válvulas funcionavam como interruptores: ligavam e desligavam a passagem de elétrons. Quanto mais rápido elas ligavam e desligavam, mais rápido era o computador. O maior desafio era fazer as válvulas funcionarem sem falhar. Eckert conseguiu isso fazendo as válvulas trabalharem com um quarto da potência.",
+      "sourceIds": [
+        "penn-eniac"
+      ],
+      "glossaryIds": [
+        "valvula"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Depois de pronto, o ENIAC foi levado para o campo de provas de Aberdeen, do Exército, onde calculou tabelas de tiro. Também foi usado em previsão do tempo, energia atômica e estudo de raios cósmicos. Por nove anos, foi o principal computador do Exército.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "O ENIAC foi o primeiro computador eletrônico de uso geral. Ele foi anunciado em 1946, nos Estados Unidos.",
+      "sourceIds": [
+        "penn-eniac"
+      ],
+      "glossaryIds": [
+        "computador-de-uso-geral"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Ele foi feito na Universidade da Pensilvânia para o Exército, para fazer contas mais rápido.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O ENIAC ocupava uma sala inteira e pesava 30 toneladas. Tinha 18 mil válvulas, que funcionavam como interruptores.",
+      "sourceIds": [
+        "penn-eniac"
+      ],
+      "glossaryIds": [
+        "valvula"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "eniac-changing-a-tube"
+    }
+  ],
+  "questions": [
+    {
+      "id": "eniac-size",
+      "type": "singleChoiceText",
+      "prompt": "Qual era o tamanho do ENIAC?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ocupava uma sala inteira e pesava 30 toneladas",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Cabia em cima de uma mesa",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Era do tamanho de um notebook",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "O ENIAC ocupava uma sala de cerca de 9 por 15 metros e pesava 30 toneladas.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "id": "eniac-name",
+      "type": "buildAnswer",
+      "prompt": "Monte o significado da sigla ENIAC em português.",
+      "words": [
+        "Integrador",
+        "e",
+        "Computador",
+        "Numérico",
+        "Eletrônico",
+        "Inteligente",
+        "Digital"
+      ],
+      "answer": [
+        "Integrador",
+        "e",
+        "Computador",
+        "Numérico",
+        "Eletrônico"
+      ],
+      "explanation": "ENIAC vem do inglês \"Electronic Numerical Integrator and Computer\": Integrador e Computador Numérico Eletrônico.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "id": "eniac-tubes",
+      "type": "singleChoiceText",
+      "prompt": "Para que serviam as válvulas do ENIAC?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Guardavam as fotos da máquina",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "text": "Funcionavam como interruptores, ligando e desligando",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Esfriavam a sala",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "As válvulas funcionavam como interruptores: ligavam e desligavam a passagem de elétrons.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    }
+  ]
+}

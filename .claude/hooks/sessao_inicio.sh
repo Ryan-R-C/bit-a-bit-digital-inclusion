@@ -22,7 +22,10 @@ if [ -f docs/memoria/README.md ]; then
     | sed '/^$/d; s/^/  /' | head -60
 fi
 
-ultima=$(ls docs/memoria/etapa-*.md 2>/dev/null | sort | tail -1)
+# The last row of the memory index is the latest etapa (5a comes after 8).
+ultima=$(awk '/^## Índice das etapas/{f=1;next} /^## /{f=0} f' docs/memoria/README.md 2>/dev/null \
+  | grep -o 'etapa-[0-9a-z]*\.md' | tail -1)
+if [ -n "${ultima:-}" ]; then ultima="docs/memoria/$ultima"; else ultima=$(ls docs/memoria/etapa-*.md 2>/dev/null | sort | tail -1); fi
 if [ -n "${ultima:-}" ]; then
   echo "- Memória da última etapa: $ultima (leia antes de continuar)."
 fi

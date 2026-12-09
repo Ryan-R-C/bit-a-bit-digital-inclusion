@@ -37,6 +37,8 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 09/12/2026 | Aprovadas as decisões do Claude na etapa 7: conclusão guardada à parte, medalhas guardadas (`keptMedals`), fila de sincronização com um só retrato juntado, apelido com letras do Latin-1 | Revisão do PR #6 | stakeholder, em nome do Ryan, depois do merge do PR #6 |
 | 09/12/2026 | Dados offline: sembast (IndexedDB na web) para progresso, fila, catálogo e regras; módulos em arquivos no Android e um banco por versão de módulo na web; catálogo com SHA-256 por arquivo; `rules.json` baixado com o catálogo; nenhum endereço fixo no código (origem em `CONTENT_BASE_URL`); dependências `sembast`, `sembast_web`, `crypto`, `http` e `path_provider` | Detalhes em `etapa-08.md` | stakeholder, em nome do Ryan (dependências), e Claude (desenho), etapa 8 |
 | 09/12/2026 | Atualização de módulo: o app só avisa, com o tamanho em MB e a sugestão do Wi-Fi da escola; o aluno escolhe quando baixar; o módulo antigo funciona até o novo terminar; o progresso fica, e a tentativa em andamento é descartada sem penalizar | Poupar o plano de dados; RN-35 | stakeholder, em nome do Ryan, etapa 8 |
+| 09/12/2026 | Aprovadas as decisões do Claude na etapa 8. Espaço livre: sem plugin novo; o app mostra o tamanho antes de baixar e a etapa 10 trata disco cheio (`NotEnoughSpaceException`) com mensagem clara | Revisão do PR #7 | stakeholder, em nome do Ryan, depois do merge do PR #7 |
+| 09/12/2026 | Módulo do catálogo só tem lições `ready`; fora do catálogo, só `draft` gera o aviso "rascunho não publicado" (com `ready`, erro). RN-12: "pacote" = módulo publicado; em `draft`, `aiAssistance` pode vir sem revisão (aviso). **`reviewedBy`/`reviewedOn` e `teacherValidation` só são preenchidos por quem revisou de fato (Ryan ou professor), nunca pelo Claude nem pelo stakeholder** | Rascunhos versionados sem publicar | stakeholder, em nome do Ryan, etapa 5a |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
@@ -50,6 +52,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - 05/12/2026: no Flutter 3.50, `package:flutter/material.dart` está obsoleto; use `package:material_ui/material_ui.dart`. Os comandos do workspace estão em "Comandos" no CLAUDE.md (`flutter build` roda dentro de `app/`). Sem Android SDK na nuvem: o APK só é construído no CI.
 - 05/12/2026: o domínio (`packages/domain`) é imutável e calcula pontos, nível e medalhas a partir do progresso; nunca grave pontos à parte. A junção de progresso é comutativa e idempotente, por isso a fila de sincronização pode guardar um só retrato juntado. Cobertura com `dart test --coverage-path` e `tool/check_coverage.sh` (sem dependência nova).
 - 09/12/2026: `packages/data` é Dart puro e sem `dart:io` (há teste), porque o app web o importa. Cobertura dele com `--coverage-package='^data$'`, senão o relatório inclui o domínio. Mudou um arquivo de módulo? Atualize `sha256` e `sizeBytes` no catálogo (o validador mostra o hash certo).
+- 09/12/2026: conteúdo: o PDF oficial da BNCC Computação no `gov.br/mec` respondeu "Acesso Temporariamente Interrompido" (cópias de secretarias não valem); a API do Wikimedia Commons dá 429, mas as páginas `File:` e `upload.wikimedia.org` funcionam; WebP com Pillow (sem `cwebp`). Detalhes em `etapa-05a.md`.
 - 04/12/2026: nas sessões do Claude Code na nuvem o GraphQL do GitHub não está disponível; use `gh api` (REST) para PRs e issues (aprendido no projeto Gradus).
 
 ## Pendências
@@ -60,10 +63,9 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - Formato de áudio (Opus ou MP3): etapa 11.
 - Com o Ryan: export do MongoDB do TCC (opcional, só referência) e registro do uso na escola em 2024 (até lá, não citar números de 2024).
 - Validação jurídica (ECA Digital e LGPD) antes do lançamento.
-- Validação do mapeamento da BNCC Computação com um professor.
+- BNCC Computação: mapear a partir do PDF oficial do MEC (bloqueado em 09/12/2026) e validar com um professor.
+- Módulo `historia-da-computacao`: revisão humana do texto (Ryan), validação por professor (`docs/conteudo/revisao-professor.md`) e narração (etapa 11), antes de entrar no catálogo.
 - Formato do código da turma: etapa 13. Servir o conteúdo com CORS e `Range`, e definir o `CONTENT_BASE_URL` de cada build: etapa 13.
-- Espaço livre do aparelho antes do download: precisa de um plugin (pedir aprovação ao Ryan); hoje só o disco cheio ao gravar é detectado.
-- Pacote publicado pode ter lição `draft`? Decidir na etapa 5a (o app hoje lê todas as lições listadas).
 - "Em qual lição os alunos desistem", só agregado por turma (RN-45): registrar o início da tentativa à parte, na etapa 21 (o domínio descarta a tentativa abandonada).
 
 ## Índice das etapas
@@ -76,6 +78,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 | 6 | `etapa-06.md` (PR #5) | 05/12/2026 | Workspace Flutter (`app/` web e Android, `domain`, `design_system`, `content`), lints estritos, teste de dependências proibidas e CI |
 | 7 | `etapa-07.md` (PR #6) | 05/12/2026 | Domínio em Dart puro: correção, tentativa, progresso, trava, pontos, níveis, medalhas, junção, apelido e portas; 112 testes, cobertura 95% |
 | 8 | `etapa-08.md` (PR #7) | 09/12/2026 | RN-28 (maior número de acertos) e RN-50; `packages/data`: regras, catálogo com SHA-256, download com retomada e troca de versão, progresso e fila no sembast; origem por configuração; 60 testes, cobertura 94,6% |
+| 5a | `etapa-05a.md` (PR #8) | 09/12/2026 | Validador: catálogo só com `ready`, rascunho fora do catálogo, IA aguardando revisão; rascunho do módulo História da Computação (3 lições, 8 fontes, 2 imagens abertas); ~25 min de trabalho do Claude |
 
 ## Modelo de `etapa-NN.md`
 

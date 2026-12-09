@@ -175,13 +175,51 @@ void main() {
   });
 
   group('RN-12: content made with AI needs human review', () {
-    test('lesson text without reviewer is rejected', () {
-      editJson(source, lesson2File, (json) {
-        (json['aiAssistance']! as Map<String, Object?>).remove('reviewedBy');
-      });
+    void setAi(String file, Map<String, Object?> ai) =>
+        editJson(source, file, (json) => json['aiAssistance'] = ai);
+
+    test('ready lesson text without reviewer is rejected', () {
+      setAi(lesson1File, {'tool': 'Ferramenta', 'reviewedOn': '2026-12-05'});
       expectReport(
         validate(),
         hasIssue(IssueCode.missingField, at: '#/aiAssistance/reviewedBy'),
+      );
+    });
+
+    test('ready lesson text with no review at all is rejected', () {
+      setAi(lesson1File, {'tool': 'Ferramenta'});
+      final report = validate();
+      expectReport(
+        report,
+        hasIssue(IssueCode.missingField, at: '#/aiAssistance/reviewedBy'),
+      );
+      expectReport(
+        report,
+        hasIssue(IssueCode.missingField, at: '#/aiAssistance/reviewedOn'),
+      );
+    });
+
+    test('draft lesson text not reviewed yet only warns', () {
+      setAi(lesson2File, {'tool': 'Ferramenta'});
+      editJson(source, lesson2File, (json) => json['status'] = 'draft');
+      final report = validate();
+      expectReport(
+        report,
+        hasIssue(
+          IssueCode.aiNotReviewed,
+          severity: Severity.warning,
+          at: '$lesson2File#/aiAssistance',
+        ),
+      );
+      expectReport(report, hasNoErrors());
+    });
+
+    test('a draft with half a review is rejected', () {
+      setAi(lesson2File, {'tool': 'Ferramenta', 'reviewedBy': 'EX'});
+      editJson(source, lesson2File, (json) => json['status'] = 'draft');
+      expectReport(
+        validate(),
+        hasIssue(IssueCode.missingField, at: '#/aiAssistance/reviewedOn'),
       );
     });
 
@@ -196,6 +234,25 @@ void main() {
         validate(),
         hasIssue(IssueCode.missingField, at: '#/audio/aiAssistance/reviewedOn'),
       );
+    });
+
+    test('generated audio of a draft not reviewed yet only warns', () {
+      editJson(source, lesson1File, (json) {
+        json['status'] = 'draft';
+        (json['audio']! as Map<String, Object?>)['aiAssistance'] = {
+          'tool': 'Ferramenta',
+        };
+      });
+      final report = validate();
+      expectReport(
+        report,
+        hasIssue(
+          IssueCode.aiNotReviewed,
+          severity: Severity.warning,
+          at: '#/audio/aiAssistance',
+        ),
+      );
+      expectReport(report, hasNoErrors());
     });
   });
 

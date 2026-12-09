@@ -1,0 +1,229 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "computador-pessoal",
+  "title": "Do laboratório para casa: o computador pessoal",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Na década de 1960, os computadores ainda não eram feitos para uso pessoal.",
+      "sourceIds": [
+        "sri-demo"
+      ],
+      "glossaryIds": [
+        "computador-pessoal"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Em 9 de dezembro de 1968, Doug Engelbart, engenheiro do SRI, um instituto de pesquisa dos Estados Unidos, fez uma apresentação de 90 minutos em San Francisco. Ela ficou conhecida como \"a mãe de todas as demonstrações\".",
+      "sourceIds": [
+        "sri-demo"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Engelbart mostrou o mouse, para usar o computador apontando e clicando. Mostrou também duas pessoas trabalhando juntas em computadores distantes e até uma videoconferência.",
+      "sourceIds": [
+        "sri-demo"
+      ],
+      "glossaryIds": [
+        "mouse"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "sri-first-mouse-prototype"
+    },
+    {
+      "type": "paragraph",
+      "text": "O primeiro protótipo do mouse era de madeira e foi construído pelo engenheiro Bill English, do SRI.",
+      "sourceIds": [
+        "chm-mouse"
+      ],
+      "glossaryIds": [
+        "mouse"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A demonstração influenciou empresas como Apple, Microsoft e Xerox. Em 1971, Bill English foi trabalhar no centro de pesquisa da Xerox, o Xerox PARC. Lá foi criado o Alto, um computador com mouse, janelas e ícones na tela.",
+      "sourceIds": [
+        "sri-demo",
+        "chm-mouse",
+        "chm-alto"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "E qual foi o primeiro computador pessoal? Em 1986, um museu de computação de Boston fez um concurso para responder a essa pergunta. Os jurados escolheram o Kenbak-1, projetado em 1971 por John Blankenbaker. Ele tinha 256 bytes de memória e usava chaves e luzes para entrada e saída. Só cerca de 40 foram vendidos.",
+      "sourceIds": [
+        "chm-first-pc"
+      ],
+      "glossaryIds": [
+        "computador-pessoal"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Nos anos 1970, muita gente montava o próprio computador em garagens, quartos e porões, muitas vezes a partir de kits.",
+      "sourceIds": [
+        "chm-diy"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "E no Brasil? Em 1972, alunos da pós-graduação da Escola Politécnica da USP (Poli-USP) construíram o Patinho Feio, como trabalho final de uma disciplina. A USP aponta o Patinho Feio como o primeiro computador brasileiro.",
+      "sourceIds": [
+        "usp-patinho-feio",
+        "fapesp-patinho-feio"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O Patinho Feio pesava 100 quilos e tinha 4 kilobytes de memória. Ele serviu de base para o G-10, que foi o protótipo do MC 500, o primeiro computador comercial do país.",
+      "sourceIds": [
+        "fapesp-patinho-feio"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "Em 1968, Doug Engelbart, do instituto de pesquisa SRI, mostrou o mouse numa apresentação famosa.",
+      "sourceIds": [
+        "sri-demo"
+      ],
+      "glossaryIds": [
+        "mouse"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "sri-first-mouse-prototype"
+    },
+    {
+      "type": "paragraph",
+      "text": "Essa apresentação influenciou empresas como Apple, Microsoft e Xerox.",
+      "sourceIds": [
+        "sri-demo"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Num concurso de 1986, o Kenbak-1, de 1971, foi escolhido como o primeiro computador pessoal.",
+      "sourceIds": [
+        "chm-first-pc"
+      ],
+      "glossaryIds": [
+        "computador-pessoal"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "No Brasil, alunos da USP construíram o Patinho Feio em 1972. A USP aponta ele como o primeiro computador brasileiro.",
+      "sourceIds": [
+        "usp-patinho-feio",
+        "fapesp-patinho-feio"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pc-institute",
+      "type": "singleChoiceText",
+      "prompt": "Qual instituto fez a apresentação de 1968 que influenciou empresas como a Xerox e a Apple?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SRI",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Universidade da Pensilvânia",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Escola Politécnica da USP",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "A apresentação foi de Doug Engelbart, engenheiro do SRI, em 1968.",
+      "sourceIds": [
+        "sri-demo"
+      ]
+    },
+    {
+      "id": "pc-mouse-image",
+      "type": "singleChoiceImage",
+      "prompt": "Qual destas fotos mostra o primeiro protótipo de mouse?",
+      "options": [
+        {
+          "id": "a",
+          "imageId": "eniac-changing-a-tube",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "imageId": "sri-first-mouse-prototype",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "O primeiro protótipo do mouse era uma caixa de madeira, construída por Bill English no SRI. A outra foto mostra a troca de uma válvula do ENIAC.",
+      "sourceIds": [
+        "chm-mouse"
+      ]
+    },
+    {
+      "id": "pc-first",
+      "type": "singleChoiceText",
+      "prompt": "Qual computador foi escolhido, num concurso de 1986, como o primeiro computador pessoal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ENIAC",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "text": "Kenbak-1",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Alto",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Os jurados escolheram o Kenbak-1, projetado em 1971 por John Blankenbaker.",
+      "sourceIds": [
+        "chm-first-pc"
+      ]
+    },
+    {
+      "id": "pc-brazil",
+      "type": "buildAnswer",
+      "prompt": "Monte o nome do computador construído em 1972 na Poli-USP.",
+      "words": [
+        "Patinho",
+        "Feio",
+        "Cisne",
+        "Branco"
+      ],
+      "answer": [
+        "Patinho",
+        "Feio"
+      ],
+      "explanation": "O Patinho Feio foi construído em 1972 por alunos da pós-graduação da Poli-USP.",
+      "sourceIds": [
+        "usp-patinho-feio",
+        "fapesp-patinho-feio"
+      ]
+    }
+  ]
+}

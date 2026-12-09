@@ -28,7 +28,7 @@ Período: 09/12/2026. PR: #7.
 
 ## Decisões (e por quê)
 
-Aprovadas pelo stakeholder, em nome do Ryan, em 09/12/2026:
+Aprovadas pelo stakeholder, em nome do Ryan, em 09/12/2026 (as decisões do Claude abaixo foram aprovadas depois do merge do PR #7):
 
 1. **Dependências:**
    - `sembast` e `sembast_web`: publicador verificado, 160/160 no pub.dev e compatíveis com Wasm;
@@ -78,10 +78,10 @@ Decisões do Claude nesta etapa (revisar no PR):
 
 ## Pendências
 
-- **Espaço livre do aparelho:** a porta `StorageSpace` existe, mas o app usa `UnknownStorageSpace`, porque o Dart não informa o espaço livre sem um plugin. Disco cheio ao gravar vira `NotEnoughSpaceException`. Pedir ao Ryan a aprovação de um plugin, se for preciso.
+- ~~Espaço livre do aparelho~~ resolvido em 09/12/2026 (stakeholder, em nome do Ryan, depois do merge do PR #7): sem plugin novo; o app mostra o tamanho antes de baixar e a etapa 10 trata `NotEnoughSpaceException` com mensagem clara.
 - **Etapa 13:** servir o conteúdo com CORS e `Range` (206) e definir o `CONTENT_BASE_URL` de cada build.
 - **Etapa 10:** telas que usam os provedores e o aviso; mensagens para os três erros de download.
-- **Lições `draft` em pacote publicado:** o app lê todas as lições listadas no `module.json`. Decidir, na etapa 5a, se um pacote publicado pode ter lição `draft` (o validador hoje aceita).
+- ~~Lições `draft` em pacote publicado~~ resolvido em 09/12/2026: um módulo do catálogo só tem lições `ready` (validador na etapa 5a).
 
 ## Armadilhas
 
