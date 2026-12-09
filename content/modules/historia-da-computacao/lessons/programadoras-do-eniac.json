@@ -1,0 +1,184 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "programadoras-do-eniac",
+  "title": "As programadoras do ENIAC",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Durante a Segunda Guerra Mundial, mulheres foram contratadas e treinadas para calcular a trajetória de projéteis. Na Universidade da Pensilvânia, elas eram chamadas de \"computadoras humanas\".",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Seis delas, contratadas pelo Exército dos Estados Unidos, se tornaram as programadoras do ENIAC: Kathleen McNulty Mauchly Antonelli, Jean Jennings Bartik, Frances (Betty) Snyder Holberton, Marlyn Wescoff Meltzer, Frances Bilas Spence e Ruth Lichterman Teitelbaum.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Elas estão entre as primeiras pessoas a programar um computador. Para cada tarefa, programavam o ENIAC ligando cabos e ajustando chaves. Também trabalhavam com cientistas para criar programas para problemas novos.",
+      "sourceIds": [
+        "penn-eniac"
+      ],
+      "glossaryIds": [
+        "programar"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Quatro delas se formaram em Matemática. Betty Snyder Holberton estudou Jornalismo e é lembrada por inventar os breakpoints, usados para achar erros em programas.",
+      "sourceIds": [
+        "penn-eniac"
+      ],
+      "glossaryIds": [
+        "breakpoint"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Na apresentação do ENIAC, em fevereiro de 1946, Marlyn Wescoff Meltzer e Ruth Lichterman Teitelbaum fizeram a demonstração. Mesmo assim, as reportagens e as fotos da época mostraram só homens, e o trabalho delas foi apagado.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O reconhecimento veio décadas depois. Em 1997, as seis entraram para o Hall da Fama da Women in Technology International, uma organização de mulheres na tecnologia.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "Seis mulheres foram as programadoras do ENIAC. Elas estão entre as primeiras pessoas a programar um computador.",
+      "sourceIds": [
+        "penn-eniac"
+      ],
+      "glossaryIds": [
+        "programar"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Para programar o ENIAC, elas ligavam cabos e ajustavam chaves.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Na época, as reportagens mostraram só homens. Elas só foram reconhecidas décadas depois, em 1997.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "programmers-how",
+      "type": "singleChoiceText",
+      "prompt": "Como as programadoras davam as instruções ao ENIAC?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ligando cabos e ajustando chaves",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Digitando num teclado",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Falando com a máquina",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Para cada tarefa, elas programavam o ENIAC ligando cabos e ajustando chaves.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "id": "programmers-erased",
+      "type": "singleChoiceText",
+      "prompt": "O que aconteceu com o trabalho das programadoras quando o ENIAC foi apresentado, em 1946?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Elas ficaram famosas na hora",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "text": "Foi apagado: as reportagens mostraram só homens",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Elas não participaram da apresentação",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Duas delas fizeram a demonstração, mas as reportagens e as fotos da época mostraram só homens.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "id": "programmers-name",
+      "type": "buildAnswer",
+      "prompt": "Na Universidade da Pensilvânia, como eram chamadas as mulheres que faziam os cálculos?",
+      "words": [
+        "computadoras",
+        "humanas",
+        "digitais",
+        "máquinas"
+      ],
+      "answer": [
+        "computadoras",
+        "humanas"
+      ],
+      "explanation": "Elas eram chamadas de \"computadoras humanas\", porque faziam os cálculos.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "id": "programmers-recognition",
+      "type": "singleChoiceText",
+      "prompt": "Em que ano as seis programadoras entraram para um Hall da Fama?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1946",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "text": "1997",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "1972",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Em 1997, décadas depois do ENIAC, as seis entraram para o Hall da Fama da Women in Technology International.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    }
+  ]
+}

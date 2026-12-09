@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/module.schema.json",
+  "schemaVersion": 1,
+  "id": "historia-da-computacao",
+  "version": 1,
+  "title": "História da Computação",
+  "description": "Do ENIAC ao computador pessoal: as primeiras máquinas, as mulheres que as programaram e o primeiro computador feito no Brasil.",
+  "bncc": [],
+  "credits": [
+    {
+      "role": "Rascunho do texto com IA (aguardando revisão humana)",
+      "name": "Claude, da Anthropic"
+    }
+  ],
+  "sources": [
+    {
+      "id": "penn-eniac",
+      "title": "Celebrating Penn Engineering History: ENIAC (Penn Engineering, Universidade da Pensilvânia)",
+      "url": "https://www.seas.upenn.edu/about/history-heritage/eniac/",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "chm-first-pc",
+      "title": "What Was The First PC? (Computer History Museum)",
+      "url": "https://www.computerhistory.org/revolution/personal-computers/17/297",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "chm-diy",
+      "title": "Doing It Yourself (Computer History Museum)",
+      "url": "https://www.computerhistory.org/revolution/personal-computers/17/296",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "chm-mouse",
+      "title": "The Mouse (Computer History Museum)",
+      "url": "https://www.computerhistory.org/revolution/input-output/14/350",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "chm-alto",
+      "title": "Xerox Alto (Computer History Museum)",
+      "url": "https://www.computerhistory.org/revolution/input-output/14/347",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "sri-demo",
+      "title": "How a 90-minute presentation became the catalyst to the modern world of personal computing (SRI International)",
+      "url": "https://www.sri.com/case-study/how-a-90-minute-presentation-became-the-catalyst-to-the-modern-world-of-personal-computing/",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "usp-patinho-feio",
+      "title": "Cerimônia na Poli marca celebração dos 50 anos do primeiro computador brasileiro (Jornal da USP, 23/09/2022)",
+      "url": "https://jornal.usp.br/institucional/cerimonia-na-poli-marca-celebracao-dos-50-anos-do-primeiro-computador-brasileiro/",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "fapesp-patinho-feio",
+      "title": "O legado do Patinho Feio (Revista Pesquisa FAPESP, ed. 322, dez. 2022)",
+      "url": "https://revistapesquisa.fapesp.br/o-legado-do-patinho-feio/",
+      "accessedOn": "2026-12-09"
+    }
+  ],
+  "images": [
+    {
+      "id": "eniac-changing-a-tube",
+      "file": "media/eniac-changing-a-tube.webp",
+      "alt": "Foto antiga, em preto e branco. Um homem agachado troca uma válvula num armário cheio de válvulas. Atrás dele, os painéis do ENIAC, cobertos de válvulas, ocupam a parede toda.",
+      "license": "Domínio público (foto do Exército dos EUA)",
+      "credit": "Foto do Exército dos EUA (U.S. Army), via Wikimedia Commons. Legenda original cortada.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ENIAC-changing_a_tube.jpg"
+    },
+    {
+      "id": "sri-first-mouse-prototype",
+      "file": "media/sri-first-mouse-prototype.webp",
+      "alt": "Foto colorida do primeiro protótipo de mouse: uma caixa de madeira com um botão vermelho em cima, uma roda de metal embaixo e um cabo enrolado ao lado.",
+      "license": "CC BY-SA 3.0",
+      "credit": "SRI International, via Wikimedia Commons. Convertida para WebP.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SRI_Computer_Mouse.jpg"
+    }
+  ],
+  "glossary": [
+    {
+      "id": "valvula",
+      "term": "Válvula",
+      "definition": "Peça usada nos primeiros computadores como interruptor: ligava e desligava a passagem de elétrons. Também era usada em rádios e televisões antigos.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "id": "programar",
+      "term": "Programar",
+      "definition": "Dar ao computador as instruções de uma tarefa. No ENIAC, isso era feito ligando cabos e ajustando chaves.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "id": "computador-de-uso-geral",
+      "term": "Computador de uso geral",
+      "definition": "Computador que pode ser programado para tarefas diferentes, e não só para uma.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "id": "breakpoint",
+      "term": "Breakpoint (ponto de parada)",
+      "definition": "Ponto marcado num programa onde ele para, para a pessoa procurar erros.",
+      "sourceIds": [
+        "penn-eniac"
+      ]
+    },
+    {
+      "id": "mouse",
+      "term": "Mouse",
+      "definition": "Aparelho que move uma seta na tela e permite apontar e clicar.",
+      "sourceIds": [
+        "sri-demo",
+        "chm-mouse"
+      ]
+    },
+    {
+      "id": "computador-pessoal",
+      "term": "Computador pessoal",
+      "definition": "Computador feito para uma pessoa usar, em casa ou no trabalho.",
+      "sourceIds": [
+        "chm-diy",
+        "sri-demo"
+      ]
+    }
+  ],
+  "lessons": [
+    "eniac",
+    "programadoras-do-eniac",
+    "computador-pessoal"
+  ]
+}
