@@ -1,0 +1,242 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "arpanet",
+  "title": "ARPANET, a primeira rede",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Nos anos 1960, os computadores eram poucos e muito caros. Nos Estados Unidos, a ARPA, uma agência de pesquisa do Departamento de Defesa, começou o trabalho que deu origem à ARPANET.",
+      "sourceIds": [
+        "chm-internet-1960s",
+        "darpa-arpanet"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "ARPA é a sigla, em inglês, de \"Advanced Research Projects Agency\". Em português: Agência de Projetos de Pesquisa Avançada. Hoje ela se chama DARPA.",
+      "sourceIds": [
+        "darpa-arpanet"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A ideia era ligar computadores de centros de pesquisa que ficavam longe uns dos outros, para trocar informações e compartilhar as máquinas. Ligar os computadores saía muito mais barato do que comprar máquinas iguais para cada lugar.",
+      "sourceIds": [
+        "darpa-arpanet",
+        "isoc-brief-history"
+      ],
+      "glossaryIds": [
+        "rede"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Em setembro de 1969, o primeiro computador foi ligado à rede, na Universidade da Califórnia em Los Angeles (UCLA). Para isso, a UCLA recebeu o primeiro IMP. Os IMPs foram os primeiros roteadores: os aparelhos que encaminham as mensagens na rede.",
+      "sourceIds": [
+        "isoc-brief-history",
+        "darpa-arpanet"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "first-imp-front-panel"
+    },
+    {
+      "type": "paragraph",
+      "text": "Em 29 de outubro de 1969, a UCLA fez a primeira ligação com outro computador, no Instituto de Pesquisa de Stanford (SRI), onde trabalhava Doug Engelbart. A primeira tentativa de entrar no computador do SRI travou a máquina. A segunda deu certo!",
+      "sourceIds": [
+        "chm-internet-1960s",
+        "isoc-brief-history"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "No fim de 1969, a ARPANET tinha quatro computadores ligados: na UCLA, no SRI, na Universidade da Califórnia em Santa Bárbara e na Universidade de Utah.",
+      "sourceIds": [
+        "isoc-brief-history"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Muita gente conta que a ARPANET foi criada para resistir a uma guerra nuclear. A Internet Society diz que isso é um boato: quem estudou guerra nuclear foi outro projeto, da empresa RAND, que não tinha relação com a ARPANET.",
+      "sourceIds": [
+        "isoc-brief-history"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Mas a rede precisava, sim, continuar funcionando quando um computador falhava. Por isso, as mensagens eram divididas em pedaços, os pacotes. Eles seguiam caminhos diferentes e se juntavam de novo no destino.",
+      "sourceIds": [
+        "darpa-arpanet"
+      ],
+      "glossaryIds": [
+        "pacote"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Em 1972 surgiu o primeiro grande sucesso da rede: o e-mail. Ray Tomlinson, da empresa BBN, escreveu o programa básico para mandar e ler mensagens.",
+      "sourceIds": [
+        "isoc-brief-history"
+      ],
+      "glossaryIds": [
+        "email"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "A ARPANET foi a rede que deu origem à internet. Ela começou nos Estados Unidos, em 1969.",
+      "sourceIds": [
+        "darpa-arpanet",
+        "isoc-brief-history"
+      ],
+      "glossaryIds": [
+        "rede"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Ela ligava computadores de universidades e centros de pesquisa, para trocar informações e compartilhar as máquinas, que eram caras.",
+      "sourceIds": [
+        "darpa-arpanet",
+        "isoc-brief-history"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "first-imp-front-panel"
+    },
+    {
+      "type": "paragraph",
+      "text": "A primeira ligação foi entre a UCLA e o SRI, em 29 de outubro de 1969.",
+      "sourceIds": [
+        "chm-internet-1960s"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Ela não foi criada para resistir a uma guerra nuclear. Isso é um boato.",
+      "sourceIds": [
+        "isoc-brief-history"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Em 1972 surgiu o e-mail.",
+      "sourceIds": [
+        "isoc-brief-history"
+      ],
+      "glossaryIds": [
+        "email"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "arpanet-year",
+      "type": "singleChoiceText",
+      "prompt": "Em que ano a ARPANET fez a primeira ligação entre dois computadores?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1969",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "1989",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "1995",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "A primeira ligação, da UCLA para o SRI, foi em 29 de outubro de 1969.",
+      "sourceIds": [
+        "chm-internet-1960s",
+        "darpa-arpanet"
+      ]
+    },
+    {
+      "id": "arpanet-myth",
+      "type": "singleChoiceText",
+      "prompt": "A ARPANET foi criada para resistir a uma guerra nuclear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Não. Isso é um boato; ela foi criada para ligar centros de pesquisa",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Sim, esse era o único objetivo dela",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Sim, e por isso só funcionava em quartéis",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "A Internet Society explica que isso é um boato. Só um outro estudo, da RAND, tratava de guerra nuclear.",
+      "sourceIds": [
+        "isoc-brief-history"
+      ]
+    },
+    {
+      "id": "arpanet-first-link",
+      "type": "buildAnswer",
+      "prompt": "Monte os nomes dos dois lugares da primeira ligação da ARPANET.",
+      "words": [
+        "UCLA",
+        "e",
+        "SRI",
+        "CERN",
+        "RNP"
+      ],
+      "answer": [
+        "UCLA",
+        "e",
+        "SRI"
+      ],
+      "explanation": "A primeira ligação foi da UCLA para o SRI, em 1969. O CERN e a RNP aparecem nas próximas lições.",
+      "sourceIds": [
+        "chm-internet-1960s"
+      ]
+    },
+    {
+      "id": "arpanet-email",
+      "type": "singleChoiceText",
+      "prompt": "Qual foi o primeiro grande sucesso da ARPANET, em 1972?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O e-mail",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Os vídeos",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "As redes sociais",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Em 1972, Ray Tomlinson escreveu o programa básico de e-mail, que virou o uso mais importante da rede por mais de dez anos.",
+      "sourceIds": [
+        "isoc-brief-history"
+      ]
+    }
+  ]
+}

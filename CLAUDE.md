@@ -92,3 +92,6 @@ Histórico resumido; os detalhes de cada etapa estão em `docs/memoria/etapa-NN.
 - 09/12/2026: etapa 5a feita (PR #8). Validador: módulo do catálogo só com lições `ready`; fora do catálogo, só com `draft` é rascunho não publicado; texto de IA em `draft` pode aguardar revisão. Rascunho do módulo `historia-da-computacao` (3 lições, fora do catálogo) e `docs/conteudo/revisao-professor.md`.
   - Pendente: revisão humana e validação por professor do módulo; habilidades da BNCC (PDF do MEC bloqueado); narração (etapa 11); revisão das RN pelo Ryan; nome e `applicationId` (antes da etapa 18); CORS e `Range` no servidor de conteúdo (etapa 13); fonte própria na web (etapa 9).
   - Próximo passo: etapa 5b (História da Internet); a etapa 2 (Figma) pode andar em paralelo e destrava a 9.
+- 09/12/2026: etapa 5b feita (PR #9). Rascunho do módulo `historia-da-internet` (3 lições: ARPANET, a Web e a internet no Brasil; fora do catálogo), com a correção do mito da guerra nuclear que estava no TCC registrada em `docs/conteudo/revisao-professor.md`.
+  - Pendente: revisão humana e validação por professor dos dois módulos; habilidades da BNCC (PDF do MEC ainda inacessível); narração (etapa 11); demais pendências da 5a.
+  - Próximo passo: etapa 5c (Arquitetura de Computadores); a etapa 2 (Figma) pode andar em paralelo.

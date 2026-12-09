@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schema/module.schema.json",
+  "schemaVersion": 1,
+  "id": "historia-da-internet",
+  "version": 1,
+  "title": "História da Internet",
+  "description": "Da ARPANET à internet no Brasil: a primeira rede, a criação da Web e a chegada da internet ao país.",
+  "bncc": [],
+  "credits": [
+    {
+      "role": "Rascunho do texto com IA (aguardando revisão humana)",
+      "name": "Claude, da Anthropic"
+    }
+  ],
+  "sources": [
+    {
+      "id": "isoc-brief-history",
+      "title": "Brief History of the Internet (Internet Society)",
+      "url": "https://www.internetsociety.org/internet/history-internet/brief-history-internet/",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "darpa-arpanet",
+      "title": "ARPANET (DARPA, jul. 2020)",
+      "url": "https://www.darpa.mil/news/features/arpanet",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "chm-internet-1960s",
+      "title": "Internet History: 1960s (Computer History Museum)",
+      "url": "https://www.computerhistory.org/internethistory/1960s/",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "cern-birth-web",
+      "title": "The birth of the Web (CERN)",
+      "url": "https://home.cern/science/computing/the-birth-of-the-web/",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "cern-short-history-web",
+      "title": "A short history of the Web (CERN)",
+      "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "rnp-historia",
+      "title": "Nossa história (RNP, Rede Nacional de Ensino e Pesquisa)",
+      "url": "https://www.rnp.br/sobre-nos/nossa-historia/",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "nicbr-historia",
+      "title": "História do NIC.br (NIC.br, Núcleo de Informação e Coordenação do Ponto BR)",
+      "url": "https://www.nic.br/historia/",
+      "accessedOn": "2026-12-09"
+    }
+  ],
+  "images": [
+    {
+      "id": "first-imp-front-panel",
+      "file": "media/first-imp-front-panel.webp",
+      "alt": "Foto colorida do painel da frente de um aparelho antigo, cinza, com fileiras de botões redondos e pequenas chaves. No meio, uma placa diz, em inglês: \"Interface Message Processor\", feito para a Agência de Projetos de Pesquisa Avançada pela empresa Bolt Beranek and Newman. É o primeiro IMP, que ligou o computador da UCLA à ARPANET.",
+      "license": "CC BY-SA 3.0",
+      "credit": "FastLizard4, via Wikimedia Commons (foto no Kleinrock Internet Heritage Site, UCLA). Reduzida e convertida para WebP.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg"
+    },
+    {
+      "id": "first-web-server",
+      "file": "media/first-web-server.webp",
+      "alt": "Foto colorida de um computador preto antigo num museu: um monitor, um teclado escrito \"Propriete CERN\" e uma caixa preta, que era o servidor. Na caixa, uma etiqueta escrita à mão em vermelho diz, em inglês: \"Esta máquina é um servidor. Não desligue!!\". Ao lado do teclado, uma folha com a proposta da Web e um livro aberto.",
+      "license": "CC BY-SA 3.0",
+      "credit": "Coolcaesar, na Wikipédia em inglês, via Wikimedia Commons. Reduzida e convertida para WebP.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg"
+    }
+  ],
+  "glossary": [
+    {
+      "id": "rede",
+      "term": "Rede de computadores",
+      "definition": "Computadores ligados entre si, que trocam informações e compartilham recursos, mesmo estando longe uns dos outros.",
+      "sourceIds": [
+        "darpa-arpanet"
+      ]
+    },
+    {
+      "id": "pacote",
+      "term": "Pacote",
+      "definition": "Pedaço de uma mensagem. Na rede, a mensagem é dividida em pacotes, que podem seguir caminhos diferentes e se juntam de novo no destino.",
+      "sourceIds": [
+        "darpa-arpanet"
+      ]
+    },
+    {
+      "id": "email",
+      "term": "E-mail",
+      "definition": "Correio eletrônico: mensagem escrita que uma pessoa manda para outra pela rede.",
+      "sourceIds": [
+        "isoc-brief-history"
+      ]
+    },
+    {
+      "id": "web",
+      "term": "Web (World Wide Web)",
+      "definition": "Serviço que funciona sobre a internet e liga páginas umas às outras por links. Foi inventada por Tim Berners-Lee no CERN.",
+      "sourceIds": [
+        "cern-birth-web",
+        "isoc-brief-history"
+      ]
+    },
+    {
+      "id": "hipertexto",
+      "term": "Hipertexto",
+      "definition": "Texto com links que levam a outros textos.",
+      "sourceIds": [
+        "cern-short-history-web"
+      ]
+    },
+    {
+      "id": "navegador",
+      "term": "Navegador",
+      "definition": "Programa usado para ver as páginas da Web.",
+      "sourceIds": [
+        "cern-short-history-web"
+      ]
+    },
+    {
+      "id": "servidor",
+      "term": "Servidor",
+      "definition": "Computador que guarda páginas ou serviços e os entrega a outros computadores pela rede.",
+      "sourceIds": [
+        "cern-short-history-web"
+      ]
+    },
+    {
+      "id": "dominio",
+      "term": "Domínio",
+      "definition": "Nome de um endereço na internet. Os domínios do Brasil terminam em .br.",
+      "sourceIds": [
+        "nicbr-historia"
+      ]
+    }
+  ],
+  "lessons": [
+    "arpanet",
+    "nasce-a-web",
+    "internet-no-brasil"
+  ]
+}

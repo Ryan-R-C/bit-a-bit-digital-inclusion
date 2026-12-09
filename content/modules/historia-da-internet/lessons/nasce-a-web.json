@@ -1,0 +1,226 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "nasce-a-web",
+  "title": "A Web nasce",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Internet e Web não são a mesma coisa. A internet é a rede que liga os computadores. Ela não foi feita para um uso só: sobre ela funcionam vários serviços, como o e-mail e a Web.",
+      "sourceIds": [
+        "isoc-brief-history"
+      ],
+      "glossaryIds": [
+        "web"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A Web (World Wide Web, ou WWW) foi inventada em 1989 por Tim Berners-Lee, um cientista britânico que trabalhava no CERN, um centro de pesquisa em física em Genebra, na Suíça.",
+      "sourceIds": [
+        "cern-birth-web"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A Web foi criada para que cientistas de universidades e institutos do mundo todo compartilhassem informações. O CERN reúne mais de 17 mil cientistas de mais de 100 países, e muitos deles trabalham nos seus próprios países.",
+      "sourceIds": [
+        "cern-short-history-web"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A ideia era juntar computadores, redes e hipertexto: textos com links que levam a outros textos.",
+      "sourceIds": [
+        "cern-short-history-web"
+      ],
+      "glossaryIds": [
+        "hipertexto"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "No fim de 1990, Berners-Lee já tinha o primeiro servidor e o primeiro navegador da Web funcionando no CERN, num computador NeXT.",
+      "sourceIds": [
+        "cern-short-history-web"
+      ],
+      "glossaryIds": [
+        "servidor",
+        "navegador"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "first-web-server"
+    },
+    {
+      "type": "paragraph",
+      "text": "Para ninguém desligar o servidor sem querer, ele tinha uma etiqueta escrita à mão, em vermelho: \"Esta máquina é um servidor. NÃO DESLIGUE!!\".",
+      "sourceIds": [
+        "cern-short-history-web"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O primeiro site do mundo tinha o endereço info.cern.ch. Ele explicava o próprio projeto da Web e tinha links para outros servidores.",
+      "sourceIds": [
+        "cern-birth-web",
+        "cern-short-history-web"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "No começo de 1993 saiu o navegador Mosaic, fácil de usar. Logo depois ele ganhou versões para PC e Macintosh, e isso ajudou muito a Web a se espalhar.",
+      "sourceIds": [
+        "cern-short-history-web"
+      ],
+      "glossaryIds": [
+        "navegador"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Em 30 de abril de 1993, o CERN colocou o programa da Web em domínio público, liberado para todo mundo usar. Segundo o CERN, isso permitiu que a Web crescesse.",
+      "sourceIds": [
+        "cern-birth-web"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "A internet é a rede. A Web é um serviço que funciona sobre a internet, como o e-mail.",
+      "sourceIds": [
+        "isoc-brief-history"
+      ],
+      "glossaryIds": [
+        "web"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A Web foi inventada em 1989 por Tim Berners-Lee, no CERN, na Suíça, para cientistas compartilharem informações.",
+      "sourceIds": [
+        "cern-birth-web"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "first-web-server"
+    },
+    {
+      "type": "paragraph",
+      "text": "O primeiro site do mundo foi o info.cern.ch.",
+      "sourceIds": [
+        "cern-birth-web"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Em 1993, o CERN liberou a Web para todo mundo usar.",
+      "sourceIds": [
+        "cern-birth-web"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "web-inventor",
+      "type": "singleChoiceText",
+      "prompt": "Quem inventou a Web?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tim Berners-Lee, no CERN",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Ray Tomlinson, na BBN",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Doug Engelbart, no SRI",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Tim Berners-Lee inventou a Web em 1989, quando trabalhava no CERN. Ray Tomlinson criou o programa de e-mail, e Doug Engelbart trabalhava no SRI.",
+      "sourceIds": [
+        "cern-birth-web",
+        "isoc-brief-history"
+      ]
+    },
+    {
+      "id": "web-vs-internet",
+      "type": "singleChoiceText",
+      "prompt": "Internet e Web são a mesma coisa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Não. A Web é um serviço que funciona sobre a internet",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Sim, são dois nomes para a mesma coisa",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Não. A internet funciona dentro da Web",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "A internet é a rede que liga os computadores. A Web é um dos serviços que funcionam sobre ela, como o e-mail.",
+      "sourceIds": [
+        "isoc-brief-history"
+      ]
+    },
+    {
+      "id": "web-server-image",
+      "type": "singleChoiceImage",
+      "prompt": "Qual destas fotos mostra o computador que foi o primeiro servidor da Web?",
+      "options": [
+        {
+          "id": "a",
+          "imageId": "first-imp-front-panel",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "imageId": "first-web-server",
+          "isCorrect": true
+        }
+      ],
+      "explanation": "O primeiro servidor da Web era um computador NeXT, no CERN, com uma etiqueta pedindo para não desligar. A outra foto mostra o primeiro IMP da ARPANET.",
+      "sourceIds": [
+        "cern-short-history-web"
+      ]
+    },
+    {
+      "id": "web-first-site",
+      "type": "buildAnswer",
+      "prompt": "Monte o endereço do primeiro site do mundo.",
+      "words": [
+        "info",
+        ".cern",
+        ".ch",
+        ".br",
+        "www"
+      ],
+      "answer": [
+        "info",
+        ".cern",
+        ".ch"
+      ],
+      "explanation": "O primeiro site do mundo foi o info.cern.ch, no computador NeXT de Tim Berners-Lee.",
+      "sourceIds": [
+        "cern-short-history-web"
+      ]
+    }
+  ]
+}

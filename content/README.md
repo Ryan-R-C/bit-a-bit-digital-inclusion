@@ -1,6 +1,6 @@
 # Conteúdo do app
 
-Os módulos são dados versionados, separados do código (regra 4 do CLAUDE.md e RN-05, RN-06). O formato foi definido na etapa 4. Os três módulos do TCC entram nas etapas 5a, 5b e 5c; `historia-da-computacao` (etapa 5a) é, por enquanto, um rascunho não publicado, fora do catálogo.
+Os módulos são dados versionados, separados do código (regra 4 do CLAUDE.md e RN-05, RN-06). O formato foi definido na etapa 4. Os três módulos do TCC entram nas etapas 5a, 5b e 5c; `historia-da-computacao` (etapa 5a) e `historia-da-internet` (etapa 5b) são, por enquanto, rascunhos não publicados, fora do catálogo.
 
 As chaves dos arquivos ficam em inglês. O texto que o aluno e o professor veem fica em português.
 
