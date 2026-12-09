@@ -1,0 +1,216 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "internet-no-brasil",
+  "title": "A internet chega ao Brasil",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Em 1989, a equipe que trabalhava com redes acadêmicas na Fapesp recebeu o domínio .br, a terminação dos endereços brasileiros. Mas a internet ainda não existia no Brasil, e os poucos nomes .br eram registrados à mão.",
+      "sourceIds": [
+        "nicbr-historia"
+      ],
+      "glossaryIds": [
+        "dominio"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Em setembro de 1989, o CNPq criou a RNP, a Rede Nacional de Pesquisa. O objetivo era construir uma rede de internet nacional para universidades e centros de pesquisa e espalhar o uso de redes no país.",
+      "sourceIds": [
+        "rnp-historia"
+      ],
+      "glossaryIds": [
+        "rede"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Quando a internet chegou de vez? As fontes contam de jeitos diferentes. O NIC.br diz que o primeiro acesso permanente à internet foi em 1991. A RNP diz que, em 1992, foi implantada a primeira rede de internet do país, que chegou a dez estados e ao Distrito Federal.",
+      "sourceIds": [
+        "nicbr-historia",
+        "rnp-historia"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Logo, não eram só as universidades que queriam usar a rede. Organizações da sociedade usaram a internet na ECO-92, uma conferência realizada no Rio de Janeiro.",
+      "sourceIds": [
+        "nicbr-historia"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Em 1995 começou a abertura da internet comercial no Brasil. A RNP passou a levar seus serviços de acesso a todos os setores da sociedade.",
+      "sourceIds": [
+        "rnp-historia"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Também em 1995, os ministérios da Ciência e Tecnologia e das Comunicações criaram o Comitê Gestor da Internet no Brasil (CGI.br), para coordenar e integrar as iniciativas da internet no país.",
+      "sourceIds": [
+        "nicbr-historia"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A internet cresceu rápido. Em janeiro de 1996 havia 851 domínios .br registrados. Em dezembro do mesmo ano, eram mais de 7.500.",
+      "sourceIds": [
+        "nicbr-historia"
+      ],
+      "glossaryIds": [
+        "dominio"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Hoje, o NIC.br cuida do registro dos domínios .br. Ele também mantém o CERT.br, que recebe avisos de incidentes de segurança nas redes do Brasil.",
+      "sourceIds": [
+        "nicbr-historia"
+      ],
+      "glossaryIds": [
+        "dominio"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "Em 1989, o Brasil recebeu o domínio .br, e o CNPq criou a RNP, a Rede Nacional de Pesquisa.",
+      "sourceIds": [
+        "nicbr-historia",
+        "rnp-historia"
+      ],
+      "glossaryIds": [
+        "dominio"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A internet chegou às universidades no começo dos anos 1990. O NIC.br fala em 1991 e a RNP, em 1992.",
+      "sourceIds": [
+        "nicbr-historia",
+        "rnp-historia"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Em 1995 começou a internet comercial, aberta para toda a sociedade. No mesmo ano, foi criado o CGI.br.",
+      "sourceIds": [
+        "rnp-historia",
+        "nicbr-historia"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "brazil-rnp",
+      "type": "singleChoiceText",
+      "prompt": "Quem criou a RNP, em 1989?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O CNPq",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "O CERN",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "A ARPA",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "A RNP foi criada em setembro de 1989 pelo CNPq, para construir uma rede de internet para universidades e centros de pesquisa.",
+      "sourceIds": [
+        "rnp-historia"
+      ]
+    },
+    {
+      "id": "brazil-commercial",
+      "type": "singleChoiceText",
+      "prompt": "Em que ano começou a abertura da internet comercial no Brasil?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1995",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "1969",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "1989",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Segundo a RNP, a abertura da internet comercial no Brasil começou em 1995.",
+      "sourceIds": [
+        "rnp-historia"
+      ]
+    },
+    {
+      "id": "brazil-cgi",
+      "type": "buildAnswer",
+      "prompt": "Monte o nome do comitê criado em 1995 para coordenar a internet no Brasil.",
+      "words": [
+        "Comitê",
+        "Gestor",
+        "da",
+        "Internet",
+        "no",
+        "Brasil",
+        "Mundial",
+        "Web"
+      ],
+      "answer": [
+        "Comitê",
+        "Gestor",
+        "da",
+        "Internet",
+        "no",
+        "Brasil"
+      ],
+      "explanation": "O Comitê Gestor da Internet no Brasil (CGI.br) foi criado em 1995 pelos ministérios da Ciência e Tecnologia e das Comunicações.",
+      "sourceIds": [
+        "nicbr-historia"
+      ]
+    },
+    {
+      "id": "brazil-domains",
+      "type": "singleChoiceText",
+      "prompt": "Quantos domínios .br estavam registrados em dezembro de 1996?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mais de 7.500",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "851",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Mais de 1 milhão",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Em janeiro de 1996 eram 851. Em dezembro do mesmo ano, já eram mais de 7.500.",
+      "sourceIds": [
+        "nicbr-historia"
+      ]
+    }
+  ]
+}
