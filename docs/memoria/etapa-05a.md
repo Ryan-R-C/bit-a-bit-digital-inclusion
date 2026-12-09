@@ -30,6 +30,8 @@ Do Claude:
 - Onde as fontes divergem, a lição diz só o que a fonte citada diz ("a USP aponta o Patinho Feio como o primeiro computador brasileiro"; "num concurso de 1986, o Kenbak-1 foi escolhido") e a divergência vai para a lista do professor.
 - `credits` do módulo registra "Rascunho do texto com IA (aguardando revisão humana)".
 
+Aprovadas pelo stakeholder, em nome do Ryan, depois do merge do PR #8: a frase do Patinho Feio atribuída à USP, a imagem do SRI em CC BY-SA 3.0 com crédito e o hook pelo índice. A BNCC fica pendente até o PDF do MEC responder; tentar de novo em cada etapa de conteúdo.
+
 ## Achados sobre o ambiente, as ferramentas e as fontes
 
 - O site do MEC (`gov.br/mec`) respondeu "Acesso Temporariamente Interrompido" ao PDF do Complemento à BNCC (Computação), mesmo com outro User-Agent; `basenacionalcomum.mec.gov.br` deu 403. As cópias em sites de secretarias estaduais não são o documento oficial; não foram usadas.
