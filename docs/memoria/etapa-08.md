@@ -1,6 +1,6 @@
 # Memória — Etapa 08: Dados offline
 
-Período: 09/12/2026. PR: a preencher ao abrir.
+Período: 09/12/2026. PR: #7.
 
 ## Resultado
 

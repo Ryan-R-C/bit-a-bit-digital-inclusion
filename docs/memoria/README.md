@@ -75,7 +75,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 | 4 | `etapa-04.md` (PR #4) | 05/12/2026 | Formato do conteúdo (JSON Schema e validador em `packages/content`, 79 testes); respostas às P-01 a P-08 |
 | 6 | `etapa-06.md` (PR #5) | 05/12/2026 | Workspace Flutter (`app/` web e Android, `domain`, `design_system`, `content`), lints estritos, teste de dependências proibidas e CI |
 | 7 | `etapa-07.md` (PR #6) | 05/12/2026 | Domínio em Dart puro: correção, tentativa, progresso, trava, pontos, níveis, medalhas, junção, apelido e portas; 112 testes, cobertura 95% |
-| 8 | `etapa-08.md` (PR a preencher) | 09/12/2026 | RN-28 (maior número de acertos) e RN-50; `packages/data`: regras, catálogo com SHA-256, download com retomada e troca de versão, progresso e fila no sembast; origem por configuração; 60 testes, cobertura 94,6% |
+| 8 | `etapa-08.md` (PR #7) | 09/12/2026 | RN-28 (maior número de acertos) e RN-50; `packages/data`: regras, catálogo com SHA-256, download com retomada e troca de versão, progresso e fila no sembast; origem por configuração; 60 testes, cobertura 94,6% |
 
 ## Modelo de `etapa-NN.md`
 
