@@ -34,6 +34,9 @@ enum IssueCode {
   notValidatedByTeacher,
   catalogMismatch,
   notInCatalog,
+  draftInCatalog,
+  unpublishedDraft,
+  aiNotReviewed,
 }
 
 class ValidationIssue {

@@ -118,7 +118,7 @@
     },
     "aiAssistance": {
       "type": "object",
-      "description": "Feito com ajuda de IA e revisado por uma pessoa (RN-12).",
+      "description": "Feito com ajuda de IA (RN-12). Só quem revisou de fato (Ryan ou professor) preenche reviewedBy e reviewedOn. Em draft, os dois podem faltar juntos (aviso); em ready, são obrigatórios.",
       "properties": {
         "tool": {
           "type": "string",
@@ -139,9 +139,7 @@
         }
       },
       "required": [
-        "tool",
-        "reviewedBy",
-        "reviewedOn"
+        "tool"
       ],
       "additionalProperties": false
     },

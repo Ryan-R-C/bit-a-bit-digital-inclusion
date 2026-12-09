@@ -70,6 +70,19 @@ ValidationReport validateContent(ContentSource source) {
       }
       final summary = checkModule(source, dir);
       issues.addAll(summary.issues);
+      for (final MapEntry(key: file, value: status)
+          in summary.lessonStatuses.entries) {
+        if (status != 'draft') continue;
+        issues.add(
+          ValidationIssue(
+            Severity.error,
+            IssueCode.draftInCatalog,
+            '$file#/status',
+            'A module in the catalog has only ready lessons. Take the module '
+                'out of the catalog or finish the lesson.',
+          ),
+        );
+      }
       if (version != null &&
           summary.version != null &&
           version != summary.version) {
@@ -94,16 +107,30 @@ ValidationReport validateContent(ContentSource source) {
 
   for (final id in moduleIds.difference(listed)) {
     final dir = '$modulesDir/$id';
+    final summary = checkModule(source, dir);
+    final statuses = summary.lessonStatuses.values;
+    final onlyDrafts =
+        statuses.isNotEmpty && statuses.every((status) => status == 'draft');
     issues
       ..add(
-        ValidationIssue(
-          Severity.error,
-          IssueCode.notInCatalog,
-          dir,
-          'The module is not listed in $catalogFile, so the app never sees it.',
-        ),
+        onlyDrafts
+            ? ValidationIssue(
+                Severity.warning,
+                IssueCode.unpublishedDraft,
+                dir,
+                'Unpublished draft: the module is not in $catalogFile and '
+                'all its lessons are drafts.',
+              )
+            : ValidationIssue(
+                Severity.error,
+                IssueCode.notInCatalog,
+                dir,
+                'The module is not listed in $catalogFile, so the app never '
+                'sees it. Only a module whose lessons are all drafts may stay '
+                'out of the catalog.',
+              ),
       )
-      ..addAll(checkModule(source, dir).issues);
+      ..addAll(summary.issues);
   }
   return ValidationReport(issues);
 }

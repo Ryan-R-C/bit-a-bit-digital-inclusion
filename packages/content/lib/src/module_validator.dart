@@ -19,11 +19,19 @@ ValidationReport validateModule(ContentSource source, String moduleDir) =>
 
 /// What the catalog needs to know about a checked module.
 class ModuleSummary {
-  ModuleSummary(this.issues, {this.version, required this.sizeBytes});
+  ModuleSummary(
+    this.issues, {
+    this.version,
+    required this.sizeBytes,
+    this.lessonStatuses = const {},
+  });
 
   final List<ValidationIssue> issues;
   final int? version;
   final int sizeBytes;
+
+  /// The status of each lesson, by lesson file path.
+  final Map<String, String> lessonStatuses;
 }
 
 ModuleSummary checkModule(ContentSource source, String moduleDir) {
@@ -33,6 +41,7 @@ ModuleSummary checkModule(ContentSource source, String moduleDir) {
     checker.issues,
     version: checker.version,
     sizeBytes: checker.sizeBytes,
+    lessonStatuses: checker.statusByFile,
   );
 }
 
@@ -45,6 +54,7 @@ class _ModuleChecker {
 
   int? version;
   int sizeBytes = 0;
+  final statusByFile = <String, String>{};
 
   final sourceIds = <String>{};
   final imageIds = <String>{};
@@ -329,6 +339,7 @@ class _ModuleChecker {
     }
     lesson.text('title');
     final status = lesson.oneOf('status', lessonStatuses);
+    if (status != null) statusByFile[file] = status;
 
     // RN-10: until a teacher validates it, the lesson is "to validate".
     final validation = lesson.object(
@@ -347,7 +358,7 @@ class _ModuleChecker {
         ..text('validatedBy', maxLength: maxValidatorNameLength)
         ..date('validatedOn');
     }
-    readAiAssistance(lesson);
+    readAiAssistance(lesson, status);
 
     readBlocks(lesson, 'body');
     readBlocks(lesson, 'simplifiedBody'); // RN-05
@@ -360,9 +371,24 @@ class _ModuleChecker {
   }
 
   /// RN-12: anything made with AI records who reviewed it and when.
-  void readAiAssistance(JsonObject owner) {
-    owner.object('aiAssistance', 'aiAssistance', required: false)
-      ?..text('tool')
+  ///
+  /// A draft is not published yet, so it may wait for the review: then it
+  /// has no reviewer and no date, and only gets a warning. Only the person
+  /// who actually reviewed fills in `reviewedBy` and `reviewedOn`.
+  void readAiAssistance(JsonObject owner, String? status) {
+    final ai = owner.object('aiAssistance', 'aiAssistance', required: false);
+    if (ai == null) return;
+    ai.text('tool');
+    if (status == 'draft' && !ai.has('reviewedBy') && !ai.has('reviewedOn')) {
+      ai.sink.warning(
+        IssueCode.aiNotReviewed,
+        owner.at('aiAssistance'),
+        'Made with AI and not reviewed by a person yet (RN-12). '
+        'It cannot be ready before the review.',
+      );
+      return;
+    }
+    ai
       ..text('reviewedBy', maxLength: maxValidatorNameLength)
       ..date('reviewedOn');
   }
@@ -409,7 +435,7 @@ class _ModuleChecker {
       }
       return;
     }
-    readAiAssistance(audio);
+    readAiAssistance(audio, status);
     final duration = audio.integer('durationSeconds');
     if (duration != null && duration < 1) {
       audio.sink.error(

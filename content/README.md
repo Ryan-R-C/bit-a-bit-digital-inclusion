@@ -1,6 +1,6 @@
 # Conteúdo do app
 
-Os módulos são dados versionados, separados do código (regra 4 do CLAUDE.md e RN-05, RN-06). O formato foi definido na etapa 4. Ainda não há nenhum módulo: os três módulos do TCC entram nas etapas 5a, 5b e 5c.
+Os módulos são dados versionados, separados do código (regra 4 do CLAUDE.md e RN-05, RN-06). O formato foi definido na etapa 4. Os três módulos do TCC entram nas etapas 5a, 5b e 5c; `historia-da-computacao` (etapa 5a) é, por enquanto, um rascunho não publicado, fora do catálogo.
 
 As chaves dos arquivos ficam em inglês. O texto que o aluno e o professor veem fica em português.
 
@@ -37,7 +37,8 @@ Há um exemplo completo em `packages/content/test/fixtures/content/`. É só par
 | Ordem das lições | É a ordem da lista `lessons` do `module.json`. A trava ("só abre depois de concluir a anterior") é do domínio, não do pacote. | RN-27 |
 | Fontes | Todo parágrafo e todo verbete do glossário citam pelo menos uma fonte de `sources`. Habilidades da BNCC citam a fonte oficial. | RN-09 |
 | Validação por professor | Sem `teacherValidation`, a lição está "a validar com professor" e o validador avisa. O campo guarda só o nome ou as iniciais escolhidos pelo professor, até 40 caracteres. | RN-10 |
-| IA | Texto feito com ajuda de IA tem `aiAssistance` na lição; narração gerada tem `aiAssistance` no `audio`. Os dois registram quem revisou e quando. | RN-12 |
+| IA | Texto feito com ajuda de IA tem `aiAssistance` na lição; narração gerada tem `aiAssistance` no `audio`. Os dois registram quem revisou e quando. **Só quem revisou de fato (Ryan ou professor) preenche `reviewedBy` e `reviewedOn`.** Numa lição `draft`, os dois podem faltar juntos, com o aviso "não revisado"; numa `ready`, são obrigatórios. | RN-12 |
+| Rascunho e publicação | Módulo do catálogo só tem lições `ready`. Módulo fora do catálogo com todas as lições `draft` é um rascunho não publicado (só aviso); com alguma `ready`, é erro. "Pacote" da RN-12 é o módulo publicado. | RN-10, RN-12 |
 | Imagens | Em WebP, até 200 KB, com `alt`, `license` e `credit`. Nenhuma imagem do TCC entra. | RN-11 |
 | Narração | Em mono, a 32 kbps, em `.opus`, `.ogg`, `.mp3` ou `.m4a`. Com `status: "ready"`, é obrigatória; com `status: "draft"`, a falta só gera aviso. | RN-05, RN-13 |
 | Perguntas | `singleChoiceText`, `singleChoiceImage` ou `buildAnswer`. Toda pergunta tem `explanation`. | RN-14, RN-19 |

@@ -1,7 +1,7 @@
 {
   "id": "example-lesson-2",
   "title": "Lição de exemplo 2",
-  "status": "draft",
+  "status": "ready",
   "aiAssistance": {
     "tool": "Ferramenta de exemplo",
     "reviewedBy": "Exemplo",
@@ -10,17 +10,21 @@
   "body": [
     {
       "type": "paragraph",
-      "text": "Rascunho de exemplo, ainda sem narração.",
+      "text": "Segunda lição de exemplo.",
       "sourceIds": ["example-source"]
     }
   ],
   "simplifiedBody": [
     {
       "type": "paragraph",
-      "text": "Rascunho curto de exemplo.",
+      "text": "Segunda lição curta de exemplo.",
       "sourceIds": ["example-source"]
     }
   ],
+  "audio": {
+    "file": "media/example-lesson-2.opus",
+    "durationSeconds": 3
+  },
   "questions": [
     {
       "id": "example-q4",

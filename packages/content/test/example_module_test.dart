@@ -17,8 +17,14 @@ void main() {
   });
 
   test('RN-13: a draft lesson without audio only warns', () {
+    final source = loadExample();
+    editJson(source, lesson2File, (json) {
+      json
+        ..['status'] = 'draft'
+        ..remove('audio');
+    });
     expectReport(
-      validateExampleModule(loadExample()),
+      validateExampleModule(source),
       hasIssue(
         IssueCode.audioMissing,
         severity: Severity.warning,
