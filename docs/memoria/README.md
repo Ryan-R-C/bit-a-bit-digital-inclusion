@@ -42,6 +42,7 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 09/12/2026 | Aprovadas as decisões do Claude na 5a (frase do Patinho Feio atribuída à USP, imagem do SRI em CC BY-SA 3.0 com crédito, hook pela última linha do índice). BNCC fica pendente até o PDF do MEC responder; **tentar de novo em cada etapa de conteúdo** | Revisão do PR #8 | stakeholder, em nome do Ryan, depois do merge do PR #8 |
 | 09/12/2026 | Aprovado o trabalho da 5b, incluindo a correção do mito da guerra nuclear que estava no TCC (registrada em `docs/conteudo/revisao-professor.md`); lições seguem em `draft`, sem campos de revisão | Revisão do PR #9 | stakeholder, em nome do Ryan, depois do merge do PR #9 |
 | 09/12/2026 | BNCC: Arquitetura de Computadores cita EF05CO05, EF15CO06 e EF05CO07 como recomposição no ensino médio (não há habilidade do ensino médio sobre o tema); habilidades da 5a e da 5b propostas em commit separado; todas a validar com professor; o PDF não é versionado | PDF oficial voltou a responder na 5c | stakeholder, em nome do Ryan, etapa 5c |
+| 09/12/2026 | Aprovadas as decisões do Claude na 5c: texto oficial da habilidade em `description`, monitor só como saída, foto do processador sujeita à preferência do professor; lições seguem em `draft` | Revisão do PR #10 | stakeholder, em nome do Ryan, depois do merge do PR #10 |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
