@@ -32,6 +32,9 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 05/12/2026 | Aprovados os itens da etapa 6 em revisão: `material_ui`, remoção de `cupertino_icons`, cor provisória `#1B5E8C`, lista de dependências proibidas | Revisão do PR #5 | stakeholder, em nome do Ryan, depois do merge do PR #5 |
 | 05/12/2026 | Domínio: `GameRules` com os números como dados (`content/rules.json` na etapa 8); nível começa em 1; lição abre se for a primeira, se a anterior ou ela mesma estiver concluída; tentativa abandonada não conta; melhor tentativa = maior percentual, depois mais acertos; medalha da narração por evento; cobertura mínima de 90% no CI | Detalhes em `etapa-07.md` | stakeholder, em nome do Ryan, etapa 7 |
 | 05/12/2026 | Apelido: 2 a 20 caracteres, letras (com acento), números e espaço, sem espaço nas pontas, único na turma sem diferenciar maiúsculas; a entrada orienta a não usar o nome completo. Código da turma: formato na etapa 13 | P-01 vincula a sessão nova pelo apelido (RN-04) | stakeholder, em nome do Ryan, etapa 7 |
+| 09/12/2026 | Pontos da lição contam o maior número de acertos já obtido nela (opção a), e não os acertos da melhor tentativa. RN-28 atualizada | Uma atualização do módulo podia baixar pontos e nível, contra a RN-29 | stakeholder, em nome do Ryan, depois do merge do PR #6 |
+| 09/12/2026 | Regra do apelido incluída como RN-50 | Estava só na memória e no código | stakeholder, em nome do Ryan, depois do merge do PR #6 |
+| 09/12/2026 | Aprovadas as decisões do Claude na etapa 7: conclusão guardada à parte, medalhas guardadas (`keptMedals`), fila de sincronização com um só retrato juntado, apelido com letras do Latin-1 | Revisão do PR #6 | stakeholder, em nome do Ryan, depois do merge do PR #6 |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
@@ -55,8 +58,6 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - Com o Ryan: export do MongoDB do TCC (opcional, só referência) e registro do uso na escola em 2024 (até lá, não citar números de 2024).
 - Validação jurídica (ECA Digital e LGPD) antes do lançamento.
 - Validação do mapeamento da BNCC Computação com um professor.
-- Com o Ryan: pontos podem cair se uma atualização mudar o número de perguntas de uma lição (8/10 vale 18; 5/5 vale 15), e o nível com eles, contra a RN-29. Opções em `etapa-07.md`.
-- Com o Ryan: incluir a regra do apelido em `docs/regras-de-negocio.md` (hoje só na memória e no código).
 - `content/rules.json` validado, serialização do progresso e implementação das portas do domínio: etapa 8. Formato do código da turma: etapa 13.
 - "Em qual lição os alunos desistem", só agregado por turma (RN-45): registrar o início da tentativa à parte, na etapa 21 (o domínio descarta a tentativa abandonada).
 

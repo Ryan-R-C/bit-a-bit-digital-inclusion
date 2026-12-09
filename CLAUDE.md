@@ -10,7 +10,7 @@ Leia nesta ordem quando precisar de contexto:
 2. `docs/memoria/etapa-NN.md`: o que cada etapa deixou para as próximas.
 3. `docs/questoes-de-produto.md`: questões de produto, com as 12 decisões bloqueantes. Cópia do documento no Claude; não edite sem pedido.
 4. `docs/plano/`: plano de implementação por etapa (criado na etapa 0).
-5. `docs/regras-de-negocio.md`: regras de negócio (RN-01 a RN-49) e as perguntas P-01 a P-08, respondidas em 05/12/2026.
+5. `docs/regras-de-negocio.md`: regras de negócio (RN-01 a RN-50) e as perguntas P-01 a P-08, respondidas em 05/12/2026.
 6. Versão do TCC (só leitura): `github.com/Ryan-R-C/computer-education-for-teenagers-app` e `github.com/Ryan-R-C/computer-education-backend`. Clone em `/tmp` com `git clone --depth 1`; nunca versione esse código aqui.
 
 ## Regras que não se negociam
@@ -86,5 +86,5 @@ Histórico resumido; os detalhes de cada etapa estão em `docs/memoria/etapa-NN.
 - 04/12/2026: etapas 0 e 1 feitas (PRs #1 e #3). Inventário do TCC, plano em 26 etapas, decisões 1 a 11 fechadas, decisão 12 (nome) adiada e RN-01 a RN-49.
 - 05/12/2026: etapas 4 e 6 feitas (PRs #4 e #5). Formato do conteúdo com validador em `packages/content`; workspace Flutter (`app/` web e Android, `domain`, `design_system`, `content`) com CI.
 - 05/12/2026: etapa 7 feita. Domínio em Dart puro em `packages/domain`: correção, tentativa, progresso, trava das lições, pontos, níveis, medalhas, junção "maior progresso", apelido e portas de repositório. 112 testes, cobertura de 95% (mínimo de 90% no CI).
-  - Pendente: revisão das RN pelo Ryan; nome e `applicationId` (antes da etapa 18); pontos após atualização de módulo e RN do apelido (com o Ryan); `content/rules.json`, hash do download e portas (etapa 8); fonte própria na web (etapa 9).
+  - Pendente: revisão das RN pelo Ryan; nome e `applicationId` (antes da etapa 18); `content/rules.json`, hash do download e portas (etapa 8); fonte própria na web (etapa 9).
   - Próximo passo: etapa 8 (dados offline) ou 5a (História da Computação); a etapa 2 pode andar em paralelo.
