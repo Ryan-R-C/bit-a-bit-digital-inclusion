@@ -33,6 +33,10 @@ Do Claude:
 - A página do CERN mudou para `home.cern/science/computing/the-birth-of-the-web/` (o endereço antigo `birth-web` dá 404).
 - O conteúdo do site do NIC.br está em CC BY-SA 4.0 (rodapé da página), caso se queira citar trechos.
 
+## Aprovação
+
+Aprovado pelo stakeholder, em nome do Ryan, depois do merge do PR #9 (CI verde): o trabalho da 5b e a correção do mito da guerra nuclear. As lições seguem em `draft`, sem campos de revisão preenchidos.
+
 ## Pendências
 
 - Revisão humana do texto (Ryan) e validação por professor das 3 lições.
