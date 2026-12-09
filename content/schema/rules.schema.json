@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rules.schema.json",
+  "title": "Regras do jogo",
+  "description": "Números das regras de pontos, níveis e conclusão (RN-22, RN-28, RN-29). Ajuda do editor; a fonte da verdade é o validador em packages/content.",
+  "$ref": "#/$defs/rules",
+  "$defs": {
+    "rules": {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "passingPercent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Percentual mínimo de acertos para concluir a lição (RN-22)."
+        },
+        "pointsPerCompletedLesson": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Pontos por lição concluída (RN-28)."
+        },
+        "pointsPerCorrectAnswer": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Pontos por acerto, contando o maior número de acertos já obtido na lição (RN-28)."
+        },
+        "pointsPerLevel": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Pontos para subir um nível (RN-29)."
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "passingPercent",
+        "pointsPerCompletedLesson",
+        "pointsPerCorrectAnswer",
+        "pointsPerLevel"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

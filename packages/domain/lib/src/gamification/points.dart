@@ -3,14 +3,16 @@ import '../rules/game_rules.dart';
 
 /// Points of the student, computed from the progress (RN-28 and RN-35):
 /// each completed lesson is worth a fixed amount plus a bonus per right
-/// answer of its best attempt. Repeating a lesson adds nothing.
+/// answer, counting the most right answers ever obtained in it, so a
+/// module update never lowers the points (RN-29). Repeating a lesson adds
+/// nothing.
 int totalPoints(StudentProgress progress, GameRules rules) {
   var points = 0;
   for (final lesson in progress.lessons) {
     if (!lesson.completed) continue;
     points +=
         rules.pointsPerCompletedLesson +
-        (lesson.best?.correctCount ?? 0) * rules.pointsPerCorrectAnswer;
+        lesson.maxCorrectCount * rules.pointsPerCorrectAnswer;
   }
   return points;
 }

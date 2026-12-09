@@ -40,6 +40,11 @@ jobs:
         run: dart test --coverage-path=coverage/lcov.info
       - name: Check domain coverage (minimum 90%)
         run: tool/check_coverage.sh packages/domain/coverage/lcov.info 90
+      - name: Test data
+        working-directory: packages/data
+        run: dart test --coverage-path=coverage/lcov.info --coverage-package='^data$'
+      - name: Check data coverage (minimum 90%)
+        run: tool/check_coverage.sh packages/data/coverage/lcov.info 90
       - name: Test design system
         working-directory: packages/design_system
         run: flutter test

@@ -1,0 +1,66 @@
+import 'package:data/data.dart';
+import 'package:domain/domain.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'content_config.dart';
+import 'local_storage.dart';
+
+/// The local storage, opened once.
+final localStorageProvider = FutureProvider<LocalStorage>((ref) async {
+  final storage = await openLocalStorage();
+  ref.onDispose(storage.close);
+  return storage;
+});
+
+/// The content origin, or null when it is not configured.
+final contentRemoteProvider = Provider<ContentRemote?>((ref) {
+  final uri = contentBaseUri();
+  if (uri == null) return null;
+  final remote = HttpContentRemote(uri);
+  ref.onDispose(remote.close);
+  return remote;
+});
+
+final moduleIndexProvider = FutureProvider<ModuleIndex>(
+  (ref) async => ModuleIndex((await ref.watch(localStorageProvider.future)).db),
+);
+
+final moduleRepositoryProvider = FutureProvider<ModuleRepository>(
+  (ref) async => LocalModuleRepository(
+    index: await ref.watch(moduleIndexProvider.future),
+    blobs: (await ref.watch(localStorageProvider.future)).blobs,
+  ),
+);
+
+final progressRepositoryProvider = FutureProvider<ProgressRepository>(
+  (ref) async => LocalProgressRepository(
+    (await ref.watch(localStorageProvider.future)).db,
+  ),
+);
+
+final syncQueueProvider = FutureProvider<SyncQueue>(
+  (ref) async =>
+      LocalSyncQueue((await ref.watch(localStorageProvider.future)).db),
+);
+
+/// Null when there is no content origin: nothing to download from.
+final contentUpdaterProvider = FutureProvider<ContentUpdater?>((ref) async {
+  final remote = ref.watch(contentRemoteProvider);
+  if (remote == null) return null;
+  return ContentUpdater(
+    remote: remote,
+    index: await ref.watch(moduleIndexProvider.future),
+  );
+});
+
+/// Null when there is no content origin. The student starts each download
+/// (decision of 09/12/2026).
+final moduleDownloaderProvider = FutureProvider<ModuleDownloader?>((ref) async {
+  final remote = ref.watch(contentRemoteProvider);
+  if (remote == null) return null;
+  return ModuleDownloader(
+    remote: remote,
+    blobs: (await ref.watch(localStorageProvider.future)).blobs,
+    index: await ref.watch(moduleIndexProvider.future),
+  );
+});

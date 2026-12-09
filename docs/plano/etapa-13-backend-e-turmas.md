@@ -5,6 +5,7 @@
 
 ## Tarefas
 
+- [ ] Servir o conteúdo publicado (`catalog.json`, `rules.json` e `modules/<id>/<arquivo>`), por exemplo no Supabase Storage, com CORS para a web e respostas a `Range` (206) para o download continuar de onde parou. Definir o `CONTENT_BASE_URL` de cada build (etapa 8).
 - [ ] Esquema: professor, turma (código, ano letivo, módulos escolhidos), aluno (apelido, sem dado pessoal), progresso, eventos de sincronização.
 - [ ] Regras de acesso no banco: aluno só lê e escreve o próprio progresso; professor só vê as próprias turmas.
 - [ ] Login do professor; entrada do aluno por código da turma e apelido, com sessão anônima vinculada à turma. Definir o formato do código da turma (aberto na etapa 7). Apelido único na turma sem diferenciar maiúsculas, também no banco (RN-04).

@@ -1,6 +1,42 @@
 {
   "schemaVersion": 1,
   "modules": [
-    { "id": "example-module", "version": 1, "sizeBytes": 4979 }
+    {
+      "id": "example-module",
+      "version": 1,
+      "sizeBytes": 4979,
+      "files": [
+        {
+          "path": "lessons/example-lesson-1.json",
+          "sizeBytes": 1695,
+          "sha256": "4cca1ef7151c7ffae89cd4c679810f6df9b01fd2e02c8816ef73d3d42753f9ac"
+        },
+        {
+          "path": "lessons/example-lesson-2.json",
+          "sizeBytes": 959,
+          "sha256": "dd5cdf6109fd581945b3ebfb48a83408a00da4e2aba3ee00e2989716544c76af"
+        },
+        {
+          "path": "media/example-dark-square.webp",
+          "sizeBytes": 66,
+          "sha256": "aadbc5680ab20874a62e23431290daf4ab0609bfc49b19e9d1e9d2b27e79d62d"
+        },
+        {
+          "path": "media/example-gray-square.webp",
+          "sizeBytes": 64,
+          "sha256": "20db880de400bd08e0c1715c6ac6372458bd139218e7c1139a6a80c58df67e16"
+        },
+        {
+          "path": "media/example-lesson-1.opus",
+          "sizeBytes": 849,
+          "sha256": "c3a240696b0919f34bfbf398d41ae9200a2caacc55f1c745877700a8c7702bdb"
+        },
+        {
+          "path": "module.json",
+          "sizeBytes": 1346,
+          "sha256": "1a76034ee25e4c7ecb89dce30d78b6190d65c425a5a27e9b1472dd0d5372dcc4"
+        }
+      ]
+    }
   ]
 }
