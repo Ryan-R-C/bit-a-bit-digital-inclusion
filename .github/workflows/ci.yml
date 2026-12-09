@@ -52,6 +52,36 @@ jobs:
         working-directory: app
         run: flutter test
 
+  database:
+    name: Database (PostgreSQL 16)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install PostgreSQL 16 and pgTAP
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q postgresql-16 postgresql-16-pgtap
+      - name: Test migrations and access rules
+        run: tool/db/test.sh
+
+  database-supabase:
+    name: Database (Supabase CLI)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+      - name: Start local Supabase (applies the migrations)
+        run: supabase start
+      - name: Test migrations and access rules
+        run: supabase test db
+      - name: Stop
+        if: always()
+        run: supabase stop --no-backup
+
   build-web:
     name: Build web
     needs: check
@@ -65,7 +95,13 @@ jobs:
           cache: true
       - name: Build
         working-directory: app
-        run: flutter build web --release --no-web-resources-cdn
+        # The content origin is a repository variable, not a secret; without
+        # it the app offers no download (etapa 13, docs/backend.md).
+        env:
+          CONTENT_BASE_URL: ${{ vars.CONTENT_BASE_URL }}
+        run: >-
+          flutter build web --release --no-web-resources-cdn
+          --dart-define=CONTENT_BASE_URL="$CONTENT_BASE_URL"
       - name: Check external resources
         run: tool/check_web_build.sh app/build/web
 
@@ -86,4 +122,8 @@ jobs:
           cache: true
       - name: Build
         working-directory: app
-        run: flutter build apk --debug
+        env:
+          CONTENT_BASE_URL: ${{ vars.CONTENT_BASE_URL }}
+        run: >-
+          flutter build apk --debug
+          --dart-define=CONTENT_BASE_URL="$CONTENT_BASE_URL"
