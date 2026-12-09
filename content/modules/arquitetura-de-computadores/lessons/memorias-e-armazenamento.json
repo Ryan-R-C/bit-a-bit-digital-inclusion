@@ -1,0 +1,295 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "memorias-e-armazenamento",
+  "title": "Memória RAM, ROM e armazenamento",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A memória guarda as informações do computador: as instruções dos programas e os dados que eles usam.",
+      "sourceIds": [
+        "imd-memorias",
+        "ufes-memoria"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A menor informação que o computador guarda é o bit, que só pode ser 0 ou 1.",
+      "sourceIds": [
+        "ufes-memoria",
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "bit"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Um byte é um grupo de 8 bits. Para tamanhos maiores, usamos quilobyte, megabyte, gigabyte e terabyte.",
+      "sourceIds": [
+        "nist-binary-prefixes",
+        "ufes-memoria"
+      ],
+      "glossaryIds": [
+        "byte"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Nem todo mundo conta essas medidas do mesmo jeito. Para a memória, muitos fabricantes usam 1 megabyte = 1.048.576 bytes. Para o armazenamento, muitos usam 1 megabyte = 1.000.000 bytes.",
+      "sourceIds": [
+        "nist-binary-prefixes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Uma memória é volátil quando perde o conteúdo assim que a energia acaba. É não volátil quando continua guardando tudo mesmo com o computador desligado.",
+      "sourceIds": [
+        "imd-memorias"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A memória RAM (\"memória de acesso aleatório\", em inglês) é volátil. É nela que ficam os programas e os dados que o processador está usando.",
+      "sourceIds": [
+        "imd-memorias",
+        "imd-componentes"
+      ],
+      "glossaryIds": [
+        "memoria-ram"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Se ela se apaga, por que usar? Porque a memória volátil é mais rápida, e o processador precisa de memória rápida para trabalhar bem.",
+      "sourceIds": [
+        "imd-memorias"
+      ],
+      "glossaryIds": [
+        "memoria-ram"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A memória ROM (\"memória apenas de leitura\", em inglês) não é volátil. Na ROM do tipo original, o conteúdo é gravado uma vez só, quando ela é fabricada. Depois, só pode ser lido.",
+      "sourceIds": [
+        "imd-memorias"
+      ],
+      "glossaryIds": [
+        "memoria-rom"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "No computador, a ROM guarda as instruções que dão a partida no sistema assim que ele é ligado, como a BIOS.",
+      "sourceIds": [
+        "ufes-memoria"
+      ],
+      "glossaryIds": [
+        "memoria-rom"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Com o tempo, surgiram memórias não voláteis que também podem ser regravadas, como a memória flash, usada nos pendrives.",
+      "sourceIds": [
+        "imd-memorias"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Para guardar arquivos por muito tempo, o computador usa o armazenamento, como o HD (disco rígido). O HD não é volátil: os dados não se perdem quando o computador é desligado.",
+      "sourceIds": [
+        "imd-placa-mae"
+      ],
+      "glossaryIds": [
+        "disco-rigido"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "hard-drive-opened"
+    },
+    {
+      "type": "paragraph",
+      "text": "O HD guarda os dados em material magnético, em discos que giram. O primeiro HD comercial, da IBM, foi entregue em 1956 e guardava o equivalente a 3,75 megabytes em 50 discos grandes.",
+      "sourceIds": [
+        "chm-first-hdd"
+      ],
+      "glossaryIds": [
+        "disco-rigido"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O SSD guarda os dados em memória flash e não tem partes que se movem. Por isso, segundo o Computer History Museum, ele é confiável, gasta pouca energia e tem bom desempenho.",
+      "sourceIds": [
+        "chm-ssd"
+      ],
+      "glossaryIds": [
+        "ssd"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "O bit é 0 ou 1. Um byte tem 8 bits.",
+      "sourceIds": [
+        "bncc-computacao",
+        "nist-binary-prefixes"
+      ],
+      "glossaryIds": [
+        "bit",
+        "byte"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A memória RAM é rápida, mas perde tudo quando a energia acaba.",
+      "sourceIds": [
+        "imd-memorias"
+      ],
+      "glossaryIds": [
+        "memoria-ram"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A memória ROM não perde o que guarda. Ela tem as instruções que ligam o computador.",
+      "sourceIds": [
+        "imd-memorias",
+        "ufes-memoria"
+      ],
+      "glossaryIds": [
+        "memoria-rom"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "hard-drive-opened"
+    },
+    {
+      "type": "paragraph",
+      "text": "O HD e o SSD guardam os arquivos mesmo com o computador desligado. O SSD não tem partes que se movem.",
+      "sourceIds": [
+        "imd-placa-mae",
+        "chm-ssd"
+      ],
+      "glossaryIds": [
+        "disco-rigido",
+        "ssd"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "memory-ram-power",
+      "type": "singleChoiceText",
+      "prompt": "O que acontece com o que está na memória RAM quando a energia acaba?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Se perde, porque a RAM é volátil",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Fica guardado para sempre",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Vai sozinho para a impressora",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "A RAM é volátil: perde o conteúdo assim que a energia acaba. Por isso salvamos os arquivos no armazenamento, como o HD ou o SSD.",
+      "sourceIds": [
+        "imd-memorias"
+      ]
+    },
+    {
+      "id": "memory-byte",
+      "type": "buildAnswer",
+      "prompt": "Monte a frase que diz quantos bits tem um byte.",
+      "words": [
+        "um",
+        "byte",
+        "tem",
+        "8",
+        "bits",
+        "2",
+        "10"
+      ],
+      "answer": [
+        "um",
+        "byte",
+        "tem",
+        "8",
+        "bits"
+      ],
+      "explanation": "Um byte é um grupo de 8 bits. Cada bit é um 0 ou um 1.",
+      "sourceIds": [
+        "nist-binary-prefixes"
+      ]
+    },
+    {
+      "id": "memory-rom-boot",
+      "type": "singleChoiceText",
+      "prompt": "Qual memória guarda as instruções que dão a partida no computador quando ele é ligado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A ROM",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A RAM",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "O pendrive",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "A ROM não é volátil e guarda as instruções de partida, como a BIOS. A RAM se apaga quando o computador desliga.",
+      "sourceIds": [
+        "ufes-memoria",
+        "imd-memorias"
+      ]
+    },
+    {
+      "id": "memory-ssd",
+      "type": "singleChoiceText",
+      "prompt": "Qual é uma diferença entre o SSD e o HD?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O SSD não tem partes que se movem",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "O SSD perde os dados quando o computador desliga",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "O SSD guarda os dados em discos que giram",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "O SSD usa memória flash e não tem partes que se movem. Quem guarda os dados em discos que giram é o HD. Os dois não perdem os dados quando o computador desliga.",
+      "sourceIds": [
+        "chm-ssd",
+        "chm-first-hdd"
+      ]
+    }
+  ]
+}

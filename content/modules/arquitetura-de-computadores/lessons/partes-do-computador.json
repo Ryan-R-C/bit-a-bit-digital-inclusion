@@ -1,0 +1,242 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "partes-do-computador",
+  "title": "As partes do computador",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Um computador tem duas partes que trabalham juntas: o hardware, que são as peças físicas, e o software, que são os programas que dão as instruções para o hardware.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "hardware",
+        "software"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Todo computador tem pelo menos três componentes: o processador (CPU), a memória principal e os dispositivos de entrada e saída.",
+      "sourceIds": [
+        "imd-componentes"
+      ],
+      "glossaryIds": [
+        "processador"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O processador executa as instruções dos programas. Por isso, muitas vezes ele é chamado de \"cérebro\" do computador.",
+      "sourceIds": [
+        "imd-componentes"
+      ],
+      "glossaryIds": [
+        "processador"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Mas, antes, as instruções precisam estar na memória principal. O processador lê da memória as instruções e os dados, faz as operações e grava os resultados de volta na memória.",
+      "sourceIds": [
+        "imd-componentes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Os dispositivos de entrada levam informações para o computador, como o teclado, o mouse e o microfone. Os de saída mostram os resultados, como o monitor, a impressora e as caixas de som.",
+      "sourceIds": [
+        "imd-componentes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Entrada e saída são vistas do lado do processador: o que nós informamos ao computador é entrada, e o que ele devolve para nós é saída.",
+      "sourceIds": [
+        "imd-componentes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A placa-mãe liga tudo isso num lugar só. Ela tem encaixes para o processador, a memória RAM, o HD e os dispositivos de entrada e saída. Também leva energia para as peças e permite que elas se comuniquem.",
+      "sourceIds": [
+        "imd-placa-mae"
+      ],
+      "glossaryIds": [
+        "placa-mae"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "motherboard"
+    },
+    {
+      "type": "paragraph",
+      "text": "As peças não funcionam sozinhas. Quem controla tudo é um software chamado sistema operacional. Ele decide qual programa pode usar o processador e gerencia a memória, os arquivos e dispositivos como teclado, mouse, monitor e impressora.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "sistema-operacional"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Existem vários sistemas operacionais diferentes, como o Windows, o Linux e o macOS.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "sistema-operacional"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "Hardware são as peças do computador. Software são os programas.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "hardware",
+        "software"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O processador segue as instruções dos programas. A memória guarda essas instruções e os dados.",
+      "sourceIds": [
+        "imd-componentes"
+      ],
+      "glossaryIds": [
+        "processador"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Teclado e mouse são de entrada. Monitor e impressora são de saída.",
+      "sourceIds": [
+        "imd-componentes"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "motherboard"
+    },
+    {
+      "type": "paragraph",
+      "text": "A placa-mãe liga as peças. O sistema operacional controla tudo.",
+      "sourceIds": [
+        "imd-placa-mae",
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "placa-mae",
+        "sistema-operacional"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "parts-software",
+      "type": "singleChoiceText",
+      "prompt": "O que é software?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Os programas, que dão as instruções para o hardware",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "As peças físicas do computador",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Os cabos que levam energia",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Software são os programas. As peças físicas, que a gente pode tocar, são o hardware.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "parts-output",
+      "type": "singleChoiceText",
+      "prompt": "Qual destes é um dispositivo de saída?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A impressora",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "O teclado",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "O mouse",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "A impressora mostra um resultado do computador, então é de saída. Teclado e mouse levam informações para o computador: são de entrada.",
+      "sourceIds": [
+        "imd-componentes"
+      ]
+    },
+    {
+      "id": "parts-motherboard",
+      "type": "singleChoiceText",
+      "prompt": "Qual peça liga o processador, a memória e os outros componentes num lugar só?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A placa-mãe",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A impressora",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "O teclado",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "A placa-mãe tem encaixes para o processador, a memória, o HD e os dispositivos de entrada e saída, e permite que eles se comuniquem.",
+      "sourceIds": [
+        "imd-placa-mae"
+      ]
+    },
+    {
+      "id": "parts-os",
+      "type": "buildAnswer",
+      "prompt": "Monte o nome do software que controla as peças do computador.",
+      "words": [
+        "sistema",
+        "operacional",
+        "placa-mãe",
+        "processador"
+      ],
+      "answer": [
+        "sistema",
+        "operacional"
+      ],
+      "explanation": "O sistema operacional gerencia o processador, a memória, os arquivos e os dispositivos. Windows, Linux e macOS são exemplos.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    }
+  ]
+}

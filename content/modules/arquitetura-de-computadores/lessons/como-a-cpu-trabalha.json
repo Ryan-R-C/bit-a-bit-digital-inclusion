@@ -1,0 +1,298 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "como-a-cpu-trabalha",
+  "title": "Como a CPU trabalha",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "O processador executa as instruções dos programas. Dentro dele há a unidade de controle, que comanda, e a unidade lógica e aritmética (ULA), que faz as operações.",
+      "sourceIds": [
+        "imd-componentes"
+      ],
+      "glossaryIds": [
+        "processador",
+        "ula"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Dentro do processador também há registradores: memórias pequenas e as mais rápidas do computador.",
+      "sourceIds": [
+        "imd-processadores",
+        "imd-memorias"
+      ],
+      "glossaryIds": [
+        "registrador"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Para cada instrução, o processador segue os mesmos passos, que podemos resumir em três: buscar, decodificar e executar.",
+      "sourceIds": [
+        "imd-processadores"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Buscar: um registrador chamado contador de programa guarda o endereço da próxima instrução. O processador lê a instrução desse endereço na memória e a coloca no registrador de instruções.",
+      "sourceIds": [
+        "imd-processadores"
+      ],
+      "glossaryIds": [
+        "registrador"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Decodificar: o processador descobre que instrução é aquela, o que ela faz e com quais dados vai trabalhar.",
+      "sourceIds": [
+        "imd-processadores"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Executar: os dados vão para a ULA, que faz a operação. O resultado é guardado num registrador ou na memória.",
+      "sourceIds": [
+        "imd-processadores"
+      ],
+      "glossaryIds": [
+        "ula"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Esses passos são os mesmos para qualquer instrução. Por isso, o mesmo processador consegue rodar qualquer programa: basta colocar outras instruções na memória.",
+      "sourceIds": [
+        "imd-processadores",
+        "imd-componentes"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "cpu-celeron"
+    },
+    {
+      "type": "paragraph",
+      "text": "O processador trabalha no ritmo de um relógio, o clock. Cada instrução leva um ou mais ciclos desse relógio.",
+      "sourceIds": [
+        "imd-microprocessadores"
+      ],
+      "glossaryIds": [
+        "clock"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A frequência do clock é medida em hertz (Hz): 1 Hz é um ciclo por segundo. O prefixo giga quer dizer um bilhão. Então, um processador de 2,9 GHz, como o da foto, tem 2,9 bilhões de ciclos de clock por segundo.",
+      "sourceIds": [
+        "inmetro-si"
+      ],
+      "glossaryIds": [
+        "clock"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Mas a velocidade de um processador não depende só da frequência do clock.",
+      "sourceIds": [
+        "imd-microprocessadores"
+      ],
+      "glossaryIds": [
+        "clock"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Por que tudo vira 0 e 1? O processador é feito de circuitos eletrônicos que funcionam com apenas dois níveis de tensão elétrica. Por isso, o computador usa o sistema binário.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "bit"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Para guardar, processar e transmitir dados, o computador precisa codificá-los em binário. Na tabela ASCII, por exemplo, a letra \"A\" é o número 65, que em binário se escreve 1000001.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "O processador repete sempre os mesmos passos: buscar a instrução na memória, decodificar e executar.",
+      "sourceIds": [
+        "imd-processadores"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A ULA é a parte do processador que faz as operações.",
+      "sourceIds": [
+        "imd-componentes"
+      ],
+      "glossaryIds": [
+        "ula"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "cpu-celeron"
+    },
+    {
+      "type": "paragraph",
+      "text": "O clock dá o ritmo do processador. 1 GHz é um bilhão de ciclos por segundo.",
+      "sourceIds": [
+        "imd-microprocessadores",
+        "inmetro-si"
+      ],
+      "glossaryIds": [
+        "clock"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O computador usa 0 e 1 porque seus circuitos só trabalham com dois níveis de tensão.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "bit"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cpu-cycle",
+      "type": "buildAnswer",
+      "prompt": "Monte, na ordem, os passos que o processador segue para cada instrução.",
+      "words": [
+        "buscar",
+        "decodificar",
+        "executar",
+        "desligar",
+        "imprimir"
+      ],
+      "answer": [
+        "buscar",
+        "decodificar",
+        "executar"
+      ],
+      "explanation": "Primeiro o processador busca a instrução na memória, depois descobre o que ela faz (decodifica) e, por fim, executa a operação na ULA.",
+      "sourceIds": [
+        "imd-processadores"
+      ]
+    },
+    {
+      "id": "cpu-program-counter",
+      "type": "singleChoiceText",
+      "prompt": "O que o contador de programa guarda?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O endereço da próxima instrução",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A senha do computador",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Os arquivos salvos no HD",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "O contador de programa é um registrador que guarda o endereço, na memória, da próxima instrução que o processador vai executar.",
+      "sourceIds": [
+        "imd-processadores"
+      ]
+    },
+    {
+      "id": "cpu-photo",
+      "type": "singleChoiceImage",
+      "prompt": "Qual destas fotos mostra um processador?",
+      "options": [
+        {
+          "id": "a",
+          "imageId": "hard-drive-opened",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "imageId": "cpu-celeron",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "imageId": "motherboard",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "O processador é a peça quadrada e pequena, com a tampa de metal. As outras fotos mostram um HD aberto e uma placa-mãe, onde o processador é encaixado.",
+      "sourceIds": [
+        "imd-placa-mae",
+        "imd-componentes"
+      ]
+    },
+    {
+      "id": "cpu-ghz",
+      "type": "singleChoiceText",
+      "prompt": "Um clock de 1 GHz tem quantos ciclos por segundo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Um bilhão",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Mil",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Um milhão",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Hertz quer dizer ciclos por segundo, e o prefixo giga quer dizer um bilhão. Então 1 GHz é um bilhão de ciclos por segundo.",
+      "sourceIds": [
+        "inmetro-si"
+      ]
+    },
+    {
+      "id": "cpu-binary",
+      "type": "singleChoiceText",
+      "prompt": "Por que o computador usa o sistema binário, com 0 e 1?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque seus circuitos funcionam com apenas dois níveis de tensão",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Porque o teclado só tem duas teclas",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Porque só existem dois programas no computador",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "O processador é feito de circuitos eletrônicos que trabalham com apenas dois níveis de tensão. Por isso, tudo é codificado em 0 e 1.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    }
+  ]
+}
