@@ -1,0 +1,347 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "desconfiar-conferir-e-pedir-ajuda",
+  "title": "Desconfiar, conferir e pedir ajuda",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "image",
+      "imageId": "scam-chat-new-number"
+    },
+    {
+      "type": "paragraph",
+      "text": "Neste exemplo inventado, alguém com a foto do seu primo diz que trocou de número e pede um Pix urgente, em segredo. Golpistas usam fotos das redes sociais para enganar amigos e familiares. A regra é: confirme primeiro, transfira depois.",
+      "sourceIds": [
+        "cert-evite-fraudes",
+        "cert-golpes"
+      ],
+      "glossaryIds": [
+        "golpe"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Para confirmar, fale com a pessoa pelo contato de sempre, não salve o número novo antes disso e desconfie de qualquer pedido de dinheiro, mesmo que seja comum na família. Combinar uma \"senha\" com amigos e família também ajuda a saber se é mesmo a pessoa.",
+      "sourceIds": [
+        "cert-evite-fraudes",
+        "cert-golpes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Para sites e aplicativos, prefira os caminhos oficiais: digite o endereço do site no navegador, instale aplicativos só das lojas oficiais e nunca use link ou aplicativo recebido por mensagem. Antes de falar com uma empresa numa rede social, confira se o perfil é o oficial.",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ],
+      "glossaryIds": [
+        "perfil-falso"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Recebeu uma mensagem com cara de golpe? Não responda, porque qualquer resposta pode entregar informações. Denuncie a mensagem, o anúncio ou o perfil na própria plataforma e bloqueie quem mandou. Denunciar ajuda a tirar golpes do ar e protege outras pessoas.",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ],
+      "glossaryIds": [
+        "perfil-falso"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Se você caiu num golpe, saiba que isso acontece com muita gente, porque os golpistas são cada vez mais convincentes. A culpa não é sua. O mais importante é não ficar sozinho com o problema e agir rápido, o que ajuda a reduzir o prejuízo.",
+      "sourceIds": [
+        "internet-com-responsa",
+        "cert-o-que-fazer",
+        "cert-golpes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O primeiro passo é contar o que aconteceu a um adulto de confiança, alguém da família ou da escola, como o seu professor. Essa pessoa pode te acolher e te ajudar com os passos seguintes, que muitas vezes precisam de um adulto, como falar com o banco ou registrar um boletim de ocorrência.",
+      "sourceIds": [
+        "internet-com-responsa"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Os passos que o CERT.br recomenda são: cortar o contato com o golpista, sem mandar mais dinheiro nem negociar; trocar as senhas e ativar a verificação em duas etapas; guardar as provas, como prints, links, números e comprovantes; e avisar os seus contatos, se alguém estiver se passando por você.",
+      "sourceIds": [
+        "cert-o-que-fazer"
+      ],
+      "glossaryIds": [
+        "verificacao-em-duas-etapas"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Se o dinheiro foi por Pix, conteste a transferência pelo aplicativo ou pelos canais oficiais do banco, para acionar o MED. Quanto antes, maior a chance de recuperar o valor. Também vale registrar um boletim de ocorrência, que na maioria dos casos pode ser feito pela internet.",
+      "sourceIds": [
+        "cert-o-que-fazer"
+      ],
+      "glossaryIds": [
+        "med",
+        "boletim-de-ocorrencia"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Recebeu um Pix \"por engano\" e pediram para devolver em outra conta? Não faça um Pix novo: confira no extrato se o dinheiro caiu mesmo e use a opção de devolução do aplicativo do banco, que devolve para a conta de origem.",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ],
+      "glossaryIds": [
+        "med"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Você também pode buscar ajuda no Canal de Ajuda da SaferNet Brasil, que oferece orientação gratuita, segura e anônima sobre situações difíceis na internet, com atendimento de profissionais por chat ou e-mail.",
+      "sourceIds": [
+        "safernet-canal-de-ajuda",
+        "internet-com-responsa"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "Alguém diz que trocou de número e pede dinheiro? Fale com a pessoa pelo contato de sempre antes de qualquer coisa.",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Use só sites e aplicativos oficiais. Não use links recebidos por mensagem.",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Mensagem suspeita: não responda, denuncie e bloqueie.",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Caiu num golpe? A culpa não é sua. Conte logo a um adulto de confiança, da família ou da escola, como o seu professor.",
+      "sourceIds": [
+        "internet-com-responsa"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Corte o contato com o golpista, troque as senhas e guarde as provas, como prints e comprovantes.",
+      "sourceIds": [
+        "cert-o-que-fazer"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Pix para golpista: peça ajuda a um adulto para contestar no banco o quanto antes.",
+      "sourceIds": [
+        "cert-o-que-fazer",
+        "internet-com-responsa"
+      ],
+      "glossaryIds": [
+        "med"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O Canal de Ajuda da SaferNet orienta de graça e sem você se identificar.",
+      "sourceIds": [
+        "safernet-canal-de-ajuda",
+        "internet-com-responsa"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "new-number",
+      "type": "singleChoiceText",
+      "prompt": "Um número desconhecido, com a foto do seu primo, manda: \"Oi, sou eu! Troquei de número, salva esse. Tô precisando de um Pix urgente de R$ 300, amanhã te devolvo. Não conta pra ninguém, tá?\" O que fazer primeiro?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Falar com o seu primo pelo número antigo, que você já conhece, para confirmar.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Salvar o número novo e mandar o Pix.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Mandar só metade do dinheiro, para garantir.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Guardar segredo, como a mensagem pediu.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Golpistas usam fotos das redes sociais para fingir ser alguém conhecido. Antes de qualquer transferência, converse com a pessoa pelo contato de sempre e não salve o número novo sem confirmar. Pressa e pedido de segredo são sinais de golpe.",
+      "sourceIds": [
+        "cert-evite-fraudes",
+        "cert-golpes"
+      ]
+    },
+    {
+      "id": "confirm-first",
+      "type": "buildAnswer",
+      "prompt": "Monte a regra para pedidos de dinheiro.",
+      "words": [
+        "transfira",
+        "primeiro,",
+        "depois",
+        "confirme",
+        "pague"
+      ],
+      "answer": [
+        "confirme",
+        "primeiro,",
+        "transfira",
+        "depois"
+      ],
+      "explanation": "\"Confirme primeiro, transfira depois\": antes de qualquer pagamento ou transferência, confirme com a pessoa pelo contato de sempre e confira os dados de quem vai receber. Na dúvida, não faça.",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ]
+    },
+    {
+      "id": "fell-for-it",
+      "type": "singleChoiceText",
+      "prompt": "Uma colega caiu num golpe e está com vergonha. Qual é o melhor conselho?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Contar logo a um adulto de confiança, da família ou da escola, e agir rápido.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Esconder de todo mundo, porque foi culpa dela.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Continuar conversando com o golpista para negociar.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Mandar mais dinheiro para tentar recuperar o que perdeu.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Qualquer pessoa pode ser enganada, e a culpa não é de quem caiu. Agir rápido reduz o prejuízo, e um adulto de confiança pode ajudar com os próximos passos. Negociar ou mandar mais dinheiro só aumenta o risco.",
+      "sourceIds": [
+        "internet-com-responsa",
+        "cert-o-que-fazer"
+      ]
+    },
+    {
+      "id": "evidence",
+      "type": "singleChoiceText",
+      "prompt": "Depois de um golpe, o que vale guardar como prova?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prints das mensagens, links, nomes dos perfis e comprovantes de pagamento.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Nada: o melhor é apagar tudo para esquecer.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Só a senha nova que você criou.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "As fotos da sua galeria.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "As provas, como prints, links, nomes de perfis, números de telefone e comprovantes, podem ser necessárias para pedir a devolução do dinheiro, registrar um boletim de ocorrência e denunciar.",
+      "sourceIds": [
+        "cert-o-que-fazer"
+      ]
+    },
+    {
+      "id": "pix-by-mistake",
+      "type": "singleChoiceText",
+      "prompt": "Você recebe um Pix \"por engano\", e a pessoa pede que você devolva para outra conta. O que fazer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conferir no extrato e, se o dinheiro caiu, usar a opção de devolução do aplicativo do banco.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Fazer um Pix novo para a conta que a pessoa indicou.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Devolver em dinheiro vivo para quem vier buscar.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Passar os seus dados para a pessoa conferir.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Se o dinheiro não voltar para a conta de origem, o golpista pode pedir o estorno pelo MED, e você acaba devolvendo duas vezes. Use a opção de devolução do aplicativo do banco, sem fazer um Pix novo.",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ]
+    },
+    {
+      "id": "help-channel",
+      "type": "singleChoiceText",
+      "prompt": "O que é o Canal de Ajuda da SaferNet Brasil?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Um serviço gratuito, seguro e anônimo de orientação sobre situações difíceis na internet.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Uma rede social para fazer amigos.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Um banco que devolve o dinheiro de golpes.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Uma loja de aplicativos.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "O Canal de Ajuda da SaferNet oferece orientação gratuita, segura e anônima, com profissionais, por chat ou e-mail. Ele não substitui o adulto de confiança: os dois podem ajudar juntos.",
+      "sourceIds": [
+        "safernet-canal-de-ajuda",
+        "internet-com-responsa"
+      ]
+    }
+  ]
+}

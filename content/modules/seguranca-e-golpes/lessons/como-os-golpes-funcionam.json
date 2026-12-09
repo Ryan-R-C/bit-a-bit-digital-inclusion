@@ -1,0 +1,301 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "como-os-golpes-funcionam",
+  "title": "Como os golpes funcionam",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Golpistas estão sempre criando truques novos para enganar e tirar vantagem das pessoas. Por isso, mais útil do que decorar cada golpe é aprender a reconhecer os sinais que quase todos eles têm.",
+      "sourceIds": [
+        "cert-golpes"
+      ],
+      "glossaryIds": [
+        "golpe"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A principal arma dos golpistas é a engenharia social: enganar explorando sentimentos, como medo, obediência, confiança, carência, ganância, curiosidade e vontade de ajudar. O objetivo é fazer a pessoa agir por impulso, sem parar para pensar.",
+      "sourceIds": [
+        "cert-golpes"
+      ],
+      "glossaryIds": [
+        "engenharia-social"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Três perguntas ajudam a ficar alerta. A mensagem diz que vem de uma pessoa ou organização conhecida? Envolve dinheiro, alguma vantagem ou informações pessoais? Pede para você fazer algo sem tempo para pensar? Quando envolve dinheiro, dados ou vantagem, a recomendação do CERT.br é tratar como golpe até que se prove o contrário.",
+      "sourceIds": [
+        "cert-golpes"
+      ],
+      "glossaryIds": [
+        "golpe"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Repare também no tom da mensagem. São sinais de golpe: ameaça, pressa, apelo afetivo, constrangimento, pedido de segredo, vantagem boa demais, oportunidade exclusiva, ordem de alguém que se diz autoridade e promessa de dinheiro fácil.",
+      "sourceIds": [
+        "cert-golpes"
+      ],
+      "glossaryIds": [
+        "engenharia-social"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Muitos golpes são phishing: os golpistas mandam mensagens e criam páginas falsas para pegar dados pessoais e financeiros. O nome vem do inglês \"fishing\", pesca, porque a mensagem é a isca jogada para \"fisgar\" os seus dados.",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ],
+      "glossaryIds": [
+        "phishing"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Os golpistas usam temas do dia a dia para chamar atenção. Em 2026, o CERT.br alertava para mensagens sobre CPF cancelado, encomenda retida, oferta de emprego, pagamento pendente, pontos ou bônus expirando e atualização de aplicativo. Assuntos do momento, como promoções de Black Friday e grandes eventos, também viram isca.",
+      "sourceIds": [
+        "cert-golpes"
+      ],
+      "glossaryIds": [
+        "golpe"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "scam-sms-package"
+    },
+    {
+      "type": "paragraph",
+      "text": "Veja este exemplo, inventado para a lição. A mensagem fala de uma encomenda, tem pressa (\"pague hoje\"), faz uma ameaça (a encomenda será devolvida), pede dinheiro e manda um link. Na dúvida, não clique: procure a empresa pelos canais oficiais.",
+      "sourceIds": [
+        "cert-golpes",
+        "cert-evite-fraudes"
+      ],
+      "glossaryIds": [
+        "phishing"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Os golpes estão cada vez mais convincentes. Golpistas usam dados vazados e públicos para parecer verdadeiros e, em 2026, já usavam inteligência artificial para imitar a voz e o rosto de pessoas conhecidas ou famosas. Por isso, cair num golpe não é sinal de falta de inteligência: qualquer pessoa pode ser enganada.",
+      "sourceIds": [
+        "cert-golpes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O conselho do CERT.br cabe em três palavras: desconfie, informe-se e verifique. Na dúvida, procure fontes oficiais, confira em mais de uma fonte confiável e converse com outras pessoas.",
+      "sourceIds": [
+        "cert-golpes"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "Golpe é um truque para enganar e tirar vantagem, como pegar seu dinheiro ou seus dados.",
+      "sourceIds": [
+        "cert-golpes"
+      ],
+      "glossaryIds": [
+        "golpe"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Golpistas mexem com os sentimentos, como medo, pressa e vontade de ajudar, para você agir sem pensar. Isso se chama engenharia social.",
+      "sourceIds": [
+        "cert-golpes"
+      ],
+      "glossaryIds": [
+        "engenharia-social"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Desconfie quando a mensagem diz ser de alguém conhecido, fala de dinheiro ou de dados e pede pressa.",
+      "sourceIds": [
+        "cert-golpes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Phishing é a mensagem ou a página falsa feita para pegar seus dados, como uma isca de pesca.",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ],
+      "glossaryIds": [
+        "phishing"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Exemplo: uma mensagem diz que sua encomenda está retida e pede para pagar uma taxa hoje por um link. Não clique: procure a empresa pelo canal oficial.",
+      "sourceIds": [
+        "cert-golpes",
+        "cert-evite-fraudes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Qualquer pessoa pode ser enganada. Desconfie, informe-se e verifique.",
+      "sourceIds": [
+        "cert-golpes"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "social-engineering",
+      "type": "singleChoiceText",
+      "prompt": "O que é engenharia social?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enganar uma pessoa explorando sentimentos, como medo, pressa ou vontade de ajudar, para ela agir sem pensar.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Construir redes de computadores para empresas.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Organizar uma rede social para a turma da escola.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Consertar celulares e computadores quebrados.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Engenharia social é enganar explorando sentimentos, como medo, obediência, confiança, ganância, curiosidade e vontade de ajudar. É a técnica mais usada por golpistas para levar as pessoas a agir por impulso.",
+      "sourceIds": [
+        "cert-golpes"
+      ]
+    },
+    {
+      "id": "package-signal",
+      "type": "singleChoiceText",
+      "prompt": "Uma mensagem diz: \"Sua encomenda está retida. Pague hoje a taxa de R$ 9,90 ou ela será devolvida\", e traz um link. Qual é o sinal de golpe mais forte?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ela tem pressa, faz uma ameaça e pede pagamento por um link recebido.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Ela está escrita em português.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Ela é uma mensagem curta.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Ela fala de um valor pequeno, então é segura.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Pressa, ameaça e pedido de dinheiro são sinais de golpe, e \"encomenda retida\" é um dos temas de golpe citados pelo CERT.br. Um valor pequeno não torna a mensagem segura. Na dúvida, não clique e procure a empresa pelos canais oficiais.",
+      "sourceIds": [
+        "cert-golpes",
+        "cert-evite-fraudes"
+      ]
+    },
+    {
+      "id": "phishing-name",
+      "type": "singleChoiceText",
+      "prompt": "Por que o phishing tem esse nome?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vem de \"fishing\", pesca em inglês: a mensagem falsa é a isca para fisgar os seus dados.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "É o nome do primeiro golpista da história.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "É a sigla de um programa antivírus.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "É o nome de um aplicativo de mensagens.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "A palavra phishing vem do inglês \"fishing\", que significa pesca. Os golpistas jogam iscas, as mensagens falsas, para tentar fisgar os dados das pessoas.",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ]
+    },
+    {
+      "id": "cert-advice",
+      "type": "buildAnswer",
+      "prompt": "Monte o conselho do CERT.br contra golpes, na ordem.",
+      "words": [
+        "verifique",
+        "desconfie",
+        "responda rápido",
+        "informe-se"
+      ],
+      "answer": [
+        "desconfie",
+        "informe-se",
+        "verifique"
+      ],
+      "explanation": "O fascículo do CERT.br sobre golpes começa com \"Desconfie. Informe-se. Verifique.\": primeiro desconfiar, depois buscar informação em fontes confiáveis e, por fim, confirmar a história antes de agir. Responder rápido é justamente o que o golpista quer.",
+      "sourceIds": [
+        "cert-golpes"
+      ]
+    },
+    {
+      "id": "fake-voice",
+      "type": "singleChoiceText",
+      "prompt": "Você recebe um áudio com a voz de uma amiga pedindo dinheiro com urgência. O que fazer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Falar com ela pelo contato que você já conhece antes de qualquer coisa.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Mandar o dinheiro logo, porque a voz é igual à dela.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Responder o áudio passando seus dados.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Encaminhar o áudio para todos os seus contatos.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Golpistas já usam inteligência artificial para imitar a voz e o rosto de pessoas conhecidas e pedir dinheiro. A recomendação é conversar com a pessoa por um contato já conhecido. Combinar uma \"senha\" com amigos e família também ajuda.",
+      "sourceIds": [
+        "cert-golpes"
+      ]
+    }
+  ]
+}
