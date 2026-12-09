@@ -44,6 +44,7 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 09/12/2026 | BNCC: Arquitetura de Computadores cita EF05CO05, EF15CO06 e EF05CO07 como recomposição no ensino médio (não há habilidade do ensino médio sobre o tema); habilidades da 5a e da 5b propostas em commit separado; todas a validar com professor; o PDF não é versionado | PDF oficial voltou a responder na 5c | stakeholder, em nome do Ryan, etapa 5c |
 | 09/12/2026 | Aprovadas as decisões do Claude na 5c: texto oficial da habilidade em `description`, monitor só como saída, foto do processador sujeita à preferência do professor; lições seguem em `draft` | Revisão do PR #10 | stakeholder, em nome do Ryan, depois do merge do PR #10 |
 | 09/12/2026 | Pensamento Computacional: 3 lições; BNCC EM13CO01 a 03 como principais e EF15CO04, EF06CO06 e EF15CO02 como recomposição, a validar; figuras próprias em CC BY 4.0 desenhadas por script versionado (`tool/content/`), com texto alternativo que descreve o padrão sem dar a resposta e nada que dependa só de cor; sem tipo novo de pergunta; EM13CO04 e EM13CO05 ficam para um módulo futuro | Plano da etapa 15 | stakeholder, em nome do Ryan, etapa 15 |
+| 09/12/2026 | Aprovadas as decisões do Claude na etapa 15; as 12 lições dos quatro módulos seguem em `draft`, sem campos de revisão | Revisão do PR #11 | stakeholder, em nome do Ryan, depois do merge do PR #11 |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 

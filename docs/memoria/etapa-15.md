@@ -56,6 +56,10 @@ Período: 09/12/2026. PR: #11.
 - Na pergunta de montar a resposta, a ordem conta (RN-16): evite respostas com duas ordens corretas (por exemplo, "base × altura" e "altura × base").
 - O texto extraído dos PDFs do MEC vem sem espaços: confira cada habilidade.
 
+## Aprovação
+
+O PR #11 foi mesclado na `main` pelo stakeholder, com o CI verde, e as decisões do Claude nesta etapa foram aprovadas. As 12 lições dos quatro módulos seguem em `draft`, sem campos de revisão; o script das figuras fica em `tool/content/`.
+
 ## Próximo passo
 
 Pela trilha de conteúdo, a etapa 16 (Segurança e Golpes), que depende da 15. A etapa 2 (Figma) pode andar em paralelo e destrava a 9. Nenhuma lição entra no catálogo antes da revisão humana, da validação por professor e da narração (etapa 11).
