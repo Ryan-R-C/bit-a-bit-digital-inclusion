@@ -1,0 +1,240 @@
+{
+  "$schema": "../../schema/module.schema.json",
+  "schemaVersion": 1,
+  "id": "pensamento-computacional",
+  "version": 1,
+  "title": "Pensamento Computacional",
+  "description": "Decompor problemas, achar padrões e generalizar, e montar algoritmos com sequência, decisão e repetição.",
+  "bncc": [
+    {
+      "code": "EM13CO01",
+      "description": "Explorar e construir a solução de problemas por meio da reutilização de partes de soluções existentes.",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EM13CO02",
+      "description": "Explorar e construir a solução de problemas por meio de refinamentos, utilizando diversos níveis de abstração desde a especificação até a implementação.",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EM13CO03",
+      "description": "Identificar o comportamento dos algoritmos no que diz respeito ao consumo de recursos como tempo de execução, espaço de memória e energia, entre outros.",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EF15CO04",
+      "description": "Aplicar a estratégia de decomposição para resolver problemas complexos, dividindo esse problema em partes menores, resolvendo-as e combinando suas soluções.",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EF06CO06",
+      "description": "Comparar diferentes casos particulares (instâncias) de um mesmo problema, identificando as semelhanças e diferenças entre eles, e criar um algoritmo para resolver todos, fazendo uso de variáveis (parâmetros) para permitir o tratamento de todos os casos de forma genérica.",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EF15CO02",
+      "description": "Construir e simular algoritmos, de forma independente ou em colaboração, que resolvam problemas simples e do cotidiano com uso de sequências, seleções condicionais e repetições de instruções.",
+      "sourceId": "bncc-computacao"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Rascunho do texto com IA (aguardando revisão humana)",
+      "name": "Claude, da Anthropic"
+    },
+    {
+      "role": "Ilustrações das sequências (desenhadas por script)",
+      "name": "Projeto Bit a Bit"
+    }
+  ],
+  "sources": [
+    {
+      "id": "bncc-computacao",
+      "title": "Computação: complemento à BNCC (anexo ao Parecer CNE/CEB nº 2/2022, MEC)",
+      "url": "https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ceb/2022/anexo-ao-parecer-cneceb-no-2-2022-bncc-computacao.pdf",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "parecer-cne-ceb-2-2022",
+      "title": "Parecer CNE/CEB nº 2/2022: normas sobre Computação na Educação Básica, complemento à BNCC (Conselho Nacional de Educação, MEC)",
+      "url": "https://www.gov.br/mec/pt-br/cne/pdf/bncc-ensino-medio/parecer-cne-ceb-no-2-2022-aprovado-em-17-de-fevereiro-de-2022",
+      "accessedOn": "2026-12-09"
+    }
+  ],
+  "images": [
+    {
+      "id": "sequence-shapes",
+      "file": "media/sequence-shapes.webp",
+      "alt": "Sequência de nove quadros lado a lado. Os oito primeiros têm uma figura cada, nesta ordem: círculo, quadrado, triângulo, círculo, quadrado, triângulo, círculo, quadrado. O nono quadro tem só um ponto de interrogação: é a figura que falta descobrir.",
+      "license": "CC BY 4.0",
+      "credit": "Ilustração própria do projeto Bit a Bit, desenhada por script (tool/content/draw_pattern_figures.py)."
+    },
+    {
+      "id": "sequence-dots",
+      "file": "media/sequence-dots.webp",
+      "alt": "Sequência de cinco quadros lado a lado, com pontos pretos. O primeiro quadro tem 1 ponto, o segundo tem 3, o terceiro tem 5 e o quarto tem 7. O quinto quadro tem só um ponto de interrogação: é a quantidade que falta descobrir.",
+      "license": "CC BY 4.0",
+      "credit": "Ilustração própria do projeto Bit a Bit, desenhada por script (tool/content/draw_pattern_figures.py)."
+    },
+    {
+      "id": "sequence-arrows",
+      "file": "media/sequence-arrows.webp",
+      "alt": "Sequência de seis quadros lado a lado, cada um com uma seta. A seta aponta, nesta ordem: para cima, para a direita, para baixo, para a esquerda e para cima de novo. O sexto quadro tem só um ponto de interrogação: é a seta que falta descobrir.",
+      "license": "CC BY 4.0",
+      "credit": "Ilustração própria do projeto Bit a Bit, desenhada por script (tool/content/draw_pattern_figures.py)."
+    },
+    {
+      "id": "shape-circle",
+      "file": "media/shape-circle.webp",
+      "alt": "Um círculo.",
+      "license": "CC BY 4.0",
+      "credit": "Ilustração própria do projeto Bit a Bit, desenhada por script (tool/content/draw_pattern_figures.py)."
+    },
+    {
+      "id": "shape-square",
+      "file": "media/shape-square.webp",
+      "alt": "Um quadrado.",
+      "license": "CC BY 4.0",
+      "credit": "Ilustração própria do projeto Bit a Bit, desenhada por script (tool/content/draw_pattern_figures.py)."
+    },
+    {
+      "id": "shape-triangle",
+      "file": "media/shape-triangle.webp",
+      "alt": "Um triângulo.",
+      "license": "CC BY 4.0",
+      "credit": "Ilustração própria do projeto Bit a Bit, desenhada por script (tool/content/draw_pattern_figures.py)."
+    },
+    {
+      "id": "arrow-up",
+      "file": "media/arrow-up.webp",
+      "alt": "Uma seta apontando para cima.",
+      "license": "CC BY 4.0",
+      "credit": "Ilustração própria do projeto Bit a Bit, desenhada por script (tool/content/draw_pattern_figures.py)."
+    },
+    {
+      "id": "arrow-right",
+      "file": "media/arrow-right.webp",
+      "alt": "Uma seta apontando para a direita.",
+      "license": "CC BY 4.0",
+      "credit": "Ilustração própria do projeto Bit a Bit, desenhada por script (tool/content/draw_pattern_figures.py)."
+    },
+    {
+      "id": "arrow-down",
+      "file": "media/arrow-down.webp",
+      "alt": "Uma seta apontando para baixo.",
+      "license": "CC BY 4.0",
+      "credit": "Ilustração própria do projeto Bit a Bit, desenhada por script (tool/content/draw_pattern_figures.py)."
+    },
+    {
+      "id": "arrow-left",
+      "file": "media/arrow-left.webp",
+      "alt": "Uma seta apontando para a esquerda.",
+      "license": "CC BY 4.0",
+      "credit": "Ilustração própria do projeto Bit a Bit, desenhada por script (tool/content/draw_pattern_figures.py)."
+    }
+  ],
+  "glossary": [
+    {
+      "id": "pensamento-computacional",
+      "term": "Pensamento computacional",
+      "definition": "Habilidade de compreender, analisar, definir, modelar, resolver, comparar e automatizar problemas e suas soluções de forma metódica, criando e adaptando algoritmos.",
+      "sourceIds": [
+        "parecer-cne-ceb-2-2022"
+      ]
+    },
+    {
+      "id": "algoritmo",
+      "term": "Algoritmo",
+      "definition": "Sequência finita de passos que resolve um problema.",
+      "sourceIds": [
+        "parecer-cne-ceb-2-2022"
+      ]
+    },
+    {
+      "id": "decomposicao",
+      "term": "Decomposição",
+      "definition": "Técnica de dividir um problema em partes menores (subproblemas), resolver cada uma e combinar as soluções para resolver o problema original.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "subproblema",
+      "term": "Subproblema",
+      "definition": "Cada parte menor em que um problema é dividido na decomposição.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "refinamento",
+      "term": "Refinamento",
+      "definition": "Construir a solução aos poucos: partir de um esboço geral e ir para níveis cada vez mais detalhados, ou partir de uma versão simples (protótipo) e acrescentar o que falta.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "padrao",
+      "term": "Padrão",
+      "definition": "Semelhança ou regularidade, algo que se repete ou que é parecido entre coisas diferentes.",
+      "sourceIds": [
+        "bncc-computacao",
+        "parecer-cne-ceb-2-2022"
+      ]
+    },
+    {
+      "id": "generalizacao",
+      "term": "Generalização",
+      "definition": "Comparar vários casos de um mesmo problema, ver o que é igual e o que muda, e criar uma solução que sirva para todos.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "variavel",
+      "term": "Variável (parâmetro)",
+      "definition": "Nome dado a uma entrada do algoritmo, aquilo que muda de um caso para outro, para que ele resolva todos os casos.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "reuso",
+      "term": "Reúso",
+      "definition": "Reaproveitar, às vezes adaptando, soluções que já existem para resolver um problema novo.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "sequencia",
+      "term": "Sequência",
+      "definition": "Passos de um algoritmo feitos um depois do outro, numa ordem definida.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "repeticao",
+      "term": "Repetição",
+      "definition": "Passos feitos várias vezes: um número de vezes conhecido ou enquanto uma condição for verdadeira.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "selecao",
+      "term": "Seleção (decisão)",
+      "definition": "Escolha do próximo passo do algoritmo conforme uma condição, uma frase que pode ser verdadeira ou falsa.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    }
+  ],
+  "lessons": [
+    "decompor-problemas",
+    "padroes-e-generalizacao",
+    "algoritmos"
+  ]
+}

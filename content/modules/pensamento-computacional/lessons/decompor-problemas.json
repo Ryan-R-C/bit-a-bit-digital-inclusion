@@ -1,0 +1,254 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "decompor-problemas",
+  "title": "Decompor problemas",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Pensamento computacional é a habilidade de compreender, analisar, definir, modelar, resolver, comparar e automatizar problemas e suas soluções de forma metódica e sistemática. Para isso, a pessoa aprende a criar e adaptar algoritmos.",
+      "sourceIds": [
+        "parecer-cne-ceb-2-2022"
+      ],
+      "glossaryIds": [
+        "pensamento-computacional",
+        "algoritmo"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Ele é um dos três eixos da Computação na educação básica, ao lado do Mundo Digital e da Cultura Digital. E não serve só para programar: ajuda a aprender e a pensar de forma criativa e crítica em todas as áreas do conhecimento.",
+      "sourceIds": [
+        "parecer-cne-ceb-2-2022"
+      ],
+      "glossaryIds": [
+        "pensamento-computacional"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Uma das principais técnicas para resolver problemas é a decomposição. O problema é dividido em partes menores, os subproblemas. Cada parte é resolvida separadamente, e depois as soluções são combinadas para resolver o problema original.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "decomposicao",
+        "subproblema"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A decomposição tem vantagens: organiza o problema e ajuda a enxergar a solução, facilita o trabalho em grupo e permite reaproveitar a solução de uma parte em outros problemas.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "decomposicao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Um exemplo é preparar o café da manhã. Dá para dividir a tarefa em dois subproblemas: preparar o café e fazer um sanduíche. Cada parte tem a sua receita, que pode ser feita pela mesma pessoa ou por pessoas diferentes.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "subproblema"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Depois, as receitas são combinadas. Pode-se fazer o sanduíche inteiro e depois o café. Ou intercalar os passos: pôr a água do café para esquentar, fazer o sanduíche enquanto isso e, por fim, terminar o café.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "O mesmo vale para problemas maiores. Organizar uma festa na escola parece difícil. Dividindo em partes, como comida, decoração, música e convites, cada grupo da turma cuida de uma, e no dia tudo se junta.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "decomposicao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Outra estratégia é o refinamento: construir a solução aos poucos. Pode-se partir de um esboço geral e ir para níveis cada vez mais detalhados. Ou começar por uma versão simples, um protótipo, e acrescentar aos poucos o que falta, até chegar à solução completa.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "refinamento"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "Pensamento computacional é um jeito organizado de entender e resolver problemas, criando passos que uma pessoa ou uma máquina consegue seguir.",
+      "sourceIds": [
+        "parecer-cne-ceb-2-2022"
+      ],
+      "glossaryIds": [
+        "pensamento-computacional"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Decompor é dividir um problema grande em partes menores. Você resolve cada parte e depois junta tudo.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "decomposicao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Exemplo: o café da manhã tem duas partes, fazer o café e fazer o sanduíche. Cada parte pode ficar com uma pessoa.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "subproblema"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Dividir ajuda a organizar, a trabalhar em grupo e a reaproveitar o que já foi resolvido.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Refinar é começar simples e ir acrescentando detalhes até a solução ficar completa.",
+      "sourceIds": [
+        "bncc-computacao"
+      ],
+      "glossaryIds": [
+        "refinamento"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "decompose-what",
+      "type": "singleChoiceText",
+      "prompt": "O que é decompor um problema?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dividir o problema em partes menores, resolver cada uma e juntar as soluções.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Tentar resolver o problema inteiro de uma vez só.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Resolver só as partes fáceis e deixar as difíceis de lado.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Copiar a resposta de alguém sem entender o problema.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Na decomposição, o problema é dividido em subproblemas, que são resolvidos separadamente. Depois, as soluções são combinadas para resolver o problema original.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "decompose-steps",
+      "type": "buildAnswer",
+      "prompt": "Coloque na ordem os passos da decomposição.",
+      "words": [
+        "resolver cada parte",
+        "juntar as soluções",
+        "dividir o problema em partes",
+        "desistir do problema"
+      ],
+      "answer": [
+        "dividir o problema em partes",
+        "resolver cada parte",
+        "juntar as soluções"
+      ],
+      "explanation": "Primeiro o problema é dividido em partes menores. Depois, cada parte é resolvida. Por fim, as soluções das partes são combinadas.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "decompose-group",
+      "type": "singleChoiceText",
+      "prompt": "A turma vai organizar uma festa na escola. Por que decompor a tarefa ajuda no trabalho em grupo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque cada grupo pode cuidar de uma parte, como comida, decoração ou música.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Porque assim só uma pessoa precisa trabalhar.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Porque a festa fica pronta sem ninguém planejar.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Porque dividir faz o problema desaparecer.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Uma das vantagens da decomposição é facilitar o trabalho em grupo: cada parte do problema pode ser resolvida por pessoas diferentes, e depois tudo se junta.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    },
+    {
+      "id": "refinement",
+      "type": "singleChoiceText",
+      "prompt": "Uma pessoa quer criar um app de lista de tarefas. Ela começa com uma versão simples, que só anota as tarefas, e vai acrescentando o resto aos poucos. Que estratégia é essa?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Refinamento: partir de um protótipo e acrescentar o que falta aos poucos.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Desistir: deixar o app sempre incompleto.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Sorteio: escolher as partes do app ao acaso.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Cópia: usar o app de outra pessoa sem mudar nada.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Partir de uma versão simples, o protótipo, e inserir aos poucos o que falta até chegar ao sistema completo é uma forma de refinamento.",
+      "sourceIds": [
+        "bncc-computacao"
+      ]
+    }
+  ]
+}

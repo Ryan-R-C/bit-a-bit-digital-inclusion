@@ -177,3 +177,70 @@ Fonte: [anexo ao Parecer CNE/CEB nº 2/2022](https://www.gov.br/mec/pt-br/cne/pd
 | `media/cpu-celeron.webp` | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Intel_CPU_Celeron_G3930_Kaby_Lake_top.jpg), Eric Gaba (Sting); reduzida para 800 px |
 
 Nenhuma aparece no TCC (RN-11): as imagens do TCC eram ilustrações, e estas são fotos. As fotos de Evan-Amos também são oferecidas sob a GFDL; usamos a CC BY-SA. A foto do processador mostra marca e modelo (Intel Celeron); conferir se o professor prefere uma peça sem marca visível.
+
+## Pensamento Computacional (`content/modules/pensamento-computacional/`)
+
+Módulo novo (não existia no TCC). Rascunho feito com IA (Claude) na etapa 15, em 09/12/2026, só a partir de dois documentos oficiais: o Parecer CNE/CEB nº 2/2022 e o seu anexo, a BNCC Computação. Nenhuma frase foi escrita sem fonte, mas todas precisam de revisão humana. As páginas abaixo são as do leitor de PDF.
+
+**Estado:** 3 lições `draft`, fora do catálogo, sem narração, sem revisão humana. As habilidades da BNCC estão propostas e precisam ser validadas (ver abaixo).
+
+Valem os mesmos itens de "Para todas as lições" do módulo História da Computação.
+
+### Para todo o módulo
+
+- [ ] Os desafios usam só os três tipos de pergunta das RN (RN-14): 9 de escolha com texto, 2 de escolha com imagem e 3 de montar a resposta. Conferir se a dificuldade serve para alunos de 15 a 17 anos; vários exemplos da BNCC usados aqui foram escritos para o ensino fundamental.
+- [ ] Nas perguntas de escolha com imagem, o enunciado repete em texto a sequência da lição, para quem usa leitor de tela e para quem não voltou à lição.
+
+### Lição 1: Decompor problemas (`decompor-problemas`)
+
+- [ ] **Definição de pensamento computacional:** texto do Parecer, página 14, com as palavras quase iguais. Os três eixos estão na mesma página.
+- [ ] **Decomposição e vantagens:** explicação oficial da EF15CO04, página 39 (a mesma explicação aparece na EF06CO04, página 43).
+- [ ] **Café da manhã:** exemplo da própria BNCC, página 39, incluindo as duas formas de combinar as receitas.
+- [ ] **Festa na escola:** exemplo nosso, aplicando a técnica da página 39 (o plano aprovado pedia um evento da escola). Conferir se faz sentido para a turma.
+- [ ] **Refinamento:** explicação oficial da EM13CO02, página 67 (refinamento vertical e horizontal, "esboço geral para níveis crescentes de detalhamento"). A lição não usa os termos "vertical" e "horizontal" nem "requisitos" e "especificação".
+- [ ] **Pergunta do app de lista de tarefas:** exemplo nosso de refinamento horizontal (protótipo que ganha funções aos poucos).
+
+### Lição 2: Padrões e generalização (`padroes-e-generalizacao`)
+
+- [ ] **Padrões ajudam a generalizar e criar algoritmos:** Parecer, página 27, que cita a BNCC de Matemática.
+- [ ] **Completar a sequência de figuras:** atividade sugerida pela BNCC na educação infantil (página 7). Aqui ela serve de aquecimento; conferir se não fica infantil demais.
+- [ ] **Sequência de pontos (1, 3, 5, 7):** exemplo nosso. A regra (somar 2) não aparece no texto da lição, só na explicação da pergunta.
+- [ ] **Generalização, área do retângulo, média de dois números, variáveis e instâncias:** explicação oficial da EF06CO06, página 43.
+- [ ] **Reúso e bibliotecas de código:** explicação oficial da EM13CO01, página 67.
+- [ ] **Pergunta da média de outra turma:** exemplo nosso; o cálculo da média das provas de uma turma aparece na BNCC, página 43.
+
+### Lição 3: Algoritmos: sequência, decisão e repetição (`algoritmos`)
+
+- [ ] **Definição de algoritmo:** Parecer, página 27 ("sequência finita de procedimentos que permite resolver um determinado problema").
+- [ ] **Explicar uma tarefa é criar um algoritmo; precisão:** BNCC, páginas 39 (EF15CO02) e 21.
+- [ ] **Repetição com número conhecido** ("ande um passo 10 vezes"): BNCC, página 21. **Repetição com condição** ("enquanto a próxima posição estiver vazia"): página 23. **Repetição dentro de repetição** (janelas do prédio): página 31.
+- [ ] **Seleção e o semáforo:** explicação oficial da EF05CO04, página 35, com o trecho do algoritmo copiado da BNCC. **Condição verdadeira ou falsa** ("cinco é maior que seis"): página 39.
+- [ ] **Algoritmos corretos com custos diferentes e criptografia em bancos e eleições:** explicação oficial da EM13CO03, páginas 66 e 67. A lição não fala de tempo polinomial nem exponencial.
+- [ ] **Lista em ordem alfabética:** a BNCC (página 39) diz só que "a organização adequada pode facilitar a busca por um objeto"; o exemplo da lista de nomes é nosso.
+- [ ] **Algoritmo do ás numa pilha de cartas:** exemplo da BNCC, página 43, reescrito em passos para a pergunta de montar a resposta. Conferir se a ordem pedida é a única aceitável.
+
+### BNCC Computação
+
+**Habilidades do ensino médio** (página 66; explicações na página 67):
+
+- [ ] **EM13CO01:** "Explorar e construir a solução de problemas por meio da reutilização de partes de soluções existentes."
+- [ ] **EM13CO02:** "Explorar e construir a solução de problemas por meio de refinamentos, utilizando diversos níveis de abstração desde a especificação até a implementação."
+- [ ] **EM13CO03:** "Identificar o comportamento dos algoritmos no que diz respeito ao consumo de recursos como tempo de execução, espaço de memória e energia, entre outros."
+
+**Recomposição** (habilidades do ensino fundamental que a lição retoma):
+
+- [ ] **EF15CO04** (1º ao 5º ano): "Aplicar a estratégia de decomposição para resolver problemas complexos, dividindo esse problema em partes menores, resolvendo-as e combinando suas soluções." Página 38.
+- [ ] **EF06CO06** (6º ano): "Comparar diferentes casos particulares (instâncias) de um mesmo problema, identificando as semelhanças e diferenças entre eles, e criar um algoritmo para resolver todos, fazendo uso de variáveis (parâmetros) para permitir o tratamento de todos os casos de forma genérica." Página 42.
+- [ ] **EF15CO02** (1º ao 5º ano): "Construir e simular algoritmos, de forma independente ou em colaboração, que resolvam problemas simples e do cotidiano com uso de sequências, seleções condicionais e repetições de instruções." Página 38.
+
+Ficaram de fora, por decisão do stakeholder, a EM13CO04 (metaprogramação) e a EM13CO05 (limites da computação), ambas na página 66; são candidatas a um módulo futuro.
+
+Fontes: [anexo ao Parecer CNE/CEB nº 2/2022](https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ceb/2022/anexo-ao-parecer-cneceb-no-2-2022-bncc-computacao.pdf) e [Parecer CNE/CEB nº 2/2022](https://www.gov.br/mec/pt-br/cne/pdf/bncc-ensino-medio/parecer-cne-ceb-no-2-2022-aprovado-em-17-de-fevereiro-de-2022).
+
+### Imagens
+
+As 10 figuras são ilustrações próprias do projeto, em CC BY 4.0, desenhadas por `tool/content/draw_pattern_figures.py`: três sequências (formas, pontos e setas) e sete opções de resposta (três formas e quatro setas). Cinza-escuro sobre branco: nenhum padrão depende de cor.
+
+- [ ] O texto alternativo de cada sequência descreve os quadros, mas não diz qual é o próximo; o das opções diz só a figura. Conferir se está claro para quem usa leitor de tela.
+- [ ] O crédito diz "Projeto Bit a Bit", que ainda é nome de trabalho (decisão 12).
+
