@@ -8,7 +8,8 @@ As chaves dos arquivos ficam em inglês. O texto que o aluno e o professor veem 
 
 ```
 content/
-  catalog.json                 lista de módulos publicados (id, versão, tamanho)
+  catalog.json                 lista de módulos publicados (id, versão, tamanho e cada arquivo com SHA-256)
+  rules.json                   números das regras: mínimo para concluir, pontos e pontos por nível
   schema/                      JSON Schema, para o editor autocompletar e apontar erros
   modules/<module-id>/
     module.json                dados do módulo, fontes, imagens, glossário e ordem das lições
@@ -23,7 +24,8 @@ Em cada arquivo, a primeira linha pode apontar o esquema, para o editor ajudar. 
 - se as referências existem;
 - se cada escolha única tem uma só opção correta;
 - o tamanho dos arquivos;
-- o catálogo.
+- o catálogo, inclusive o tamanho e o SHA-256 de cada arquivo;
+- as regras em `rules.json`.
 
 Há um exemplo completo em `packages/content/test/fixtures/content/`. É só para os testes e não traz conteúdo didático.
 
@@ -48,9 +50,22 @@ O validador recusa campos desconhecidos, para pegar erros de digitação.
 ## Versões e atualização
 
 - `version` do módulo é um número inteiro que sobe de 1 em 1 a cada mudança publicada, inclusive correção de vírgula. Mudou qualquer arquivo da pasta: sobe a versão.
-- `catalog.json` lista `id`, `version` e `sizeBytes` (soma dos arquivos da pasta) de cada módulo. O validador confere se o catálogo bate com as pastas.
-- O app compara o catálogo com os módulos baixados. Quando a versão do catálogo é maior, há atualização, e o módulo é baixado inteiro de novo (RN-33). Como e quando o app avisa o aluno fica para a etapa 8. O progresso continua, porque está ligado aos ids.
+- `catalog.json` lista, para cada módulo, `id`, `version`, `sizeBytes` (soma dos arquivos da pasta) e `files`: cada arquivo da pasta com `path` (relativo à pasta do módulo), `sizeBytes` e `sha256` (64 dígitos hexadecimais minúsculos). O validador confere se o catálogo bate com as pastas e, quando um hash não confere, mostra o certo.
+- O app compara o catálogo com os módulos baixados e só **avisa** que há módulo novo ou versão nova, com o tamanho em MB e a sugestão de baixar no Wi-Fi da escola. O aluno escolhe quando baixar. O download continua de onde parou se a rede cair, confere o hash de cada arquivo e só troca a versão quando a nova termina; até lá, a versão antiga continua funcionando (RN-33).
+- O progresso continua depois de uma atualização, porque está ligado aos ids: conclusão, melhor nota, maior número de acertos e medalhas ficam. A tentativa em andamento é descartada, sem penalizar o aluno.
+- O endereço de onde o app baixa o conteúdo é configuração (`--dart-define=CONTENT_BASE_URL=...` no build), nunca fixo no código. O app busca `catalog.json`, `rules.json` e `modules/<id>/<arquivo>` a partir dele.
 - `schemaVersion` é a versão do formato, hoje `1`. Mudança que quebra o formato sobe esse número e exige versão nova do app; o app ignora módulos com `schemaVersion` que não conhece.
+
+## Regras do jogo (`rules.json`)
+
+| Campo | Valor hoje | Limites | RN |
+|---|---|---|---|
+| `passingPercent` | 70 | 1 a 100 | RN-22 |
+| `pointsPerCompletedLesson` | 10 | 0 ou mais | RN-28 |
+| `pointsPerCorrectAnswer` | 1 | 0 ou mais | RN-28 |
+| `pointsPerLevel` | 50 | 1 ou mais | RN-29 |
+
+O app baixa `rules.json` junto com o catálogo e guarda para usar sem internet. Um arquivo inválido é recusado, e o app continua com as regras anteriores.
 
 ## Como validar
 

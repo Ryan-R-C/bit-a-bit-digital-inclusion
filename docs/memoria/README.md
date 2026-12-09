@@ -32,6 +32,11 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 05/12/2026 | Aprovados os itens da etapa 6 em revisão: `material_ui`, remoção de `cupertino_icons`, cor provisória `#1B5E8C`, lista de dependências proibidas | Revisão do PR #5 | stakeholder, em nome do Ryan, depois do merge do PR #5 |
 | 05/12/2026 | Domínio: `GameRules` com os números como dados (`content/rules.json` na etapa 8); nível começa em 1; lição abre se for a primeira, se a anterior ou ela mesma estiver concluída; tentativa abandonada não conta; melhor tentativa = maior percentual, depois mais acertos; medalha da narração por evento; cobertura mínima de 90% no CI | Detalhes em `etapa-07.md` | stakeholder, em nome do Ryan, etapa 7 |
 | 05/12/2026 | Apelido: 2 a 20 caracteres, letras (com acento), números e espaço, sem espaço nas pontas, único na turma sem diferenciar maiúsculas; a entrada orienta a não usar o nome completo. Código da turma: formato na etapa 13 | P-01 vincula a sessão nova pelo apelido (RN-04) | stakeholder, em nome do Ryan, etapa 7 |
+| 09/12/2026 | Pontos da lição contam o maior número de acertos já obtido nela (opção a), e não os acertos da melhor tentativa. RN-28 atualizada | Uma atualização do módulo podia baixar pontos e nível, contra a RN-29 | stakeholder, em nome do Ryan, depois do merge do PR #6 |
+| 09/12/2026 | Regra do apelido incluída como RN-50 | Estava só na memória e no código | stakeholder, em nome do Ryan, depois do merge do PR #6 |
+| 09/12/2026 | Aprovadas as decisões do Claude na etapa 7: conclusão guardada à parte, medalhas guardadas (`keptMedals`), fila de sincronização com um só retrato juntado, apelido com letras do Latin-1 | Revisão do PR #6 | stakeholder, em nome do Ryan, depois do merge do PR #6 |
+| 09/12/2026 | Dados offline: sembast (IndexedDB na web) para progresso, fila, catálogo e regras; módulos em arquivos no Android e um banco por versão de módulo na web; catálogo com SHA-256 por arquivo; `rules.json` baixado com o catálogo; nenhum endereço fixo no código (origem em `CONTENT_BASE_URL`); dependências `sembast`, `sembast_web`, `crypto`, `http` e `path_provider` | Detalhes em `etapa-08.md` | stakeholder, em nome do Ryan (dependências), e Claude (desenho), etapa 8 |
+| 09/12/2026 | Atualização de módulo: o app só avisa, com o tamanho em MB e a sugestão do Wi-Fi da escola; o aluno escolhe quando baixar; o módulo antigo funciona até o novo terminar; o progresso fica, e a tentativa em andamento é descartada sem penalizar | Poupar o plano de dados; RN-35 | stakeholder, em nome do Ryan, etapa 8 |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
@@ -44,6 +49,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - 05/12/2026: o `sizeBytes` do `content/catalog.json` depende dos bytes exatos dos arquivos; por isso o `.gitattributes` desliga a conversão de fim de linha em `content/`. Mudou um campo do formato? Atualize o esquema e `packages/content/lib/src/fields.dart` juntos (há teste de sincronia).
 - 05/12/2026: no Flutter 3.50, `package:flutter/material.dart` está obsoleto; use `package:material_ui/material_ui.dart`. Os comandos do workspace estão em "Comandos" no CLAUDE.md (`flutter build` roda dentro de `app/`). Sem Android SDK na nuvem: o APK só é construído no CI.
 - 05/12/2026: o domínio (`packages/domain`) é imutável e calcula pontos, nível e medalhas a partir do progresso; nunca grave pontos à parte. A junção de progresso é comutativa e idempotente, por isso a fila de sincronização pode guardar um só retrato juntado. Cobertura com `dart test --coverage-path` e `tool/check_coverage.sh` (sem dependência nova).
+- 09/12/2026: `packages/data` é Dart puro e sem `dart:io` (há teste), porque o app web o importa. Cobertura dele com `--coverage-package='^data$'`, senão o relatório inclui o domínio. Mudou um arquivo de módulo? Atualize `sha256` e `sizeBytes` no catálogo (o validador mostra o hash certo).
 - 04/12/2026: nas sessões do Claude Code na nuvem o GraphQL do GitHub não está disponível; use `gh api` (REST) para PRs e issues (aprendido no projeto Gradus).
 
 ## Pendências
@@ -51,13 +57,13 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - Decisão 12 (nome): escolher antes do logo (etapas 2 e 9), no máximo antes da etapa 17.
 - `applicationId` definitivo (decisão 12) antes de qualquer envio ao Google Play: etapa 18.
 - Fonte própria embutida no app (a web ainda busca a fonte de reserva em `fonts.gstatic.com`; o CI avisa): etapa 9.
-- Integridade do download dos módulos (hash) e aviso de atualização: etapa 8. Formato de áudio (Opus ou MP3): etapa 11.
+- Formato de áudio (Opus ou MP3): etapa 11.
 - Com o Ryan: export do MongoDB do TCC (opcional, só referência) e registro do uso na escola em 2024 (até lá, não citar números de 2024).
 - Validação jurídica (ECA Digital e LGPD) antes do lançamento.
 - Validação do mapeamento da BNCC Computação com um professor.
-- Com o Ryan: pontos podem cair se uma atualização mudar o número de perguntas de uma lição (8/10 vale 18; 5/5 vale 15), e o nível com eles, contra a RN-29. Opções em `etapa-07.md`.
-- Com o Ryan: incluir a regra do apelido em `docs/regras-de-negocio.md` (hoje só na memória e no código).
-- `content/rules.json` validado, serialização do progresso e implementação das portas do domínio: etapa 8. Formato do código da turma: etapa 13.
+- Formato do código da turma: etapa 13. Servir o conteúdo com CORS e `Range`, e definir o `CONTENT_BASE_URL` de cada build: etapa 13.
+- Espaço livre do aparelho antes do download: precisa de um plugin (pedir aprovação ao Ryan); hoje só o disco cheio ao gravar é detectado.
+- Pacote publicado pode ter lição `draft`? Decidir na etapa 5a (o app hoje lê todas as lições listadas).
 - "Em qual lição os alunos desistem", só agregado por turma (RN-45): registrar o início da tentativa à parte, na etapa 21 (o domínio descarta a tentativa abandonada).
 
 ## Índice das etapas
@@ -69,6 +75,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 | 4 | `etapa-04.md` (PR #4) | 05/12/2026 | Formato do conteúdo (JSON Schema e validador em `packages/content`, 79 testes); respostas às P-01 a P-08 |
 | 6 | `etapa-06.md` (PR #5) | 05/12/2026 | Workspace Flutter (`app/` web e Android, `domain`, `design_system`, `content`), lints estritos, teste de dependências proibidas e CI |
 | 7 | `etapa-07.md` (PR #6) | 05/12/2026 | Domínio em Dart puro: correção, tentativa, progresso, trava, pontos, níveis, medalhas, junção, apelido e portas; 112 testes, cobertura 95% |
+| 8 | `etapa-08.md` (PR #7) | 09/12/2026 | RN-28 (maior número de acertos) e RN-50; `packages/data`: regras, catálogo com SHA-256, download com retomada e troca de versão, progresso e fila no sembast; origem por configuração; 60 testes, cobertura 94,6% |
 
 ## Modelo de `etapa-NN.md`
 

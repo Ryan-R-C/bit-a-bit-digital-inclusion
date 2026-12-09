@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "passingPercent": 70,
+  "pointsPerCompletedLesson": 10,
+  "pointsPerCorrectAnswer": 1,
+  "pointsPerLevel": 50
+}

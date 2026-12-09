@@ -3,7 +3,8 @@
 library;
 
 export 'src/cli.dart' show runValidateCommand;
-export 'src/content_validator.dart' show validateContent;
+export 'src/content_validator.dart'
+    show catalogFile, modulesDir, rulesFile, validateContent;
 export 'src/fields.dart' show schemaObjectFields;
 export 'src/issue.dart';
 export 'src/limits.dart';

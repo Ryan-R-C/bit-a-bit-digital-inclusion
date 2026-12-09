@@ -10,6 +10,7 @@ environment:
 workspace:
   - app
   - packages/content
+  - packages/data
   - packages/design_system
   - packages/domain
 

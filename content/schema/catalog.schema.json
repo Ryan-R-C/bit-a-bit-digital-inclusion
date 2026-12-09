@@ -41,12 +41,42 @@
         "sizeBytes": {
           "type": "integer",
           "minimum": 0
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/catalogFile"
+          }
         }
       },
       "required": [
         "id",
         "version",
-        "sizeBytes"
+        "sizeBytes",
+        "files"
+      ],
+      "additionalProperties": false
+    },
+    "catalogFile": {
+      "type": "object",
+      "description": "Um arquivo da pasta do módulo, com caminho relativo à pasta, tamanho e SHA-256 (o validador mostra o hash certo quando ele não confere).",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sizeBytes",
+        "sha256"
       ],
       "additionalProperties": false
     }

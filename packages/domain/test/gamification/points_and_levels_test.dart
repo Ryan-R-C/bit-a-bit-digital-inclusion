@@ -59,6 +59,62 @@ void main() {
     });
   });
 
+  group('RN-28 and RN-29 points use the most right answers ever', () {
+    test('a module update that shortens a lesson does not lower points', () {
+      final before = StudentProgress.empty.recordAttempt(
+        'history',
+        finishAttempt(l1, 8),
+        rules,
+      );
+      final shorter = lesson('l1', count: 5);
+      final after = before.recordAttempt(
+        'history',
+        finishAttempt(shorter, 5),
+        rules,
+      );
+
+      expect(after.lesson('history', 'l1').best!.correctCount, 5);
+      expect(after.lesson('history', 'l1').maxCorrectCount, 8);
+      expect(totalPoints(after, rules), 18);
+    });
+
+    test('more right answers in a longer version add points', () {
+      final before = StudentProgress.empty.recordAttempt(
+        'history',
+        finishAttempt(lesson('l1', count: 5), 5),
+        rules,
+      );
+      final after = before.recordAttempt(
+        'history',
+        finishAttempt(l1, 9),
+        rules,
+      );
+
+      expect(totalPoints(after, rules), 19);
+    });
+
+    test('the level never drops after a module update', () {
+      var progress = StudentProgress.empty;
+      for (final id in ['a', 'b', 'c', 'd']) {
+        progress = progress.recordAttempt(
+          'history',
+          finishAttempt(lesson(id), 10),
+          rules,
+        );
+      }
+      final level = levelFor(totalPoints(progress, rules), rules);
+      for (final id in ['a', 'b', 'c', 'd']) {
+        progress = progress.recordAttempt(
+          'history',
+          finishAttempt(lesson(id, count: 3), 3),
+          rules,
+        );
+      }
+
+      expect(levelFor(totalPoints(progress, rules), rules), level);
+    });
+  });
+
   group('RN-25 mistakes never take points away', () {
     test('a worse attempt keeps the points', () {
       final progress = StudentProgress.empty

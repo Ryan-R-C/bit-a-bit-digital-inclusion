@@ -3,8 +3,6 @@ import 'package:test/test.dart';
 
 import 'helpers.dart';
 
-const catalogFile = 'catalog.json';
-
 void main() {
   late MemorySource source;
 
@@ -66,7 +64,64 @@ void main() {
 
   test('an empty catalog without modules is valid', () {
     final empty = MemorySource({})
-      ..writeString(catalogFile, '{"schemaVersion": 1, "modules": []}');
+      ..writeString(catalogFile, '{"schemaVersion": 1, "modules": []}')
+      ..writeString(rulesFile, source.readString(rulesFile));
     expectReport(validateContent(empty), hasNoErrors());
+  });
+
+  group('RN-33 the catalog lists each file with its SHA-256', () {
+    test('a file missing from the list is rejected', () {
+      editModuleEntry((entry) => listAt(entry, 'files').removeAt(0));
+      expectReport(
+        validateContent(source),
+        hasIssue(IssueCode.catalogMismatch, at: '#/modules/0/files'),
+      );
+    });
+
+    test('a listed file that does not exist is rejected', () {
+      editModuleEntry(
+        (entry) => listAt(
+          entry,
+          'files',
+        ).add({'path': 'media/ghost.webp', 'sizeBytes': 1, 'sha256': 'a' * 64}),
+      );
+      expectReport(
+        validateContent(source),
+        hasIssue(IssueCode.catalogMismatch, at: '#/modules/0/files'),
+      );
+    });
+
+    test('a wrong hash is rejected', () {
+      editModuleEntry(
+        (entry) => objectAt(listAt(entry, 'files'), 0)['sha256'] = '0' * 64,
+      );
+      expectReport(
+        validateContent(source),
+        hasIssue(IssueCode.catalogMismatch, at: '#/modules/0/files/0/sha256'),
+      );
+    });
+
+    test('a hash that is not 64 lowercase hex digits is rejected', () {
+      editModuleEntry(
+        (entry) => objectAt(listAt(entry, 'files'), 0)['sha256'] = 'ABC',
+      );
+      expectReport(
+        validateContent(source),
+        hasIssue(IssueCode.invalidValue, at: '#/modules/0/files/0/sha256'),
+      );
+    });
+
+    test('a wrong file size is rejected', () {
+      editModuleEntry(
+        (entry) => objectAt(listAt(entry, 'files'), 0)['sizeBytes'] = 1,
+      );
+      expectReport(
+        validateContent(source),
+        hasIssue(
+          IssueCode.catalogMismatch,
+          at: '#/modules/0/files/0/sizeBytes',
+        ),
+      );
+    });
   });
 }

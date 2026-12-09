@@ -10,7 +10,7 @@ Leia nesta ordem quando precisar de contexto:
 2. `docs/memoria/etapa-NN.md`: o que cada etapa deixou para as próximas.
 3. `docs/questoes-de-produto.md`: questões de produto, com as 12 decisões bloqueantes. Cópia do documento no Claude; não edite sem pedido.
 4. `docs/plano/`: plano de implementação por etapa (criado na etapa 0).
-5. `docs/regras-de-negocio.md`: regras de negócio (RN-01 a RN-49) e as perguntas P-01 a P-08, respondidas em 05/12/2026.
+5. `docs/regras-de-negocio.md`: regras de negócio (RN-01 a RN-50) e as perguntas P-01 a P-08, respondidas em 05/12/2026.
 6. Versão do TCC (só leitura): `github.com/Ryan-R-C/computer-education-for-teenagers-app` e `github.com/Ryan-R-C/computer-education-backend`. Clone em `/tmp` com `git clone --depth 1`; nunca versione esse código aqui.
 
 ## Regras que não se negociam
@@ -50,7 +50,7 @@ Cada item da "Ordem de implementação" é uma etapa. Use `/proxima-etapa` para 
 
 ## Comandos
 
-O repositório é um workspace do Dart (`pubspec.yaml` na raiz) com `app/`, `packages/domain`, `packages/design_system` e `packages/content`. O Flutter fica fixado em 3.50.1 no `pubspec.yaml` da raiz, e o CI lê a versão de lá. Ele vem do ambiente na nuvem `bit-a-bit-digital-inclusion` (script de configuração); no ambiente Default, instale à mão com os comandos de `docs/memoria/etapa-00.md`. Confira com `flutter --version`.
+O repositório é um workspace do Dart (`pubspec.yaml` na raiz) com `app/`, `packages/domain`, `packages/data`, `packages/design_system` e `packages/content`. O Flutter fica fixado em 3.50.1 no `pubspec.yaml` da raiz, e o CI lê a versão de lá. Ele vem do ambiente na nuvem `bit-a-bit-digital-inclusion` (script de configuração); no ambiente Default, instale à mão com os comandos de `docs/memoria/etapa-00.md`. Confira com `flutter --version`.
 
 Na raiz:
 
@@ -59,13 +59,15 @@ Na raiz:
 
 Testes, cada um na pasta do pacote:
 
-- `packages/content` e `packages/domain`: `dart test`.
+- `packages/content`, `packages/domain` e `packages/data`: `dart test`.
 - Cobertura do domínio: em `packages/domain`, `dart test --coverage-path=coverage/lcov.info`; depois, na raiz, `tool/check_coverage.sh packages/domain/coverage/lcov.info 90` (o CI exige 90%).
+- Cobertura dos dados: em `packages/data`, `dart test --coverage-path=coverage/lcov.info --coverage-package='^data$'` (sem o filtro, o relatório inclui o domínio); depois, na raiz, `tool/check_coverage.sh packages/data/coverage/lcov.info 90`.
 - `packages/design_system` e `app`: `flutter test`.
 - `packages/content`: `dart run content:validate ../../content` valida o catálogo e os módulos.
 
 Builds, dentro de `app/`:
 
+- A origem do conteúdo é configuração: `--dart-define=CONTENT_BASE_URL=<endereço>` no `flutter run` ou no `flutter build`. Sem ela, o app não oferece download.
 - `flutter build web --release --no-web-resources-cdn`, e depois, na raiz, `tool/check_web_build.sh` (erro se o CanvasKit vier de CDN; aviso se houver `fonts.gstatic.com`).
 - `flutter build apk --debug`: precisa do Android SDK, que este ambiente na nuvem não tem; roda no CI.
 
@@ -85,6 +87,7 @@ Histórico resumido; os detalhes de cada etapa estão em `docs/memoria/etapa-NN.
 
 - 04/12/2026: etapas 0 e 1 feitas (PRs #1 e #3). Inventário do TCC, plano em 26 etapas, decisões 1 a 11 fechadas, decisão 12 (nome) adiada e RN-01 a RN-49.
 - 05/12/2026: etapas 4 e 6 feitas (PRs #4 e #5). Formato do conteúdo com validador em `packages/content`; workspace Flutter (`app/` web e Android, `domain`, `design_system`, `content`) com CI.
-- 05/12/2026: etapa 7 feita. Domínio em Dart puro em `packages/domain`: correção, tentativa, progresso, trava das lições, pontos, níveis, medalhas, junção "maior progresso", apelido e portas de repositório. 112 testes, cobertura de 95% (mínimo de 90% no CI).
-  - Pendente: revisão das RN pelo Ryan; nome e `applicationId` (antes da etapa 18); pontos após atualização de módulo e RN do apelido (com o Ryan); `content/rules.json`, hash do download e portas (etapa 8); fonte própria na web (etapa 9).
-  - Próximo passo: etapa 8 (dados offline) ou 5a (História da Computação); a etapa 2 pode andar em paralelo.
+- 05/12/2026: etapa 7 feita (PR #6). Domínio em Dart puro em `packages/domain`: correção, tentativa, progresso, trava, pontos, níveis, medalhas, junção, apelido e portas.
+- 09/12/2026: etapa 8 feita (PR #7). RN-28 passa a usar o maior número de acertos; RN-50 (apelido). Novo `packages/data`: `rules.json`, catálogo com SHA-256 por arquivo, download com retomada e troca de versão, progresso e fila no sembast (IndexedDB na web), módulos em arquivos no Android. Origem do conteúdo por `CONTENT_BASE_URL`; aviso de atualização com tamanho em MB.
+  - Pendente: revisão das RN pelo Ryan; nome e `applicationId` (antes da etapa 18); espaço livre do aparelho (plugin, com aprovação); CORS e `Range` no servidor de conteúdo (etapa 13); fonte própria na web (etapa 9).
+  - Próximo passo: etapa 5a (História da Computação); a etapa 2 (Figma) pode andar em paralelo e destrava a 9.

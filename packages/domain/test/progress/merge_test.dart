@@ -38,6 +38,20 @@ void main() {
       );
     });
 
+    test('RN-28 the most right answers of the two sides is kept', () {
+      final device = record(StudentProgress.empty, l1, 8);
+      final server = StudentProgress.empty.recordAttempt(
+        'history',
+        finishAttempt(lesson('l1', count: 5), 5),
+        rules,
+      );
+
+      for (final merged in [device.merge(server), server.merge(device)]) {
+        expect(merged.lesson('history', 'l1').maxCorrectCount, 8);
+        expect(merged.lesson('history', 'l1').best?.questionCount, 5);
+      }
+    });
+
     test(
       'completion survives even if the best score is below the threshold',
       () {

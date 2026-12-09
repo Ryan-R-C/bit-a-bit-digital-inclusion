@@ -40,7 +40,7 @@ Também aprovados pelo stakeholder, em nome do Ryan, depois do merge do PR #5 (i
 - a lista do teste de dependências proibidas;
 - manter "Ryan, ao criar o projeto" nas duas primeiras decisões da memória.
 
-Decisões do Claude nesta etapa (revisar no PR):
+Decisões do Claude nesta etapa (aprovadas pelo stakeholder, em nome do Ryan, depois do merge do PR #6):
 - **Conclusão guardada à parte.** A conclusão da lição fica num campo próprio (`completed`), e não é deduzida da melhor nota. Assim, a lição continua concluída mesmo que o percentual mínimo mude depois (RN-24).
 - **Medalhas guardadas (`keptMedals`).** `StudentProgress.keepMedals(modules)` guarda as medalhas já ganhas, para que a de módulo concluído não suma quando uma atualização acrescenta uma lição ao módulo (RN-35: "nada volta atrás").
 - **Fila de sincronização.** A porta `SyncQueue` guarda um só retrato do progresso já juntado, em vez de eventos com id único. Isso é possível porque a junção é comutativa, associativa e idempotente, e há teste dessas propriedades. O plano da etapa 8 foi ajustado para isso.
@@ -62,13 +62,8 @@ Decisões do Claude nesta etapa (revisar no PR):
 
 ## Pendências
 
-- **Com o Ryan, sobre pontos depois de uma atualização do módulo.** Se uma atualização muda o número de perguntas de uma lição, a nova melhor tentativa pode ter percentual maior e menos acertos. Exemplo: 8 de 10 vale 18 pontos, e 5 de 5 vale 15. Nesse caso, os pontos caem, e o nível pode cair, o que contraria a RN-29 ("nunca diminui"). Opções:
-  - (a) os pontos da lição usam o maior número de acertos já obtido;
-  - (b) guardar o maior nível já alcançado;
-  - (c) aceitar, porque é raro.
-
-  Não foi implementada nenhuma proteção.
-- **RN do apelido:** a regra do apelido está só na memória e no código. Pedir ao Ryan para incluí-la em `docs/regras-de-negocio.md` (por exemplo, como RN-50 ou como complemento da RN-01).
+- ~~Pontos depois de uma atualização do módulo~~: resolvido depois do merge do PR #6 com a opção (a), o maior número de acertos já obtido (RN-28); implementado na etapa 8.
+- ~~RN do apelido~~: incluída como RN-50 depois do merge do PR #6.
 - **Etapa 8:**
   - `content/rules.json` com esquema e validação;
   - serializar o `StudentProgress`;

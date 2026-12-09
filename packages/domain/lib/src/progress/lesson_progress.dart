@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import '../rules/game_rules.dart';
 import 'lesson_score.dart';
 
@@ -12,6 +14,7 @@ final class LessonProgress {
     this.best,
     this.completed = false,
     this.narrationCompleted = false,
+    this._maxCorrectCount = 0,
   });
 
   final String moduleId;
@@ -27,6 +30,13 @@ final class LessonProgress {
   /// The student listened to the lesson narration to the end (RN-30).
   final bool narrationCompleted;
 
+  final int _maxCorrectCount;
+
+  /// The most right answers ever obtained in the lesson, in any attempt
+  /// and any version of it. Points use it, so they never drop when a
+  /// module update changes the number of questions (RN-28 and RN-29).
+  int get maxCorrectCount => max(_maxCorrectCount, best?.correctCount ?? 0);
+
   bool get hasPerfectScore => best?.isPerfect ?? false;
 
   /// Records a finished attempt (RN-22 to RN-25).
@@ -35,6 +45,7 @@ final class LessonProgress {
     return _copy(
       best: current == null || score.isBetterThan(current) ? score : current,
       completed: completed || score.passes(rules),
+      maxCorrectCount: max(maxCorrectCount, score.correctCount),
     );
   }
 
@@ -56,6 +67,7 @@ final class LessonProgress {
           : mine,
       completed: completed || other.completed,
       narrationCompleted: narrationCompleted || other.narrationCompleted,
+      maxCorrectCount: max(maxCorrectCount, other.maxCorrectCount),
     );
   }
 
@@ -63,12 +75,14 @@ final class LessonProgress {
     LessonScore? best,
     bool? completed,
     bool? narrationCompleted,
+    int? maxCorrectCount,
   }) => LessonProgress(
     moduleId: moduleId,
     lessonId: lessonId,
     best: best ?? this.best,
     completed: completed ?? this.completed,
     narrationCompleted: narrationCompleted ?? this.narrationCompleted,
+    maxCorrectCount: maxCorrectCount ?? this.maxCorrectCount,
   );
 
   @override
@@ -78,14 +92,22 @@ final class LessonProgress {
       other.lessonId == lessonId &&
       other.best == best &&
       other.completed == completed &&
-      other.narrationCompleted == narrationCompleted;
+      other.narrationCompleted == narrationCompleted &&
+      other.maxCorrectCount == maxCorrectCount;
 
   @override
-  int get hashCode =>
-      Object.hash(moduleId, lessonId, best, completed, narrationCompleted);
+  int get hashCode => Object.hash(
+    moduleId,
+    lessonId,
+    best,
+    completed,
+    narrationCompleted,
+    maxCorrectCount,
+  );
 
   @override
   String toString() =>
       'LessonProgress($moduleId/$lessonId, best: $best, '
-      'completed: $completed, narration: $narrationCompleted)';
+      'completed: $completed, narration: $narrationCompleted, '
+      'maxCorrect: $maxCorrectCount)';
 }

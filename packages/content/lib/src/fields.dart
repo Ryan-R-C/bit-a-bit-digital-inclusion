@@ -3,7 +3,15 @@
 /// (checked by a test).
 const schemaObjectFields = <String, Set<String>>{
   'catalog': {'schemaVersion', 'modules'},
-  'catalogEntry': {'id', 'version', 'sizeBytes'},
+  'catalogEntry': {'id', 'version', 'sizeBytes', 'files'},
+  'catalogFile': {'path', 'sizeBytes', 'sha256'},
+  'rules': {
+    'schemaVersion',
+    'passingPercent',
+    'pointsPerCompletedLesson',
+    'pointsPerCorrectAnswer',
+    'pointsPerLevel',
+  },
   'module': {
     'schemaVersion',
     'id',
