@@ -1,0 +1,312 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "id": "proteger-contas-e-dados",
+  "title": "Proteger contas e dados pessoais",
+  "status": "draft",
+  "aiAssistance": {
+    "tool": "Claude (Anthropic)"
+  },
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Por que golpistas querem entrar nas suas contas? Para se passar por você, usar seus dados, gastar seu dinheiro, fazer dívidas no seu nome e enganar os seus contatos.",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ],
+      "glossaryIds": [
+        "golpe"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A primeira proteção é a senha. Uma senha forte é longa: uma boa ideia é juntar três palavras aleatórias e misturar números, símbolos e letras maiúsculas e minúsculas. Evite sequências do teclado e informações pessoais, como nomes, datas e o que você publica nas redes.",
+      "sourceIds": [
+        "cert-autenticacao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Use uma senha diferente para cada conta. Se a mesma senha estiver em vários lugares, basta descobrirem uma vez para entrar em todos. São muitas senhas para lembrar? Dá para usar um aplicativo gerenciador de senhas ou anotá-las num papel guardado em lugar seguro.",
+      "sourceIds": [
+        "cert-autenticacao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Só a senha pode não bastar. A verificação em duas etapas acrescenta uma segunda camada: mesmo que alguém descubra sua senha, vai precisar de outra informação para entrar. Ela pode usar um aplicativo que gera códigos, uma chave de segurança física ou códigos por SMS, que é a opção a usar só quando não houver outra.",
+      "sourceIds": [
+        "cert-autenticacao"
+      ],
+      "glossaryIds": [
+        "verificacao-em-duas-etapas"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Nunca passe senhas nem códigos de verificação por mensagem, e-mail ou ligação, nem para quem diz ser do banco ou do suporte. Com eles, golpistas invadem a conta e aplicam golpes no seu nome.",
+      "sourceIds": [
+        "cert-autenticacao",
+        "cert-evite-fraudes"
+      ],
+      "glossaryIds": [
+        "codigo-de-verificacao"
+      ]
+    },
+    {
+      "type": "image",
+      "imageId": "scam-sms-code"
+    },
+    {
+      "type": "paragraph",
+      "text": "Neste exemplo inventado, a mensagem diz ser do \"Banco Exemplo\", ameaça bloquear a conta, dá só 10 minutos e pede o código. São vários sinais de golpe juntos. Não responda: se quiser conferir, entre você mesmo no aplicativo oficial, sem usar links da mensagem.",
+      "sourceIds": [
+        "cert-autenticacao",
+        "cert-evite-fraudes",
+        "cert-golpes"
+      ],
+      "glossaryIds": [
+        "codigo-de-verificacao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Dados pessoais são as informações que identificam você, como nome, documentos e endereço, e também informações indiretas, como seus hábitos de consumo, sua aparência e sua personalidade. A Lei Geral de Proteção de Dados (LGPD) usa esse conceito.",
+      "sourceIds": [
+        "cert-protecao-de-dados"
+      ],
+      "glossaryIds": [
+        "dados-pessoais"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Quanto mais você se expõe, mais os golpistas aprendem sobre você e mais convincentes ficam. Pense antes de postar, porque o que é postado dificilmente é apagado. Em cadastros, preencha só os dados obrigatórios, aceite contatos com cuidado e respeite também os dados das outras pessoas.",
+      "sourceIds": [
+        "cert-protecao-de-dados",
+        "cert-golpes"
+      ],
+      "glossaryIds": [
+        "dados-pessoais"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Nos aplicativos, autorize só os acessos de que eles precisam para funcionar, como câmera, microfone, localização e contatos, e apague os que você não usa mais. E bloqueie a tela do celular e do computador antes de sair de perto.",
+      "sourceIds": [
+        "cert-protecao-de-dados",
+        "cert-autenticacao"
+      ]
+    }
+  ],
+  "simplifiedBody": [
+    {
+      "type": "paragraph",
+      "text": "Golpistas querem suas contas para se passar por você e enganar seus contatos.",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Senha forte é longa, por exemplo três palavras aleatórias com números e símbolos. Não use seu nome nem datas.",
+      "sourceIds": [
+        "cert-autenticacao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Use uma senha diferente em cada conta.",
+      "sourceIds": [
+        "cert-autenticacao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Ative a verificação em duas etapas: mesmo com a sua senha, ninguém entra sem a segunda etapa.",
+      "sourceIds": [
+        "cert-autenticacao"
+      ],
+      "glossaryIds": [
+        "verificacao-em-duas-etapas"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Nunca passe senha nem código de verificação para ninguém, nem para quem diz ser do banco.",
+      "sourceIds": [
+        "cert-autenticacao"
+      ],
+      "glossaryIds": [
+        "codigo-de-verificacao"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Dados pessoais são o que identifica você, como nome, documentos, endereço e até seus hábitos. Compartilhe o mínimo.",
+      "sourceIds": [
+        "cert-protecao-de-dados"
+      ],
+      "glossaryIds": [
+        "dados-pessoais"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "strong-password",
+      "type": "singleChoiceText",
+      "prompt": "Qual destas senhas segue as dicas do CERT.br para uma senha forte?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Três palavras aleatórias com números e símbolos, como girafa7-caneca!lua.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "O seu nome com o ano em que você nasceu.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Uma sequência do teclado, como qwerty123.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "O nome do seu time, que você posta nas redes.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Senha forte é longa, e juntar três palavras aleatórias ajuda. Misturar números e símbolos deixa a senha ainda mais forte. Sequências do teclado e informações pessoais, como nomes e datas, são fáceis de descobrir.",
+      "sourceIds": [
+        "cert-autenticacao"
+      ]
+    },
+    {
+      "id": "one-password-each",
+      "type": "singleChoiceText",
+      "prompt": "Por que usar uma senha diferente para cada conta?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque, se descobrirem uma senha repetida, conseguem entrar em todas as contas que a usam.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Porque os sites não aceitam senhas iguais.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Porque senhas diferentes deixam o celular mais rápido.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Não precisa: repetir a mesma senha é mais seguro.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Reusar senhas é arriscado: basta descobrirem a senha de uma conta para acessar as outras em que ela é usada.",
+      "sourceIds": [
+        "cert-autenticacao"
+      ]
+    },
+    {
+      "id": "two-step",
+      "type": "singleChoiceText",
+      "prompt": "O que a verificação em duas etapas faz?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pede uma segunda informação, além da senha, para entrar na conta.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Troca a sua senha sozinha a cada dois dias.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Mostra a sua senha para os seus contatos.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Apaga a conta depois de duas tentativas.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "A verificação em duas etapas acrescenta uma segunda camada de proteção: mesmo que alguém descubra a senha, vai precisar de outra informação, como um código gerado no celular, para invadir a conta.",
+      "sourceIds": [
+        "cert-autenticacao"
+      ]
+    },
+    {
+      "id": "code-message",
+      "type": "singleChoiceText",
+      "prompt": "Chega um SMS do \"Banco Exemplo\": \"Detectamos um acesso estranho na sua conta. Para não ser bloqueada, responda em até 10 minutos com o código que acabamos de enviar.\" O que fazer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Não responder nem passar o código e, se quiser conferir, abrir você mesmo o aplicativo oficial do banco.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Responder rápido com o código, para a conta não ser bloqueada.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "Mandar o código e também a senha, para resolver de uma vez.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "Encaminhar a mensagem para um amigo responder no seu lugar.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Senhas e códigos de verificação nunca devem ser passados por mensagem, e-mail ou ligação. Pressa e ameaça são sinais de golpe. Para conferir, acesse a conta diretamente, sem usar links da mensagem.",
+      "sourceIds": [
+        "cert-autenticacao",
+        "cert-evite-fraudes"
+      ]
+    },
+    {
+      "id": "personal-data",
+      "type": "singleChoiceText",
+      "prompt": "Qual destas informações também é um dado pessoal?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Os seus hábitos de compra.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A previsão do tempo da sua cidade.",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "text": "O horário de abertura de uma loja.",
+          "isCorrect": false
+        },
+        {
+          "id": "d",
+          "text": "O resultado de um jogo de futebol.",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Dados pessoais não são só nome, documentos e endereço. Informações indiretas, como hábitos de consumo, aparência e personalidade, também são dados pessoais, porque podem traçar o seu perfil.",
+      "sourceIds": [
+        "cert-protecao-de-dados"
+      ]
+    }
+  ]
+}

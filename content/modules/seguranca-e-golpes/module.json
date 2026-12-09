@@ -1,0 +1,210 @@
+{
+  "$schema": "../../schema/module.schema.json",
+  "schemaVersion": 1,
+  "id": "seguranca-e-golpes",
+  "version": 1,
+  "title": "Segurança Digital e Golpes",
+  "description": "Reconhecer os sinais de golpe, proteger contas e dados pessoais, e saber o que fazer e a quem pedir ajuda.",
+  "bncc": [
+    {
+      "code": "EM13CO08",
+      "description": "Entender como mudanças na tecnologia afetam a segurança, incluindo novas maneiras de preservar sua privacidade e dados pessoais on-line, reportando suspeitas e buscando ajuda em situações de risco.",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EM13CO14",
+      "description": "Avaliar a confiabilidade das informações encontradas em meio digital, investigando seus modos de construção e considerando a autoria, a estrutura e o propósito da mensagem.",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EM13CO25",
+      "description": "Dialogar em ambientes virtuais com segurança e respeito às diferenças culturais e pessoais, reconhecendo e denunciando atitudes abusivas.",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EF07CO07",
+      "description": "Identificar problemas de segurança cibernética e experimentar formas de proteção.",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EF08CO08",
+      "description": "Distinguir os tipos de dados pessoais que são solicitados em espaços digitais e os riscos associados.",
+      "sourceId": "bncc-computacao"
+    },
+    {
+      "code": "EF08CO10",
+      "description": "Discutir questões sobre segurança e privacidade relacionadas ao uso dos ambientes virtuais.",
+      "sourceId": "bncc-computacao"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Rascunho do texto com IA (aguardando revisão humana)",
+      "name": "Claude, da Anthropic"
+    },
+    {
+      "role": "Ilustrações das mensagens de exemplo (desenhadas por script)",
+      "name": "Projeto Bit a Bit"
+    }
+  ],
+  "sources": [
+    {
+      "id": "cert-golpes",
+      "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br), fascículo \"Golpes: Não se Deixe Enganar\" (março de 2026)",
+      "url": "https://cartilha.cert.br/fasciculos/golpes/fasciculo-golpes.pdf",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "cert-evite-fraudes",
+      "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br), fascículo \"Golpes: Evite Fraudes\" (março de 2026)",
+      "url": "https://cartilha.cert.br/fasciculos/golpes-evite-fraudes/fasciculo-golpes-evite-fraudes.pdf",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "cert-o-que-fazer",
+      "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br), fascículo \"Golpes: Caiu? Veja o que Fazer\" (maio de 2026)",
+      "url": "https://cartilha.cert.br/fasciculos/golpes-o-que-fazer/fasciculo-golpes-o-que-fazer.pdf",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "cert-autenticacao",
+      "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br), fascículo \"Autenticação\" (novembro de 2022)",
+      "url": "https://cartilha.cert.br/fasciculos/autenticacao/fasciculo-autenticacao.pdf",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "cert-protecao-de-dados",
+      "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br), fascículo \"Proteção de Dados\" (2024)",
+      "url": "https://cartilha.cert.br/fasciculos/protecao-de-dados/fasciculo-protecao-de-dados.pdf",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "internet-com-responsa",
+      "title": "Internet com Responsa: só para Adolescentes, Proteção no Uso da Internet (NIC.br/CGI.br, 2025)",
+      "url": "https://cgi.br/media/docs/publicacoes/13/pt-br/20251114145445/internet_com_responsa_adolescentes.pdf",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "safernet-canal-de-ajuda",
+      "title": "Canal de Ajuda (Helpline) da SaferNet Brasil",
+      "url": "https://new.safernet.org.br/helpline",
+      "accessedOn": "2026-12-09"
+    },
+    {
+      "id": "bncc-computacao",
+      "title": "Computação: complemento à BNCC (anexo ao Parecer CNE/CEB nº 2/2022, MEC)",
+      "url": "https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ceb/2022/anexo-ao-parecer-cneceb-no-2-2022-bncc-computacao.pdf",
+      "accessedOn": "2026-12-09"
+    }
+  ],
+  "images": [
+    {
+      "id": "scam-sms-package",
+      "file": "media/scam-sms-package.webp",
+      "alt": "Exemplo de golpe, com o aviso \"EXEMPLO DE GOLPE\" no alto. É uma mensagem de texto (SMS) de \"Entregas Exemplo\", que diz: \"Sua encomenda está retida. Pague hoje a taxa de R$ 9,90 ou ela será devolvida\", seguida de um link. Sinais de golpe: pressa (\"hoje\"), ameaça (a encomenda será devolvida), pedido de pagamento e um link recebido por mensagem.",
+      "license": "CC BY 4.0",
+      "credit": "Ilustração própria do projeto Bit a Bit, desenhada por script (tool/content/draw_scam_examples.py). Nomes e endereços fictícios."
+    },
+    {
+      "id": "scam-sms-code",
+      "file": "media/scam-sms-code.webp",
+      "alt": "Exemplo de golpe, com o aviso \"EXEMPLO DE GOLPE\" no alto. É uma mensagem de texto (SMS) de \"Banco Exemplo\", que diz: \"Detectamos um acesso estranho na sua conta. Para não ser bloqueada, responda em até 10 minutos com o código que acabamos de enviar.\" Sinais de golpe: diz ser uma organização conhecida, ameaça bloquear a conta, dá pouco tempo para pensar e pede o código de verificação, que nunca deve ser passado a ninguém.",
+      "license": "CC BY 4.0",
+      "credit": "Ilustração própria do projeto Bit a Bit, desenhada por script (tool/content/draw_scam_examples.py). Nomes e endereços fictícios."
+    },
+    {
+      "id": "scam-chat-new-number",
+      "file": "media/scam-chat-new-number.webp",
+      "alt": "Exemplo de golpe, com o aviso \"EXEMPLO DE GOLPE\" no alto. É uma mensagem num aplicativo de conversa, de um número desconhecido que usa a foto do seu primo. Ela diz: \"Oi, sou eu! Troquei de número, salva esse. Tô precisando de um Pix urgente de R$ 300, amanhã te devolvo. Não conta pra ninguém, tá?\" Sinais de golpe: número diferente do de sempre, pedido de dinheiro, pressa (\"urgente\") e pedido de segredo.",
+      "license": "CC BY 4.0",
+      "credit": "Ilustração própria do projeto Bit a Bit, desenhada por script (tool/content/draw_scam_examples.py). Nomes e endereços fictícios."
+    }
+  ],
+  "glossary": [
+    {
+      "id": "golpe",
+      "term": "Golpe",
+      "definition": "Truque para enganar uma pessoa e tirar vantagem dela, por exemplo pegar seu dinheiro, seus dados ou suas contas.",
+      "sourceIds": [
+        "cert-golpes"
+      ]
+    },
+    {
+      "id": "engenharia-social",
+      "term": "Engenharia social",
+      "definition": "Tentar enganar alguém explorando sentimentos, como medo, obediência, confiança, carência, ganância, curiosidade e vontade de ajudar, para levar a pessoa a agir sem pensar.",
+      "sourceIds": [
+        "cert-golpes"
+      ]
+    },
+    {
+      "id": "phishing",
+      "term": "Phishing",
+      "definition": "Fraude em que golpistas tentam obter informações pessoais e financeiras, combinando engenharia social com recursos técnicos, como mensagens e páginas falsas. Vem do inglês \"fishing\", que significa \"pesca\".",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ]
+    },
+    {
+      "id": "malware",
+      "term": "Malware",
+      "definition": "Programa malicioso que pode pegar seus dados, infectar o aparelho ou permitir que outra pessoa o controle à distância.",
+      "sourceIds": [
+        "cert-o-que-fazer"
+      ]
+    },
+    {
+      "id": "verificacao-em-duas-etapas",
+      "term": "Verificação em duas etapas",
+      "definition": "Segunda camada de proteção no acesso a uma conta: mesmo que alguém descubra a senha, precisa de outra informação, como um código gerado no celular, para entrar.",
+      "sourceIds": [
+        "cert-autenticacao"
+      ]
+    },
+    {
+      "id": "codigo-de-verificacao",
+      "term": "Código de verificação",
+      "definition": "Código enviado ou gerado para confirmar que é você quem está entrando na conta. Assim como a senha, nunca deve ser passado a ninguém.",
+      "sourceIds": [
+        "cert-autenticacao"
+      ]
+    },
+    {
+      "id": "dados-pessoais",
+      "term": "Dados pessoais",
+      "definition": "Informações que identificam uma pessoa, como nome, documentos e endereço, e também informações indiretas, como hábitos de consumo, aparência e personalidade.",
+      "sourceIds": [
+        "cert-protecao-de-dados"
+      ]
+    },
+    {
+      "id": "perfil-falso",
+      "term": "Perfil falso",
+      "definition": "Conta em rede social criada para fingir ser uma pessoa ou empresa conhecida, para pegar dados e pedir dinheiro.",
+      "sourceIds": [
+        "cert-evite-fraudes"
+      ]
+    },
+    {
+      "id": "med",
+      "term": "MED (Mecanismo Especial de Devolução)",
+      "definition": "Recurso de segurança do Pix que facilita a devolução do dinheiro em caso de golpe, fraude ou falha. É acionado pelo app ou pelos canais oficiais do banco.",
+      "sourceIds": [
+        "cert-o-que-fazer"
+      ]
+    },
+    {
+      "id": "boletim-de-ocorrencia",
+      "term": "Boletim de ocorrência (BO)",
+      "definition": "Registro oficial, feito na polícia, do que aconteceu. Na maioria dos casos de golpe, pode ser feito pela internet.",
+      "sourceIds": [
+        "cert-o-que-fazer"
+      ]
+    }
+  ],
+  "lessons": [
+    "como-os-golpes-funcionam",
+    "proteger-contas-e-dados",
+    "desconfiar-conferir-e-pedir-ajuda"
+  ]
+}

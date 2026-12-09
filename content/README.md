@@ -1,6 +1,6 @@
 # Conteúdo do app
 
-Os módulos são dados versionados, separados do código (regra 4 do CLAUDE.md e RN-05, RN-06). O formato foi definido na etapa 4. Os três módulos do TCC entram nas etapas 5a, 5b e 5c; `historia-da-computacao` (etapa 5a), `historia-da-internet` (etapa 5b) e `arquitetura-de-computadores` (etapa 5c) são, por enquanto, rascunhos não publicados, fora do catálogo, assim como o módulo novo `pensamento-computacional` (etapa 15). As figuras das sequências desse módulo são desenhadas por `tool/content/draw_pattern_figures.py` (Python com Pillow; ver o cabeçalho do script).
+Os módulos são dados versionados, separados do código (regra 4 do CLAUDE.md e RN-05, RN-06). O formato foi definido na etapa 4. Os três módulos do TCC entram nas etapas 5a, 5b e 5c; `historia-da-computacao` (etapa 5a), `historia-da-internet` (etapa 5b) e `arquitetura-de-computadores` (etapa 5c) são, por enquanto, rascunhos não publicados, fora do catálogo, assim como os módulos novos `pensamento-computacional` (etapa 15) e `seguranca-e-golpes` (etapa 16). As figuras das sequências do primeiro são desenhadas por `tool/content/draw_pattern_figures.py`, e as mensagens de exemplo do segundo por `tool/content/draw_scam_examples.py` (Python com Pillow; o segundo usa a fonte DejaVu Sans; ver o cabeçalho de cada script).
 
 As chaves dos arquivos ficam em inglês. O texto que o aluno e o professor veem fica em português.
 

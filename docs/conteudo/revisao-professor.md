@@ -244,3 +244,124 @@ As 10 figuras são ilustrações próprias do projeto, em CC BY 4.0, desenhadas 
 - [ ] O texto alternativo de cada sequência descreve os quadros, mas não diz qual é o próximo; o das opções diz só a figura. Conferir se está claro para quem usa leitor de tela.
 - [ ] O crédito diz "Projeto Bit a Bit", que ainda é nome de trabalho (decisão 12).
 
+
+## Segurança Digital e Golpes (`content/modules/seguranca-e-golpes/`)
+
+Módulo novo (não existia no TCC). Rascunho feito com IA (Claude) na etapa 16, em 09/12/2026, a partir de:
+
+- cinco fascículos da Cartilha de Segurança para Internet do CERT.br/NIC.br;
+- o guia "Internet com Responsa: só para Adolescentes", do NIC.br/CGI.br (2025);
+- a página do Canal de Ajuda da SaferNet Brasil;
+- o anexo da BNCC Computação.
+
+Nenhuma frase foi escrita sem fonte, mas todas precisam de revisão humana. As páginas abaixo são as do leitor de PDF.
+
+Os fascículos estão sob a licença CC BY-NC-ND 4.0, por isso o texto foi escrito com palavras nossas e nada foi copiado, nem texto nem imagem.
+
+**Estado:** 3 lições `draft`, fora do catálogo, sem narração e sem revisão humana. As habilidades da BNCC estão propostas e precisam ser validadas (ver abaixo).
+
+Valem os mesmos itens de "Para todas as lições" do módulo História da Computação.
+
+### Para todo o módulo
+
+- [ ] **Tipos de desafio:** só os três tipos de pergunta das RN (RN-14), sendo 14 de escolha com texto e 2 de montar a resposta. As perguntas sobre as mensagens de exemplo repetem a mensagem no enunciado.
+- [ ] **Tom para 15 a 17 anos:** sem alarmismo e sem culpar quem caiu. Conferir se a linguagem não ficou infantil nem assustadora.
+- [ ] **Nada que ensine a aplicar golpe:** o módulo só mostra como reconhecer, se proteger e pedir ajuda.
+- [ ] **O detector de golpes do Ryan:** ainda não tem repositório. O catálogo dele entra numa versão 2 do módulo.
+
+### Exemplos datados: revisar até 09/12/2027
+
+Os golpes mudam depressa. Cada exemplo abaixo diz o ano da fonte no texto, e a data de acesso de todas as fontes é 09/12/2026. Até a data de revisão, confira se o exemplo ainda é atual e, se for preciso, troque a fonte e suba a `version` do módulo.
+
+| Exemplo | Onde está | Fonte | Revisar até |
+|---|---|---|---|
+| Temas de golpe do dia a dia (CPF cancelado, encomenda retida, oferta de emprego, pagamento pendente, pontos expirando, atualização de aplicativo) e temas do momento (Black Friday, grandes eventos) | Lição 1 | "Golpes: Não se Deixe Enganar", março de 2026, páginas 9 e 10 | 09/12/2027 |
+| Imitação de voz e rosto com inteligência artificial | Lição 1, pergunta `fake-voice` | o mesmo fascículo, páginas 4 e 12 | 09/12/2027 |
+| Falso parente com número novo pedindo Pix | Lição 3, figura e pergunta `new-number` | "Golpes: Evite Fraudes", março de 2026, página 12 | 09/12/2027 |
+| Pix "por engano" e MED | Lição 3, pergunta `pix-by-mistake` | "Golpes: Evite Fraudes", página 14, e "Golpes: Caiu? Veja o que Fazer", maio de 2026, página 6 | 09/12/2027 |
+| Métodos de verificação em duas etapas (SMS só se não houver outro) | Lição 2 | "Autenticação", novembro de 2022, páginas 4 a 6 | 09/12/2027 (fascículo mais antigo: conferir se há versão nova) |
+| Horário e canais do Canal de Ajuda da SaferNet | Lição 3 | página do Canal de Ajuda | 09/12/2027 |
+
+### Lição 1: Como os golpes funcionam (`como-os-golpes-funcionam`)
+
+As páginas desta lição são do fascículo "Golpes: Não se Deixe Enganar", salvo quando indicado.
+
+- [ ] **Golpistas criando truques novos:** página 2.
+- [ ] **Engenharia social e a lista de sentimentos:** página 6.
+- [ ] **As três perguntas de alerta:** página 3. **"Assuma que é golpe até que se prove o contrário":** página 4.
+- [ ] **Sinais no tom da mensagem:** página 7.
+- [ ] **Phishing e a origem do nome:** fascículo "Golpes: Evite Fraudes", página 6.
+- [ ] **Temas do dia a dia e temas do momento:** páginas 9 e 10.
+- [ ] **Dados vazados e imitação com IA:** páginas 11 e 12. A frase "cair num golpe não é sinal de falta de inteligência" é nossa e se apoia na página 4 ("golpistas estão cada vez mais convincentes").
+- [ ] **"Desconfie. Informe-se. Verifique." e buscar informações:** páginas 2 e 5.
+- [ ] **Mensagem da encomenda:** exemplo nosso, montado com o tema da página 9 e os sinais da página 7.
+
+### Lição 2: Proteger contas e dados pessoais (`proteger-contas-e-dados`)
+
+As páginas desta lição são do fascículo "Autenticação", salvo quando indicado.
+
+- [ ] **Por que golpistas querem as suas contas:** "Golpes: Evite Fraudes", página 4.
+- [ ] **Senha forte:** página 8. **Uma senha por conta:** página 7. **Como guardar as senhas:** página 9.
+- [ ] **Senha de exemplo:** a da pergunta `strong-password` (`girafa7-caneca!lua`) é nossa. Conferir se não incentiva os alunos a copiá-la.
+- [ ] **Verificação em duas etapas e seus métodos:** páginas 4 a 6.
+- [ ] **Não passar senhas nem códigos de verificação:** página 12. **Entrar na conta direto, sem links:** página 16.
+- [ ] **Mensagem do código:** exemplo nosso, com "Banco Exemplo" como nome fictício.
+- [ ] **Dados pessoais, conceito da LGPD:** "Proteção de Dados", página 22.
+- [ ] **Reduzir a exposição:** "Proteção de Dados", página 3, e "Golpes: Não se Deixe Enganar", página 13. **Permissões dos aplicativos:** "Proteção de Dados", página 5.
+- [ ] **Bloquear a tela:** página 13.
+
+### Lição 3: Desconfiar, conferir e pedir ajuda (`desconfiar-conferir-e-pedir-ajuda`)
+
+- [ ] **"Confirme primeiro, transfira depois" e o falso parente:** "Golpes: Evite Fraudes", página 12. **A "senha" combinada com a família:** "Golpes: Não se Deixe Enganar", página 12.
+- [ ] **Sites, apps e perfis oficiais:** "Golpes: Evite Fraudes", páginas 7 e 8.
+- [ ] **Não responder, denunciar e bloquear:** "Golpes: Evite Fraudes", página 9.
+- [ ] **"A culpa não é sua":** o guia "Internet com Responsa" diz "Isso não é culpa sua!" na página 12, mas sobre cyberbullying, ameaças e abordagens estranhas. Aplicar a frase a golpes é uma escolha nossa, pedida pelo stakeholder.
+- [ ] **Agir rápido:** "Golpes: Caiu? Veja o que Fazer", página 2.
+- [ ] **Contar a um adulto de confiança, da família ou da escola:**
+  - o guia "Internet com Responsa" diz isso na página 23, sobre vazamento de imagens;
+  - na página 41, pede ajuda de um adulto de confiança para registrar o boletim de ocorrência;
+  - na página 42, diz "fale com alguém e procure uma rede de apoio".
+  - Duas partes são nossas e foram pedidas pelo stakeholder: citar o professor e usar a frase "falar com o banco" como exemplo de passo que precisa de um adulto. Conferir com a escola qual é o caminho combinado.
+- [ ] **Passos depois do golpe:** "Golpes: Caiu? Veja o que Fazer":
+  - cortar o contato, na página 4;
+  - trocar as senhas, na página 5;
+  - contestar o Pix pelo MED, na página 6;
+  - guardar as provas, na página 9;
+  - registrar o boletim de ocorrência, na página 10;
+  - avisar os contatos, na página 12.
+- [ ] **Pix por engano:** "Golpes: Evite Fraudes", página 14.
+- [ ] **Canal de Ajuda da SaferNet:**
+  - descrição da página da SaferNet (orientação gratuita, anônima e sigilosa, por profissionais, por chat ou e-mail);
+  - guia "Internet com Responsa", página 40 ("ajuda gratuita, segura e anônima").
+  - O guia lista outros canais (Disque 100, CVV, Pode Falar, Escola Segura, MPF). A lição não os cita, para não misturar golpe com outras violências: conferir se o professor quer incluir algum.
+
+### BNCC Computação
+
+**Habilidades do ensino médio:**
+
+- [ ] **EM13CO08** (página 68): "Entender como mudanças na tecnologia afetam a segurança, incluindo novas maneiras de preservar sua privacidade e dados pessoais on-line, reportando suspeitas e buscando ajuda em situações de risco."
+- [ ] **EM13CO14** (página 70): "Avaliar a confiabilidade das informações encontradas em meio digital, investigando seus modos de construção e considerando a autoria, a estrutura e o propósito da mensagem."
+- [ ] **EM13CO25** (página 74): "Dialogar em ambientes virtuais com segurança e respeito às diferenças culturais e pessoais, reconhecendo e denunciando atitudes abusivas."
+
+**Recomposição** (habilidades do ensino fundamental que a lição retoma):
+
+- [ ] **EF07CO07** (7º ano, página 48): "Identificar problemas de segurança cibernética e experimentar formas de proteção."
+- [ ] **EF08CO08** (8º ano, página 54): "Distinguir os tipos de dados pessoais que são solicitados em espaços digitais e os riscos associados."
+- [ ] **EF08CO10** (8º ano, página 54): "Discutir questões sobre segurança e privacidade relacionadas ao uso dos ambientes virtuais."
+
+Ficou de fora, por decisão do stakeholder, a EM13CO26 (direito digital, página 74), que é candidata a um módulo futuro.
+
+Fonte: [anexo ao Parecer CNE/CEB nº 2/2022](https://www.gov.br/mec/pt-br/cne/pdf/pareceres-do-cne/ceb/2022/anexo-ao-parecer-cneceb-no-2-2022-bncc-computacao.pdf).
+
+### Imagens
+
+As três mensagens de exemplo são ilustrações próprias, em CC BY 4.0, desenhadas por `tool/content/draw_scam_examples.py`. Seguem as regras aprovadas pelo stakeholder:
+
+- só nomes fictícios ("Entregas Exemplo", "Banco Exemplo"), sem marca nem logotipo;
+- nenhum número de telefone;
+- links só no domínio reservado `.test`, que não funciona;
+- o aviso "EXEMPLO DE GOLPE" em cada figura.
+
+O texto alternativo descreve a mensagem e os sinais de golpe.
+
+- [ ] Conferir se as mensagens parecem reais o bastante para o aluno reconhecer o golpe, sem servir de modelo para alguém aplicá-lo.
