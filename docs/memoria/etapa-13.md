@@ -100,6 +100,10 @@ Decisões do Claude nesta etapa (para revisão):
 - **`auth.users` real:** as migrações apagam linhas de `auth.users` com `security definer`. O dono das funções é `postgres`, que no Supabase pode fazer isso; o job do CLI confere.
 - **Fuso:** "hoje" é `private.today()`, a data de Brasília. Não use `current_date` (UTC) nas regras de data.
 
+## Aprovação
+
+O PR #13 foi mesclado na `main` pelo stakeholder, com os 5 jobs do CI verdes, e as decisões do Claude nesta etapa foram aprovadas: 10 tentativas de código erradas por hora, horário de Brasília, sessões anônimas sem turma apagadas em 1 dia, o professor pode remover aluno, nome da turma, papel de professor concedido por SQL, 150 entradas anônimas por hora por IP e sem CAPTCHA.
+
 ## Próximo passo
 
 A etapa 14 (Professor e sincronização) depende da 10, que depende da 3 e da 9, e as duas dependem da 2. A etapa livre agora é a **2 (Design system no Figma)**, que destrava a 3 e a 9. Antes da 14, o Ryan cria o projeto Supabase pelo `docs/backend.md`.
