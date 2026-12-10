@@ -1,0 +1,30 @@
+# Settings of the local Supabase that the CLI starts in CI (job "Database
+# on the Supabase CLI"), to run the same migrations and tests on the real
+# stack. The production project is set up in the dashboard, following
+# docs/backend.md; keep the auth settings below the same there.
+project_id = "bit-a-bit-digital-inclusion"
+
+[db]
+major_version = 17
+
+[auth]
+# Anonymous sign-ins are a kind of sign-up, so sign-ups stay on globally
+# and only email sign-ups are off: teachers are invited (approved on
+# 09/12/2026, etapa 13).
+enable_signup = true
+enable_anonymous_sign_ins = true
+
+[auth.rate_limit]
+# Supabase allows 30 anonymous sign-ins per hour per IP by default, and a
+# school lab reaches Supabase from one IP. 150 fits a few classes of 40 in
+# the same hour; keep the same value in the dashboard (docs/backend.md).
+anonymous_users = 150
+
+[auth.email]
+enable_signup = false
+
+[studio]
+enabled = false
+
+[analytics]
+enabled = false

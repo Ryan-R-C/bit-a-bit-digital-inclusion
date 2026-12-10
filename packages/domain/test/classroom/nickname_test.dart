@@ -76,14 +76,41 @@ void main() {
     test('a class has a code, its modules and an end date (RN-37, RN-41)', () {
       final classroom = Classroom(
         id: 'c1',
-        code: 'opaque',
+        code: ClassCode('ABC234'),
         moduleIds: const ['history'],
         endsOn: DateTime.utc(2027, 12, 15),
       );
 
       expect(classroom.moduleIds, ['history']);
-      expect(classroom.code, 'opaque');
+      expect(classroom.code.display, 'ABC-234');
       expect(classroom.endsOn.year, 2027);
+    });
+  });
+
+  group('RN-41 end date', () {
+    test('at most 13 months after the class is created', () {
+      expect(
+        Classroom.latestEndFor(DateTime.utc(2026, 12, 9)),
+        DateTime.utc(2028, 1, 9),
+      );
+    });
+
+    test('clamps to the last day of a shorter month, like the database', () {
+      expect(
+        Classroom.latestEndFor(DateTime.utc(2027, 1, 31)),
+        DateTime.utc(2028, 2, 29),
+      );
+      expect(
+        Classroom.latestEndFor(DateTime.utc(2026, 1, 31)),
+        DateTime.utc(2027, 2, 28),
+      );
+    });
+
+    test('ignores the time of day', () {
+      expect(
+        Classroom.latestEndFor(DateTime.utc(2026, 3, 5, 23, 59)),
+        DateTime.utc(2027, 4, 5),
+      );
     });
   });
 }

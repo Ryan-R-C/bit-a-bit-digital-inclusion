@@ -64,6 +64,8 @@ Testes, cada um na pasta do pacote:
 - Cobertura dos dados: em `packages/data`, `dart test --coverage-path=coverage/lcov.info --coverage-package='^data$'` (sem o filtro, o relatório inclui o domínio); depois, na raiz, `tool/check_coverage.sh packages/data/coverage/lcov.info 90`.
 - `packages/design_system` e `app`: `flutter test`.
 - `packages/content`: `dart run content:validate ../../content` valida o catálogo e os módulos.
+- Banco (Supabase): `tool/db/test.sh` aplica `supabase/migrations/` num PostgreSQL 16 descartável e roda os testes pgTAP de `supabase/tests/database/`. Precisa de `postgresql-16` e `postgresql-16-pgtap` e não roda como root (no contêiner: `runuser -u postgres -- tool/db/test.sh`). Passo a passo do projeto em `docs/backend.md`.
+- Origem do conteúdo: `tool/content/check_origin.sh <CONTENT_BASE_URL>` confere CORS e `Range`.
 
 Builds, dentro de `app/`:
 
@@ -71,7 +73,7 @@ Builds, dentro de `app/`:
 - `flutter build web --release --no-web-resources-cdn`, e depois, na raiz, `tool/check_web_build.sh` (erro se o CanvasKit vier de CDN; aviso se houver `fonts.gstatic.com`).
 - `flutter build apk --debug`: precisa do Android SDK, que este ambiente na nuvem não tem; roda no CI.
 
-O CI (`.github/workflows/ci.yml`) roda tudo isso em cada PR para `main`.
+O CI (`.github/workflows/ci.yml`) roda tudo isso em cada PR para `main`, mais os testes do banco no Supabase CLI; os builds recebem `CONTENT_BASE_URL` da variável de repositório `vars.CONTENT_BASE_URL`.
 
 ## Ordem de implementação
 
@@ -104,3 +106,6 @@ Histórico resumido; os detalhes de cada etapa estão em `docs/memoria/etapa-NN.
 - 09/12/2026: etapa 16 feita (PR #12). Rascunho do módulo novo `seguranca-e-golpes` (3 lições: como os golpes funcionam, proteger contas e dados, e desconfiar, conferir e pedir ajuda; fora do catálogo), com fontes do CERT.br, do NIC.br e da SaferNet. BNCC: EM13CO08, EM13CO14 e EM13CO25, com EF07CO07, EF08CO08 e EF08CO10 como recomposição, todas a validar. Mensagens falsas desenhadas por `tool/content/draw_scam_examples.py`. Exemplos datados para revisar até 09/12/2027.
   - Pendente: revisão humana e validação por professor dos cinco módulos; narração (etapa 11); catálogo do detector de golpes na versão 2 do módulo; decisão do Ryan sobre Arquitetura como recomposição; demais pendências da 5a.
   - Próximo passo: com os cinco módulos em rascunho, as etapas livres são a 13 (Backend e turmas) e a 2 (Figma), que destrava a 3 e a 9.
+- 09/12/2026: etapa 13 feita (PR #13). Backend no Supabase (`supabase/migrations/`): professores por convite, turmas com código `ABC-234` (`ClassCode` no domínio) e fim em até 13 meses, entrada anônima por código e apelido com limite de tentativas, troca de aparelho com janela de 15 minutos (RN-51), progresso por lição, regras de acesso por turma no banco e expiração diária com `pg_cron`. 95 testes pgTAP (`tool/db/test.sh` e Supabase CLI no CI). `tool/content/check_origin.sh` e `CONTENT_BASE_URL` por variável do CI.
+  - Pendente: o Ryan cria o projeto em `sa-east-1`, aplica as migrações, convida os professores e publica o conteúdo (`docs/backend.md`); cliente do app e sincronização (etapa 14); jurídico da RN-51 e da política de privacidade; demais pendências dos módulos.
+  - Próximo passo: a etapa 2 (Figma), que destrava a 3 e a 9; a 14 espera a 10.

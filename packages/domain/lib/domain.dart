@@ -9,6 +9,7 @@ export 'src/challenges/answer.dart';
 export 'src/challenges/attempt.dart';
 export 'src/challenges/grading.dart';
 export 'src/challenges/question.dart';
+export 'src/classroom/class_code.dart';
 export 'src/classroom/classroom.dart';
 export 'src/classroom/nickname.dart';
 export 'src/gamification/medals.dart';

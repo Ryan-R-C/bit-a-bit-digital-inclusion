@@ -62,6 +62,10 @@ Ao todo são 16 perguntas, 14 de escolha com texto e 2 de montar a resposta, tod
 - **A frase "a culpa não é sua":** no guia, ela está no contexto de cyberbullying e ameaças. A aplicação a golpes está marcada como nossa na lista do professor.
 - **Pix:** não use exemplos com nome de banco ou app real. "Pix" aparece só como o nome do meio de pagamento.
 
+## Aprovação
+
+O PR #12 foi mesclado na `main` pelo stakeholder, com o CI verde, e as decisões do Claude nesta etapa foram aprovadas. Os cinco módulos do lançamento seguem em `draft`, com as 15 lições sem campos de revisão; as mensagens falsas levam "EXEMPLO DE GOLPE" e links no domínio `.test`.
+
 ## Próximo passo
 
 Os cinco módulos do lançamento (RN-07) estão em rascunho, e a trilha de conteúdo acabou. As etapas livres agora são:
