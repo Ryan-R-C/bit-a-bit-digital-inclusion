@@ -63,6 +63,7 @@ Testes, cada um na pasta do pacote:
 - Cobertura do domínio: em `packages/domain`, `dart test --coverage-path=coverage/lcov.info`; depois, na raiz, `tool/check_coverage.sh packages/domain/coverage/lcov.info 90` (o CI exige 90%).
 - Cobertura dos dados: em `packages/data`, `dart test --coverage-path=coverage/lcov.info --coverage-package='^data$'` (sem o filtro, o relatório inclui o domínio); depois, na raiz, `tool/check_coverage.sh packages/data/coverage/lcov.info 90`.
 - `packages/design_system` e `app`: `flutter test`.
+- Tabela de contraste: em `packages/design_system`, `dart run tool/contrast_report.dart` gera a tabela que vai entre os marcadores de `docs/design-system.md` (o teste confere).
 - `packages/content`: `dart run content:validate ../../content` valida o catálogo e os módulos.
 - Banco (Supabase): `tool/db/test.sh` aplica `supabase/migrations/` num PostgreSQL 16 descartável e roda os testes pgTAP de `supabase/tests/database/`. Precisa de `postgresql-16` e `postgresql-16-pgtap` e não roda como root (no contêiner: `runuser -u postgres -- tool/db/test.sh`). Passo a passo do projeto em `docs/backend.md`.
 - Origem do conteúdo: `tool/content/check_origin.sh <CONTENT_BASE_URL>` confere CORS e `Range`.
@@ -109,3 +110,7 @@ Histórico resumido; os detalhes de cada etapa estão em `docs/memoria/etapa-NN.
 - 09/12/2026: etapa 13 feita (PR #13). Backend no Supabase (`supabase/migrations/`): professores por convite, turmas com código `ABC-234` (`ClassCode` no domínio) e fim em até 13 meses, entrada anônima por código e apelido com limite de tentativas, troca de aparelho com janela de 15 minutos (RN-51), progresso por lição, regras de acesso por turma no banco e expiração diária com `pg_cron`. 95 testes pgTAP (`tool/db/test.sh` e Supabase CLI no CI). `tool/content/check_origin.sh` e `CONTENT_BASE_URL` por variável do CI.
   - Pendente: o Ryan cria o projeto em `sa-east-1`, aplica as migrações, convida os professores e publica o conteúdo (`docs/backend.md`); cliente do app e sincronização (etapa 14); jurídico da RN-51 e da política de privacidade; demais pendências dos módulos.
   - Próximo passo: a etapa 2 (Figma), que destrava a 3 e a 9; a 14 espera a 10.
+- 11/12/2026: etapa 2 feita em parte (PR #14). Tokens DTCG em `design/tokens/` (fonte da verdade): cores claro e escuro na família do `#1B5E8C`, Atkinson Hyperlegible Next (OFL, a embutir na etapa 9), espaçamento, raios, área de toque de 48 dp. Teste de contraste e daltonismo em `packages/design_system` (36 pares) e regras em `docs/design-system.md`. Figma ([arquivo](https://www.figma.com/design/XZM3Qz4ShCTDodF5e2sWeM)) com variáveis, estilos, ícones e 6 de 9 componentes.
+  - Pendente: no Figma, cartão de módulo, cartão de lição e barra de navegação (envio adiado pelo Ryan); esboço das telas fora da sessão, para a revisão do Ryan; logo e ícone (decisão 12).
+  - Próximo passo: as etapas 9 e 10 esperam o esboço das telas e a revisão do Ryan; não comece sem o ok.
+
