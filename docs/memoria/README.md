@@ -48,6 +48,8 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 09/12/2026 | Segurança e Golpes: só fontes oficiais (o detector de golpes não tem repositório; o catálogo entra na versão 2); BNCC EM13CO08, EM13CO14 e EM13CO25 como principais e EF07CO07, EF08CO08 e EF08CO10 como recomposição, a validar; EM13CO26 candidata; mensagens falsas desenhadas por script com nomes fictícios, links `.test`, sem telefone e com "EXEMPLO DE GOLPE"; exemplos datados com "revisar até" de 12 meses; tom sem alarmismo e sem culpar quem caiu, com adulto de confiança, professor e SaferNet | Plano da etapa 16 | stakeholder, em nome do Ryan, etapa 16 |
 | 09/12/2026 | Aprovadas as decisões do Claude na etapa 16; os cinco módulos do lançamento seguem em `draft`, 15 lições sem campos de revisão; figuras de golpe com "EXEMPLO DE GOLPE" e domínio `.test` | Revisão do PR #12 | stakeholder, em nome do Ryan, depois do merge do PR #12 |
 | 09/12/2026 | Backend: código da turma com 6 caracteres sem ambíguos (`ABC-234`), válido só com a turma ativa e com limite de tentativas por sessão; troca de aparelho com janela de 15 minutos liberada pelo professor (RN-51); professor por e-mail e senha, só por convite, e **o e-mail do professor é o único dado pessoal guardado** (política de privacidade); turma de no máximo 13 meses; Supabase em `sa-east-1` com o conteúdo num bucket público; testes com imitação do `auth` no PostgreSQL 16 e no Supabase CLI do CI. O Ryan cria o projeto (`docs/backend.md`) | Plano da etapa 13; decisões do Claude em `etapa-13.md` | stakeholder, em nome do Ryan, etapa 13 |
+| 10/12/2026 | Aprovadas as decisões do Claude na etapa 13: 10 tentativas de código erradas por hora, horário de Brasília, sessões sem turma apagadas em 1 dia, professor remove aluno, nome da turma, papel de professor por SQL, 150 entradas anônimas por hora por IP, sem CAPTCHA | Revisão do PR #13 | stakeholder, em nome do Ryan, depois do merge do PR #13 |
+| 11/12/2026 | Design system: tokens DTCG em `design/tokens/` são a fonte da verdade (o Figma espelha); Figma no time "Projetos" com coleções "Cor · Claro" e "Cor · Escuro" (Starter não tem modos); Atkinson Hyperlegible Next (OFL) embutida no app; família do azul `#1B5E8C`; certo e "Ainda não" sempre com ícone e texto, conferidos com simulação de daltonismo; "Ainda não" no lugar de "Errado"; rótulos provisórios; envio ao Figma adiado (faltam 3 componentes) | Plano da etapa 2; decisões do Claude em `etapa-02.md` | stakeholder, em nome do Ryan, etapa 2 |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
@@ -71,13 +73,15 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
   - a fonte do Pillow não tem acentos: o script das mensagens usa a DejaVu Sans.
   - Detalhes em `etapa-16.md`.
 - 09/12/2026: **Banco:** testes com `runuser -u postgres -- tool/db/test.sh` (PostgreSQL 16 e pgTAP por `apt-get`; `initdb` recusa o root). Baixar o Supabase CLI neste contêiner foi recusado: não tente de novo; o job do CI roda o CLI. O Supabase limita entradas anônimas a 30 por hora por IP por padrão, e o laboratório sai por um só IP: o projeto usa 150. Detalhes em `etapa-13.md`.
+- 11/12/2026: **Figma:** o plano Starter só permite 1 modo por coleção; o servidor MCP do Figma reconecta com frequência (recarregue as ferramentas com `ToolSearch`); script com erro é desfeito por inteiro. Contraste e daltonismo: `dart run tool/contrast_report.dart` em `packages/design_system`. Detalhes em `etapa-02.md`.
 - 04/12/2026: nas sessões do Claude Code na nuvem o GraphQL do GitHub não está disponível; use `gh api` (REST) para PRs e issues (aprendido no projeto Gradus).
 
 ## Pendências
 
 - Decisão 12 (nome): escolher antes do logo (etapas 2 e 9), no máximo antes da etapa 17.
+- Figma ([arquivo](https://www.figma.com/design/XZM3Qz4ShCTDodF5e2sWeM)), envio adiado pelo Ryan: faltam cartão de módulo, cartão de lição e barra de navegação, a página de fundamentos e a vitrine do tema escuro. O esboço das telas está sendo feito fora da sessão, para a revisão do Ryan; as etapas 9 e 10 esperam.
 - `applicationId` definitivo (decisão 12) antes de qualquer envio ao Google Play: etapa 18.
-- Fonte própria embutida no app (a web ainda busca a fonte de reserva em `fonts.gstatic.com`; o CI avisa): etapa 9.
+- Etapa 9: embutir a Atkinson Hyperlegible Next com a OFL (a web ainda busca a fonte de reserva em `fonts.gstatic.com`; o CI avisa) e gerar o tema do Flutter a partir de `design/tokens/`.
 - Formato de áudio (Opus ou MP3): etapa 11.
 - Com o Ryan: export do MongoDB do TCC (opcional, só referência) e registro do uso na escola em 2024 (até lá, não citar números de 2024).
 - Validação jurídica (ECA Digital e LGPD) antes do lançamento.
@@ -107,6 +111,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 | 15 | `etapa-15.md` (PR #11) | 09/12/2026 | Rascunho do módulo novo Pensamento Computacional (3 lições, 14 perguntas, 2 fontes oficiais, 10 figuras próprias por script); BNCC EM13CO01 a 03 e recomposição; ~5 min pelo relógio do contêiner |
 | 16 | `etapa-16.md` (PR #12) | 09/12/2026 | Rascunho do módulo novo Segurança Digital e Golpes (3 lições, 16 perguntas, 8 fontes do CERT.br, NIC.br, SaferNet e BNCC, 3 mensagens falsas por script); BNCC EM13CO08, 14 e 25 e recomposição; exemplos datados; ~5 min pelo relógio do contêiner |
 | 13 | `etapa-13.md` (PR #13) | 09/12/2026 | Backend no Supabase: migrações com turmas, alunos, progresso, RLS por turma, entrada anônima com código e apelido, troca de aparelho (RN-51) e expiração diária; 95 testes pgTAP (PostgreSQL 16 e Supabase CLI no CI); `ClassCode` no domínio; checagem de CORS e `Range`; `docs/backend.md` para o Ryan |
+| 2 | `etapa-02.md` (PR #14) | 11/12/2026 | Tokens DTCG em `design/tokens/` (claro e escuro, texto, dimensões), teste de contraste e daltonismo (36 pares, 26 testes no pacote), `docs/design-system.md`; Figma com variáveis, estilos, ícones e 6 de 9 componentes (resto adiado); ~2h30 pelo relógio do contêiner |
 
 ## Modelo de `etapa-NN.md`
 

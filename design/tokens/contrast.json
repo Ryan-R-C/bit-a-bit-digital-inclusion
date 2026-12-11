@@ -1,0 +1,241 @@
+{
+  "$description": "Pares de cor conferidos pelo teste packages/design_system/test/tokens/token_files_test.dart nos temas claro e escuro e nas simulações de daltonismo. text: 4,5:1; ui: 3:1 (WCAG 2.2, 1.4.3 e 1.4.11).",
+  "minimum": {
+    "text": 4.5,
+    "ui": 3
+  },
+  "pairs": [
+    {
+      "foreground": "onSurface",
+      "background": "surface",
+      "kind": "text",
+      "use": "Texto principal no fundo de tela"
+    },
+    {
+      "foreground": "onSurfaceVariant",
+      "background": "surface",
+      "kind": "text",
+      "use": "Texto secundário e opção desabilitada no fundo de tela"
+    },
+    {
+      "foreground": "primary",
+      "background": "surface",
+      "kind": "text",
+      "use": "Link e texto de destaque no fundo de tela"
+    },
+    {
+      "foreground": "success",
+      "background": "surface",
+      "kind": "text",
+      "use": "\"Certo\" com ícone no fundo de tela"
+    },
+    {
+      "foreground": "error",
+      "background": "surface",
+      "kind": "text",
+      "use": "\"Ainda não\" com ícone no fundo de tela"
+    },
+    {
+      "foreground": "reward",
+      "background": "surface",
+      "kind": "text",
+      "use": "Medalha com rótulo no fundo de tela"
+    },
+    {
+      "foreground": "outline",
+      "background": "surface",
+      "kind": "ui",
+      "use": "Borda de campo e de opção no fundo de tela"
+    },
+    {
+      "foreground": "focus",
+      "background": "surface",
+      "kind": "ui",
+      "use": "Anel de foco no fundo de tela"
+    },
+    {
+      "foreground": "onSurface",
+      "background": "surfaceContainer",
+      "kind": "text",
+      "use": "Texto principal no fundo de cartão"
+    },
+    {
+      "foreground": "onSurfaceVariant",
+      "background": "surfaceContainer",
+      "kind": "text",
+      "use": "Texto secundário e opção desabilitada no fundo de cartão"
+    },
+    {
+      "foreground": "primary",
+      "background": "surfaceContainer",
+      "kind": "text",
+      "use": "Link e texto de destaque no fundo de cartão"
+    },
+    {
+      "foreground": "success",
+      "background": "surfaceContainer",
+      "kind": "text",
+      "use": "\"Certo\" com ícone no fundo de cartão"
+    },
+    {
+      "foreground": "error",
+      "background": "surfaceContainer",
+      "kind": "text",
+      "use": "\"Ainda não\" com ícone no fundo de cartão"
+    },
+    {
+      "foreground": "reward",
+      "background": "surfaceContainer",
+      "kind": "text",
+      "use": "Medalha com rótulo no fundo de cartão"
+    },
+    {
+      "foreground": "outline",
+      "background": "surfaceContainer",
+      "kind": "ui",
+      "use": "Borda de campo e de opção no fundo de cartão"
+    },
+    {
+      "foreground": "focus",
+      "background": "surfaceContainer",
+      "kind": "ui",
+      "use": "Anel de foco no fundo de cartão"
+    },
+    {
+      "foreground": "onSurface",
+      "background": "surfaceContainerHigh",
+      "kind": "text",
+      "use": "Texto principal no fundo de campo"
+    },
+    {
+      "foreground": "onSurfaceVariant",
+      "background": "surfaceContainerHigh",
+      "kind": "text",
+      "use": "Texto secundário e opção desabilitada no fundo de campo"
+    },
+    {
+      "foreground": "primary",
+      "background": "surfaceContainerHigh",
+      "kind": "text",
+      "use": "Link e texto de destaque no fundo de campo"
+    },
+    {
+      "foreground": "success",
+      "background": "surfaceContainerHigh",
+      "kind": "text",
+      "use": "\"Certo\" com ícone no fundo de campo"
+    },
+    {
+      "foreground": "error",
+      "background": "surfaceContainerHigh",
+      "kind": "text",
+      "use": "\"Ainda não\" com ícone no fundo de campo"
+    },
+    {
+      "foreground": "reward",
+      "background": "surfaceContainerHigh",
+      "kind": "text",
+      "use": "Medalha com rótulo no fundo de campo"
+    },
+    {
+      "foreground": "outline",
+      "background": "surfaceContainerHigh",
+      "kind": "ui",
+      "use": "Borda de campo e de opção no fundo de campo"
+    },
+    {
+      "foreground": "focus",
+      "background": "surfaceContainerHigh",
+      "kind": "ui",
+      "use": "Anel de foco no fundo de campo"
+    },
+    {
+      "foreground": "onPrimary",
+      "background": "primary",
+      "kind": "text",
+      "use": "Texto sobre primary (botão principal e opção selecionada)"
+    },
+    {
+      "foreground": "onPrimaryContainer",
+      "background": "primaryContainer",
+      "kind": "text",
+      "use": "Texto sobre primaryContainer (botão principal e opção selecionada)"
+    },
+    {
+      "foreground": "primary",
+      "background": "primaryContainer",
+      "kind": "ui",
+      "use": "Ícone e borda de primary sobre primaryContainer (botão principal e opção selecionada)"
+    },
+    {
+      "foreground": "onSuccess",
+      "background": "success",
+      "kind": "text",
+      "use": "Texto sobre success (opção certa)"
+    },
+    {
+      "foreground": "onSuccessContainer",
+      "background": "successContainer",
+      "kind": "text",
+      "use": "Texto sobre successContainer (opção certa)"
+    },
+    {
+      "foreground": "success",
+      "background": "successContainer",
+      "kind": "ui",
+      "use": "Ícone e borda de success sobre successContainer (opção certa)"
+    },
+    {
+      "foreground": "onError",
+      "background": "error",
+      "kind": "text",
+      "use": "Texto sobre error (opção \"Ainda não\")"
+    },
+    {
+      "foreground": "onErrorContainer",
+      "background": "errorContainer",
+      "kind": "text",
+      "use": "Texto sobre errorContainer (opção \"Ainda não\")"
+    },
+    {
+      "foreground": "error",
+      "background": "errorContainer",
+      "kind": "ui",
+      "use": "Ícone e borda de error sobre errorContainer (opção \"Ainda não\")"
+    },
+    {
+      "foreground": "onReward",
+      "background": "reward",
+      "kind": "text",
+      "use": "Texto sobre reward (medalha)"
+    },
+    {
+      "foreground": "onRewardContainer",
+      "background": "rewardContainer",
+      "kind": "text",
+      "use": "Texto sobre rewardContainer (medalha)"
+    },
+    {
+      "foreground": "reward",
+      "background": "rewardContainer",
+      "kind": "ui",
+      "use": "Ícone e borda de reward sobre rewardContainer (medalha)"
+    }
+  ],
+  "decorative": {
+    "outlineVariant": "Só divisórias; nunca a única pista de um componente."
+  },
+  "distinct": [
+    {
+      "a": "success",
+      "b": "error",
+      "use": "Ícone e borda de \"Certo\" e de \"Ainda não\""
+    },
+    {
+      "a": "successContainer",
+      "b": "errorContainer",
+      "use": "Fundo da opção certa e da opção \"Ainda não\""
+    }
+  ],
+  "distinctMinimumDeltaE": 20
+}
