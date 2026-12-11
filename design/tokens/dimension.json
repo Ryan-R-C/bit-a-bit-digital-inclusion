@@ -1,0 +1,240 @@
+{
+  "space": {
+    "$type": "dimension",
+    "xxs": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "xs": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "xxl": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Campo de texto, selo."
+    },
+    "md": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Botão, opção de resposta."
+    },
+    "lg": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Cartão e painel."
+    },
+    "full": {
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      },
+      "$description": "Barra de progresso, medalha."
+    }
+  },
+  "borderWidth": {
+    "$type": "dimension",
+    "default": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "selected": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Opção selecionada, certa ou errada: a borda muda de espessura, não só de cor."
+    },
+    "focus": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Anel de foco do teclado, afastado 2 dp do componente."
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "touchTarget": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Área de toque mínima de qualquer elemento interativo."
+    },
+    "touchTargetComfortable": {
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Altura de botões principais e de opções de resposta."
+    },
+    "icon": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "iconLarge": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Ícone do painel de retorno e da medalha."
+    },
+    "progressBar": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "contentMaxWidth": {
+      "$value": {
+        "value": 720,
+        "unit": "px"
+      },
+      "$description": "Largura máxima do texto em telas largas (web e computador do laboratório)."
+    }
+  },
+  "elevation": {
+    "$type": "shadow",
+    "level0": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 0,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Sem sombra."
+    },
+    "level1": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.12,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 3,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Cartão. No tema escuro, a elevação vem da cor do fundo (surfaceContainer), não da sombra."
+    },
+    "level2": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.16,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 3,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 8,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Painel de retorno e barra de navegação."
+    }
+  }
+}

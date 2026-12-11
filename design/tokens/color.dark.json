@@ -1,0 +1,316 @@
+{
+  "color": {
+    "surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0627,
+          0.0902,
+          0.1176
+        ],
+        "hex": "#10171E"
+      },
+      "$description": "Fundo das telas."
+    },
+    "surfaceContainer": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.098,
+          0.1333,
+          0.1686
+        ],
+        "hex": "#19222B"
+      },
+      "$description": "Fundo de cartões e painéis."
+    },
+    "surfaceContainerHigh": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1373,
+          0.1804,
+          0.2235
+        ],
+        "hex": "#232E39"
+      },
+      "$description": "Fundo de campos de texto e de cartões em destaque."
+    },
+    "onSurface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.898,
+          0.9255,
+          0.949
+        ],
+        "hex": "#E5ECF2"
+      },
+      "$description": "Texto principal e ícones sobre os fundos."
+    },
+    "onSurfaceVariant": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.702,
+          0.7529,
+          0.8
+        ],
+        "hex": "#B3C0CC"
+      },
+      "$description": "Texto secundário (legendas, dicas) sobre os fundos."
+    },
+    "outline": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5294,
+          0.5882,
+          0.6431
+        ],
+        "hex": "#8796A4"
+      },
+      "$description": "Bordas de componentes interativos (campo, opção de resposta). Precisa de 3:1."
+    },
+    "outlineVariant": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2275,
+          0.2784,
+          0.3255
+        ],
+        "hex": "#3A4753"
+      },
+      "$description": "Divisórias decorativas. Nunca é a única pista de um componente."
+    },
+    "primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5529,
+          0.7647,
+          0.9176
+        ],
+        "hex": "#8DC3EA"
+      },
+      "$description": "Cor da marca: botão principal, opção selecionada, progresso, links."
+    },
+    "onPrimary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0118,
+          0.1569,
+          0.2471
+        ],
+        "hex": "#03283F"
+      },
+      "$description": "Texto e ícone sobre primary."
+    },
+    "primaryContainer": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0902,
+          0.298,
+          0.4471
+        ],
+        "hex": "#174C72"
+      },
+      "$description": "Fundo de destaques leves (módulo em andamento, selo de nível). A opção selecionada não usa este fundo: usa borda primary de 2 dp e ícone de marcado."
+    },
+    "onPrimaryContainer": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8235,
+          0.898,
+          0.9569
+        ],
+        "hex": "#D2E5F4"
+      },
+      "$description": "Texto sobre primaryContainer."
+    },
+    "success": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3725,
+          0.8157,
+          0.7529
+        ],
+        "hex": "#5FD0C0"
+      },
+      "$description": "Estado \"Certo\": ícone, borda e texto, sempre junto do ícone de certo."
+    },
+    "onSuccess": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.2,
+          0.1765
+        ],
+        "hex": "#00332D"
+      },
+      "$description": "Texto sobre success."
+    },
+    "successContainer": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0431,
+          0.2902,
+          0.2588
+        ],
+        "hex": "#0B4A42"
+      },
+      "$description": "Fundo da opção certa e do painel \"Certo\"."
+    },
+    "onSuccessContainer": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7765,
+          0.9451,
+          0.9176
+        ],
+        "hex": "#C6F1EA"
+      },
+      "$description": "Texto sobre successContainer."
+    },
+    "error": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.6314,
+          0.4549
+        ],
+        "hex": "#FFA174"
+      },
+      "$description": "Estado \"Ainda não\": ícone, borda e texto, sempre junto do ícone de tentar de novo."
+    },
+    "onError": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2745,
+          0.0824,
+          0.0
+        ],
+        "hex": "#461500"
+      },
+      "$description": "Texto sobre error."
+    },
+    "errorContainer": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4784,
+          0.1961,
+          0.0314
+        ],
+        "hex": "#7A3208"
+      },
+      "$description": "Fundo da opção errada e do painel \"Ainda não\"."
+    },
+    "onErrorContainer": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          0.8627,
+          0.7882
+        ],
+        "hex": "#FFDCC9"
+      },
+      "$description": "Texto sobre errorContainer."
+    },
+    "reward": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9137,
+          0.7647,
+          0.3569
+        ],
+        "hex": "#E9C35B"
+      },
+      "$description": "Medalhas e conquistas: ícone e borda."
+    },
+    "onReward": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2275,
+          0.1608,
+          0.0
+        ],
+        "hex": "#3A2900"
+      },
+      "$description": "Texto sobre reward."
+    },
+    "rewardContainer": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.302,
+          0.2314,
+          0.0353
+        ],
+        "hex": "#4D3B09"
+      },
+      "$description": "Fundo da medalha conquistada."
+    },
+    "onRewardContainer": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.902,
+          0.651
+        ],
+        "hex": "#FBE6A6"
+      },
+      "$description": "Texto sobre rewardContainer."
+    },
+    "focus": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8863,
+          0.7255,
+          1.0
+        ],
+        "hex": "#E2B9FF"
+      },
+      "$description": "Anel de foco do teclado (3 dp), distinto da cor da marca."
+    }
+  }
+}
