@@ -13,6 +13,17 @@ dependencies:
     sdk: flutter
   material_ui: ^1.12.0
 
+flutter:
+  fonts:
+    - family: AtkinsonHyperlegibleNext
+      fonts:
+        - asset: fonts/AtkinsonHyperlegibleNext-Variable.ttf
+          weight: 400
+        - asset: fonts/AtkinsonHyperlegibleNext-Variable.ttf
+          weight: 700
+  assets:
+    - fonts/OFL.txt
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

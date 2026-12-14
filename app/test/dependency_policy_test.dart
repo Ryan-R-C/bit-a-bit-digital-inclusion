@@ -25,7 +25,9 @@ const _forbiddenPatterns = <String>[
 List<String> lockedPackageNames(String lockFile) {
   final names = <String>[];
   var inPackages = false;
-  for (final line in lockFile.split('\n')) {
+  // Normalize line endings first (handle CRLF from pubspec.lock on Windows).
+  final normalized = lockFile.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
+  for (final line in normalized.split('\n')) {
     if (line.startsWith('packages:')) {
       inPackages = true;
       continue;
