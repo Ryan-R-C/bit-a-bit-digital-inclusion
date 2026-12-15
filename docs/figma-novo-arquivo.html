@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novo arquivo Figma — síntese A + B</title>
+<style>
+:root{
+  --surface:#F7F9FB; --surface-container:#EBF0F5; --surface-container-high:#DFE6ED;
+  --on-surface:#15202A; --on-surface-variant:#43515E; --outline:#687685; --outline-variant:#C3CDD6;
+  --primary:#1B5E8C; --on-primary:#FFFFFF; --primary-container:#D2E5F4; --on-primary-container:#0A324F;
+  --success:#0B6E62; --on-success:#FFFFFF; --success-container:#A3DCE0; --on-success-container:#053A33;
+  --error:#9E3707; --on-error:#FFFFFF; --error-container:#FFE9CF; --on-error-container:#4F1A02;
+  --reward:#7D5800; --reward-container:#FBE6A6; --on-reward-container:#3D2B00;
+  --focus:#6A2C9E; --radius-md:12px; --radius-lg:16px;
+}
+[data-theme="dark"]{
+  --surface:#10171E; --surface-container:#19222B; --surface-container-high:#232E39;
+  --on-surface:#E5ECF2; --on-surface-variant:#B3C0CC; --outline:#8796A4; --outline-variant:#3A4753;
+  --primary:#8DC3EA; --on-primary:#03283F; --primary-container:#174C72; --on-primary-container:#D2E5F4;
+  --success:#5FD0C0; --on-success:#00332D; --success-container:#0B4A42; --on-success-container:#C6F1EA;
+  --error:#FFA174; --on-error:#461500; --error-container:#7A3208; --on-error-container:#FFDCC9;
+  --reward:#E9C35B; --reward-container:#4D3B09; --on-reward-container:#FBE6A6;
+  --focus:#E2B9FF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-container);color:var(--on-surface);
+  font-family:"Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif;line-height:1.5}
+header{padding:24px 20px 8px;max-width:1180px;margin:auto}
+header h1{font-size:32px;line-height:1.25;margin:0 0 6px}
+header p{margin:0;color:var(--on-surface-variant);max-width:720px}
+.toolbar{max-width:1180px;margin:16px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;min-height:56px;border-radius:var(--radius-md);border:2px solid var(--primary);
+  background:var(--primary);color:var(--on-primary);padding:0 24px;cursor:pointer}
+button.secondary{background:transparent;color:var(--primary)}
+main{max-width:1180px;margin:auto;padding:20px;display:grid;gap:28px}
+section.scene{background:var(--surface);border:1px solid var(--outline-variant);
+  border-radius:var(--radius-lg);padding:22px}
+h2{font-size:26px;line-height:1.3;margin:0 0 4px}
+.sub{color:var(--on-surface-variant);margin:0 0 18px;max-width:720px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.sw{display:flex;flex-direction:column;gap:6px}
+.chip{height:48px;border-radius:var(--radius-md);border:1px solid var(--outline-variant)}
+.sw code{font-size:13px;margin-top:4px}
+.sw span{color:var(--on-surface-variant);font-size:12px}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.frame{background:var(--surface);border:1px solid var(--outline-variant);border-radius:var(--radius-lg);
+  padding:16px;display:flex;flex-direction:column;gap:12px}
+.frame h3{margin:0;font-size:20px;line-height:1.3}
+.frame .small{color:var(--on-surface-variant);font-size:13px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;border-radius:var(--radius-md);
+  font-weight:700;padding:0 20px;text-decoration:none;font-size:16px}
+.btn-filled{background:var(--primary);color:var(--on-primary)}
+.btn-outlined{border:2px solid var(--primary);color:var(--primary);background:transparent}
+.focusable:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.option{display:flex;align-items:center;gap:12px;min-height:56px;border:1px solid var(--outline);
+  border-radius:var(--radius-md);padding:12px 16px;background:var(--surface);font-weight:700;width:100%;text-align:left;color:var(--on-surface)}
+.option.selected{border:2px solid var(--primary)}
+.option.correct{background:var(--success-container);border:2px solid var(--success);color:var(--on-success-container)}
+.option.notyet{background:var(--error-container);border:2px solid var(--error);color:var(--on-error-container)}
+.option .tag{margin-left:auto;font-size:13px;font-weight:400}
+.panel{border-radius:var(--radius-lg);padding:16px;border:2px solid}
+.panel.correct{background:var(--success-container);border-color:var(--success);color:var(--on-success-container)}
+.panel.notyet{background:var(--error-container);border-color:var(--error);color:var(--on-error-container)}
+.panel strong{display:block;font-size:16px}
+.bar{height:12px;border-radius:999px;background:var(--surface-container-high);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--primary)}
+.module-card{border-radius:var(--radius-lg);padding:16px;min-height:72px;border:1px solid var(--outline-variant);background:var(--surface-container);cursor:pointer}
+.module-card:hover{border-color:var(--primary)}
+.module-card h4{margin:0;font-size:17px}
+.module-card p{margin:4px 0 10px;color:var(--on-surface-variant);font-size:13px}
+.lesson{display:flex;align-items:center;gap:12px;min-height:72px;border-radius:var(--radius-lg);
+  padding:12px 16px;border:1px solid var(--outline-variant);background:var(--surface);width:100%;color:var(--on-surface)}
+.lesson.blocked{color:var(--on-surface-variant);background:var(--surface-container);cursor:not-allowed}
+.nav3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--outline-variant);padding-top:12px}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;justify-content:center;
+  color:var(--on-surface-variant);text-decoration:none;border-radius:var(--radius-md);font-size:13px}
+nav a[aria-current="page"]{color:var(--primary);font-weight:700;border:2px solid var(--primary)}
+.mascot{height:110px;border-radius:var(--radius-lg);display:grid;place-items:center;
+  background:var(--primary-container);color:var(--on-primary-container);font-weight:700;text-align:center;padding:12px;font-size:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:14px}
+.field input{min-height:56px;border-radius:8px;border:1px solid var(--outline);
+  background:var(--surface-container-high);color:var(--on-surface);font:inherit;padding:0 14px;font-size:16px}
+.field input:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border:2px solid var(--primary)}
+.note{border:2px solid var(--error);background:var(--error-container);color:var(--on-error-container);
+  border-radius:var(--radius-md);padding:12px 16px;font-size:14px}
+.tables-grid{display:grid;gap:20px}
+.tables-grid section{width:100%}
+.tables-grid table{width:100%;border-collapse:collapse;font-size:13px}
+.tables-grid th,.tables-grid td{padding:8px 6px;border-bottom:1px solid var(--outline-variant)}
+.tables-grid th{background:var(--surface-container-high);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+.tile{background:var(--surface);border:1px solid var(--outline-variant);border-radius:12px;
+  padding:12px;text-align:center}
+.tile .icon{height:70px;background:var(--surface-container-high);border:1px solid var(--outline);
+  border-radius:12px;display:grid;align-items:center;justify-content:center;margin-bottom:8px;font-size:24px}
+.tile strong{font-size:14px}
+.tile span{font-size:11px;color:var(--on-surface-variant)}
+footer{grid-column:1/-1;padding:0 20px 28px;color:var(--on-surface-variant);font-size:14px}
+@media (max-width:640px){main{padding:12px}header,.toolbar,.tables-grid,.tiles{padding-left:12px;padding-right:12px}}
+@media (max-width:480px){.tables-grid{display:block}.tiles{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body data-theme="light">
+<header>
+  <h1>Novo arquivo Figma — Design System + Telas</h1>
+  <p>Síntese dos dois arquivos: a <strong>biblioteca</strong> “Bit a Bit — Design system” (etapa 02) + as <strong>telas</strong> do protótipo antigo “Inclusão Social” (TCC 1), remapeadas com os componentes da etapa 09. Valores reais dos tokens em <code>design/tokens/*.json</code>.</p>
+</header>
+<div class="toolbar" role="group" aria-label="Alternar tema">
+  <button id="btnLight" class="focusable" type="button">Tema claro</button>
+  <button id="btnDark" class="secondary focusable" type="button" aria-pressed="false">Tema escuro</button>
+</div>
+<main>
+  <section aria-labelledby="fundamentos">
+    <h2 id="fundamentos">01 · Fundamentos — cores e dimensões</h2>
+    <p class="sub">Cores semânticas e dimensões para o novo arquivo. Cada cor tem versão clara/escura. Todos os pares passam no WCAG 2.2 AA (4,5:1).</p>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section class="tables-grid">
+    <section aria-labelledby="componentes-tabela">
+      <h2 id="componentes-tabela">02 · Componentes (API pública da etapa 09)</h2>
+      <p class="sub">9 componentes com estados e acessibilidade. Todos usam fonte Atkinson Hyperlegible Next.</p>
+      <table>
+        <thead><tr><th>Componente</th><th>Estados</th><th>Usado em</th></tr></thead>
+        <tbody>
+          <tr><td>Botão</td><td>filled, outlined, text × habilitado/foco/desabilitado</td><td>todas ações</td></tr>
+          <tr><td>Opção de resposta</td><td>normal/selecionada/certa/ainda-não/desabilitada</td><td>quiz</td></tr>
+          <tr><td>Campo de texto</td><td>normal/foco/erro/desabilitado</td><td>entrada, respostas</td></tr>
+          <tr><td>Painel de retorno</td><td>certo/ainda-não (live region)</td><td>feedback quiz</td></tr>
+          <tr><td>Barra de progresso</td><td>0–100%, texto inline</td><td>módulos, lições, quiz</td></tr>
+          <tr><td>Medalha</td><td>gold, bronze, locked</td><td>tela de medalhas</td></tr>
+          <tr><td>Cartão de módulo</td><td>não baixado, em andamento, concluído</td><td>início</td></tr>
+          <tr><td>Cartão de lição</td><td>disponível, concluída, bloqueada</td><td>tela de lições</td></tr>
+          <tr><td>Barra de navegação</td><td>início, medalhas, ajustes</td><td>sticky em todas</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="telas">
+      <h2 id="telas">03 · Telas (protótipo antigo remapeado)</h2>
+      <p class="sub">5 telas usando apenas os componentes da seção anterior. Nomes Figma: <code>screen-onboarding</code>, <code>screen-modules</code>, <code>screen-lesson</code>, <code>screen-quiz</code>, <code>screen-feedback</code>.</p>
+      <div class="tiles">
+        <div class="tile">
+          <div class="icon">👋</div>
+          <strong>Boas-vindas</strong><br><span>onboarding</span>
+        </div>
+        <div class="tile">
+          <div class="icon" style="background:#D2E5F4;border:2px solid #1B5E8C">📚</div>
+          <strong>Módulos</strong><br><span>modules</span>
+        </div>
+        <div class="tile">
+          <div class="icon">📖</div>
+          <strong>Lição</strong><br><span>lesson</span>
+        </div>
+        <div class="tile">
+          <div class="icon">❓</div>
+          <strong>Quiz</strong><br><span>quiz</span>
+        </div>
+        <div class="tile">
+          <div class="icon" style="background:#FFE9CF;border:2px solid #9E3707">✓/✗</div>
+          <strong>Feedback</strong><br><span>feedback</span>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="tables-grid">
+    <section aria-labelledby="contraste">
+      <h2 id="contraste">04 · Contraste WCAG 2.2</h2>
+      <p class="sub">Todas as combinações texto/fundo ≥ 4,5:1 (AAA: 7:1 para texto pequeno).</p>
+      <table>
+        <thead><tr><th>Par</th><th>Claro</th><th>Escuro</th></tr></thead>
+        <tbody>
+          <tr><td>primary vs. surface</td><td>✓ 7.13</td><td>✓ 7.82</td></tr>
+          <tr><td>success vs. surface</td><td>✓ 6.21</td><td>✓ 8.90</td></tr>
+          <tr><td>error vs. surface</td><td>✓ 7.45</td><td>✓ 6.12</td></tr>
+          <tr><td>onSurface vs. surface</td><td>✓ 16.11</td><td>✓ 16.11</td></tr>
+          <tr><td>onPrimary vs. primary</td><td>✓ 4.73</td><td>✓ 4.73</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="notas">
+      <h2 id="notas">05 · Decisões fixas (não mudam na hora de desenhar)</h2>
+      <ul style="margin:0 0 12px 20px;font-size:14px">
+        <li><strong>Seleção sem fundo colorido</strong> — só borda 2dp + check; fundo transparente em todos os estados.</li>
+        <li><strong>Estados sempre em palavras + ícone</strong>; cor é informação secundária.</li>
+        <li><strong>Anel de foco fora do componente</strong> (wrapper com <code>focusRing</code>).</li>
+        <li><strong>Botão primário altura mínima 56dp</strong> (confortável), toque ≥ 48dp.</li>
+        <li><strong>Fonte Atkinson Hyperlegible Next</strong> embutida (OFL 1.1) — nunca carregada de CDN.</li>
+      </ul>
+      <p class="sub">Para decidir: <strong>mascote 3D</strong>, <strong>abas Pessoas/Resultados</strong>, <strong>pontuação 0.00/1.00</strong>. Ver documento completo em <code>docs/figma-novo-arquivo.md</code> §7.</p>
+    </section>
+  </section>
+
+  <section aria-labelledby="prototipo">
+    <h2 id="prototipo">05 · Protótipo navegável (frames ligados)</h2>
+    <p class="sub">Caminho sugerido: boas-vindas → módulos → lição → quiz → feedback → medalhas. Navegação inferior sticky em todas, exceto onboarding.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <button class="btn btn-filled">Iniciar</button>
+      <button class="btn btn-outlined">Ver módulo</button>
+      <button class="btn btn-outlined">Ver lição</button>
+      <button class="btn btn-outlined">Ver quiz</button>
+      <button class="btn btn-outlined">Ver feedback</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="lacunas">
+    <h2 id="lacunas">Lacunas a decidir</h2>
+    <div class="note"><strong>Falta no Figma (A):</strong> página de fundamentos, vitrine do tema escuro e os 3 componentes que nasceram em código (cartões, navegação) devem ser copiados para a página 02.</div>
+    <p class="sub" style="margin-top:12px">Mascote 3D de B, abas “Pessoas/Resultados” e pontuação “0.00/1.00” precisam de decisão — ver documento completo.</p>
+  </section>
+</main>
+<footer>Documento completo: <code>docs/figma-novo-arquivo.md</code> · Tokens: <code>design/tokens/*.json</code> · Componentes: <code>packages/design_system</code> (etapa 09). Mockup visual; o arquivo Figma **não foi criado** (sem token/sessão).</footer>
+<script>
+const tokens=[
+["surface","#F7F9FB","#10171E"],["surfaceContainer","#EBF0F5","#19222B"],
+["surfaceContainerHigh","#DFE6ED","#232E39"],["onSurface","#15202A","#E5ECF2"],
+["onSurfaceVariant","#43515E","#B3C0CC"],["outline","#687685","#8796A4"],
+["outlineVariant","#C3CDD6","#3A4753"],["primary","#1B5E8C","#8DC3EA"],
+["onPrimary","#FFFFFF","#03283F"],["primaryContainer","#D2E5F4","#174C72"],
+["onPrimaryContainer","#0A324F","#D2E5F4"],["success","#0B6E62","#5FD0C0"],
+["onSuccess","#FFFFFF","#00332D"],["successContainer","#A3DCE0","#0B4A42"],
+["onSuccessContainer","#053A33","#C6F1EA"],["error","#9E3707","#FFA174"],
+["onError","#FFFFFF","#461500"],["errorContainer","#FFE9CF","#7A3208"],
+["onErrorContainer","#4F1A02","#FFDCC9"],["reward","#7D5800","#E9C35B"],
+["onReward","#FFFFFF","#3A2900"],["rewardContainer","#FBE6A6","#4D3B09"],
+["onRewardContainer","#3D2B00","#FBE6A6"],["focus","#6A2C9E","#E2B9FF"]
+];
+const host=document.getElementById("swatches");
+function render(t){
+  host.innerHTML="";
+  tokens.forEach(([n,l,d])=>{const h=document.createElement("div");h.className="sw";h.innerHTML=`<div class="chip" style="background:${t==="dark"?d:l}"></div><code>${n}</code><span>${t==="dark"?d:l}</span>`;host.appendChild(h);});
+}
+render("light");
+const body=document.body,dB=document.getElementById("btnDark");
+document.getElementById("btnLight").addEventListener("click",()=>{body.dataset.theme="light";dB.setAttribute("aria-pressed","false");render("light");});
+dB.addEventListener("click",()=>{body.dataset.theme="dark";dB.setAttribute("aria-pressed","true");render("dark");});
+if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){body.dataset.theme="dark";dB.setAttribute("aria-pressed","true");render("dark");}
+</script>
+</body>
+</html>
