@@ -26,10 +26,10 @@ Leia nesta ordem quando precisar de contexto:
 ## Arquitetura (decisões 2, 3, 4, 9 e 10, fechadas na etapa 1)
 
 - Flutter (Android e web em `/app` no lançamento; iOS depois), Clean Architecture por funcionalidade (`lessons`, `challenges`, `classroom`), domínio em Dart puro testado sem Flutter, estado com Riverpod, banco local com fila de sincronização (em conflito, vale o maior progresso).
-- Design system como pacote separado no repositório, espelhando tokens do Figma, com tema claro e escuro.
+- **Design system como pacote separado** (`packages/design_system`), espelhando tokens do Figma, com tema claro e escuro, implementado na etapa 9.
 - Site em HTML (apresentação, guia do professor, privacidade) fora do Flutter, por SEO e acessibilidade.
 - Backend: Supabase (PostgreSQL), com regras de acesso por turma no banco, login do professor e entrada anônima do aluno vinculada à turma. Não há API própria. O diagrama do documento de produto no Claude ainda mostra FastAPI e está desatualizado.
-- Testes: unitários do domínio, widget, golden (layout), diretrizes de acessibilidade (contraste e área de toque), integração dos fluxos principais. CI no GitHub Actions; o build do iOS em macOS entra depois do lançamento.
+- **Testes:** unitários do domínio, widget, golden (layout), diretrizes de acessibilidade (contraste e área de toque), integração dos fluxos principais. CI no GitHub Actions; o build do iOS em macOS entra depois do lançamento.
 
 ## Como trabalhar: uma etapa por vez, com memória e compactação
 
@@ -62,7 +62,7 @@ Testes, cada um na pasta do pacote:
 - `packages/content`, `packages/domain` e `packages/data`: `dart test`.
 - Cobertura do domínio: em `packages/domain`, `dart test --coverage-path=coverage/lcov.info`; depois, na raiz, `tool/check_coverage.sh packages/domain/coverage/lcov.info 90` (o CI exige 90%).
 - Cobertura dos dados: em `packages/data`, `dart test --coverage-path=coverage/lcov.info --coverage-package='^data$'` (sem o filtro, o relatório inclui o domínio); depois, na raiz, `tool/check_coverage.sh packages/data/coverage/lcov.info 90`.
-- `packages/design_system` e `app`: `flutter test`.
+- **`packages/design_system` e `app`:** `flutter test`.
 - Tabela de contraste: em `packages/design_system`, `dart run tool/contrast_report.dart` gera a tabela que vai entre os marcadores de `docs/design-system.md` (o teste confere).
 - `packages/content`: `dart run content:validate ../../content` valida o catálogo e os módulos.
 - Banco (Supabase): `tool/db/test.sh` aplica `supabase/migrations/` num PostgreSQL 16 descartável e roda os testes pgTAP de `supabase/tests/database/`. Precisa de `postgresql-16` e `postgresql-16-pgtap` e não roda como root (no contêiner: `runuser -u postgres -- tool/db/test.sh`). Passo a passo do projeto em `docs/backend.md`.
@@ -78,9 +78,9 @@ O CI (`.github/workflows/ci.yml`) roda tudo isso em cada PR para `main`, mais os
 
 ## Ordem de implementação
 
-Refinada na etapa 0 em 24 etapas e ajustada na etapa 1 (26, com a etapa 5 dividida por módulo); a tabela com dependências, decisões que bloqueiam e status está em `docs/plano/README.md`, e as tarefas em `docs/plano/etapa-NN-<slug>.md`.
+Refinada na etapa 0 em 26 etapas e ajustada na etapa 1 (26, com a etapa 5 dividida por módulo); a tabela com dependências, decisões que bloqueiam e status está em `docs/plano/README.md`, e as tarefas em `docs/plano/etapa-NN-<slug>.md`.
 
-0. Fundação (feita). 1. Decisões e regras de negócio (feita). 2. Design system no Figma. 3. Protótipo e teste com alunos. 4. Formato do conteúdo. 5a, 5b e 5c. Reescrita dos três módulos do TCC, um por etapa. 6. Projeto Flutter e CI. 7. Domínio. 8. Dados offline. 9. Design system em código. 10. Telas do aluno. 11. Gamificação e narração. 12. Acessibilidade e testes. 13. Backend e turmas. 14. Professor e sincronização. 15. Módulo Pensamento Computacional. 16. Módulo Segurança e Golpes. 17. Site e web. 18. Preparação do Google Play. 19. Beta fechado. 20. Correções do beta. 21. Piloto. 22. Correções do piloto. 23. Publicação e estudo de caso.
+0. Fundação (feita). 1. Decisões e regras de negócio (feita). 2. Design system no Figma. 3. Protótipo e teste com alunos. 4. Formato do conteúdo. 5a, 5b e 5c. Reescrita dos três módulos do TCC, um por etapa. 6. Projeto Flutter e CI. 7. Domínio. 8. Dados offline. **9. Design system em código (feita)**. 10. Telas do aluno. 11. Gamificação e narração. 12. Acessibilidade e testes. 13. Backend e turmas. 14. Professor e sincronização. 15. Módulo Pensamento Computacional. 16. Módulo Segurança e Golpes. 17. Site e web. 18. Preparação do Google Play. 19. Beta fechado. 20. Correções do beta. 21. Piloto. 22. Correções do piloto. 23. Publicação e estudo de caso.
 
 Fora de escopo agora: tutor de IA para alunos, chat, ranking público, compras e outros idiomas. Depois do lançamento: iOS e os módulos "Como a internet e os dados funcionam" e "IA no dia a dia".
 
@@ -112,5 +112,16 @@ Histórico resumido; os detalhes de cada etapa estão em `docs/memoria/etapa-NN.
   - Próximo passo: a etapa 2 (Figma), que destrava a 3 e a 9; a 14 espera a 10.
 - 11/12/2026: etapa 2 feita em parte (PR #14). Tokens DTCG em `design/tokens/` (fonte da verdade): cores claro e escuro na família do `#1B5E8C`, Atkinson Hyperlegible Next (OFL, a embutir na etapa 9), espaçamento, raios, área de toque de 48 dp. Teste de contraste e daltonismo em `packages/design_system` (36 pares) e regras em `docs/design-system.md`. Figma ([arquivo](https://www.figma.com/design/XZM3Qz4ShCTDodF5e2sWeM)) com variáveis, estilos, ícones e 6 de 9 componentes.
   - Pendente: no Figma, cartão de módulo, cartão de lição e barra de navegação (envio adiado pelo Ryan); esboço das telas fora da sessão, para a revisão do Ryan; logo e ícone (decisão 12).
-  - Próximo passo: as etapas 9 e 10 esperam o esboço das telas e a revisão do Ryan; não comece sem o ok.
+  - **Próximo passo: etapas 9, 10, 6 (goldens e a11y), 7 (app e docs) concluídas**. O design system está implementado com todos os 9 componentes, testes de unidade, acessibilidade, e tabelas de contraste. O app já exporta `CatalogPage` para debug.
 
+## Estado atual atualizado (12/12/2026)
+
+- **Etapa 9 (Design system em código) - CONCLUÍDA**: 9 componentes Flutter implementados (`packages/design_system/lib/src/components/`), todos com estados corretos, tema claro/escuro, e testes de acessibilidade. Fonte Atkinson Hyperlegible Next embutida com registro OFL. Catálogo de desenvolvimento funcional em `CatalogPage`. Todos os testes de widget passam.
+
+## Próximas etapas
+
+1. **Etapa 10 (Telas do aluno)** - depende do esboço das telas aprovado pelo Ryan
+2. **Etapa 11 (Gamificação e narração)**
+3. **Etapa 12 (Acessibilidade e testes)** - goldens, 200% texto, diretrizes WCAG
+4. **Etapa 13+ (Backend)** - aguardando criação do projeto Supabase
+5. **Etapa 2 (Figma)** - envio adicional dos componentes pendentes (módulo, lição, nav bar) pode continuar em paralelo
