@@ -233,6 +233,30 @@ Altura fixa 56dp. Estado atual destacado com borda 2dp primary. Anel de foco ext
 - indicador: 3 dots inline, `chip` com borda 1px outlineVariant
 - botão `btn/filled`, min-height 56dp, largura 72%
 
+### 4.1b Tela de entrada — código da turma + apelido
+
+**Nova tela (etapa 10, não existia em B).** Fluxo após “Iniciar” no onboarding.
+
+**Regras de negócio (decisão 5):**
+- Código da turma: alfanumérico 6–8 chars, maiúsculo, validado contra servidor simulado (etapa 13)
+- Apelido: `Nickname` do domínio — 2–20 chars, letras com acento, números, espaço; único na turma (case-insensitive); normalizado NFC
+- Orientação: “Não use seu nome completo”
+- Sem outros dados pessoais
+- Erros: turma não existe, apelido já usado, formato inválido
+
+**No novo sistema:**
+- `frame.screen-enter-class` (375×812, safe-area)
+- header: título “Entrar na turma” (headline, 24px)
+- campo 1: `textField/variant=filled`, label “Código da turma”, prefix ícone 🔢, autocomplete=off
+- campo 2: `textField/variant=filled`, label “Apelido”, helper “2–20 caracteres, sem nome completo”
+- botão `btn/filled` “Entrar” (desabilitado até ambos válidos)
+- rodapé: texto pequeno “Dados só ficam no app. Servidor simulado até etapa 13.”
+
+**Estados de erro inline:**
+- código inválido → `textField/error="Código deve ter 6–8 caracteres"`
+- apelido duplicado → `textField/error="Este apelido já está em uso na turma"`
+- servidor offline → `feedbackPanel/notYet` com “Sem conexão. Tente novamente.”
+
 ### 4.2 Tela de módulos
 
 **Da B:** abas “Pessoas/Resultados”, cards de módulo, barra de navegação inferior.
@@ -272,6 +296,47 @@ Altura fixa 56dp. Estado atual destacado com borda 2dp primary. Anel de foco ext
 - texto “Certo.” ou “Ainda não.” com ícone
 - campo `textField` para código da turma + apelido (sem dados pessoais)
 - botão `btn/filled` “Continuar”
+
+---
+
+## 4.6 Estado e progresso (ligado à decisão 3)
+
+**Problema:** app funcionar offline depois de 3 (`ContentUnavailableException`), 8 (download), 10 (tela).
+
+**Solução proposta:**
+- Telha de progresso (`moduleCard`) mostra status em tempo real
+- Badge de “sem conexão” no canto superior direito de cards
+- Retry com `flushosToast` — “Sem internet. Tentando novamente…”
+- Cache persistente em `assets/` (suporte a 5 módulos simultâneos)
+- Background sync: quando volta Wi-Fi, dispara `moduleSync` → `ModuleUpdateNotice`
+
+**No Figma:**
+- `frame.screen-module-detail` — detalhes do módulo
+- Barra de progresso superior com label “Baixando 3/5”
+- Lista de `lessonCard` com badges de status:
+  - 🟢 concluída → `successContainer`
+  - 🔵 em andamento → animação barra
+  - ⚪ pendente → `surfaceContainer`
+
+### 4.7 Tela de lição — detalhamento
+
+**Regras (etapa 6):**
+- Cada lição = `Lesson` com `content` (texto) + `attachments` (imagens) + `glossary` (opcional)
+- Imagens com `alt` obrigatório — não upload “sem texto”
+- Glossário: popover com `term` → definição; clicável → `definitionCard` lateral
+
+**No Figma:**
+- `frame.screen-lesson` (scroll vertical)
+- Header: título lição (headline), badge de “concluída” à direita
+- Seção 1: texto corrido (body, max 720px) com quebras de linha
+- Seção 2: imagens alternadas com texto abaixo (alt = legenda curta)
+- Seção 3: glossário inline ou popover
+- Rodapé: `btn/filled` “Iniciar quiz”, desabilitado até fim do texto
+
+**Acessibilidade:**
+- Todos os textos ≥ 16px
+- Imagens com `aria-describedby` apontando para legenda
+- Glossário com focus trap no popover
 
 ---
 

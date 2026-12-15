@@ -140,11 +140,15 @@ footer{grid-column:1/-1;padding:0 20px 28px;color:var(--on-surface-variant);font
 
     <section aria-labelledby="telas">
       <h2 id="telas">03 · Telas (protótipo antigo remapeado)</h2>
-      <p class="sub">5 telas usando apenas os componentes da seção anterior. Nomes Figma: <code>screen-onboarding</code>, <code>screen-modules</code>, <code>screen-lesson</code>, <code>screen-quiz</code>, <code>screen-feedback</code>.</p>
+      <p class="sub">6 telas usando apenas os componentes da seção anterior. Nomes Figma: <code>screen-onboarding</code>, <code>screen-enter-class</code>, <code>screen-modules</code>, <code>screen-lesson</code>, <code>screen-quiz</code>, <code>screen-feedback</code>.</p>
       <div class="tiles">
         <div class="tile">
           <div class="icon">👋</div>
           <strong>Boas-vindas</strong><br><span>onboarding</span>
+        </div>
+        <div class="tile">
+          <div class="icon" style="background:#D2E5F4;border:2px solid #1B5E8C">🔢</div>
+          <strong>Entrar na turma</strong><br><span>enter-class</span>
         </div>
         <div class="tile">
           <div class="icon" style="background:#D2E5F4;border:2px solid #1B5E8C">📚</div>
@@ -195,12 +199,13 @@ footer{grid-column:1/-1;padding:0 20px 28px;color:var(--on-surface-variant);font
     </section>
   </section>
 
-  <section aria-labelledby="prototipo">
-    <h2 id="prototipo">05 · Protótipo navegável (frames ligados)</h2>
-    <p class="sub">Caminho sugerido: boas-vindas → módulos → lição → quiz → feedback → medalhas. Navegação inferior sticky em todas, exceto onboarding.</p>
+    <section aria-labelledby="prototipo">
+      <h2 id="prototipo">05 · Protótipo navegável (frames ligados)</h2>
+    <p class="sub">Caminho sugerido: boas-vindas → entrar na turma → módulos → lição → quiz → feedback → medalhas. Navegação inferior sticky em todas, exceto onboarding e entrada.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
       <button class="btn btn-filled">Iniciar</button>
-      <button class="btn btn-outlined">Ver módulo</button>
+      <button class="btn btn-outlined">Entrar na turma</button>
+      <button class="btn btn-outlined">Ver módulos</button>
       <button class="btn btn-outlined">Ver lição</button>
       <button class="btn btn-outlined">Ver quiz</button>
       <button class="btn btn-outlined">Ver feedback</button>
