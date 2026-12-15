@@ -204,4 +204,3 @@ class ElevationTokens {
     spread: 0.0,
   );
 }
-

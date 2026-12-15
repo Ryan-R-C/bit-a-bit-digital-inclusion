@@ -8,6 +8,6 @@ Future<void> registerAtkinsonLicense() async {
     'packages/design_system/fonts/OFL.txt',
   );
   LicenseRegistry.addLicense(() async* {
-    yield LicenseEntryWithLineBreaks(['Atkinson Hyperlegible Next'], license);
+    yield LicenseEntryWithLineBreaks(['design_system'], license);
   });
 }

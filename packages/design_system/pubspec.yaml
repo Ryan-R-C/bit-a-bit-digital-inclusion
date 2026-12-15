@@ -15,12 +15,9 @@ dependencies:
 
 flutter:
   fonts:
-    - family: AtkinsonHyperlegibleNext
+    - family: Atkinson Hyperlegible Next
       fonts:
         - asset: fonts/AtkinsonHyperlegibleNext-Variable.ttf
-          weight: 400
-        - asset: fonts/AtkinsonHyperlegibleNext-Variable.ttf
-          weight: 700
   assets:
     - fonts/OFL.txt
 

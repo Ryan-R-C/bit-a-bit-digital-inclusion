@@ -1,22 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../app_colors.dart';
 import 'generated/tokens.g.dart';
-
-/// Extension for colors that don't fit in [ColorScheme].
-class AppColors extends ThemeExtension<AppColors> {
-  const AppColors({required this.focus});
-
-  final Color focus;
-
-  @override
-  AppColors copyWith({Color? focus}) => AppColors(focus: focus ?? this.focus);
-
-  @override
-  AppColors lerp(ThemeExtension<AppColors>? other, double t) {
-    if (other is! AppColors) return this;
-    return AppColors(focus: Color.lerp(focus, other.focus, t)!);
-  }
-}
 
 /// Light and dark themes of the app, built from design tokens.
 abstract final class AppTheme {
@@ -89,13 +74,12 @@ abstract final class AppTheme {
     );
 
     final textTheme = _buildTextTheme(scheme, isLight);
-    final focusColor = Color(isLight ? LightColors.focus : DarkColors.focus);
 
     return ThemeData(
       colorScheme: scheme,
       textTheme: textTheme,
       fontFamily: _fontFamily,
-      extensions: <ThemeExtension<dynamic>>[AppColors(focus: focusColor)],
+      extensions: [isLight ? AppColors.light : AppColors.dark],
       materialTapTargetSize: MaterialTapTargetSize.padded,
     );
   }
