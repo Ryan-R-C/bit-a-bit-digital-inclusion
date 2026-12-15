@@ -374,10 +374,10 @@ Ordem sugerida:
 | Item | Decisão necessária |
 |---|---|
 | **Painel de feedback vermelho de tela cheia (B)** | → usar `feedbackPanel` com `errorContainer`. Manter fundo cheio só se for decisão explícita. |
-| **Mascote robô 3D** | Vetor SVG ou placeholder nomeado? Precisa de animação? |
-| **Abas Pessoas/Resultados (B)** | Não existem no produto atual. Manter ou criar nova navegação? |
-| **Pontuação 0.00/1.00** | Mostrar `%` ou número decimal? Formato de gamificação (etapa 11). |
-| **Vitrine do tema escuro** | Página 02 nascer com claro/escuro lado a lado. |
+| **Mascote robô 3D** | Placeholder nomeado (caixa cinza) para decidir depois. Não trava o desenho. |
+| **Abas Pessoas/Resultados (B)** | Remover (não existem no produto atual; só navBar inferior). |
+| **Pontuação 0.00/1.00** | Ambos: percentual principal + decimal secundário (ex.: 80% / 0.80). Decisão de gamificação reaberta na etapa 11. |
+| **Vitrine do tema escuro** | Página 02 nascer com claro e escuro lado a lado (já prevista nos tokens). |
 
 ---
 
