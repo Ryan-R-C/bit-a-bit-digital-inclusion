@@ -1,7 +1,6 @@
 import 'package:app/app_state.dart' as new_app_state;
 import 'package:app/features/classroom/presentation/enter_class_screen.dart';
 import 'package:app/features/feedback/presentation/feedback_screen.dart';
-
 import 'package:app/features/lessons/ui/lesson_screen.dart';
 import 'package:app/features/medals/presentation/medals_screen.dart';
 import 'package:app/features/modules/presentation/module_list_screen.dart';
@@ -137,10 +136,10 @@ class MainScaffold extends ConsumerWidget {
         );
 
       case new_app_state.AppScreen.progress:
-        return ProgressScreen(
-          onBack: () =>
-              ref.read(new_app_state.appStateProvider.notifier).goBack(),
-        );
+        // Show progress in a modal or as part of module list
+        // For now, redirect to module list with progress indicator
+        ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.moduleList);
+        return const SizedBox.shrink();
 
       case new_app_state.AppScreen.medals:
         return MedalsScreen(
@@ -155,23 +154,24 @@ class MainScaffold extends ConsumerWidget {
     }
   }
 
+  // Maps app screens to navigation bar indices (0-2)
   int _screenToIndex(new_app_state.AppScreen screen) => switch (screen) {
         new_app_state.AppScreen.welcome => 0,
         new_app_state.AppScreen.enterClass => 0,
         new_app_state.AppScreen.moduleList => 0,
         new_app_state.AppScreen.lesson => 0,
         new_app_state.AppScreen.quiz => 0,
-        new_app_state.AppScreen.feedback => 1,
-        new_app_state.AppScreen.progress => 1,
-        new_app_state.AppScreen.medals => 2,
-        new_app_state.AppScreen.settings => 3,
+        new_app_state.AppScreen.feedback => 0,
+        new_app_state.AppScreen.progress => 0,
+        new_app_state.AppScreen.medals => 1,
+        new_app_state.AppScreen.settings => 2,
       };
 
+  // Maps navigation index to app screen
   new_app_state.AppScreen _indexToScreen(int index) => switch (index) {
         0 => new_app_state.AppScreen.moduleList,
-        1 => new_app_state.AppScreen.progress,
-        2 => new_app_state.AppScreen.medals,
-        3 => new_app_state.AppScreen.settings,
+        1 => new_app_state.AppScreen.medals,
+        2 => new_app_state.AppScreen.settings,
         _ => new_app_state.AppScreen.moduleList,
       };
 }

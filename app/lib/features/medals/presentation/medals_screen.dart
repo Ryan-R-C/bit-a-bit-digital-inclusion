@@ -120,7 +120,7 @@ class MedalsScreen extends StatelessWidget {
           ),
         ),
         bottomNavigationBar: const AppNavigationBar(
-          currentIndex: 1,
+          currentIndex: 2,
           onDestinationSelected: null,
         ),
       ),
