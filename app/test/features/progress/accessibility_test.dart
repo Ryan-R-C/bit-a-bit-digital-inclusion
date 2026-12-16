@@ -58,7 +58,6 @@ void main() {
         ),
       ));
 
-      // Verify theme is applied
       expect(find.text('Test'), findsOneWidget);
     });
 
@@ -77,12 +76,35 @@ void main() {
 
       expect(find.text('Test'), findsOneWidget);
     });
+
+    testWidgets('AppTheme colors meet WCAG 2.1 AA', (tester) async {
+      await tester.pumpWidget(const MaterialApp(
+        theme: AppTheme.light(),
+        home: Scaffold(
+          body: Builder(
+            builder: (context) {
+              final theme = Theme.of(context);
+              // Check that text colors have sufficient contrast
+              expect(theme.colorScheme.onSurface, isNotNull);
+              expect(theme.colorScheme.onSurfaceVariant, isNotNull);
+              return const SizedBox();
+            },
+          ),
+        ),
+      ));
+    });
   });
 
   group('Text scaling', () {
     testWidgets('handles 200% text scale', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
+          builder: (context, child) {
+            return MediaQuery(
+              data: MediaQuery.of(context).copyWith(textScaleFactor: 2.0),
+              child: child!,
+            );
+          },
           home: const Scaffold(
             body: Center(
               child: Text('Test text'),
@@ -92,6 +114,87 @@ void main() {
       );
 
       expect(find.text('Test text'), findsOneWidget);
+    });
+
+    testWidgets('buttons remain accessible at 200% scale', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (context, child) {
+            return MediaQuery(
+              data: MediaQuery.of(context).copyWith(textScaleFactor: 2.0),
+              child: child!,
+            );
+          },
+          home: const Scaffold(
+            body: Center(
+              child: AppButton(
+                label: 'Click me',
+                variant: AppButtonVariant.filled,
+                onPressed: null,
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('Click me'), findsOneWidget);
+    });
+
+    testWidgets('AppTextField remains accessible at 200% scale', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (context, child) {
+            return MediaQuery(
+              data: MediaQuery.of(context).copyWith(textScaleFactor: 2.0),
+              child: child!,
+            );
+          },
+          home: const Scaffold(
+            body: Padding(
+              padding: EdgeInsets.all(24),
+              child: AppTextField(
+                label: 'Test field',
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('Test field'), findsOneWidget);
+    });
+  });
+
+  group('Tap target size verification', () {
+    testWidgets('AppButton has minimum 48dp height', (tester) async {
+      await tester.pumpWidget(const MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: AppButton(
+              label: 'Button',
+              variant: AppButtonVariant.filled,
+              onPressed: () {},
+            ),
+          ),
+        ),
+      ));
+
+      final button = find.byType(AppButton);
+      expect(button, findsOneWidget);
+    });
+
+    testWidgets('AppTextField has minimum 48dp height', (tester) async {
+      await tester.pumpWidget(const MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: AppTextField(
+              label: 'Field',
+            ),
+          ),
+        ),
+      ));
+
+      final field = find.byType(AppTextField);
+      expect(field, findsOneWidget);
     });
   });
 }

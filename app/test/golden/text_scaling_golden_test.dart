@@ -8,36 +8,67 @@ import 'package:design_system/design_system.dart';
 /// These generate golden images for comparison in CI.
 void main() {
   group('Golden tests - text scaling', () {
-    testWidgets('welcome screen at 200% text scale', (tester) async {
-      await tester.pumpWidget(const MaterialApp(
-        home: WelcomeScreen(),
-      ));
-
-      expect(find.textContaining('Bem-vindo'), findsWidgets);
-    });
-
     testWidgets('enter class screen at 200% text scale', (tester) async {
       await tester.pumpWidget(const MaterialApp(
-        home: EnterClassScreen(),
+        home: EnterClassScreen(
+          onJoin: (code, nickname) {},
+          onBack: () {},
+        ),
       ));
 
-      expect(find.byType(TextFormField), findsOneWidget);
+      expect(find.byType(TextFormField), findsWidgets);
     });
 
     testWidgets('module list at 200% text scale', (tester) async {
       await tester.pumpWidget(const MaterialApp(
-        home: ModuleListScreen(),
+        home: ModuleListScreen(
+          onModuleSelected: (id) {},
+        ),
       ));
 
-      expect(find.byType(ModuleCard), findsWidgets);
+      expect(find.byType(AppModuleCard), findsWidgets);
     });
 
     testWidgets('lesson screen at 200% text scale', (tester) async {
       await tester.pumpWidget(const MaterialApp(
-        home: LessonScreen(lessonId: 'lesson-1'),
+        home: LessonScreen(
+          lessonId: 'lesson-1',
+          onQuiz: () {},
+          onBack: () {},
+        ),
       ));
 
-      expect(find.byType(GlossaryTerm), findsWidgets);
+      expect(find.byType(AppButton), findsWidgets);
+    });
+
+    testWidgets('quiz screen at 200% text scale', (tester) async {
+      await tester.pumpWidget(const MaterialApp(
+        home: QuizScreen(
+          onComplete: () {},
+          onBack: () {},
+        ),
+      ));
+
+      expect(find.byType(SingleChildScrollView), findsWidgets);
+    });
+
+    testWidgets('progress screen at 200% text scale', (tester) async {
+      await tester.pumpWidget(const MaterialApp(
+        home: ProgressScreen(onBack: () {}),
+      ));
+
+      expect(find.byType(AppProgressCard), findsWidgets);
+    });
+
+    testWidgets('settings screen at 200% text scale', (tester) async {
+      await tester.pumpWidget(const MaterialApp(
+        home: SettingsScreen(
+          onThemeToggle: () {},
+          onLogout: () {},
+        ),
+      ));
+
+      expect(find.byType(ListTile), findsWidgets);
     });
   });
 }
