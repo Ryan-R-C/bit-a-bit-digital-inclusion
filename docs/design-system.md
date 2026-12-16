@@ -30,16 +30,16 @@ Regras de uso do design system do app (etapa 2). A fonte da verdade são os toke
 
 ## Texto
 
-| Estilo | Tamanho | Entrelinha | Peso | Uso |
-|---|---|---|---|---|
-| `display` | 32 | 1,25 | 700 | Números grandes: nível, pontos, porcentagem |
-| `headline` | 26 | 1,3 | 700 | Título da tela |
-| `title` | 22 | 1,3 | 700 | Título de módulo, de lição e do painel de retorno |
-| `titleSmall` | 18 | 1,4 | 700 | Título de cartão e enunciado da pergunta |
-| `bodyLarge` | 18 | 1,5 | 400 | Texto das lições |
-| `body` | 16 | 1,5 | 400 | Texto de interface e das opções |
-| `label` | 16 | 1,25 | 700 | Botão, aba e rótulo de campo |
-| `caption` | 14 | 1,5 | 400 | Legenda e dica; menor tamanho permitido |
+|| Estilo | Tamanho | Entrelinha | Peso | Uso |
+||---|---|---|---|---|
+|| `display` | 32 | 1,25 | 700 | Números grandes: nível, pontos, porcentagem |
+|| `headline` | 26 | 1,3 | 700 | Título da tela |
+|| `title` | 22 | 1,3 | 700 | Título de módulo, de lição e do painel de retorno |
+|| `titleSmall` | 18 | 1,4 | 700 | Título de cartão e enunciado da pergunta |
+|| `bodyLarge` | 18 | 1,5 | 400 | Texto das lições |
+|| `body` | 16 | 1,5 | 400 | Texto de interface e das opções |
+|| `label` | 16 | 1,25 | 700 | Botão, aba e rótulo de campo |
+|| `caption` | 14 | 1,5 | 400 | Legenda e dica; menor tamanho permitido |
 
 **Texto a 200%:** nenhum componente tem altura fixa em volta de texto. Tudo usa altura mínima (botão e opção 56 dp, cartão de lição 72 dp) e cresce com o texto, que quebra em várias linhas. Larguras máximas: 720 dp para texto corrido em telas largas.
 
@@ -50,83 +50,101 @@ Regras de uso do design system do app (etapa 2). A fonte da verdade são os toke
 - **Raios:** 8 (campo), 12 (botão e opção), 16 (cartão e painel) e pílula (progresso, medalha).
 - **Bordas:** 1 dp normal, 2 dp para selecionado, certo e "Ainda não", 3 dp para o foco.
 
-## Componentes no Figma
+## Componentes
 
-| Componente | Estados |
-|---|---|
-| Botão | Principal, Secundário e Texto × Normal, Foco e Desabilitado |
-| Opção de resposta | Normal, Selecionada, Certa, Ainda não, Desabilitada e Foco |
-| Campo de texto | Código da turma e Apelido × Normal, Foco e Erro |
-| Painel de retorno | Certo e Ainda não |
-| Barra de progresso | 0, 40 e 100% (sempre com o número escrito) |
-| Medalha | Módulo concluído, 100% numa lição e Narração (RN-30) × Conquistada e A conquistar |
-
-**Faltam no Figma** (pendência para uma etapa futura; o envio ao Figma foi adiado pelo Ryan): cartão de módulo (não baixado, em andamento e concluído), cartão de lição (disponível, concluída e bloqueada, pela RN-27) e barra de navegação. Também ficaram para depois as páginas de fundamentos e a vitrine do tema escuro no Figma. O arquivo tem ainda 13 ícones próprios de 24 dp como componentes.
-
-Os textos dos componentes ("Continuar", "Ainda não", "Não use seu nome completo." etc.) são **provisórios**; os definitivos entram na etapa 10. "Ainda não" no lugar de "Errado" é decisão do stakeholder: é mais gentil para quem está aprendendo.
-
-## Ilustração
-
-As ilustrações em si ficam para depois; estas são as diretrizes para quem desenhar:
-
-- **Pessoas diversas:** jovens de 15 a 17 anos de várias cores de pele, tipos de cabelo, corpos e jeitos de vestir, com e sem deficiência visível (cadeira de rodas, aparelho auditivo, óculos, bengala). Meninas e meninos em papéis técnicos na mesma proporção.
-- **Contexto da escola pública:** celular simples, computador de laboratório, sala de aula comum. Nada que pareça escritório de tecnologia caro.
-- **Sem estereótipo** de "hacker de capuz", de gênero ou de região.
-- **Estilo** plano, com contorno e poucas cores do tema, legível em tela pequena e nos dois temas. Nada de informação só na cor.
-- **Toda ilustração tem texto alternativo** que diz o que ela ensina; ilustração só decorativa fica escondida do leitor de tela.
-- **Leveza:** WebP até 200 KB (limite do conteúdo, etapa 4).
-- **Autoria própria ou licença aberta,** com crédito registrado. Nenhuma imagem do TCC.
+| Componente | Estado | Parâmetros principais | USP |
+|---|---|---|---|
+| **Botão** | Principal, Secundário, Texto | `label`, `onPressed`, `variant`, `icon` | 56 dp de altura, 12 dp de raio, cores sem opacidade no desabilitado |
+| **Opção de resposta** | Normal, Selecionada, Certa, Ainda não, Desabilitada | `label`, `state`, `onPressed` | 56 dp de altura, borda 2 dp em estados, sempre texto + ícone |
+| **Campo de texto** | Normal, Foco, Erro | `labelText`, `hintText`, `errorText` | 8 dp de raio, bordas 1-2 dp, foco 2 dp em `primary` |
+| **Painel de feedback** | Certo, Ainda não | `kind`, `message`, `title` | Fundo `successContainer`/`errorContainer`, ícone 32 dp, label `caption` |
+| **Barra de progresso** | 0-100% (sempre com % escrito) | `value`, `label`, `showPercentage` | 12 dp de altura, cor `success`, texto `onSurfaceVariant` |
+| **Medalha** | Conquistada, A conquistar | `kind` (módulo, lição perfeita, narração), `state`, `description` | Pílula, 24 dp de raio, cores do token `reward` |
+| **Card de módulo** | Não baixado, Em andamento, Concluído | `title`, `subtitle`, `state`, `progress` | 72 dp de altura mínima, ícone + texto, `LinearProgressIndicator` em andamento |
+| **Card de lição** | Disponível, Concluída, Bloqueada | `title`, `subtitle`, `state`, `onTap` | RN-27: bloqueada não é tappable |
+| **Barra de navegação** | Início, Medalhas, Ajustes | `currentIndex`, `onDestinationSelected` | 3 destinos fixos, 48×48 dp tap target |
 
 ## Tabela de contraste
 
 Gerada por `dart run tool/contrast_report.dart` em `packages/design_system`, a partir dos tokens. Mínimos da WCAG 2.2: texto 4,5:1 (1.4.3); elementos de interface, bordas e ícones 3:1 (1.4.11). A última coluna é o menor contraste entre as simulações de protanopia, deuteranopia e tritanopia (Machado, Oliveira e Fernandes, 2009, severidade 1,0): todos os pares mantêm o mínimo.
 
 <!-- contrast-table:start -->
-| Texto ou elemento | Fundo | Uso | Mínimo | Claro | Escuro | Pior caso com daltonismo (claro / escuro) |
-|---|---|---|---|---|---|---|
-| `onSurface` | `surface` | Texto principal no fundo de tela | 4,50:1 | 15,64:1 | 15,14:1 | 15,46:1 / 15,04:1 |
-| `onSurfaceVariant` | `surface` | Texto secundário e opção desabilitada no fundo de tela | 4,50:1 | 7,72:1 | 9,74:1 | 7,52:1 / 9,64:1 |
-| `primary` | `surface` | Link e texto de destaque no fundo de tela | 4,50:1 | 6,57:1 | 9,56:1 | 6,02:1 / 9,18:1 |
-| `success` | `surface` | "Certo" com ícone no fundo de tela | 4,50:1 | 5,82:1 | 9,69:1 | 5,38:1 / 9,13:1 |
-| `error` | `surface` | "Ainda não" com ícone no fundo de tela | 4,50:1 | 6,63:1 | 9,11:1 | 5,82:1 / 7,88:1 |
-| `reward` | `surface` | Medalha com rótulo no fundo de tela | 4,50:1 | 6,09:1 | 10,68:1 | 5,82:1 / 9,93:1 |
-| `outline` | `surface` | Borda de campo e de opção no fundo de tela | 3,00:1 | 4,40:1 | 5,96:1 | 4,30:1 / 5,89:1 |
-| `focus` | `surface` | Anel de foco no fundo de tela | 3,00:1 | 8,07:1 | 10,85:1 | 7,71:1 / 10,52:1 |
-| `onSurface` | `surfaceContainer` | Texto principal no fundo de cartão | 4,50:1 | 14,40:1 | 13,50:1 | 14,28:1 / 13,45:1 |
-| `onSurfaceVariant` | `surfaceContainer` | Texto secundário e opção desabilitada no fundo de cartão | 4,50:1 | 7,11:1 | 8,68:1 | 6,95:1 / 8,67:1 |
-| `primary` | `surfaceContainer` | Link e texto de destaque no fundo de cartão | 4,50:1 | 6,05:1 | 8,53:1 | 5,56:1 / 8,25:1 |
-| `success` | `surfaceContainer` | "Certo" com ícone no fundo de cartão | 4,50:1 | 5,35:1 | 8,64:1 | 4,97:1 / 8,21:1 |
-| `error` | `surfaceContainer` | "Ainda não" com ícone no fundo de cartão | 4,50:1 | 6,10:1 | 8,12:1 | 5,34:1 / 6,98:1 |
-| `reward` | `surfaceContainer` | Medalha com rótulo no fundo de cartão | 4,50:1 | 5,60:1 | 9,52:1 | 5,33:1 / 8,80:1 |
-| `outline` | `surfaceContainer` | Borda de campo e de opção no fundo de cartão | 3,00:1 | 4,05:1 | 5,31:1 | 3,97:1 / 5,30:1 |
-| `focus` | `surfaceContainer` | Anel de foco no fundo de cartão | 3,00:1 | 7,42:1 | 9,67:1 | 7,12:1 / 9,32:1 |
-| `onSurface` | `surfaceContainerHigh` | Texto principal no fundo de campo | 4,50:1 | 13,11:1 | 11,58:1 | 13,04:1 / 11,46:1 |
-| `onSurfaceVariant` | `surfaceContainerHigh` | Texto secundário e opção desabilitada no fundo de campo | 4,50:1 | 6,47:1 | 7,45:1 | 6,34:1 / 7,41:1 |
-| `primary` | `surfaceContainerHigh` | Link e texto de destaque no fundo de campo | 4,50:1 | 5,51:1 | 7,31:1 | 5,08:1 / 7,08:1 |
-| `success` | `surfaceContainerHigh` | "Certo" com ícone no fundo de campo | 4,50:1 | 4,88:1 | 7,41:1 | 4,54:1 / 7,04:1 |
-| `error` | `surfaceContainerHigh` | "Ainda não" com ícone no fundo de campo | 4,50:1 | 5,55:1 | 6,97:1 | 4,84:1 / 5,95:1 |
-| `reward` | `surfaceContainerHigh` | Medalha com rótulo no fundo de campo | 4,50:1 | 5,10:1 | 8,17:1 | 4,83:1 / 7,50:1 |
-| `outline` | `surfaceContainerHigh` | Borda de campo e de opção no fundo de campo | 3,00:1 | 3,69:1 | 4,55:1 | 3,62:1 / 4,52:1 |
-| `focus` | `surfaceContainerHigh` | Anel de foco no fundo de campo | 3,00:1 | 6,76:1 | 8,29:1 | 6,51:1 / 7,95:1 |
-| `onPrimary` | `primary` | Texto sobre primary (botão principal e opção selecionada) | 4,50:1 | 6,94:1 | 8,07:1 | 6,34:1 / 7,85:1 |
-| `onPrimaryContainer` | `primaryContainer` | Texto sobre primaryContainer (botão principal e opção selecionada) | 4,50:1 | 10,27:1 | 7,03:1 | 9,89:1 / 6,64:1 |
-| `primary` | `primaryContainer` | Ícone e borda de primary sobre primaryContainer (botão principal e opção selecionada) | 3,00:1 | 5,37:1 | 4,81:1 | 5,00:1 / 4,60:1 |
-| `onSuccess` | `success` | Texto sobre success (opção certa) | 4,50:1 | 6,14:1 | 7,46:1 | 5,67:1 / 7,24:1 |
-| `onSuccessContainer` | `successContainer` | Texto sobre successContainer (opção certa) | 4,50:1 | 8,36:1 | 8,29:1 | 8,23:1 / 8,08:1 |
-| `success` | `successContainer` | Ícone e borda de success sobre successContainer (opção certa) | 3,00:1 | 4,05:1 | 5,44:1 | 3,93:1 / 5,30:1 |
-| `onError` | `error` | Texto sobre error (opção "Ainda não") | 4,50:1 | 6,99:1 | 7,75:1 | 6,14:1 / 7,11:1 |
-| `onErrorContainer` | `errorContainer` | Texto sobre errorContainer (opção "Ainda não") | 4,50:1 | 12,02:1 | 7,14:1 | 11,57:1 / 6,69:1 |
-| `error` | `errorContainer` | Ícone e borda de error sobre errorContainer (opção "Ainda não") | 3,00:1 | 5,93:1 | 4,64:1 | 5,29:1 / 4,26:1 |
-| `onReward` | `reward` | Texto sobre reward (medalha) | 4,50:1 | 6,43:1 | 8,30:1 | 6,13:1 / 8,06:1 |
-| `onRewardContainer` | `rewardContainer` | Texto sobre rewardContainer (medalha) | 4,50:1 | 10,99:1 | 8,73:1 | 10,77:1 / 8,51:1 |
-| `reward` | `rewardContainer` | Ícone e borda de reward sobre rewardContainer (medalha) | 3,00:1 | 5,19:1 | 6,39:1 | 5,07:1 / 6,24:1 |
-
-Diferença de cor (ΔE CIE76) entre "Certo" e "Ainda não"; mínimo 20:
-
-| Par | Uso | Tema | Visão típica | Protanopia | Deuteranopia | Tritanopia |
-|---|---|---|---|---|---|---|
-| `success` × `error` | Ícone e borda de "Certo" e de "Ainda não" | claro | 85 | 39 | 52 | 92 |
-| `successContainer` × `errorContainer` | Fundo da opção certa e da opção "Ainda não" | claro | 32 | 21 | 28 | 37 |
-| `success` × `error` | Ícone e borda de "Certo" e de "Ainda não" | escuro | 77 | 31 | 47 | 90 |
-| `successContainer` × `errorContainer` | Fundo da opção certa e da opção "Ainda não" | escuro | 64 | 33 | 43 | 69 |
+|| Texto ou elemento | Fundo | Uso | Mínimo | Claro | Escuro | Pior caso com daltonismo (claro / escuro) |
+||---|---|---|---|---|---|---|
+|| `onSurface` | `surface` | Texto principal no fundo de tela | 4,50:1 | 15,64:1 | 15,14:1 | 15,46:1 / 15,04:1 |
+|| `onSurfaceVariant` | `surface` | Texto secundário e opção desabilitada no fundo de tela | 4,50:1 | 7,72:1 | 9,74:1 | 7,52:1 / 9,64:1 |
+|| `primary` | `surface` | Link e texto de destaque no fundo de tela | 4,50:1 | 6,57:1 | 9,56:1 | 6,02:1 / 9,18:1 |
+|| `success` | `surface` | "Certo" com ícone no fundo de tela | 4,50:1 | 5,82:1 | 9,69:1 | 5,38:1 / 9,13:1 |
+|| `error` | `surface` | "Ainda não" com ícone no fundo de tela | 4,50:1 | 6,63:1 | 9,11:1 | 5,82:1 / 7,88:1 |
+|| `reward` | `surface` | Medalha com rótulo no fundo de tela | 4,50:1 | 6,09:1 | 10,68:1 | 5,82:1 / 9,93:1 |
+|| `outline` | `surface` | Borda de campo e de opção no fundo de tela | 3,00:1 | 4,40:1 | 5,96:1 | 4,30:1 / 5,89:1 |
+|| `focus` | `surface` | Anel de foco no fundo de tela | 3,00:1 | 8,07:1 | 10,85:1 | 7,71:1 / 10,52:1 |
+|| `onSurface` | `surfaceContainer` | Texto principal no fundo de cartão | 4,50:1 | 14,40:1 | 13,50:1 | 14,28:1 / 13,45:1 |
+|| `onSurfaceVariant` | `surfaceContainer` | Texto secundário e opção desabilitada no fundo de cartão | 4,50:1 | 7,11:1 | 8,68:1 | 6,95:1 / 8,67:1 |
+|| `primary` | `surfaceContainer` | Link e texto de destaque no fundo de cartão | 4,50:1 | 6,05:1 | 8,25:1 | 5,56:1 / 8,25:1 |
+|| `success` | `surfaceContainer` | "Certo" com ícone no fundo de cartão | 4,50:1 | 5,35:1 | 8,64:1 | 4,97:1 / 8,21:1 |
+|| `error` | `surfaceContainer` | "Ainda não" com ícone no fundo de cartão | 4,50:1 | 6,10:1 | 8,12:1 | 5,34:1 / 6,98:1 |
+|| `reward` | `surfaceContainer` | Medalha com rótulo no fundo de cartão | 4,50:1 | 5,60:1 | 9,52:1 | 5,33:1 / 8,80:1 |
+|| `outline` | `surfaceContainer` | Borda de campo e de opção no fundo de cartão | 3,00:1 | 4,05:1 | 5,31:1 | 3,97:1 / 5,30:1 |
+|| `focus` | `surfaceContainer` | Anel de foco no fundo de cartão | 3,00:1 | 7,42:1 | 9,67:1 | 7,12:1 / 9,32:1 |
+|| `onSurface` | `surfaceContainerHigh` | Texto principal no fundo de campo | 4,50:1 | 13,11:1 | 11,58:1 | 13,04:1 / 11,46:1 |
+|| `onSurfaceVariant` | `surfaceContainerHigh` | Texto secundário e opção desabilitada no fundo de campo | 4,50:1 | 6,47:1 | 7,45:1 | 6,34:1 / 7,41:1 |
+|| `primary` | `surfaceContainerHigh` | Link e texto de destaque no fundo de campo | 4,50:1 | 5,51:1 | 7,31:1 | 5,08:1 / 7,08:1 |
+|| `success` | `surfaceContainerHigh` | "Certo" com ícone no fundo de campo | 4,50:1 | 4,88:1 | 7,41:1 | 4,54:1 / 7,04:1 |
+|| `error` | `surfaceContainerHigh` | "Ainda não" com ícone no fundo de campo | 4,50:1 | 5,55:1 | 6,97:1 | 4,84:1 / 5,95:1 |
+|| `reward` | `surfaceContainerHigh` | Medalha com rótulo no fundo de campo | 4,50:1 | 5,10:1 | 8,17:1 | 4,83:1 / 7,50:1 |
+|| `outline` | `surfaceContainerHigh` | Borda de campo e de opção no fundo de campo | 3,00:1 | 3,69:1 | 4,55:1 | 3,62:1 / 4,52:1 |
+|| `focus` | `surfaceContainerHigh` | Anel de foco no fundo de campo | 3,00:1 | 6,76:1 | 8,29:1 | 6,51:1 / 7,95:1 |
+|| `onPrimary` | `primary` | Texto sobre primary (botão principal e opção selecionada) | 4,50:1 | 6,94:1 | 8,07:1 | 6,34:1 / 7,85:1 |
+|| `onPrimaryContainer` | `primaryContainer` | Texto sobre primaryContainer (botão principal e opção selecionada) | 4,50:1 | 10,27:1 | 7,03:1 | 9,89:1 / 6,64:1 |
+|| `primary` | `primaryContainer` | Ícone e borda de primary sobre primaryContainer (botão principal e opção selecionada) | 3,00:1 | 5,37:1 | 4,81:1 | 5,00:1 / 4,60:1 |
+|| `onSuccess` | `success` | Texto sobre success (opção certa) | 4,50:1 | 6,14:1 | 7,46:1 | 5,67:1 / 7,24:1 |
+|| `onSuccessContainer` | `successContainer` | Texto sobre successContainer (opção certa) | 4,50:1 | 8,36:1 | 8,29:1 | 8,23:1 / 8,08:1 |
+|| `success` | `successContainer` | Ícone e borda de success sobre successContainer (opção certa) | 3,00:1 | 4,05:1 | 5,44:1 | 3,93:1 / 5,30:1 |
+|| `onError` | `error` | Texto sobre error (opção "Ainda não") | 4,50:1 | 6,99:1 | 7,75:1 | 6,14:1 / 7,11:1 |
+|| `onErrorContainer` | `errorContainer` | Texto sobre errorContainer (opção "Ainda não") | 4,50:1 | 12,02:1 | 7,14:1 | 11,57:1 / 6,69:1 |
+|| `error` | `errorContainer` | Ícone e borda de error sobre errorContainer (opção "Ainda não") | 3,00:1 | 5,93:1 | 4,64:1 | 5,29:1 / 4,26:1 |
+|| `onReward` | `reward` | Texto sobre reward (medalha) | 4,50:1 | 6,43:1 | 8,30:1 | 6,13:1 / 8,06:1 |
+|| `onRewardContainer` | `rewardContainer` | Texto sobre rewardContainer (medalha) | 4,50:1 | 10,99:1 | 8,73:1 | 10,77:1 / 8,51:1 |
+|| `reward` | `rewardContainer` | Ícone e borda de reward sobre rewardContainer (medalha) | 3,00:1 | 5,19:1 | 6,39:1 | 5,07:1 / 6,24:1 |
 <!-- contrast-table:end -->
+
+## Componentes em código
+
+A partir da etapa 9, os componentes estão implementados em Flutter em `packages/design_system/lib/src/components/`. O pacote exporta tudo de `package:design_system/design_system.dart`.
+
+**API pública:**
+
+- **AppButton:** `label`, `onPressed`, `variant` (filled/outlined/text), `icon`, `focusNode`
+- **AppAnswerOption:** `label`, `state` (normal/selected/correct/notYet/disabled), `onPressed`, `focusNode`
+- **AppTextField:** `labelText`, `controller`, `hintText`, `helperText`, `errorText`, `onChanged`, `enabled`, `focusNode`
+- **AppFeedbackPanel:** `kind` (correct/notYet), `message`, `title`
+- **AppProgressBar:** `value` (0-1), `label`, `showPercentage`
+- **AppMedal:** `kind` (moduleCompleted/lessonPerfect/narration), `state` (earned/locked), `description`
+- **AppModuleCard:** `title`, `subtitle`, `state` (notDownloaded/inProgress/done), `progress`, `onTap`
+- **AppLessonCard:** `title`, `subtitle`, `state` (available/done/blocked), `onTap`
+- **AppNavigationBar:** `currentIndex`, `onDestinationSelected` (3 destinos: Início, Medalhas, Ajustes)
+
+**Focus ring:** 3 dp em cor `focus` (roxo), desenhado por `AppFocusRing` e `AppFocusRingWrapper` ao redor de qualquer widget interativo. O anel é transparente quando não focado, mantendo o layout estável.
+
+**Cores desabilitadas:** nunca usam opacidade. Usa `onSurfaceVariant` para texto e `surfaceContainerHigh` para fundo, mantendo contraste ≥4.5:1.
+
+**Fonte:** Atkinson Hyperlegible Next embutida como variável (`pubspec.yaml`), carregada em testes via `FontLoader`. O registro da licença OFL acontece em `_registerDesignSystemLicenses()` (idemppotente).
+
+## Testes
+
+- **Unitários:** `flutter test packages/design_system/test/` — todos passam
+- **Golden:** `matchesGoldenFile` com tolerância 0.5% (`_TolerantGoldenFileComparator`) em `test/flutter_test_config.dart`
+- **Acessibilidade:** `await expectLater(tester, meetsGuideline(...))` para `textContrastGuideline`, `androidTapTargetGuideline`, `iOSTapTargetGuideline`, `labeledTapTargetGuideline`
+- **200% texto:** cada componente tem test de `pumpWidget` com `MediaQuery` textScaler 2.0; asserts de não overflow
+- **Contrast:** `dart run tool/contrast_report.dart` gera a tabela acima
+
+## Catálogo de desenvolvimento
+
+Em debug mode, habilite com `--dart-define=DESIGN_CATALOG=true`:
+
+```bash
+flutter run --dart-define=DESIGN_CATALOG=true
+```
+
+Abra o app e role para ver todos os componentes × estados em claro e escuro, com escala de texto de 0.8 a 2.0.

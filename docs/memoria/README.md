@@ -112,6 +112,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 | 16 | `etapa-16.md` (PR #12) | 09/12/2026 | Rascunho do módulo novo Segurança Digital e Golpes (3 lições, 16 perguntas, 8 fontes do CERT.br, NIC.br, SaferNet e BNCC, 3 mensagens falsas por script); BNCC EM13CO08, 14 e 25 e recomposição; exemplos datados; ~5 min pelo relógio do contêiner |
 | 13 | `etapa-13.md` (PR #13) | 09/12/2026 | Backend no Supabase: migrações com turmas, alunos, progresso, RLS por turma, entrada anônima com código e apelido, troca de aparelho (RN-51) e expiração diária; 95 testes pgTAP (PostgreSQL 16 e Supabase CLI no CI); `ClassCode` no domínio; checagem de CORS e `Range`; `docs/backend.md` para o Ryan |
 | 2 | `etapa-02.md` (PR #14) | 11/12/2026 | Tokens DTCG em `design/tokens/` (claro e escuro, texto, dimensões), teste de contraste e daltonismo (36 pares, 26 testes no pacote), `docs/design-system.md`; Figma com variáveis, estilos, ícones e 6 de 9 componentes (resto adiado); ~2h30 pelo relógio do contêiner |
+| 9 | `etapa-09.md` (em andamento) | 14/12/2026 | Plano em 7 fases (tokens gerados, tema, fonte embutida, 9 componentes, catálogo, goldens e diretrizes, app e docs) e 4 perguntas abertas; implementação continua na máquina do Ryan |
 
 ## Modelo de `etapa-NN.md`
 
