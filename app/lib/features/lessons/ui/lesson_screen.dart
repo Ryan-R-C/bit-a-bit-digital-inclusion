@@ -28,40 +28,60 @@ class LessonScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(_lesson['title'] as String),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: onBack,
+    return Semantics(
+      label: 'Tela de lição - ${_lesson['title']}',
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(_lesson['title'] as String),
+          leading: Semantics(
+            button: true,
+            label: 'Voltar',
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: onBack,
+            ),
+          ),
+          actions: [
+            // Audio narration button (when available)
+            Semantics(
+              button: true,
+              label: 'Ouvir narração de áudio',
+              child: IconButton(
+                icon: const Icon(Icons.audiotrack),
+                onPressed: () {
+                  // TODO: Play narration audio
+                },
+              ),
+            ),
+            // Glossary toggle
+            Semantics(
+              button: true,
+              label: 'Mostrar termos do glossário',
+              child: IconButton(
+                icon: const Icon(Icons.book),
+                onPressed: () {
+                  // TODO: Show glossary panel
+                },
+              ),
+            ),
+          ],
         ),
-        actions: [
-          // Audio narration button (when available)
-          IconButton(
-            icon: const Icon(Icons.audiotrack),
-            onPressed: () {
-              // TODO: Play narration audio
-            },
+        body: LessonContentViewer(
+          lessonId: lessonId,
+          title: _lesson['title'] as String,
+        ),
+        bottomNavigationBar: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Semantics(
+            button: true,
+            label: 'Iniciar quiz',
+            child: AppButton(
+              label: 'Iniciar quiz',
+              variant: AppButtonVariant.filled,
+              icon: Icons.quiz,
+              onPressed: (_lesson['status'] as String) == 'done' ? null : onQuiz,
+            ),
           ),
-          // Glossary toggle
-          IconButton(
-            icon: const Icon(Icons.book),
-            onPressed: () {
-              // TODO: Show glossary panel
-            },
-          ),
-        ],
-      ),
-      body: LessonContentViewer(
-        lessonId: lessonId,
-      ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(16),
-        child: AppButton(
-          label: 'Iniciar quiz',
-          variant: AppButtonVariant.filled,
-          icon: Icons.quiz,
-          onPressed: (_lesson['status'] as String) == 'done' ? null : onQuiz,
         ),
       ),
     );
@@ -70,9 +90,10 @@ class LessonScreen extends StatelessWidget {
 
 /// Displays the lesson content (body) with paragraphs and images.
 class LessonContentViewer extends StatelessWidget {
-  const LessonContentViewer({required this.lessonId, super.key});
+  const LessonContentViewer({required this.lessonId, required this.title, super.key});
 
   final String lessonId;
+  final String title;
 
   @override
   Widget build(BuildContext context) {
@@ -99,46 +120,42 @@ class LessonContentViewer extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Progress indicator (when lesson is in progress)
-          const SizedBox(height: 8),
-          if (false) // Show progress when applicable
-            Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: LinearProgressIndicator(
-                      value: 0.5,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text('50% concluído', style: Theme.of(context).textTheme.bodySmall),
-                ],
-              ),
+          // Lesson title (for screen readers)
+          Semantics(
+            header: true,
+            label: 'Título da lição: $title',
+            child: SizedBox(
+              height: 40, // Space for screen reader title
             ),
+          ),
 
           // Render content blocks
           for (final block in blocks) ...[
             if (block['type'] == 'paragraph')
-              Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: Text(
-                  block['text'] as String,
-                  style: Theme.of(context).textTheme.bodyLarge,
+              Semantics(
+                textSelect: true,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: Text(
+                    block['text'] as String,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
                 ),
               ),
             if (block['type'] == 'image')
-              Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: Center(
-                  child: SizedBox(
-                    height: 150,
-                    width: 200,
-                    child: Icon(
-                      Icons.image,
-                      size: 80,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+              Semantics(
+                label: block['alt'] as String,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: Center(
+                    child: SizedBox(
+                      height: 150,
+                      width: 200,
+                      child: Icon(
+                        Icons.image,
+                        size: 80,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 ),

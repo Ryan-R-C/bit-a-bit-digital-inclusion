@@ -5,9 +5,14 @@ import 'package:material_ui/material_ui.dart';
 /// In production this will receive a list of [Module] from the domain layer
 /// along with download status and progress.
 class ModuleListScreen extends StatelessWidget {
-  const ModuleListScreen({required this.onModuleSelected, super.key});
+  const ModuleListScreen({
+    required this.onModuleSelected,
+    this.onProgress,
+    super.key,
+  });
 
   final void Function(String moduleId) onModuleSelected;
+  final VoidCallback? onProgress;
 
   // Sample modules for development
   static const _modules = [
@@ -18,28 +23,37 @@ class ModuleListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Módulos'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.search),
-            onPressed: () {
-              // TODO: Search functionality
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            onPressed: () {
-              // TODO: Refresh modules
-            },
-          ),
-        ],
-      ),
-      body: const ModuleCatalogView(),
-      bottomNavigationBar: const AppNavigationBar(
-        currentIndex: 0,
-        onDestinationSelected: index {},
+    return Semantics(
+      label: 'Tela de módulos',
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Módulos'),
+          actions: [
+            Semantics(
+              button: true,
+              label: 'Pesquisar módulos',
+              child: IconButton(
+                icon: const Icon(Icons.search),
+                onPressed: () {
+                  // TODO: Search functionality
+                },
+              ),
+            ),
+            Semantics(
+              button: true,
+              label: 'Ver progresso',
+              child: IconButton(
+                icon: const Icon(Icons.show_chart),
+                onPressed: onProgress ?? () {},
+              ),
+            ),
+          ],
+        ),
+        body: const ModuleCatalogView(),
+        bottomNavigationBar: const AppNavigationBar(
+          currentIndex: 0,
+          onDestinationSelected: null,
+        ),
       ),
     );
   }
@@ -54,21 +68,24 @@ class ModuleCatalogView extends StatelessWidget {
     // In production this will be a ListView.builder with async data
     const modules = ModuleListScreen._modules;
 
-    return ListView.separated(
-      padding: const EdgeInsets.all(16),
-      itemCount: modules.length,
-      separatorBuilder: (context, index) => const SizedBox(height: 12),
-      itemBuilder: (context, index) {
-        final module = modules[index];
-        return AppModuleCard(
-          title: module['title'] as String,
-          subtitle: null, // Will be added from module data
-          state: ModuleCardState.notDownloaded, // Temp state
-          onTap: () {
-            // TODO: Navigate to module detail
-          },
-        );
-      },
+    return Semantics(
+      label: 'Lista de módulos disponíveis',
+      child: ListView.separated(
+        padding: const EdgeInsets.all(16),
+        itemCount: modules.length,
+        separatorBuilder: (context, index) => const SizedBox(height: 12),
+        itemBuilder: (context, index) {
+          final module = modules[index];
+          return Semantics(
+            button: true,
+            label: module['title'] as String,
+            child: AppModuleCard(
+              title: module['title'] as String,
+              state: ModuleCardState.notDownloaded, // Temp state
+            ),
+          );
+        },
+      ),
     );
   }
 }

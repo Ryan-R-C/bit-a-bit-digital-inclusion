@@ -1,7 +1,6 @@
-/// App state and navigation for the student experience.
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/material.dart';
 
-/// The current screen in the app.
+/// Represents the different screens in the app flow.
 enum AppScreen {
   welcome,
   enterClass,
@@ -14,111 +13,96 @@ enum AppScreen {
   settings,
 }
 
-/// App stateNotifier that manages navigation and user state.
-class AppStateNotifier extends StateNotifier<AppState> {
-  AppStateNotifier() : super(const AppState.initial());
+/// App state managed by Riverpod.
+///
+/// Handles:
+/// - Current screen
+/// - Class code and nickname (for anonymous entry)
+/// - Selected lesson/module
+/// - Progress tracking (points, levels)
+class AppState extends ChangeNotifier {
+  AppScreen _currentScreen = AppScreen.welcome;
 
-  /// Navigate to a specific screen.
-  void goTo(AppScreen screen) => state = state.copyWith(currentScreen: screen);
+  AppScreen get currentScreen => _currentScreen;
 
-  /// Set the class code (when joining a class).
-  void setClassCode(String code) => state = state.copyWith(classCode: code);
+  String? _classCode;
+  String? _nickname;
+  String? _selectedLessonId;
 
-  /// Set the nickname (when joining a class).
-  void setNickname(String nickname) => state = state.copyWith(nickname: nickname);
+  String? get classCode => _classCode;
+  String? get nickname => _nickname;
+  String? get selectedLessonId => _selectedLessonId;
 
-  /// Set the selected module.
-  void selectModule(String moduleId) => state = state.copyWith(selectedModuleId: moduleId);
+  // Progress tracking (simplified for now)
+  int _totalPoints = 0;
+  int get totalPoints => _totalPoints;
 
-  /// Set the selected lesson.
-  void selectLesson(String lessonId) => state = state.copyWith(selectedLessonId: lessonId);
+  int _level = 1;
+  int get level => _level;
 
-  /// Set the selected module for the progress screen.
-  void selectProgressModule(String moduleId) =>
-      state = state.copyWith(selectedModuleId: moduleId);
+  List<String> _earnedMedals = [];
+  List<String> get earnedMedals => List.unmodifiable(_earnedMedals);
 
-  /// Go back to the previous screen.
+  void goTo(AppScreen screen) {
+    _currentScreen = screen;
+    notifyListeners();
+  }
+
   void goBack() {
-    final current = state.currentScreen;
-    AppScreen? previous;
-    switch (current) {
-      case AppScreen.lesson:
-        previous = AppScreen.moduleList;
-      case AppScreen.quiz:
-        previous = AppScreen.lesson;
-      case AppScreen.feedback:
-        previous = AppScreen.quiz;
-      case AppScreen.progress:
-        previous = AppScreen.moduleList;
-      case AppScreen.medals:
-        previous = AppScreen.moduleList;
-      case AppScreen.settings:
-        previous = AppScreen.moduleList;
-      default:
-        previous = AppScreen.welcome;
+    // Simple back navigation - in production use proper stack
+    if (_currentScreen != AppScreen.welcome &&
+        _currentScreen != AppScreen.enterClass) {
+      _currentScreen = AppScreen.moduleList;
+      notifyListeners();
     }
-    if (previous != null) goTo(previous);
+  }
+
+  void setClassCode(String code) {
+    _classCode = code;
+    notifyListeners();
+  }
+
+  void setNickname(String name) {
+    _nickname = name;
+    notifyListeners();
+  }
+
+  void selectLesson(String lessonId) {
+    _selectedLessonId = lessonId;
+    notifyListeners();
+  }
+
+  void addPoints(int points) {
+    _totalPoints += points;
+    // Level up every 100 points
+    final newLevel = (_totalPoints / 100).floor() + 1;
+    if (newLevel > _level) {
+      _level = newLevel;
+    }
+    notifyListeners();
+  }
+
+  void earnMedal(String medalId) {
+    if (!_earnedMedals.contains(medalId)) {
+      _earnedMedals.add(medalId);
+      notifyListeners();
+    }
+  }
+
+  /// Resets progress (for development/testing)
+  void reset() {
+    _currentScreen = AppScreen.welcome;
+    _classCode = null;
+    _nickname = null;
+    _selectedLessonId = null;
+    _totalPoints = 0;
+    _level = 1;
+    _earnedMedals = [];
+    notifyListeners();
   }
 }
 
-/// The immutable app state.
-class AppState {
-  const AppState({
-    required this.currentScreen,
-    required this.classCode,
-    required this.nickname,
-    required this.selectedModuleId,
-    required this.selectedLessonId,
-  });
-
-  /// Factory for the initial state.
-  const factory AppState.initial() = _AppStateInitial;
-
-  /// Copy with optional updates.
-  AppState copyWith({
-    AppScreen? currentScreen,
-    String? classCode,
-    String? nickname,
-    String? selectedModuleId,
-    String? selectedLessonId,
-  }) =>
-      AppState(
-        currentScreen: currentScreen ?? this.currentScreen,
-        classCode: classCode ?? this.classCode,
-        nickname: nickname ?? this.nickname,
-        selectedModuleId: selectedModuleId ?? this.selectedModuleId,
-        selectedLessonId: selectedLessonId ?? this.selectedLessonId,
-      );
-
-  /// Current screen being displayed.
-  final AppScreen currentScreen;
-
-  /// The class code (if joined).
-  final String classCode;
-
-  /// The student's nickname.
-  final String nickname;
-
-  /// The selected module ID.
-  final String selectedModuleId;
-
-  /// The selected lesson ID.
-  final String selectedLessonId;
-}
-
-/// Initial state subclass.
-class _AppStateInitial extends AppState {
-  const _AppStateInitial()
-      : super(
-          currentScreen: AppScreen.welcome,
-          classCode: '',
-          nickname: '',
-          selectedModuleId: '',
-          selectedLessonId: '',
-        );
-}
-
-/// Provider for the app state.
-final appStateProvider = StateNotifierProvider<AppStateNotifier, AppState>((ref) {
-  return AppStateNotifier();
+/// Riverpod provider for app state.
+final appStateProvider = ChangeNotifierProvider<AppState>((ref) {
+  return AppState();
 });

@@ -54,23 +54,33 @@ class MainScaffold extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(new_app_state.appStateProvider);
 
-    return Scaffold(
-      body: _buildBody(context, ref, state),
-      bottomNavigationBar: AppNavigationBar(
-        currentIndex: _screenToIndex(state.currentScreen),
-        onDestinationSelected: (index) {
-          ref.read(new_app_state.appStateProvider.notifier).goTo(_indexToScreen(index));
-        },
+    return Semantics(
+      label: 'Tela principal com navegação entre módulos',
+      child: Scaffold(
+        body: _buildBody(context, ref, state),
+        bottomNavigationBar: AppNavigationBar(
+          currentIndex: _screenToIndex(state.currentScreen),
+          onDestinationSelected: (index) {
+            ref
+                .read(new_app_state.appStateProvider.notifier)
+                .goTo(_indexToScreen(index));
+          },
+        ),
       ),
     );
   }
 
-  Widget _buildBody(BuildContext context, WidgetRef ref, new_app_state.AppState state) {
+  Widget _buildBody(
+    BuildContext context,
+    WidgetRef ref,
+    new_app_state.AppState state,
+  ) {
     switch (state.currentScreen) {
       case new_app_state.AppScreen.welcome:
         return WelcomeScreen(
-          onEnterClass: () =>
-              ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.enterClass),
+          onEnterClass: () => ref
+              .read(new_app_state.appStateProvider.notifier)
+              .goTo(new_app_state.AppScreen.enterClass),
         );
 
       case new_app_state.AppScreen.enterClass:
@@ -78,31 +88,41 @@ class MainScaffold extends ConsumerWidget {
           onJoin: (code, nickname) {
             ref.read(new_app_state.appStateProvider.notifier).setClassCode(code);
             ref.read(new_app_state.appStateProvider.notifier).setNickname(nickname);
-            ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.moduleList);
+            ref
+                .read(new_app_state.appStateProvider.notifier)
+                .goTo(new_app_state.AppScreen.moduleList);
           },
-          onBack: () => ref.read(new_app_state.appStateProvider.notifier).goBack(),
+          onBack: () =>
+              ref.read(new_app_state.appStateProvider.notifier).goBack(),
         );
 
       case new_app_state.AppScreen.moduleList:
         return ModuleListScreen(
           onModuleSelected: (moduleId) {
             ref.read(new_app_state.appStateProvider.notifier).selectModule(moduleId);
-            ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.lesson);
+            ref
+                .read(new_app_state.appStateProvider.notifier)
+                .goTo(new_app_state.AppScreen.lesson);
           },
-          onProgress: () => ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.progress),
+          onProgress: () =>
+              ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.progress),
         );
 
       case new_app_state.AppScreen.lesson:
         return LessonScreen(
           lessonId: state.selectedLessonId,
-          onQuiz: () => ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.quiz),
-          onBack: () => ref.read(new_app_state.appStateProvider.notifier).goBack(),
+          onQuiz: () =>
+              ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.quiz),
+          onBack: () =>
+              ref.read(new_app_state.appStateProvider.notifier).goBack(),
         );
 
       case new_app_state.AppScreen.quiz:
         return QuizScreen(
-          onComplete: () => ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.feedback),
-          onBack: () => ref.read(new_app_state.appStateProvider.notifier).goBack(),
+          onComplete: () =>
+              ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.feedback),
+          onBack: () =>
+              ref.read(new_app_state.appStateProvider.notifier).goBack(),
         );
 
       case new_app_state.AppScreen.feedback:
@@ -110,13 +130,16 @@ class MainScaffold extends ConsumerWidget {
           correctCount: 1,
           totalCount: 2,
           results: [],
-          onRetry: () => ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.quiz),
-          onContinue: () => ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.moduleList),
+          onRetry: () =>
+              ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.quiz),
+          onContinue: () =>
+              ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.moduleList),
         );
 
       case new_app_state.AppScreen.progress:
         return ProgressScreen(
-          onBack: () => ref.read(new_app_state.appStateProvider.notifier).goBack(),
+          onBack: () =>
+              ref.read(new_app_state.appStateProvider.notifier).goBack(),
         );
 
       case new_app_state.AppScreen.medals:

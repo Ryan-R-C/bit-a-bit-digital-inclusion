@@ -40,29 +40,43 @@ class QuizScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Quiz'),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: onBack,
-        ),
-      ),
-      body: QuizContent(questions: _questions),
-      bottomBarBuilder: (context, state) {
-        return Padding(
-          padding: const EdgeInsets.all(16),
-          child: AppButton(
-            label: 'Confirmar respostas',
-            onPressed: () {
-              // Validate answers
-              if (state.allowed) {
-                onComplete();
-              }
-            },
+    return Semantics(
+      label: 'Tela de quiz',
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Quiz'),
+          leading: Semantics(
+            button: true,
+            label: 'Voltar',
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: onBack,
+            ),
           ),
-        );
-      },
+        ),
+        body: Semantics(
+          label: 'Conteúdo do quiz com ${questions.length} perguntas',
+          child: QuizContent(questions: _questions),
+        ),
+        bottomBarBuilder: (context, state) {
+          return Padding(
+            padding: const EdgeInsets.all(16),
+            child: Semantics(
+              button: true,
+              label: state.allowed ? 'Confirmar respostas' : 'Selecione uma opção para cada pergunta',
+              child: AppButton(
+                label: 'Confirmar respostas',
+                onPressed: () {
+                  // Validate answers
+                  if (state.allowed) {
+                    onComplete();
+                  }
+                },
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 }
@@ -99,16 +113,24 @@ class _QuizContentState extends State<QuizContent> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Responda as perguntas',
-            style: Theme.of(context).textTheme.headlineSmall,
+          Semantics(
+            header: true,
+            label: 'Instruções: Responda às perguntas a seguir',
+            child: Text(
+              'Responda as perguntas',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
           ),
           const SizedBox(height: 16),
 
           for (var i = 0; i < questions.length; i++) ...[
-            Text(
-              'Pergunta ${i + 1}',
-              style: Theme.of(context).textTheme.titleMedium,
+            Semantics(
+              header: true,
+              label: 'Pergunta ${i + 1} de ${questions.length}',
+              child: Text(
+                'Pergunta ${i + 1}',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
             ),
             const SizedBox(height: 8),
             AppQuestion(
@@ -191,20 +213,30 @@ class AppSingleChoiceQuestion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(prompt, style: Theme.of(context).textTheme.bodyLarge),
-        const SizedBox(height: 12),
-        for (var i = 0; i < options.length; i++) ...[
-          AppAnswerOption(
-            label: options[i]['text'] as String,
-            state: _optionState(i, options[i]['isCorrect'] as bool? ?? false),
-            onPressed: () => onSelect(i),
+    return Semantics(
+      label: 'Pergunta: $prompt',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            textSelect: true,
+            child: Text(prompt, style: Theme.of(context).textTheme.bodyLarge),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
+          for (var i = 0; i < options.length; i++) ...[
+            Semantics(
+              button: true,
+              label: options[i]['text'] as String,
+              child: AppAnswerOption(
+                label: options[i]['text'] as String,
+                state: _optionState(i, options[i]['isCorrect'] as bool? ?? false),
+                onPressed: () => onSelect(i),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
         ],
-      ],
+      ),
     );
   }
 }
@@ -229,24 +261,34 @@ class AppBuildAnswerQuestion extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // For now, a simple list of words
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(prompt, style: Theme.of(context).textTheme.bodyLarge),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (var i = 0; i < words.length; i++)
-              FilterChip(
-                label: Text(words[i]),
-                selected: selectedAnswer == i,
-                onSelected: (selected) => onSelect(i),
-              ),
-          ],
-        ),
-      ],
+    return Semantics(
+      label: 'Pergunta: $prompt',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            textSelect: true,
+            child: Text(prompt, style: Theme.of(context).textTheme.bodyLarge),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (var i = 0; i < words.length; i++)
+                Semantics(
+                  button: true,
+                  label: words[i],
+                  child: FilterChip(
+                    label: Text(words[i]),
+                    selected: selectedAnswer == i,
+                    onSelected: (selected) => onSelect(i),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

@@ -83,77 +83,96 @@ class _EnterClassScreenState extends State<EnterClassScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Entrar na turma'),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: widget.onBack,
+    return Semantics(
+      label: 'Tela de entrada de turma',
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Entrar na turma'),
+          leading: Semantics(
+            button: true,
+            label: 'Voltar',
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: widget.onBack,
+            ),
+          ),
         ),
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'Qual é o código da sua turma?',
-                  style: Theme.of(context).textTheme.headlineSmall,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  'Encontre o código impresso no material do professor ou na placa da sala.',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 32),
-
-                // Class code field
-                TextFormField(
-                  controller: _classCodeController,
-                  decoration: InputDecoration(
-                    labelText: 'Código da turma',
-                    hintText: 'ABC-234',
-                    errorText: _classCodeError,
-                    textTransform: TextTransformation uppercase,
-                    keyboardType: TextInputType.datetime,
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Semantics(
+                    textSelect: true,
+                    child: Text(
+                      'Qual é o código da sua turma?',
+                      style: Theme.of(context).textTheme.headlineSmall,
+                      textAlign: TextAlign.center,
+                    ),
                   ),
-                  onChanged: _validateClassCode,
-                  textCapitalization: TextCapitalization.characters,
-                  maxLength: 6,
-                ),
-                const SizedBox(height: 24),
-
-                // Nickname field
-                TextFormField(
-                  controller: _nicknameController,
-                  decoration: InputDecoration(
-                    labelText: 'Seu apelido',
-                    hintText: 'Ex.: Maria',
-                    errorText: _nicknameError,
+                  const SizedBox(height: 16),
+                  Semantics(
+                    textSelect: true,
+                    child: Text(
+                      'Encontre o código impresso no material do professor ou na placa da sala.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
                   ),
-                  onChanged: _validateNickname,
-                  textCapitalization: TextCapitalization.words,
-                  maxLength: 20,
-                ),
-                const SizedBox(height: 48),
+                  const SizedBox(height: 32),
 
-                // Join button
-                FilledButton(
-                  onPressed: _classCodeController.text.isNotEmpty &&
-                          _nicknameController.text.isNotEmpty &&
-                          _classCodeError == null &&
-                          _nicknameError == null
-                      ? _submit
-                      : null,
-                  child: const Text('Entrar'),
-                ),
-              ],
+                  // Class code field
+                  TextFormField(
+                    controller: _classCodeController,
+                    decoration: InputDecoration(
+                      labelText: 'Código da turma',
+                      hintText: 'ABC-234',
+                      errorText: _classCodeError,
+                      keyboardType: TextInputType.datetime,
+                    ),
+                    onChanged: _validateClassCode,
+                    textCapitalization: TextCapitalization.characters,
+                    maxLength: 6,
+                    // Accessibility: associate error with field
+                    errorMaxLines: 2,
+                  ),
+                  const SizedBox(height: 24),
+
+                  // Nickname field
+                  TextFormField(
+                    controller: _nicknameController,
+                    decoration: InputDecoration(
+                      labelText: 'Seu apelido',
+                      hintText: 'Ex.: Maria',
+                      errorText: _nicknameError,
+                    ),
+                    onChanged: _validateNickname,
+                    textCapitalization: TextCapitalization.words,
+                    maxLength: 20,
+                    errorMaxLines: 2,
+                  ),
+                  const SizedBox(height: 48),
+
+                  // Join button
+                  Semantics(
+                    button: true,
+                    label: 'Entrar - Botão para entrar na turma',
+                    child: FilledButton(
+                      onPressed: _classCodeController.text.isNotEmpty &&
+                              _nicknameController.text.isNotEmpty &&
+                              _classCodeError == null &&
+                              _nicknameError == null
+                          ? _submit
+                          : null,
+                      child: const Text('Entrar'),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

@@ -1,6 +1,4 @@
-import 'package:design_system/app_colors.dart';
-import 'package:design_system/src/components/focus_ring.dart';
-import 'package:design_system/src/generated/tokens.g.dart';
+import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The 3 provisional navigation destinations for the app's bottom bar.
@@ -32,21 +30,28 @@ class AppNavigationBar extends StatelessWidget {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
 
-    return NavigationBar(
-      backgroundColor: cs.surfaceContainer,
-      indicatorColor: cs.primaryContainer,
-      elevation: Theme.of(context).brightness == Brightness.light ? 2 : 0,
-      selectedIndex: currentIndex,
-      onDestinationSelected: onDestinationSelected,
-      destinations: _destinations.asMap().entries.map((e) {
-        final index = e.key;
-        final dest = e.value;
+    return Semantics(
+      label: 'Barra de navegação principal',
+      child: NavigationBar(
+        backgroundColor: cs.surfaceContainer,
+        indicatorColor: cs.primaryContainer,
+        elevation: Theme.of(context).brightness == Brightness.light ? 2 : 0,
+        selectedIndex: currentIndex,
+        onDestinationSelected: onDestinationSelected,
+        destinations: _destinations.asMap().entries.map((e) {
+          final index = e.key;
+          final dest = e.value;
 
-        return NavigationDestination(
-          icon: Icon(index == currentIndex ? dest.selectedIcon : dest.icon),
-          label: dest.label,
-        );
-      }).toList(),
+          return Semantics(
+            button: true,
+            label: dest.label,
+            child: NavigationDestination(
+              icon: Icon(index == currentIndex ? dest.selectedIcon : dest.icon),
+              label: dest.label,
+            ),
+          );
+        }).toList(),
+      ),
     );
   }
 }

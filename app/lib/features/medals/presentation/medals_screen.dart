@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:flutter/material.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Screen that displays earned medals and badges.
@@ -56,55 +57,72 @@ class MedalsScreen extends StatelessWidget {
     final earnedMedals = _medals.where((m) => m['earned'] as bool).toList();
     final totalMedals = _medals.length;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Medalhas'),
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Progress summary
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    '${earnedMedals.length} de $totalMedals conquistadas',
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
-                ],
-              ),
-            ),
-
-            // Medals grid
-            Expanded(
-              child: GridView.builder(
-                padding: const EdgeInsets.all(16),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  childAspectRatio: 1,
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 16,
-                ),
-                itemCount: _medals.length,
-                itemBuilder: (context, index) {
-                  final medal = _medals[index];
-                  final earned = medal['earned'] as bool;
-                  return AppMedal(
-                    kind: medal['kind'] as MedalKind,
-                    state: earned ? MedalState.earned : MedalState.locked,
-                    description: medal['description'] as String?,
-                  );
-                },
-              ),
-            ),
-          ],
+    return Semantics(
+      label: 'Tela de Medalhas',
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Medalhas'),
+          // Semantics label for screen reader
+          semanticsLabel: 'Medalhas - Tela de conquistas do aluno',
         ),
-      ),
-      bottomNavigationBar: const AppNavigationBar(
-        currentIndex: 1,
-        onDestinationSelected: null,
+        body: SafeArea(
+          child: Column(
+            children: [
+              // Progress summary
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Semantics(
+                  label: '${earnedMedals.length} de $totalMedals medalhas conquistadas',
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        '${earnedMedals.length} de $totalMedals conquistadas',
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              // Medals grid
+              Expanded(
+                child: GridView.builder(
+                  padding: const EdgeInsets.all(16),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    childAspectRatio: 1,
+                    crossAxisSpacing: 16,
+                    mainAxisSpacing: 16,
+                  ),
+                  itemCount: _medals.length,
+                  itemBuilder: (context, index) {
+                    final medal = _medals[index];
+                    final earned = medal['earned'] as bool;
+                    return Semantics(
+                      label: medal['name'] as String,
+                      description: medal['description'] as String,
+                      button: true,
+                      enabled: true,
+                      child: GestureDetector(
+                        onTap: () => onTapMedal(medal['id'] as String),
+                        child: AppMedal(
+                          kind: medal['kind'] as MedalKind,
+                          state: earned ? MedalState.earned : MedalState.locked,
+                          description: medal['description'] as String?,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+        bottomNavigationBar: const AppNavigationBar(
+          currentIndex: 1,
+          onDestinationSelected: null,
+        ),
       ),
     );
   }

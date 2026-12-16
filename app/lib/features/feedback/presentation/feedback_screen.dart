@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:design_system/design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -30,104 +32,137 @@ class FeedbackScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final percentageStr = '${(percentage * 100).round()}%';
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Resultado'),
-        leading: null, // No back button, user must choose next action
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            children: [
-              // Score display
-              SizedBox(
-                height: 150,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    CircularPercentIndicator(
-                      radius: 60,
-                      lineWidth: 8,
-                      progress: percentage,
-                      backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
-                      color: percentage >= 0.75
-                          ? Theme.of(context).colorScheme.primary
-                          : percentage >= 0.5
-                              ? Theme.of(context).colorScheme.secondary
-                              : Theme.of(context).colorScheme.error,
-                    ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          percentageStr,
-                          style: Theme.of(context).textTheme.headlineLarge,
-                        ),
-                        Text(
-                          '${correctCount}/${totalCount} acertos',
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
-                      ],
-                    ),
-                  ],
+    return Semantics(
+      label: 'Tela de resultado do quiz',
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Resultado'),
+          leading: null, // No back button, user must choose next action
+        ),
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              children: [
+                // Score display
+                SizedBox(
+                  height: 150,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      CircularPercentIndicator(
+                        radius: 60,
+                        lineWidth: 8,
+                        progress: percentage,
+                        backgroundColor:
+                            Theme.of(context).colorScheme.surfaceContainer,
+                        color: percentage >= 0.75
+                            ? Theme.of(context).colorScheme.primary
+                            : percentage >= 0.5
+                                ? Theme.of(context).colorScheme.secondary
+                                : Theme.of(context).colorScheme.error,
+                      ),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Semantics(
+                            label:
+                                'Sua pontuação é de ${percentageStr}',
+                            child: Text(
+                              percentageStr,
+                              style: Theme.of(context).textTheme.headlineLarge,
+                            ),
+                          ),
+                          Semantics(
+                            label:
+                                'Você acertou $correctCount de $totalCount perguntas',
+                            child: Text(
+                              '${correctCount}/${totalCount} acertos',
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 32),
+                const SizedBox(height: 32),
 
-              // Correct answers count
-              Text(
-                correctCount == totalCount
-                    ? 'Parabéns! Todas as respostas corretas!'
-                    : correctCount >= totalCount / 2
-                        ? 'Muito bem! Continue aprendendo!'
-                        : 'Continue pratiquando!',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              const SizedBox(height: 24),
-
-              // Detailed results
-              Expanded(
-                child: ListView.separated(
-                  itemCount: results.length,
-                  separatorBuilder: (context, index) => const SizedBox(height: 12),
-                  itemBuilder: (context, index) {
-                    final result = results[index];
-                    return AppFeedbackPanel(
-                      kind: result.isCorrect
-                          ? AppFeedbackPanelKind.correct
-                          : AppFeedbackPanelKind.notYet,
-                      title: 'Pergunta ${index + 1}',
-                      message: 'Sua resposta: ${result.selectedAnswer}.\n${result.isCorrect ? 'Correta!' : 'A correta é: ${result.correctAnswer}'}',
-                    );
-                  },
+                // Correct answers count
+                Semantics(
+                  textSelect: true,
+                  child: Text(
+                    correctCount == totalCount
+                        ? 'Parabéns! Todas as respostas corretas!'
+                        : correctCount >= totalCount / 2
+                            ? 'Muito bem! Continue aprendendo!'
+                            : 'Continue practicando!',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(height: 24),
+
+                // Detailed results
+                Expanded(
+                  child: Semantics(
+                    label:
+                        'Detalhes das ${results.length} respostas',
+                    child: ListView.separated(
+                      itemCount: results.length,
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 12),
+                      itemBuilder: (context, index) {
+                        final result = results[index];
+                        return Semantics(
+                          label: result.isCorrect
+                              ? 'Resposta ${index + 1}: Correta'
+                              : 'Resposta ${index + 1}: Incorreta',
+                          child: AppFeedbackPanel(
+                            kind: result.isCorrect
+                                ? AppFeedbackPanelKind.correct
+                                : AppFeedbackPanelKind.notYet,
+                            title: 'Pergunta ${index + 1}',
+                            message: 'Sua resposta: ${result.selectedAnswer}.\n${result.isCorrect ? 'Correta!' : 'A correta é: ${result.correctAnswer}'}',
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-      ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            Expanded(
-              child: AppButton(
-                label: 'Refazer',
-                variant: AppButtonVariant.outlined,
-                onPressed: onRetry,
-              ),
+        bottomNavigationBar: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Semantics(
+            button: true,
+            label: 'Refazer quiz',
+            child: Row(
+              children: [
+                Expanded(
+                  child: AppButton(
+                    label: 'Refazer',
+                    variant: AppButtonVariant.outlined,
+                    onPressed: onRetry,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Semantics(
+                    button: true,
+                    label: 'Continuar para a próxima lição',
+                    child: AppButton(
+                      label: 'Continuar',
+                      onPressed: onContinue,
+                      icon: Icons.arrow_forward,
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: AppButton(
-                label: 'Continuar',
-                onPressed: onContinue,
-                icon: Icons.arrow_forward,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -216,8 +251,8 @@ class _CircularPercentPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
-      -pi / 2,
-      2 * pi * progress,
+      -math.pi / 2,
+      2 * math.pi * progress,
       false,
       progPaint,
     );

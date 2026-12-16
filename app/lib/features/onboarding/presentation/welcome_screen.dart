@@ -11,74 +11,93 @@ class WelcomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final isWide = constraints.maxWidth > 500;
+    return Semantics(
+      label: 'Tela de boas-vindas',
+      child: Scaffold(
+        body: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final isWide = constraints.maxWidth > 500;
 
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // App logo / title
-                  const SizedBox(height: 24),
-                  Center(
-                    child: Text(
-                      'Bit a Bit',
-                      style: Theme.of(context).textTheme.displayMedium,
-                    ),
-                  ),
-                  const SizedBox(height: 48),
-
-                  // Illustrative image (placeholder for now)
-                  if (isWide)
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // App logo / title
+                    const SizedBox(height: 24),
                     Center(
-                      child: SizedBox(
-                        width: 300,
-                        height: 200,
-                        child: Icon(
-                          Icons.computer,
-                          size: 120,
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    )
-                  else
-                    const SizedBox(
-                      height: 150,
-                      child: Center(
-                        child: Icon(
-                          Icons.computer,
-                          size: 120,
+                      child: Semantics(
+                        header: true,
+                        label: 'Bit a Bit',
+                        child: Text(
+                          'Bit a Bit',
+                          style: Theme.of(context).textTheme.displayMedium,
                         ),
                       ),
                     ),
+                    const SizedBox(height: 48),
 
-                  const SizedBox(height: 48),
+                    // Illustrative image (placeholder for now)
+                    if (isWide)
+                      Center(
+                        child: Semantics(
+                          label: 'Ilustração de computação',
+                          child: SizedBox(
+                            width: 300,
+                            height: 200,
+                            child: Icon(
+                              Icons.computer,
+                              size: 120,
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                      )
+                    else
+                      const SizedBox(
+                        height: 150,
+                        child: Center(
+                          child: Semantics(
+                            label: 'Ilustração de computação',
+                            child: Icon(
+                              Icons.computer,
+                              size: 120,
+                            ),
+                          ),
+                        ),
+                      ),
 
-                  // Description text
-                  Text(
-                    'Aprenda computação de forma lúdica e acessível.\n'
-                    'Lições curtas, quizzes e recompensas.',
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
+                    const SizedBox(height: 48),
 
-                  const SizedBox(height: 48),
+                    // Description text
+                    Semantics(
+                      label: 'Descrição: Aprenda computação de forma lúdica e acessível. Lições curtas, quizzes e recompensas.',
+                      child: Text(
+                        'Aprenda computação de forma lúdica e acessível.\n'
+                        'Lições curtas, quizzes e recompensas.',
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
+                    ),
 
-                  // Primary call-to-action button
-                  AppButton(
-                    label: 'Entrar na turma',
-                    icon: Icons.school,
-                    onPressed: onEnterClass,
-                  ),
-                ],
-              ),
-            );
-          },
+                    const SizedBox(height: 48),
+
+                    // Primary call-to-action button
+                    Semantics(
+                      button: true,
+                      label: 'Entrar na turma',
+                      child: AppButton(
+                        label: 'Entrar na turma',
+                        icon: Icons.school,
+                        onPressed: onEnterClass,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
         ),
       ),
     );
