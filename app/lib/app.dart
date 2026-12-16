@@ -1,7 +1,7 @@
 import 'package:app/app_state.dart' as new_app_state;
 import 'package:app/features/classroom/presentation/enter_class_screen.dart';
 import 'package:app/features/feedback/presentation/feedback_screen.dart';
-import 'package:app/features/lessons/presentation/home_page.dart';
+
 import 'package:app/features/lessons/ui/lesson_screen.dart';
 import 'package:app/features/medals/presentation/medals_screen.dart';
 import 'package:app/features/modules/presentation/module_list_screen.dart';

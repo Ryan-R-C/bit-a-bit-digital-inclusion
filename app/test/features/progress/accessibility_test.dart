@@ -19,7 +19,7 @@ void main() {
     testWidgets('has semantic labels for medals', (tester) async {
       await tester.pumpWidget(const MaterialApp(home: Builder(builder: (context) {
         return const SizedBox.shrink();
-      })));
+      }))));
 
       // Test that all medals have proper semantics
       // This is a placeholder - actual implementation depends on MedalsScreen
