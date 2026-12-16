@@ -30,7 +30,7 @@ class SettingsScreen extends StatelessWidget {
               Semantics(
                 button: true,
                 label:
-                    'Alternar tema: atualmente ${themeBrightness == Brightness.light ? 'claro' : 'escuro'}',
+                                    'Alternar tema: atualmente ${theme.brightness == Brightness.light ? 'claro' : 'escuro'}',
                 child: ListTile(
                   leading: const Icon(Icons.color_lens),
                   title: const Text('Tema'),
@@ -38,7 +38,7 @@ class SettingsScreen extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        themeBrightness == Brightness.light ? 'Claro' : 'Escuro',
+                        theme.brightness == Brightness.light ? 'Claro' : 'Escuro',
                         style: theme.textTheme.bodyMedium,
                       ),
                       const SizedBox(width: 8),
