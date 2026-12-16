@@ -9,6 +9,7 @@ enum AppScreen {
   lesson,
   quiz,
   feedback,
+  progress,
   medals,
   settings,
 }
@@ -32,6 +33,10 @@ class AppStateNotifier extends StateNotifier<AppState> {
   /// Set the selected lesson.
   void selectLesson(String lessonId) => state = state.copyWith(selectedLessonId: lessonId);
 
+  /// Set the selected module for the progress screen.
+  void selectProgressModule(String moduleId) =>
+      state = state.copyWith(selectedModuleId: moduleId);
+
   /// Go back to the previous screen.
   void goBack() {
     final current = state.currentScreen;
@@ -43,6 +48,8 @@ class AppStateNotifier extends StateNotifier<AppState> {
         previous = AppScreen.lesson;
       case AppScreen.feedback:
         previous = AppScreen.quiz;
+      case AppScreen.progress:
+        previous = AppScreen.moduleList;
       case AppScreen.medals:
         previous = AppScreen.moduleList;
       case AppScreen.settings:

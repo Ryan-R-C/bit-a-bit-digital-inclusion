@@ -6,6 +6,7 @@ import 'package:app/features/lessons/ui/lesson_screen.dart';
 import 'package:app/features/medals/presentation/medals_screen.dart';
 import 'package:app/features/modules/presentation/module_list_screen.dart';
 import 'package:app/features/onboarding/presentation/welcome_screen.dart';
+import 'package:app/features/progress/presentation/progress_screen.dart';
 import 'package:app/features/quiz/presentation/quiz_screen.dart';
 import 'package:app/features/settings/presentation/settings_screen.dart';
 import 'package:design_system/design_system.dart';
@@ -88,6 +89,7 @@ class MainScaffold extends ConsumerWidget {
             ref.read(new_app_state.appStateProvider.notifier).selectModule(moduleId);
             ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.lesson);
           },
+          onProgress: () => ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.progress),
         );
 
       case new_app_state.AppScreen.lesson:
@@ -112,6 +114,11 @@ class MainScaffold extends ConsumerWidget {
           onContinue: () => ref.read(new_app_state.appStateProvider.notifier).goTo(new_app_state.AppScreen.moduleList),
         );
 
+      case new_app_state.AppScreen.progress:
+        return ProgressScreen(
+          onBack: () => ref.read(new_app_state.appStateProvider.notifier).goBack(),
+        );
+
       case new_app_state.AppScreen.medals:
         return MedalsScreen(
           onTapMedal: (medalId) {},
@@ -132,14 +139,16 @@ class MainScaffold extends ConsumerWidget {
         new_app_state.AppScreen.lesson => 0,
         new_app_state.AppScreen.quiz => 0,
         new_app_state.AppScreen.feedback => 1,
-        new_app_state.AppScreen.medals => 1,
-        new_app_state.AppScreen.settings => 2,
+        new_app_state.AppScreen.progress => 1,
+        new_app_state.AppScreen.medals => 2,
+        new_app_state.AppScreen.settings => 3,
       };
 
   new_app_state.AppScreen _indexToScreen(int index) => switch (index) {
         0 => new_app_state.AppScreen.moduleList,
-        1 => new_app_state.AppScreen.medals,
-        2 => new_app_state.AppScreen.settings,
+        1 => new_app_state.AppScreen.progress,
+        2 => new_app_state.AppScreen.medals,
+        3 => new_app_state.AppScreen.settings,
         _ => new_app_state.AppScreen.moduleList,
       };
 }
@@ -160,6 +169,7 @@ class CatalogPage extends StatelessWidget {
           ListTile(title: Text('Lesson Screen')),
           ListTile(title: Text('Quiz Screen')),
           ListTile(title: Text('Feedback Screen')),
+          ListTile(title: Text('Progress Screen')),
           ListTile(title: Text('Medals Screen')),
           ListTile(title: Text('Settings Screen')),
         ],
