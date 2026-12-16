@@ -145,9 +145,19 @@ void main() {
     final from = doc.indexOf(start);
     final to = doc.indexOf(end);
     expect(from, isNot(-1), reason: 'missing $start');
+    // Normalize line endings to LF for cross-platform comparison.
+    final docTable = doc
+        .substring(from + start.length, to)
+        .replaceAll('\r\n', '\n')
+        .replaceAll('\r', '\n')
+        .trim();
+    final expectedTable = table
+        .replaceAll('\r\n', '\n')
+        .replaceAll('\r', '\n')
+        .trim();
     expect(
-      doc.substring(from + start.length, to).trim(),
-      table.trim(),
+      docTable,
+      expectedTable,
       reason:
           'Run `dart run tool/contrast_report.dart` in packages/design_system '
           'and paste the output between the markers.',
