@@ -2,8 +2,7 @@ import 'package:data/data.dart';
 import 'package:sembast/sembast.dart';
 
 import 'local_storage_io.dart'
-    if (dart.library.js_interop) 'local_storage_web.dart'
-    as platform;
+    if (dart.library.js_interop) 'local_storage_web.dart' as platform;
 
 /// The app database (progress, sync queue, catalog, rules and installed
 /// modules) and the module files.

@@ -32,8 +32,8 @@ void main() {
   test('the web storage never imports path_provider', () {
     final web = File('lib/features/lessons/data/local_storage_web.dart')
         .readAsStringSync();
-    final shared = File('lib/features/lessons/data/local_storage.dart')
-        .readAsStringSync();
+    final shared =
+        File('lib/features/lessons/data/local_storage.dart').readAsStringSync();
 
     expect(web, isNot(contains('package:path_provider')));
     expect(web, isNot(contains("'dart:io'")));

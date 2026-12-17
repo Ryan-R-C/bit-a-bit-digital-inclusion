@@ -47,8 +47,8 @@ final class LocalSyncQueue implements SyncQueue {
   /// newer snapshot stays (it already includes [sent]).
   @override
   Future<void> markSent(StudentProgress sent) => _db.transaction((txn) async {
-    if (await _read(txn) == sent) await _record.delete(txn);
-  });
+        if (await _read(txn) == sent) await _record.delete(txn);
+      });
 
   Future<StudentProgress?> _read(DatabaseClient client) async {
     final json = await _record.get(client);

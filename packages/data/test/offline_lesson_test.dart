@@ -9,7 +9,8 @@ import 'fake_server.dart';
 /// away and a whole lesson runs; the sync queue is still there after the
 /// app is opened again.
 void main() {
-  test('RN-33 and RN-34 a whole lesson runs offline and the queue survives '
+  test(
+      'RN-33 and RN-34 a whole lesson runs offline and the queue survives '
       'reopening the app', () async {
     final factory = databaseFactoryMemoryFs;
     const dbName = 'offline-lesson.db';

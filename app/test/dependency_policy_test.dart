@@ -38,9 +38,9 @@ List<String> lockedPackageNames(String lockFile) {
 }
 
 List<String> forbiddenPackages(Iterable<String> names) => [
-  for (final name in names)
-    if (_forbiddenPatterns.any(name.contains)) name,
-];
+      for (final name in names)
+        if (_forbiddenPatterns.any(name.contains)) name,
+    ];
 
 void main() {
   test('reads package names from a lock file', () {

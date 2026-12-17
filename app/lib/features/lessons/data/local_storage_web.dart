@@ -5,6 +5,6 @@ import 'local_storage.dart';
 
 /// The web: everything in IndexedDB. No `path_provider` here.
 Future<LocalStorage> openLocalStorage() async => LocalStorage(
-  db: await databaseFactoryWeb.openDatabase('app.db'),
-  blobs: SembastBlobStore(databaseFactoryWeb),
-);
+      db: await databaseFactoryWeb.openDatabase('app.db'),
+      blobs: SembastBlobStore(databaseFactoryWeb),
+    );

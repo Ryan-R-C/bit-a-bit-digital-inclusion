@@ -53,8 +53,8 @@ void main() {
     'RN-33 a module downloaded through the providers is read back',
     () async {
       final c = await container(remote: _ExampleContent());
-      final catalog = await (await c.read(contentUpdaterProvider.future))!
-          .refresh();
+      final catalog =
+          await (await c.read(contentUpdaterProvider.future))!.refresh();
       await (await c.read(moduleDownloaderProvider.future))!
           .download(catalog.modules.single);
 
@@ -65,7 +65,9 @@ void main() {
       expect(
         (await (await c.read(
           progressRepositoryProvider.future,
-        )).load()).lessons,
+        ))
+                .load())
+            .lessons,
         isEmpty,
       );
     },

@@ -56,7 +56,7 @@ class ValidationIssue {
 
 class ValidationReport {
   ValidationReport(Iterable<ValidationIssue> issues)
-    : issues = List.unmodifiable(issues);
+      : issues = List.unmodifiable(issues);
 
   final List<ValidationIssue> issues;
 
@@ -87,10 +87,10 @@ class IssueSink {
   String locate(String pointer) => pointer.isEmpty ? file : '$file#$pointer';
 
   void error(IssueCode code, String pointer, String message) => issues.add(
-    ValidationIssue(Severity.error, code, locate(pointer), message),
-  );
+        ValidationIssue(Severity.error, code, locate(pointer), message),
+      );
 
   void warning(IssueCode code, String pointer, String message) => issues.add(
-    ValidationIssue(Severity.warning, code, locate(pointer), message),
-  );
+        ValidationIssue(Severity.warning, code, locate(pointer), message),
+      );
 }

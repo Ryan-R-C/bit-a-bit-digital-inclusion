@@ -42,8 +42,9 @@ final class ModuleDownload {
 List<ModuleDownload> availableDownloads(
   Catalog catalog,
   Map<String, int> installedVersions,
-) => [
-  for (final entry in catalog.modules)
-    if ((installedVersions[entry.id] ?? 0) < entry.version)
-      ModuleDownload(entry, installedVersions[entry.id]),
-];
+) =>
+    [
+      for (final entry in catalog.modules)
+        if ((installedVersions[entry.id] ?? 0) < entry.version)
+          ModuleDownload(entry, installedVersions[entry.id]),
+    ];

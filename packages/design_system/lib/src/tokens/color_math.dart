@@ -21,8 +21,11 @@ final class Rgb {
   final int blue;
 
   /// `#RRGGBB` in upper case.
-  String get hex =>
-      '#${[red, green, blue].map((c) => c.toRadixString(16).padLeft(2, '0')).join().toUpperCase()}';
+  String get hex => '#${[
+        red,
+        green,
+        blue
+      ].map((c) => c.toRadixString(16).padLeft(2, '0')).join().toUpperCase()}';
 
   @override
   bool operator ==(Object other) =>
@@ -98,16 +101,15 @@ double _channel(int value) {
 }
 
 List<double> _linear(Rgb c) => [
-  _channel(c.red),
-  _channel(c.green),
-  _channel(c.blue),
-];
+      _channel(c.red),
+      _channel(c.green),
+      _channel(c.blue),
+    ];
 
 int _encode(double linear) {
   final c = linear.clamp(0.0, 1.0);
-  final srgb = c <= 0.0031308
-      ? c * 12.92
-      : 1.055 * math.pow(c, 1 / 2.4) - 0.055;
+  final srgb =
+      c <= 0.0031308 ? c * 12.92 : 1.055 * math.pow(c, 1 / 2.4) - 0.055;
   return (srgb * 255).round().clamp(0, 255);
 }
 

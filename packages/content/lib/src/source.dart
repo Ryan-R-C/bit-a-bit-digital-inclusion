@@ -102,9 +102,9 @@ class MemorySource implements ContentSource {
 
   @override
   List<String> listFiles(String directory) => [
-    for (final file in _files.keys)
-      if (file.startsWith(_prefix(directory))) file,
-  ]..sort();
+        for (final file in _files.keys)
+          if (file.startsWith(_prefix(directory))) file,
+      ]..sort();
 
   @override
   List<String> listDirectories(String directory) {
@@ -114,6 +114,7 @@ class MemorySource implements ContentSource {
         if (file.startsWith(prefix) &&
             file.substring(prefix.length).contains('/'))
           file.substring(prefix.length).split('/').first,
-    }.toList()..sort();
+    }.toList()
+      ..sort();
   }
 }

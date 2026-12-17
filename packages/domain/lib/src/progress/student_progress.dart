@@ -12,13 +12,15 @@ final class StudentProgress {
   StudentProgress({
     Iterable<LessonProgress> lessons = const [],
     Set<Medal> keptMedals = const {},
-  }) : _lessons = Map.unmodifiable({
-         for (final lesson in lessons)
-           (lesson.moduleId, lesson.lessonId): lesson,
-       }),
-       keptMedals = Set.unmodifiable(keptMedals);
+  })  : _lessons = Map.unmodifiable({
+          for (final lesson in lessons)
+            (lesson.moduleId, lesson.lessonId): lesson,
+        }),
+        keptMedals = Set.unmodifiable(keptMedals);
 
-  const StudentProgress._empty() : _lessons = const {}, keptMedals = const {};
+  const StudentProgress._empty()
+      : _lessons = const {},
+        keptMedals = const {};
 
   static const empty = StudentProgress._empty();
 
@@ -38,18 +40,19 @@ final class StudentProgress {
     String moduleId,
     AttemptResult result,
     GameRules rules,
-  ) => _with(
-    lesson(moduleId, result.lessonId).recordAttempt(result.score, rules),
-  );
+  ) =>
+      _with(
+        lesson(moduleId, result.lessonId).recordAttempt(result.score, rules),
+      );
 
   StudentProgress recordNarrationCompleted(String moduleId, String lessonId) =>
       _with(lesson(moduleId, lessonId).recordNarrationCompleted());
 
   /// Keeps every medal earned so far with [modules], so it is never lost.
   StudentProgress keepMedals(List<Module> modules) => StudentProgress(
-    lessons: lessons,
-    keptMedals: earnedMedals(this, modules),
-  );
+        lessons: lessons,
+        keptMedals: earnedMedals(this, modules),
+      );
 
   /// The greater progress, lesson by lesson (RN-35). Commutative,
   /// associative and idempotent, so the sync queue can merge freely.
@@ -66,16 +69,16 @@ final class StudentProgress {
   }
 
   StudentProgress _with(LessonProgress lesson) => StudentProgress(
-    lessons: [
-      ..._lessons.values.where(
-        (other) =>
-            other.moduleId != lesson.moduleId ||
-            other.lessonId != lesson.lessonId,
-      ),
-      lesson,
-    ],
-    keptMedals: keptMedals,
-  );
+        lessons: [
+          ..._lessons.values.where(
+            (other) =>
+                other.moduleId != lesson.moduleId ||
+                other.lessonId != lesson.lessonId,
+          ),
+          lesson,
+        ],
+        keptMedals: keptMedals,
+      );
 
   @override
   bool operator ==(Object other) {
@@ -93,7 +96,7 @@ final class StudentProgress {
 
   @override
   int get hashCode => Object.hash(
-    Object.hashAllUnordered(_lessons.values),
-    Object.hashAllUnordered(keptMedals),
-  );
+        Object.hashAllUnordered(_lessons.values),
+        Object.hashAllUnordered(keptMedals),
+      );
 }

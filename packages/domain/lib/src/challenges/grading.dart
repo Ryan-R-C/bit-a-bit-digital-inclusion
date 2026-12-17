@@ -34,8 +34,8 @@ Grade grade(Question question, Answer answer) {
     (SingleChoiceQuestion q, ChoiceAnswer a) => _gradeChoice(q, a),
     (BuildAnswerQuestion q, WordsAnswer a) => _gradeWords(q, a),
     _ => throw ArgumentError(
-      'Answer ${answer.runtimeType} does not fit question ${question.id}.',
-    ),
+        'Answer ${answer.runtimeType} does not fit question ${question.id}.',
+      ),
   };
   return Grade(
     questionId: question.id,

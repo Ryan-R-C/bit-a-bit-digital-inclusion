@@ -29,7 +29,8 @@ void main() {
         ),
       );
 
-  testWidgets('an update shows the size, suggests the school Wi-Fi and '
+  testWidgets(
+      'an update shows the size, suggests the school Wi-Fi and '
       'keeps the current version', (tester) async {
     await pump(tester, isUpdate: true);
 

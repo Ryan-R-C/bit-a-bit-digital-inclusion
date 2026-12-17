@@ -25,15 +25,15 @@ final class ModuleIndex {
   /// Marks [entry] as installed and returns the version it replaces. One
   /// write, so the switch to the new version is atomic.
   Future<int?> install(CatalogEntry entry) => _db.transaction((txn) async {
-    final record = appStore.record(AppKeys.installedModules);
-    final current = {
-      ...((await record.get(txn) as Map<String, Object?>?) ?? const {}),
-    };
-    final previous = current[entry.id] as int?;
-    current[entry.id] = entry.version;
-    await record.put(txn, current);
-    return previous;
-  });
+        final record = appStore.record(AppKeys.installedModules);
+        final current = {
+          ...((await record.get(txn) as Map<String, Object?>?) ?? const {}),
+        };
+        final previous = current[entry.id] as int?;
+        current[entry.id] = entry.version;
+        await record.put(txn, current);
+        return previous;
+      });
 
   Future<Catalog?> catalog() async {
     final text = await appStore.record(AppKeys.catalog).get(_db) as String?;

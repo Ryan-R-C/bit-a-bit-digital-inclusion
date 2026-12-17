@@ -76,14 +76,15 @@ final class LessonProgress {
     bool? completed,
     bool? narrationCompleted,
     int? maxCorrectCount,
-  }) => LessonProgress(
-    moduleId: moduleId,
-    lessonId: lessonId,
-    best: best ?? this.best,
-    completed: completed ?? this.completed,
-    narrationCompleted: narrationCompleted ?? this.narrationCompleted,
-    maxCorrectCount: maxCorrectCount ?? this.maxCorrectCount,
-  );
+  }) =>
+      LessonProgress(
+        moduleId: moduleId,
+        lessonId: lessonId,
+        best: best ?? this.best,
+        completed: completed ?? this.completed,
+        narrationCompleted: narrationCompleted ?? this.narrationCompleted,
+        maxCorrectCount: maxCorrectCount ?? this.maxCorrectCount,
+      );
 
   @override
   bool operator ==(Object other) =>
@@ -97,17 +98,16 @@ final class LessonProgress {
 
   @override
   int get hashCode => Object.hash(
-    moduleId,
-    lessonId,
-    best,
-    completed,
-    narrationCompleted,
-    maxCorrectCount,
-  );
+        moduleId,
+        lessonId,
+        best,
+        completed,
+        narrationCompleted,
+        maxCorrectCount,
+      );
 
   @override
-  String toString() =>
-      'LessonProgress($moduleId/$lessonId, best: $best, '
+  String toString() => 'LessonProgress($moduleId/$lessonId, best: $best, '
       'completed: $completed, narration: $narrationCompleted, '
       'maxCorrect: $maxCorrectCount)';
 }

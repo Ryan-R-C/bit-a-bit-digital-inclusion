@@ -36,13 +36,13 @@ final class ClassCode {
 
   /// A new random code. Use [Random.secure] outside tests.
   static ClassCode generate(Random random) => ClassCode._(
-    String.fromCharCodes(
-      List.generate(
-        length,
-        (_) => alphabet.codeUnitAt(random.nextInt(alphabet.length)),
-      ),
-    ),
-  );
+        String.fromCharCodes(
+          List.generate(
+            length,
+            (_) => alphabet.codeUnitAt(random.nextInt(alphabet.length)),
+          ),
+        ),
+      );
 
   /// The code as shown to people: `ABC-234`.
   String get display => '${value.substring(0, 3)}-${value.substring(3)}';

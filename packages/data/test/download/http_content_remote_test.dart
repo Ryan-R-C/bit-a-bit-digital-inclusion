@@ -11,12 +11,12 @@ void main() {
   final seen = <http.BaseRequest>[];
 
   HttpContentRemote remote(MockClientHandler handler) => HttpContentRemote(
-    base,
-    client: MockClient((request) {
-      seen.add(request);
-      return handler(request);
-    }),
-  );
+        base,
+        client: MockClient((request) {
+          seen.add(request);
+          return handler(request);
+        }),
+      );
 
   setUp(seen.clear);
 

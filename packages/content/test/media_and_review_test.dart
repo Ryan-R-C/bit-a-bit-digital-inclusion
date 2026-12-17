@@ -16,10 +16,10 @@ void main() {
   ValidationReport validate() => validateExampleModule(source);
 
   void editImage(void Function(Map<String, Object?>) edit) => editJson(
-    source,
-    moduleFile,
-    (json) => edit(objectAt(listAt(json, 'images'), 0)),
-  );
+        source,
+        moduleFile,
+        (json) => edit(objectAt(listAt(json, 'images'), 0)),
+      );
 
   /// A file with a valid WebP header followed by [size] - 12 bytes.
   Uint8List webp(int size) => Uint8List(size)
@@ -260,10 +260,10 @@ void main() {
     test('a validated lesson is not flagged', () {
       expect(
         validate().issues.where(
-          (issue) =>
-              issue.code == IssueCode.notValidatedByTeacher &&
-              issue.location.contains('example-lesson-1'),
-        ),
+              (issue) =>
+                  issue.code == IssueCode.notValidatedByTeacher &&
+                  issue.location.contains('example-lesson-1'),
+            ),
         isEmpty,
       );
     });

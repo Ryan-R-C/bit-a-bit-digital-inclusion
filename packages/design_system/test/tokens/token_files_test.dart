@@ -126,9 +126,8 @@ void main() {
       expect(lineHeight, greaterThanOrEqualTo(1.2), reason: style.path);
     }
     for (final reading in ['bodyLarge', 'body', 'caption']) {
-      final value =
-          typography.resolve('typography.$reading').value
-              as Map<String, Object?>;
+      final value = typography.resolve('typography.$reading').value
+          as Map<String, Object?>;
       expect(value['lineHeight'], greaterThanOrEqualTo(1.5), reason: reading);
     }
   });
