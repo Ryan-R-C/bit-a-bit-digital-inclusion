@@ -91,10 +91,13 @@
 
         <h2>1. Criando uma turma</h2>
         <ol>
-            <li>Como professor, acesse <code>supabase.com</code> para convidar professores</li>
-            <li>Crie uma turma com código (ex: ABC-123)</li>
+            <li>Aguarde o convite de professor enviado pela coordenação da escola</li>
+            <li>Acesse o app com seu e-mail institucional</li>
+            <li>Crie uma turma; o código é gerado pelo sistema (ex: ABC-234)</li>
             <li>Defina a data de fim (máximo 13 meses)</li>
         </ol>
+
+        <p class="note">O painel administrativo do Supabase (convite de professores) é tarefa da coordenação e estará disponível a partir da etapa 14.</p>
 
         <h2>2. Entrada dos alunos</h2>
         <ol>
@@ -103,62 +106,15 @@
             <li>Sem e-mail, telefone ou foto é exigido (LGPD)</li>
         </ol>
 
-        <div class="card">
-            <h3>Tabela de componentes</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Componente</th>
-                        <th>Descrição</th>
-                        <th>Localização</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>WelcomeScreen</td>
-                        <td>Tela inicial com boas-vindas</td>
-                        <td>app/lib/features/onboarding</td>
-                    </tr>
-                    <tr>
-                        <td>EnterClassScreen</td>
-                        <td>Entrada de turma e apelido</td>
-                        <td>app/lib/features/classroom</td>
-                    </tr>
-                    <tr>
-                        <td>ModuleListScreen</td>
-                        <td>Lista de módulos disponíveis</td>
-                        <td>app/lib/features/modules</td>
-                    </tr>
-                    <tr>
-                        <td>LessonScreen</td>
-                        <td>Tela de lição com glossário</td>
-                        <td>app/lib/features/lessons</td>
-                    </tr>
-                    <tr>
-                        <td>QuizScreen</td>
-                        <td>Quiz com correção automática</td>
-                        <td>app/lib/features/quiz</td>
-                    </tr>
-                    <tr>
-                        <td>FeedbackScreen</td>
-                        <td>Resultado com explicações</td>
-                        <td>app/lib/features/feedback</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
         <h2>3. Progresso dos alunos</h2>
         <p>Os professores podem ver o progresso por módulo e lição.</p>
 
         <h2>4. Medalhas</h2>
         <p>Os alunos ganham medalhas por conquistar metas:</p>
         <ul>
-            <li><strong>Primeira Lição:</strong> Completar qualquer lição</li>
-            <li><strong>Perfeito!</strong> Acertar 100% de um quiz</li>
-            <li><strong>Completo:</strong> Terminar 5 módulos</li>
-            <li><strong>Quiz Mestre:</strong> Completar 10 quizzes</li>
-            <li><strong>Incontável:</strong> 7 dias consecutivos de estudo</li>
+            <li><strong>Módulo concluído:</strong> terminar todas as lições de um módulo</li>
+            <li><strong>Perfeito!</strong> acertar 100% de um quiz</li>
+            <li><strong>Narração completa:</strong> ouvir a narração completa de uma lição</li>
         </ul>
 
         <h2>5. Recursos de acessibilidade</h2>
