@@ -5,34 +5,34 @@ import 'json_reader.dart';
 /// The progress as JSON, to keep on the device and in the sync queue
 /// (RN-34). Only what is stored: points, level and medals are computed.
 Map<String, Object?> encodeProgress(StudentProgress progress) => {
-      'schemaVersion': supportedSchemaVersion,
-      'lessons': [
-        for (final lesson in progress.lessons)
-          {
-            'moduleId': lesson.moduleId,
-            'lessonId': lesson.lessonId,
-            if (lesson.best case final best?)
-              'best': {
-                'correctCount': best.correctCount,
-                'questionCount': best.questionCount,
-              },
-            'completed': lesson.completed,
-            'narrationCompleted': lesson.narrationCompleted,
-            'maxCorrectCount': lesson.maxCorrectCount,
+  'schemaVersion': supportedSchemaVersion,
+  'lessons': [
+    for (final lesson in progress.lessons)
+      {
+        'moduleId': lesson.moduleId,
+        'lessonId': lesson.lessonId,
+        if (lesson.best case final best?)
+          'best': {
+            'correctCount': best.correctCount,
+            'questionCount': best.questionCount,
           },
-      ],
-      'keptMedals': [
-        for (final medal in progress.keptMedals)
-          switch (medal) {
-            ModuleCompletedMedal(:final moduleId) => {
-                'type': _moduleCompleted,
-                'moduleId': moduleId,
-              },
-            PerfectLessonMedal() => {'type': _perfectLesson},
-            FullNarrationMedal() => {'type': _fullNarration},
-          },
-      ],
-    };
+        'completed': lesson.completed,
+        'narrationCompleted': lesson.narrationCompleted,
+        'maxCorrectCount': lesson.maxCorrectCount,
+      },
+  ],
+  'keptMedals': [
+    for (final medal in progress.keptMedals)
+      switch (medal) {
+        ModuleCompletedMedal(:final moduleId) => {
+          'type': _moduleCompleted,
+          'moduleId': moduleId,
+        },
+        PerfectLessonMedal() => {'type': _perfectLesson},
+        FullNarrationMedal() => {'type': _fullNarration},
+      },
+  ],
+};
 
 /// Reads what [encodeProgress] wrote. Throws [FormatException].
 StudentProgress decodeProgress(Object? json) {
@@ -47,9 +47,9 @@ StudentProgress decodeProgress(Object? json) {
             best: switch (lesson.optionalObject('best')) {
               null => null,
               final best => LessonScore(
-                  correctCount: best.integer('correctCount'),
-                  questionCount: best.integer('questionCount'),
-                ),
+                correctCount: best.integer('correctCount'),
+                questionCount: best.integer('questionCount'),
+              ),
             },
             completed: lesson.boolean('completed'),
             narrationCompleted: lesson.boolean('narrationCompleted'),

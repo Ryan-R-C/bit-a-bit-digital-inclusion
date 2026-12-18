@@ -13,12 +13,11 @@ void main() {
     Module module,
     int index,
     int correct,
-  ) =>
-      progress.recordAttempt(
-        module.id,
-        finishAttempt(module.lessons[index], correct),
-        rules,
-      );
+  ) => progress.recordAttempt(
+    module.id,
+    finishAttempt(module.lessons[index], correct),
+    rules,
+  );
 
   group('RN-30 medals are clear and predictable', () {
     test('every medal can be listed before it is earned', () {

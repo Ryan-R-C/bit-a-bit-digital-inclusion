@@ -10,7 +10,8 @@ int totalPoints(StudentProgress progress, GameRules rules) {
   var points = 0;
   for (final lesson in progress.lessons) {
     if (!lesson.completed) continue;
-    points += rules.pointsPerCompletedLesson +
+    points +=
+        rules.pointsPerCompletedLesson +
         lesson.maxCorrectCount * rules.pointsPerCorrectAnswer;
   }
   return points;

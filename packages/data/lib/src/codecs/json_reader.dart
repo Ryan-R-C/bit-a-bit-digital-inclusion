@@ -33,15 +33,15 @@ extension type const JsonReader(Map<String, Object?> map) {
   List<Object?> list(String key) => _get<List<Object?>>(key, 'a list');
 
   List<String> strings(String key) => [
-        for (final item in list(key))
-          item is String
-              ? item
-              : throw FormatException('"$key" must hold only text.'),
-      ];
+    for (final item in list(key))
+      item is String
+          ? item
+          : throw FormatException('"$key" must hold only text.'),
+  ];
 
   List<JsonReader> objects(String key) => [
-        for (final item in list(key)) JsonReader(asObject(item, '"$key" item')),
-      ];
+    for (final item in list(key)) JsonReader(asObject(item, '"$key" item')),
+  ];
 
   JsonReader? optionalObject(String key) =>
       map[key] == null ? null : JsonReader(asObject(map[key], '"$key"'));

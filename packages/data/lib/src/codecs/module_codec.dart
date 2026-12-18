@@ -20,35 +20,35 @@ Module decodeModule(String moduleJson, String Function(String path) readFile) {
 }
 
 Lesson _lesson(JsonReader lesson) => Lesson(
-      id: lesson.string('id'),
-      questions: [
-        for (final question in lesson.objects('questions')) _question(question),
-      ],
-    );
+  id: lesson.string('id'),
+  questions: [
+    for (final question in lesson.objects('questions')) _question(question),
+  ],
+);
 
 Question _question(JsonReader question) {
   final type = question.string('type');
   return switch (type) {
     'singleChoiceText' || 'singleChoiceImage' => SingleChoiceQuestion(
-        id: question.string('id'),
-        type: type == 'singleChoiceText'
-            ? QuestionType.singleChoiceText
-            : QuestionType.singleChoiceImage,
-        options: [
-          for (final option in question.objects('options'))
-            ChoiceOption(
-              id: option.string('id'),
-              isCorrect: option.boolean('isCorrect'),
-            ),
-        ],
-        explanation: question.string('explanation'),
-      ),
+      id: question.string('id'),
+      type: type == 'singleChoiceText'
+          ? QuestionType.singleChoiceText
+          : QuestionType.singleChoiceImage,
+      options: [
+        for (final option in question.objects('options'))
+          ChoiceOption(
+            id: option.string('id'),
+            isCorrect: option.boolean('isCorrect'),
+          ),
+      ],
+      explanation: question.string('explanation'),
+    ),
     'buildAnswer' => BuildAnswerQuestion(
-        id: question.string('id'),
-        words: question.strings('words'),
-        answer: question.strings('answer'),
-        explanation: question.string('explanation'),
-      ),
+      id: question.string('id'),
+      words: question.strings('words'),
+      answer: question.strings('answer'),
+      explanation: question.string('explanation'),
+    ),
     _ => throw FormatException('Unknown question type "$type".'),
   };
 }

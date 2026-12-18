@@ -9,10 +9,10 @@ final class GameRules {
     required this.pointsPerCompletedLesson,
     required this.pointsPerCorrectAnswer,
     required this.pointsPerLevel,
-  })  : assert(passingPercent > 0 && passingPercent <= 100),
-        assert(pointsPerCompletedLesson >= 0),
-        assert(pointsPerCorrectAnswer >= 0),
-        assert(pointsPerLevel > 0);
+  }) : assert(passingPercent > 0 && passingPercent <= 100),
+       assert(pointsPerCompletedLesson >= 0),
+       assert(pointsPerCorrectAnswer >= 0),
+       assert(pointsPerLevel > 0);
 
   /// Validates values that come from a data file, where asserts do not help.
   factory GameRules.checked({

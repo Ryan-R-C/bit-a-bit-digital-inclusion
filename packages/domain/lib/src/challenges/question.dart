@@ -78,8 +78,8 @@ final class BuildAnswerQuestion extends Question {
     required List<String> words,
     required List<String> answer,
     required super.explanation,
-  })  : words = List.unmodifiable(words),
-        answer = List.unmodifiable(answer) {
+  }) : words = List.unmodifiable(words),
+       answer = List.unmodifiable(answer) {
     if (answer.isEmpty) {
       throw ArgumentError('Question $id has an empty answer.');
     }

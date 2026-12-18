@@ -11,6 +11,7 @@ Map<String, Uint8List> loadExampleContent() {
     for (final file in root.listSync(recursive: true).whereType<File>())
       file.path
           .substring(root.path.length + 1)
-          .replaceAll(Platform.pathSeparator, '/'): file.readAsBytesSync(),
+          .replaceAll(Platform.pathSeparator, '/'): file
+          .readAsBytesSync(),
   };
 }

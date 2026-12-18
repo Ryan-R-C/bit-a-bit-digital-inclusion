@@ -461,8 +461,8 @@ class _ModuleChecker {
     final size = source.fileSize(path);
     final limit =
         (duration * maxAudioBitsPerSecond / 8 * (1 + audioBitrateTolerance))
-                .ceil() +
-            audioHeaderAllowanceBytes;
+            .ceil() +
+        audioHeaderAllowanceBytes;
     if (size > limit) {
       issues.add(
         ValidationIssue(
@@ -566,7 +566,8 @@ class _ModuleChecker {
       final String? problem;
       if (relative.startsWith('lessons/')) {
         final name = relative.substring('lessons/'.length);
-        problem = name.endsWith('.json') &&
+        problem =
+            name.endsWith('.json') &&
                 lessonIds.contains(name.substring(0, name.length - 5))
             ? null
             : 'This lesson file is not listed in module.json.';

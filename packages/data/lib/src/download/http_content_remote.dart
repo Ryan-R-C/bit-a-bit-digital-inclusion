@@ -9,10 +9,10 @@ import 'content_remote.dart';
 /// (never fixed in the code). Works on Android and on the web.
 final class HttpContentRemote implements ContentRemote {
   HttpContentRemote(Uri baseUri, {http.Client? client})
-      : _base = baseUri.path.endsWith('/')
-            ? baseUri
-            : baseUri.replace(path: '${baseUri.path}/'),
-        _client = client ?? http.Client();
+    : _base = baseUri.path.endsWith('/')
+          ? baseUri
+          : baseUri.replace(path: '${baseUri.path}/'),
+      _client = client ?? http.Client();
 
   final Uri _base;
   final http.Client _client;

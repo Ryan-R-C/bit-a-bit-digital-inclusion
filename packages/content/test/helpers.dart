@@ -63,9 +63,9 @@ Matcher hasIssue(IssueCode code, {Severity? severity, String? at}) =>
     );
 
 Matcher hasNoErrors() => predicate<ValidationReport>(
-      (report) => report.errors.isEmpty,
-      'has no errors',
-    );
+  (report) => report.errors.isEmpty,
+  'has no errors',
+);
 
 /// Prints the report when a matcher fails, to make failures readable.
 void expectReport(ValidationReport report, Matcher matcher) =>

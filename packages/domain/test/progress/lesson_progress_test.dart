@@ -46,22 +46,25 @@ void main() {
 
   group('RN-24 the best attempt is kept', () {
     test('a better attempt replaces the best', () {
-      final progress =
-          empty.recordAttempt(score(5), rules).recordAttempt(score(8), rules);
+      final progress = empty
+          .recordAttempt(score(5), rules)
+          .recordAttempt(score(8), rules);
 
       expect(progress.best, score(8));
     });
 
     test('a worse attempt keeps the best', () {
-      final progress =
-          empty.recordAttempt(score(8), rules).recordAttempt(score(5), rules);
+      final progress = empty
+          .recordAttempt(score(8), rules)
+          .recordAttempt(score(5), rules);
 
       expect(progress.best, score(8));
     });
 
     test('a completed lesson stays completed after a worse attempt', () {
-      final progress =
-          empty.recordAttempt(score(7), rules).recordAttempt(score(0), rules);
+      final progress = empty
+          .recordAttempt(score(7), rules)
+          .recordAttempt(score(0), rules);
 
       expect(progress.completed, isTrue);
     });

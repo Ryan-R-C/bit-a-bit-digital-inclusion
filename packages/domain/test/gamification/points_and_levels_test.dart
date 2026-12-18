@@ -172,13 +172,12 @@ void main() {
         int lesson = 10,
         int answer = 1,
         int level = 50,
-      }) =>
-          GameRules.checked(
-            passingPercent: passing,
-            pointsPerCompletedLesson: lesson,
-            pointsPerCorrectAnswer: answer,
-            pointsPerLevel: level,
-          );
+      }) => GameRules.checked(
+        passingPercent: passing,
+        pointsPerCompletedLesson: lesson,
+        pointsPerCorrectAnswer: answer,
+        pointsPerLevel: level,
+      );
 
       expect(make, returnsNormally);
       expect(() => make(passing: 0), throwsArgumentError);

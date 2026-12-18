@@ -3,7 +3,7 @@ import '../challenges/question.dart';
 /// A lesson as the rules see it: an id and its questions in order.
 final class Lesson {
   Lesson({required this.id, required List<Question> questions})
-      : questions = List.unmodifiable(questions) {
+    : questions = List.unmodifiable(questions) {
     if (id.isEmpty) throw ArgumentError.value(id, 'id', 'must not be empty');
     if (questions.isEmpty) {
       throw ArgumentError('Lesson $id has no questions.');
@@ -20,7 +20,7 @@ final class Lesson {
 /// A module: its lessons in the order they must be done (RN-27).
 final class Module {
   Module({required this.id, required List<Lesson> lessons})
-      : lessons = List.unmodifiable(lessons) {
+    : lessons = List.unmodifiable(lessons) {
     if (id.isEmpty) throw ArgumentError.value(id, 'id', 'must not be empty');
     if (lessons.isEmpty) throw ArgumentError('Module $id has no lessons.');
     if (lessons.map((l) => l.id).toSet().length != lessons.length) {

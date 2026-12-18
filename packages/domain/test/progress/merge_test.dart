@@ -12,8 +12,7 @@ void main() {
     StudentProgress progress,
     Lesson lesson,
     int correct,
-  ) =>
-      progress.recordAttempt('history', finishAttempt(lesson, correct), rules);
+  ) => progress.recordAttempt('history', finishAttempt(lesson, correct), rules);
 
   group('RN-35 the greater progress wins, lesson by lesson', () {
     test('a lesson is completed if it is completed on either side', () {

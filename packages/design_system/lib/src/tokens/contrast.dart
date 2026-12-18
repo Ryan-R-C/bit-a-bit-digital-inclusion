@@ -35,30 +35,27 @@ final class ContrastSpec {
   });
 
   factory ContrastSpec.fromJson(Map<String, Object?> json) => ContrastSpec(
-        minimum: {
-          for (final MapEntry(:key, :value)
-              in (json['minimum']! as Map<String, Object?>).entries)
-            key: (value! as num).toDouble(),
-        },
-        pairs: [
-          for (final p in (json['pairs']! as List).cast<Map<String, Object?>>())
-            ContrastPair(
-              p['foreground']! as String,
-              p['background']! as String,
-              p['kind']! as String,
-              p['use']! as String,
-            ),
-        ],
-        decorative: (json['decorative']! as Map<String, Object?>).keys.toSet(),
-        distinct: [
-          for (final p
-              in (json['distinct']! as List).cast<Map<String, Object?>>())
-            DistinctPair(
-                p['a']! as String, p['b']! as String, p['use']! as String),
-        ],
-        distinctMinimumDeltaE:
-            (json['distinctMinimumDeltaE']! as num).toDouble(),
-      );
+    minimum: {
+      for (final MapEntry(:key, :value)
+          in (json['minimum']! as Map<String, Object?>).entries)
+        key: (value! as num).toDouble(),
+    },
+    pairs: [
+      for (final p in (json['pairs']! as List).cast<Map<String, Object?>>())
+        ContrastPair(
+          p['foreground']! as String,
+          p['background']! as String,
+          p['kind']! as String,
+          p['use']! as String,
+        ),
+    ],
+    decorative: (json['decorative']! as Map<String, Object?>).keys.toSet(),
+    distinct: [
+      for (final p in (json['distinct']! as List).cast<Map<String, Object?>>())
+        DistinctPair(p['a']! as String, p['b']! as String, p['use']! as String),
+    ],
+    distinctMinimumDeltaE: (json['distinctMinimumDeltaE']! as num).toDouble(),
+  );
 
   final Map<String, double> minimum;
   final List<ContrastPair> pairs;
@@ -97,11 +94,11 @@ final class DistinctResult {
 /// Every check of [ContrastSpec] computed for one color theme.
 final class ContrastReport {
   ContrastReport(ContrastSpec spec, TokenSet colors)
-      : pairs = [
-          for (final pair in spec.pairs)
-            _pair(pair, spec.minimum[pair.kind]!, colors),
-        ],
-        distinct = [for (final d in spec.distinct) _distinct(d, colors)];
+    : pairs = [
+        for (final pair in spec.pairs)
+          _pair(pair, spec.minimum[pair.kind]!, colors),
+      ],
+      distinct = [for (final d in spec.distinct) _distinct(d, colors)];
 
   final List<PairResult> pairs;
   final List<DistinctResult> distinct;

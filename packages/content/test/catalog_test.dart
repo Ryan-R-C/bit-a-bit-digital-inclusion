@@ -9,10 +9,10 @@ void main() {
   setUp(() => source = loadExample());
 
   void editModuleEntry(void Function(Map<String, Object?>) edit) => editJson(
-        source,
-        catalogFile,
-        (json) => edit(objectAt(listAt(json, 'modules'), 0)),
-      );
+    source,
+    catalogFile,
+    (json) => edit(objectAt(listAt(json, 'modules'), 0)),
+  );
 
   test('a missing catalog is rejected', () {
     source.delete(catalogFile);

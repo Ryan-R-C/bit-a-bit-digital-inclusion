@@ -49,20 +49,20 @@ final class FullNarrationMedal extends Medal {
 
 /// Every medal that can be earned with [modules].
 Set<Medal> availableMedals(List<Module> modules) => {
-      for (final module in modules) ModuleCompletedMedal(module.id),
-      const PerfectLessonMedal(),
-      const FullNarrationMedal(),
-    };
+  for (final module in modules) ModuleCompletedMedal(module.id),
+  const PerfectLessonMedal(),
+  const FullNarrationMedal(),
+};
 
 /// Medals earned, recomputed from the progress plus the medals already
 /// kept, so none is ever lost (RN-25 and RN-35).
 Set<Medal> earnedMedals(StudentProgress progress, List<Module> modules) => {
-      ...progress.keptMedals,
-      for (final module in modules)
-        if (moduleCompletion(module, progress).isComplete)
-          ModuleCompletedMedal(module.id),
-      if (progress.lessons.any((lesson) => lesson.hasPerfectScore))
-        const PerfectLessonMedal(),
-      if (progress.lessons.any((lesson) => lesson.narrationCompleted))
-        const FullNarrationMedal(),
-    };
+  ...progress.keptMedals,
+  for (final module in modules)
+    if (moduleCompletion(module, progress).isComplete)
+      ModuleCompletedMedal(module.id),
+  if (progress.lessons.any((lesson) => lesson.hasPerfectScore))
+    const PerfectLessonMedal(),
+  if (progress.lessons.any((lesson) => lesson.narrationCompleted))
+    const FullNarrationMedal(),
+};
