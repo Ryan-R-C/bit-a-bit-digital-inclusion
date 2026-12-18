@@ -55,5 +55,16 @@
         ]
       }
     ]
+  },
+  "extraKnownMarketplaces": {
+    "trama": {
+      "source": {
+        "source": "github",
+        "repo": "Ryan-R-C/trama"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "trama-agent@trama": true
   }
 }

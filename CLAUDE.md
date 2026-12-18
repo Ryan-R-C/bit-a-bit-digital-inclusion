@@ -100,3 +100,14 @@ O estado atual fica em `docs/ESTADO.md` (no máximo 30 linhas), que o hook `Sess
 - Não diminua os mínimos de contraste nem de área de toque para um teste passar.
 - Não marque etapa como feita antes do merge do PR com CI verde.
 - Use `package:material_ui/material_ui.dart`, nunca `package:flutter/material.dart` (achado de 05/12 em `docs/memoria/`).
+
+## Trama (plugin trama-agent)
+
+Este repositório adotou a Trama em modo `ADOPTION` (`.trama/config.toml`). Com o plugin `trama-agent`, a skill de entrada `using-trama` entra no início de cada sessão, lê o estado e chama a skill da etapa.
+
+- **Instalar:** ao confiar na pasta, o Claude Code oferece o plugin declarado em `.claude/settings.json`. À mão: `/plugin marketplace add Ryan-R-C/trama` e `/plugin install trama-agent@trama`. As skills chamam `uv run trama`, então o CLI precisa estar no PATH: `uv tool install "git+https://github.com/Ryan-R-C/trama#subdirectory=tools/trama"`. Só funciona depois do merge dos PRs #29 e #30 do trama.
+- **Portões:** só o dono digita `/trama-agent:approve spec docs/spec/02-rules.md` e `/trama-agent:approve plan <plano>`. Nenhuma sessão roda `trama approve` nem edita `.trama/approvals/`.
+- **Fontes:** regras em `docs/regras-de-negocio.md`, `docs/questoes-de-produto.md`, indexadas com hash em `docs/spec/02-rules.md`. Plano: `docs/plano/` (etapas; índice em `docs/plano/README.md`). Mudou uma regra? Atualize o hash no mesmo commit; isso reabre o portão da spec.
+- **Plano:** quando a Trama chamar `trama-agent:plan`, converta só o próximo pedaço do plano do projeto em tarefas de `docs/plans/`. Não replaneje o projeto.
+- **Implementar:** `/proxima-etapa` (uma etapa por branch, teste primeiro, para no seu ok antes de implementar). Não use `trama-agent:implement`, que gera esqueletos em Python no formato do scaffold da Trama.
+- **Revisar:** rode os comandos da seção Comandos e o CI; a skill `registrar-memoria` grava a memória antes do `/compact`; depois, `trama-agent:review <ID>` grava `docs/reviews/<ID>.md`.
