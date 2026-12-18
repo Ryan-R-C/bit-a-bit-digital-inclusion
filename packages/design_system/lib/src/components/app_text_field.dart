@@ -1,16 +1,12 @@
-import 'package:design_system/src/components/focus_ring.dart';
-import 'package:design_system/src/generated/tokens.g.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Both text inputs of the app — "Código da turma" and "Apelido" — are this
-/// same field with different `labelText`/`hintText` values; there is no
-/// variant enum.
-///
-/// Filled with `surfaceContainerHigh`, 8 dp corner; the focused border is
-/// `primary` at 2 dp; the error border `error` at 2 dp with the message in
-/// `caption` at the `error` color, which the framework announces to screen
-/// readers through Semantics. The focus ring (when focused) is drawn around
-/// the whole field by [AppFocusRingWrapper].
+import '../generated/tokens.g.dart';
+import 'focus_ring.dart';
+
+/// The design system's text field (class code, nickname): filled, 8 dp
+/// corners, a label that stays visible above the text, and an error message
+/// in words that screen readers announce.
 class AppTextField extends StatelessWidget {
   /// Creates an [AppTextField].
   const AppTextField({
@@ -20,109 +16,140 @@ class AppTextField extends StatelessWidget {
     this.helperText,
     this.errorText,
     this.onChanged,
+    this.onSubmitted,
     this.enabled = true,
     this.focusNode,
     this.autofocus = false,
     this.keyboardType,
+    this.textInputAction,
+    this.textCapitalization = TextCapitalization.none,
+    this.inputFormatters,
+    this.maxLength,
     this.autocorrect = true,
     this.enableSuggestions = true,
     super.key,
   });
 
-  /// Floating label of the field.
+  /// Label above the field, also read by screen readers.
   final String labelText;
 
-  /// Optional controller.
+  /// Controller of the text.
   final TextEditingController? controller;
 
-  /// Placeholder shown while empty.
+  /// Example shown while empty (e.g. `ABC-234`).
   final String? hintText;
 
-  /// Helper line below the field.
+  /// Guidance below the field.
   final String? helperText;
 
-  /// Error line below the field; announced by the framework.
+  /// Error below the field; replaces [helperText] while not null.
   final String? errorText;
 
-  /// Called on every edit.
+  /// Called on each change.
   final ValueChanged<String>? onChanged;
 
-  /// Whether the field is editable (disabled paints without opacity).
+  /// Called when the keyboard action is pressed.
+  final ValueChanged<String>? onSubmitted;
+
+  /// Whether the field accepts input.
   final bool enabled;
 
-  /// Optional external focus node shared with the focus ring.
+  /// Optional external focus node.
   final FocusNode? focusNode;
 
-  /// Whether to request focus on insertion.
+  /// Whether to take focus when first shown.
   final bool autofocus;
 
   /// Keyboard type.
   final TextInputType? keyboardType;
 
-  /// Defaults to true; class-code/apelido call sites pass false.
+  /// Keyboard action button.
+  final TextInputAction? textInputAction;
+
+  /// Automatic capitalization.
+  final TextCapitalization textCapitalization;
+
+  /// Input formatters.
+  final List<TextInputFormatter>? inputFormatters;
+
+  /// Maximum length; no counter is shown.
+  final int? maxLength;
+
+  /// Whether to autocorrect.
   final bool autocorrect;
 
-  /// Defaults to true; class-code/apelido call sites pass false.
+  /// Whether to show keyboard suggestions.
   final bool enableSuggestions;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final cs = theme.colorScheme;
+    final scheme = theme.colorScheme;
+
+    OutlineInputBorder border(Color color, double width) => OutlineInputBorder(
+      borderRadius: const BorderRadius.all(Radius.circular(RadiusTokens.sm)),
+      borderSide: BorderSide(color: color, width: width),
+    );
 
     final decoration = InputDecoration(
       labelText: labelText,
       hintText: hintText,
       helperText: helperText,
       errorText: errorText,
+      helperMaxLines: 4,
+      errorMaxLines: 4,
+      counterText: '',
+      floatingLabelBehavior: FloatingLabelBehavior.always,
       filled: true,
-      fillColor: enabled ? cs.surfaceContainerHigh : cs.surfaceContainer,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(RadiusTokens.sm),
-        borderSide: BorderSide(color: cs.outline, width: BorderWidthTokens.defaultWidth),
+      fillColor: enabled
+          ? scheme.surfaceContainerHigh
+          : scheme.surfaceContainer,
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: SpaceTokens.md,
+        vertical: SpaceTokens.md,
       ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(RadiusTokens.sm),
-        borderSide: BorderSide(color: cs.outline, width: BorderWidthTokens.defaultWidth),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(RadiusTokens.sm),
-        borderSide: BorderSide(color: cs.primary, width: BorderWidthTokens.selected),
-      ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(RadiusTokens.sm),
-        borderSide: BorderSide(color: cs.error, width: BorderWidthTokens.selected),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(RadiusTokens.sm),
-        borderSide: BorderSide(color: cs.error, width: BorderWidthTokens.selected),
-      ),
-      disabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(RadiusTokens.sm),
-        borderSide: BorderSide(color: cs.onSurfaceVariant, width: BorderWidthTokens.defaultWidth),
+      enabledBorder: border(scheme.outline, BorderWidthTokens.standard),
+      focusedBorder: border(scheme.primary, BorderWidthTokens.selected),
+      errorBorder: border(scheme.error, BorderWidthTokens.selected),
+      focusedErrorBorder: border(scheme.error, BorderWidthTokens.selected),
+      disabledBorder: border(
+        scheme.onSurfaceVariant,
+        BorderWidthTokens.standard,
       ),
       labelStyle: theme.textTheme.labelLarge?.copyWith(
-        color: enabled ? cs.onSurface : cs.onSurfaceVariant,
+        color: enabled ? scheme.onSurface : scheme.onSurfaceVariant,
       ),
-      hintStyle: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
-      helperStyle: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
-      errorStyle: theme.textTheme.bodySmall?.copyWith(color: cs.error),
+      floatingLabelStyle: theme.textTheme.labelLarge?.copyWith(
+        color: enabled ? scheme.onSurface : scheme.onSurfaceVariant,
+      ),
+      hintStyle: theme.textTheme.bodyMedium?.copyWith(
+        color: scheme.onSurfaceVariant,
+      ),
+      helperStyle: theme.textTheme.bodySmall?.copyWith(
+        color: scheme.onSurfaceVariant,
+      ),
+      errorStyle: theme.textTheme.bodySmall?.copyWith(color: scheme.error),
     );
 
-    return AppFocusRingWrapper(
+    return AppFocusable(
       radius: RadiusTokens.sm,
       focusNode: focusNode,
-      child: (context, node) => TextField(
+      builder: (context, node) => TextField(
         controller: controller,
         onChanged: onChanged,
+        onSubmitted: onSubmitted,
         enabled: enabled,
         focusNode: node,
         autofocus: autofocus,
         keyboardType: keyboardType,
+        textInputAction: textInputAction,
+        textCapitalization: textCapitalization,
+        inputFormatters: inputFormatters,
+        maxLength: maxLength,
         autocorrect: autocorrect,
         enableSuggestions: enableSuggestions,
-        style: theme.textTheme.bodyMedium?.copyWith(
-          color: enabled ? cs.onSurface : cs.onSurfaceVariant,
+        style: theme.textTheme.bodyLarge?.copyWith(
+          color: enabled ? scheme.onSurface : scheme.onSurfaceVariant,
         ),
         decoration: decoration,
       ),

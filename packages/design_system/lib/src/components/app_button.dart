@@ -1,24 +1,28 @@
-import 'package:design_system/app_colors.dart';
-import 'package:design_system/src/components/focus_ring.dart';
-import 'package:design_system/src/generated/tokens.g.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Variants of an [AppButton].
-enum AppButtonVariant { filled, outlined, text }
+import '../generated/tokens.g.dart';
+import 'focus_ring.dart';
 
-/// The design system's button: a real Material button (filled/outlined/
-/// text) sized for a 56 dp minimum height and a 12 dp corner, with readable
-/// disabled colors painted through `WidgetStateProperty.resolveWith` — no
-/// opacity tricks, so a disabled button still clears 4.5:1.
-///
-/// The focus ring is drawn *outside* the button edge (see [AppFocusRing]) by
-/// [AppFocusRingWrapper]; when an external [focusNode] is passed, the same
-/// node drives that ring and the button.
+/// Variants of [AppButton].
+enum AppButtonVariant {
+  /// Principal: filled with `primary`.
+  filled,
+
+  /// Secundário: `primary` 2 dp border, no fill.
+  outlined,
+
+  /// Texto: no border, no fill.
+  text,
+}
+
+/// The design system's button: 56 dp minimum height, 12 dp corners, label
+/// that wraps at large text sizes and a readable disabled state (solid
+/// colors at 4.5:1 or more, never opacity).
 class AppButton extends StatelessWidget {
   /// Creates an [AppButton].
   const AppButton({
     required this.label,
-    this.onPressed,
+    required this.onPressed,
     this.variant = AppButtonVariant.filled,
     this.icon,
     this.focusNode,
@@ -26,125 +30,126 @@ class AppButton extends StatelessWidget {
     super.key,
   });
 
-  /// Visible label (also the button's semantics label).
+  /// Visible label, also read by screen readers.
   final String label;
 
-  /// Called when pressed; null paints the disabled look and semantics.
+  /// Called on tap; null disables the button.
   final VoidCallback? onPressed;
 
-  /// Which material button this is.
+  /// Which variant this is.
   final AppButtonVariant variant;
 
-  /// Optional leading material icon, shown before [label].
+  /// Optional decorative icon before [label].
   final IconData? icon;
 
-  /// Optional external focus node shared with the focus ring.
+  /// Optional external focus node.
   final FocusNode? focusNode;
 
-  /// Whether to request focus on insertion.
+  /// Whether to take focus when first shown.
   final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    final disabledFg = cs.onSurfaceVariant;
-    final disabledBg = cs.surfaceContainerHigh;
-    final labelStyle = theme.textTheme.labelLarge;
+    final scheme = theme.colorScheme;
 
-    WidgetStateProperty<Color?> resolved(
-      Color enabled,
-      Color disabled,
-    ) => WidgetStateProperty.resolveWith<Color?>((states) =>
-        states.contains(WidgetState.disabled) ? disabled : enabled);
+    WidgetStateProperty<Color> colors(Color enabled, Color disabled) =>
+        WidgetStateProperty.resolveWith(
+          (states) =>
+              states.contains(WidgetState.disabled) ? disabled : enabled,
+        );
 
-    final style = ButtonStyle(
-      minimumSize: const WidgetStatePropertyAll(
-        Size(88, SizeTokens.touchTargetComfortable),
+    const transparent = Color(0x00000000);
+    final (background, foreground, border) = switch (variant) {
+      AppButtonVariant.filled => (
+        colors(scheme.primary, scheme.surfaceContainerHigh),
+        colors(scheme.onPrimary, scheme.onSurfaceVariant),
+        null,
       ),
-      tapTargetSize: MaterialTapTargetSize.padded,
-      shape: WidgetStatePropertyAll(
-        RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(RadiusTokens.md),
-          side: variant == AppButtonVariant.outlined
-              ? BorderSide(color: cs.onSurfaceVariant, width: 1)
-              : BorderSide.none,
+      AppButtonVariant.outlined => (
+        colors(transparent, transparent),
+        colors(scheme.primary, scheme.onSurfaceVariant),
+        WidgetStateProperty.resolveWith(
+          (states) => BorderSide(
+            color: states.contains(WidgetState.disabled)
+                ? scheme.onSurfaceVariant
+                : scheme.primary,
+            width: BorderWidthTokens.selected,
+          ),
         ),
       ),
-      textStyle: WidgetStatePropertyAll(labelStyle),
-      textAlign: TextAlign.center,
-    );
+      AppButtonVariant.text => (
+        colors(transparent, transparent),
+        colors(scheme.primary, scheme.onSurfaceVariant),
+        null,
+      ),
+    };
 
-    final ButtonStyle variantStyle;
-    switch (variant) {
-      case AppButtonVariant.filled:
-        variantStyle = style.copyWith(
-          backgroundColor: resolved(cs.primary, disabledBg),
-          foregroundColor: resolved(cs.onPrimary, disabledFg),
-        );
-      case AppButtonVariant.outlined:
-        variantStyle = style.copyWith(
-          backgroundColor: resolved(Colors.transparent, disabledBg),
-          foregroundColor: resolved(cs.onSurface, disabledFg),
-          side: WidgetStateProperty.resolveWith<BorderSide?>((states) =>
-              BorderSide(
-                color: states.contains(WidgetState.disabled)
-                    ? cs.onSurfaceVariant
-                    : cs.primary,
-                width: BorderWidthTokens.selected,
-              )),
-        );
-      case AppButtonVariant.text:
-        variantStyle = style.copyWith(
-          backgroundColor: resolved(Colors.transparent, Colors.transparent),
-          foregroundColor: resolved(cs.primary, disabledFg),
-        );
-    }
+    final style = ButtonStyle(
+      backgroundColor: background,
+      foregroundColor: foreground,
+      side: border,
+      overlayColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.pressed)
+            ? foreground.resolve(states).withValues(alpha: 0.12)
+            : transparent,
+      ),
+      elevation: const WidgetStatePropertyAll(0),
+      minimumSize: const WidgetStatePropertyAll(
+        Size(SizeTokens.touchTarget, SizeTokens.touchTargetComfortable),
+      ),
+      padding: const WidgetStatePropertyAll(
+        EdgeInsets.symmetric(
+          horizontal: SpaceTokens.lg,
+          vertical: SpaceTokens.sm,
+        ),
+      ),
+      tapTargetSize: MaterialTapTargetSize.padded,
+      textStyle: WidgetStatePropertyAll(theme.textTheme.labelLarge),
+      shape: const WidgetStatePropertyAll(
+        RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(RadiusTokens.md)),
+        ),
+      ),
+    );
 
     final child = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (icon != null) ...[
-          ExcludeSemantics(child: Icon(icon)),
+          Icon(icon, size: SizeTokens.icon),
           const SizedBox(width: SpaceTokens.xs),
         ],
-        Flexible(child: Text(label, softWrap: true, textAlign: TextAlign.center)),
+        Flexible(child: Text(label, textAlign: TextAlign.center)),
       ],
     );
 
-    Widget button(FocusNode node) {
-      switch (variant) {
-        case AppButtonVariant.filled:
-          return FilledButton(
-            onPressed: onPressed,
-            focusNode: node,
-            autofocus: autofocus,
-            style: variantStyle,
-            child: child,
-          );
-        case AppButtonVariant.outlined:
-          return OutlinedButton(
-            onPressed: onPressed,
-            focusNode: node,
-            autofocus: autofocus,
-            style: variantStyle,
-            child: child,
-          );
-        case AppButtonVariant.text:
-          return TextButton(
-            onPressed: onPressed,
-            focusNode: node,
-            autofocus: autofocus,
-            style: variantStyle,
-            child: child,
-          );
-      }
-    }
-
-    return AppFocusRingWrapper(
+    return AppFocusable(
       radius: RadiusTokens.md,
       focusNode: focusNode,
-      child: (context, node) => button(node),
+      builder: (context, node) => switch (variant) {
+        AppButtonVariant.filled => FilledButton(
+          onPressed: onPressed,
+          focusNode: node,
+          autofocus: autofocus,
+          style: style,
+          child: child,
+        ),
+        AppButtonVariant.outlined => OutlinedButton(
+          onPressed: onPressed,
+          focusNode: node,
+          autofocus: autofocus,
+          style: style,
+          child: child,
+        ),
+        AppButtonVariant.text => TextButton(
+          onPressed: onPressed,
+          focusNode: node,
+          autofocus: autofocus,
+          style: style,
+          child: child,
+        ),
+      },
     );
   }
 }

@@ -1,130 +1,118 @@
-import 'package:design_system/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A focused decoration drawn *outside* a control: a 3 dp ring in the
-/// `focus` token color with a 2 dp gap to the element edge. That is the
-/// shape of the Figma focus ring (offset 2, outer 3 dp), and it exists
-/// because Material 3 has no built-in outer focus ring — the inner
-/// highlight an `InkWell` draws at the shape edge reads badly next to a
-/// 1–2 dp border.
+import '../app_colors.dart';
+import '../generated/tokens.g.dart';
+
+/// Gap between a control's edge and its focus ring (Figma: offset 2 dp).
+const double focusRingGap = 2;
+
+/// Paints the 3 dp keyboard focus ring in the `focus` token color *outside*
+/// [child], 2 dp away from its edge, when [focused] is true.
 ///
-/// The ring is drawn with [DecoratedBox] *around* the child and the child
-/// is inset by ring width + gap on every side, so the painted bounds of a
-/// focused control do not grow: exchanging a transparent ring for a colored
-/// one keeps every child at the same position.
+/// The ring is painted, not laid out: a focused control keeps its size and
+/// position. Material 3 has no outer focus ring, and its inner overlay reads
+/// badly next to 1 to 2 dp borders.
 class AppFocusRing extends StatelessWidget {
-  /// Wraps [child] so it gets the ring when [focused] is true.
+  /// Wraps [child] with the ring.
   const AppFocusRing({
-    required this.child,
     required this.focused,
     required this.radius,
+    required this.child,
     super.key,
   });
 
-  /// The control the ring belongs to.
-  final Widget child;
-
-  /// Whether the control (or its subtree) currently has focus.
+  /// Whether the ring is shown.
   final bool focused;
 
-  /// Corner radius of the control; the ring is concentric with it.
+  /// Corner radius of [child]; the ring is concentric with it.
   final double radius;
 
-  @override
-  Widget build(BuildContext context) {
-    final focusColor = AppColors.of(context).focus;
-    const ringWidth = 3.0; // BorderWidthTokens.focus
-    const gap = 2.0;
-    final inset = ringWidth + gap;
+  /// The control.
+  final Widget child;
 
-    return Padding(
-      padding: EdgeInsets.all(inset),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border.all(
-            color: focused ? focusColor : const Color(0x00000000),
-            width: ringWidth,
-          ),
-          borderRadius: BorderRadius.circular(radius + gap),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(gap),
-          child: child,
-        ),
-      ),
-    );
-  }
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    foregroundPainter: focused
+        ? _RingPainter(color: AppColors.of(context).focus, radius: radius)
+        : null,
+    child: child,
+  );
 }
 
-/// Owns the [FocusNode] of an interactive App* component and paints the
-/// [AppFocusRing] around it from `Focus.onFocusChange`.
+/// Builds a control with a [FocusNode] and shows [AppFocusRing] while that
+/// node has focus.
 ///
-/// Stateful because the focus state lives in the widget: value flips on
-/// focus change, the ring repaints.
-class AppFocusRingWrapper extends StatefulWidget {
-  /// Wraps [child] with a shared focus node and the focus ring.
-  ///
-  /// [child] must be a builder using [focusNode] so the wrapped control
-  /// (InkWell/TextField/NavigationBar destination...) reacts to the same
-  /// node the ring listens to.
-  const AppFocusRingWrapper({
-    required this.child,
+/// The node is only listened to, never attached here, so the control is the
+/// single owner of its focus.
+class AppFocusable extends StatefulWidget {
+  /// Creates an [AppFocusable].
+  const AppFocusable({
     required this.radius,
+    required this.builder,
     this.focusNode,
     super.key,
   });
 
-  /// Builds the control with the wrapper's [focusNode].
-  final Widget Function(BuildContext context, FocusNode focusNode) child;
-
-  /// Corner radius of the wrapped control.
+  /// Corner radius of the control.
   final double radius;
 
-  /// Optional external focus node; an internal one is created when null.
+  /// Builds the control, which must use the given node.
+  final Widget Function(BuildContext context, FocusNode focusNode) builder;
+
+  /// External node; an internal one is created when null.
   final FocusNode? focusNode;
 
   @override
-  State<AppFocusRingWrapper> createState() => _AppFocusRingWrapperState();
+  State<AppFocusable> createState() => _AppFocusableState();
 }
 
-class _AppFocusRingWrapperState extends State<AppFocusRingWrapper> {
-  FocusNode? _internalNode;
-  bool _focused = false;
+class _AppFocusableState extends State<AppFocusable> {
+  FocusNode? _ownNode;
 
-  FocusNode get _node => widget.focusNode ??= _internalNode ??= FocusNode();
-
-  @override
-  void didUpdateWidget(AppFocusRingWrapper oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.focusNode != widget.focusNode) {
-      if (_focused) _focused = false;
-    }
-  }
+  FocusNode get _node => widget.focusNode ?? (_ownNode ??= FocusNode());
 
   @override
   void dispose() {
-    _internalNode?.dispose();
+    _ownNode?.dispose();
     super.dispose();
-  }
-
-  void _setFocused(bool value) {
-    if (_focused == value) return;
-    setState(() => _focused = value);
   }
 
   @override
   Widget build(BuildContext context) {
     final node = _node;
-    return Focus(
-      focusNode: node,
-      onFocusChange: _setFocused,
-      child: AppFocusRing(
-        focused: _focused,
+    return ListenableBuilder(
+      listenable: node,
+      builder: (context, child) => AppFocusRing(
+        focused: node.hasFocus,
         radius: widget.radius,
-        child: Builder(
-          builder: (context) => widget.child(context, node),
-        ),
+        child: child!,
       ),
+      child: widget.builder(context, node),
     );
   }
+}
+
+class _RingPainter extends CustomPainter {
+  const _RingPainter({required this.color, required this.radius});
+
+  final Color color;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const width = BorderWidthTokens.focus;
+    const outset = focusRingGap + width / 2;
+    final rect = (Offset.zero & size).inflate(outset);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(rect, Radius.circular(radius + outset)),
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = width,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter oldDelegate) =>
+      color != oldDelegate.color || radius != oldDelegate.radius;
 }

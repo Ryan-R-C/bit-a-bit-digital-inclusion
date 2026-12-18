@@ -1,60 +1,111 @@
-import 'package:design_system/app_colors.dart';
-import 'package:design_system/src/components/focus_ring.dart';
-import 'package:design_system/src/generated/tokens.g.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The 3 provisional navigation destinations for the app's bottom bar.
-///
-/// Início (home), Medalhas (awards), Ajustes (settings) — fixed order.
-/// The destination index maps to [currentIndex] in [AppNavigationBar].
+import '../app_colors.dart';
+import '../generated/tokens.g.dart';
+
+/// A destination of [AppNavigationBar].
+final class AppDestination {
+  /// Creates an [AppDestination].
+  const AppDestination({
+    required this.label,
+    required this.icon,
+    required this.selectedIcon,
+  });
+
+  /// Visible label, always shown.
+  final String label;
+
+  /// Icon when not selected.
+  final IconData icon;
+
+  /// Icon when selected (filled), so selection is not color alone.
+  final IconData selectedIcon;
+}
+
+/// Bottom navigation with labels always visible and a selection shown by
+/// the indicator, a filled icon and the selected semantics.
 class AppNavigationBar extends StatelessWidget {
   /// Creates an [AppNavigationBar].
   const AppNavigationBar({
     required this.currentIndex,
     required this.onDestinationSelected,
+    this.destinations = provisionalDestinations,
     super.key,
   });
 
-  /// Index of the currently selected destination.
+  /// Provisional destinations until stage 10 confirms them.
+  static const provisionalDestinations = [
+    AppDestination(
+      label: 'Início',
+      icon: Icons.home_outlined,
+      selectedIcon: Icons.home,
+    ),
+    AppDestination(
+      label: 'Medalhas',
+      icon: Icons.emoji_events_outlined,
+      selectedIcon: Icons.emoji_events,
+    ),
+    AppDestination(
+      label: 'Ajustes',
+      icon: Icons.settings_outlined,
+      selectedIcon: Icons.settings,
+    ),
+  ];
+
+  /// Index of the selected destination.
   final int currentIndex;
 
-  /// Called with the destination index when the user taps one.
+  /// Called with the index of the tapped destination.
   final ValueChanged<int> onDestinationSelected;
 
-  static const List<_NavDest> _destinations = [
-    _NavDest(Icons.home, Icons.home_outlined, 'Início'),
-    _NavDest(Icons.emoji_events, Icons.emoji_events_outlined, 'Medalhas'),
-    _NavDest(Icons.settings, Icons.settings_outlined, 'Ajustes'),
-  ];
+  /// The destinations, in order.
+  final List<AppDestination> destinations;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-
-    return NavigationBar(
-      backgroundColor: cs.surfaceContainer,
-      indicatorColor: cs.primaryContainer,
-      elevation: Theme.of(context).brightness == Brightness.light ? 2 : 0,
-      selectedIndex: currentIndex,
-      onDestinationSelected: onDestinationSelected,
-      destinations: _destinations.asMap().entries.map((e) {
-        final index = e.key;
-        final dest = e.value;
-
-        return NavigationDestination(
-          icon: Icon(index == currentIndex ? dest.selectedIcon : dest.icon),
-          label: dest.label,
-        );
-      }).toList(),
+    final scheme = theme.colorScheme;
+    final focus = AppColors.of(context).focus;
+    return NavigationBarTheme(
+      data: NavigationBarThemeData(
+        backgroundColor: scheme.surfaceContainer,
+        indicatorColor: scheme.primaryContainer,
+        elevation: 0,
+        height: 80,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        overlayColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.focused)
+              ? focus.withValues(alpha: 0.24)
+              : const Color(0x00000000),
+        ),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => theme.textTheme.labelLarge?.copyWith(
+            color: states.contains(WidgetState.selected)
+                ? scheme.onSurface
+                : scheme.onSurfaceVariant,
+          ),
+        ),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            size: SizeTokens.icon,
+            color: states.contains(WidgetState.selected)
+                ? scheme.onPrimaryContainer
+                : scheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+      child: NavigationBar(
+        selectedIndex: currentIndex,
+        onDestinationSelected: onDestinationSelected,
+        destinations: [
+          for (final destination in destinations)
+            NavigationDestination(
+              icon: Icon(destination.icon),
+              selectedIcon: Icon(destination.selectedIcon),
+              label: destination.label,
+            ),
+        ],
+      ),
     );
   }
-}
-
-class _NavDest {
-  const _NavDest(this.icon, this.selectedIcon, this.label);
-
-  final IconData icon;
-  final IconData selectedIcon;
-  final String label;
 }

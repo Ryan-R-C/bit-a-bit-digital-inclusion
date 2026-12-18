@@ -1,60 +1,70 @@
-import 'package:design_system/app_colors.dart';
-import 'package:design_system/src/generated/tokens.g.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Linear progress bar that always shows the percentage text (or an
-/// optional custom label) so the value is readable without color alone.
-///
-/// The bar itself uses `success` for the fill and `rewardContainer` for the
-/// track, both from tokens, with a 12 dp height and a fully rounded track.
-/// The percentage text is `onSurfaceVariant` in the `caption` style so it
-/// stays readable on any background.
-class AppProgressBar extends StatelessWidget {
-  /// Creates an [AppProgressBar].
-  const AppProgressBar({
-    required this.value,
-    this.label,
-    this.showPercentage = true,
-    super.key,
-  });
+import '../generated/tokens.g.dart';
 
-  /// Progress value in [0, 1]. Clamped by [LinearProgressIndicator].
+/// Progress bar that always writes the number next to it (e.g. "40%").
+///
+/// Screen readers hear the [label] and the percentage once, as one node.
+class AppProgressBar extends StatelessWidget {
+  /// Creates an [AppProgressBar] for [value] from 0 to 1.
+  const AppProgressBar({required this.value, this.label, super.key})
+    : assert(value >= 0 && value <= 1, 'value must be between 0 and 1');
+
+  /// Progress from 0 to 1.
   final double value;
 
-  /// Optional custom label shown right of the bar (e.g. "Carregando").
+  /// What is measured (e.g. "Progresso do módulo"); shown above the bar.
   final String? label;
-
-  /// Whether to show the percentage (default true).
-  final bool showPercentage;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    final ext = AppColors.of(context);
+    final scheme = theme.colorScheme;
+    final percent = '${(value * 100).round()}%';
+    final textStyle = theme.textTheme.bodySmall?.copyWith(
+      color: scheme.onSurfaceVariant,
+    );
 
-    final percentText = showPercentage ? '${(value * 100).round()}%' : null;
-    final showLabel = label != null || showPercentage;
-
-    return Row(
-      children: [
-        Expanded(
-          child: LinearProgressIndicator(
-            value: value,
-            minHeight: SizeTokens.progressBar,
-            borderRadius: BorderRadius.circular(RadiusTokens.full),
-            color: ext.success,
-            backgroundColor: ext.rewardContainer,
-          ),
+    return Semantics(
+      container: true,
+      label: label,
+      value: percent,
+      child: ExcludeSemantics(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (label != null) ...[
+              Text(label!, style: textStyle),
+              const SizedBox(height: SpaceTokens.xxs),
+            ],
+            Row(
+              children: [
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(RadiusTokens.full),
+                    ),
+                    child: LinearProgressIndicator(
+                      value: value,
+                      minHeight: SizeTokens.progressBar,
+                      color: scheme.primary,
+                      backgroundColor: scheme.surfaceContainerHigh,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: SpaceTokens.sm),
+                Text(
+                  percent,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: scheme.onSurface,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
-        if (showLabel) ...[
-          const SizedBox(width: SpaceTokens.sm),
-          Text(
-            label ?? percentText!,
-            style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
-          ),
-        ],
-      ],
+      ),
     );
   }
 }

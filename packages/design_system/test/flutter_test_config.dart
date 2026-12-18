@@ -1,75 +1,68 @@
-/// Test configuration for the design system package.
-///
-/// - Loads Atkinson Hyperlegible Next variable font for golden tests.
-/// - Registers the OFL license via LicenseRegistry.
-/// - Sets 0.5% tolerance for golden comparisons.
-import 'dart:typed_data';
+import 'dart:async';
+import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:design_system/design_system.dart';
 
-/// Tolerance comparator for goldens (0.5% = 0.005).
-class _TolerantGoldenFileComparator extends LocalFileComparator {
-  /// Creates a comparator with [precisionTolerance] as the max allowed
-  /// percentage of differing pixels.
-  _TolerantGoldenFileComparator(Uri testFile, {required this.precisionTolerance})
-      : assert(0 <= precisionTolerance && precisionTolerance <= 1),
-        super(testFile);
+/// Share of pixels a golden may differ by (plan, question 4): font
+/// rasterization can change a few pixels between machines.
+const goldenTolerance = 0.005;
 
-  final double precisionTolerance;
-
-  @override
-  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
-    final ComparisonResult result = await GoldenFileComparator.compareLists(
-      imageBytes,
-      await getGoldenBytes(golden),
-    );
-    final bool passed = result.passed || result.diffPercent <= precisionTolerance;
-    if (passed) {
-      result.dispose();
-      return true;
-    }
-    final String error = await generateFailureOutput(result, golden, basedir);
-    result.dispose();
-    throw FlutterError(error);
-  }
-}
-
-/// Loads custom fonts and registers licenses before tests.
+/// Loads the real fonts (not Ahem), so goldens show real line breaks, and
+/// compares goldens with [goldenTolerance].
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
-  // Load the custom variable font.
-  final loader = FontLoader('Atkinson Hyperlegible Next')
-    ..addFontFromAsset('fonts/AtkinsonHyperlegibleNext-Variable.ttf');
-  await loader.load();
-
-  // Register the OFL license (idempotent guard).
-  _registerDesignSystemLicenses();
-
-  // Set golden comparator with 0.5% tolerance.
-  goldenFileComparator = _TolerantGoldenFileComparator(
-    Uri.parse('packages/design_system/test/'),
-    precisionTolerance: 0.005,
+  TestWidgetsFlutterBinding.ensureInitialized();
+  await _load(
+    'packages/design_system/Atkinson Hyperlegible Next',
+    File('fonts/AtkinsonHyperlegibleNext-Variable.ttf'),
   );
-
+  final materialFonts = _flutterRoot();
+  if (materialFonts != null) {
+    await _load(
+      'MaterialIcons',
+      File('${materialFonts.path}/MaterialIcons-Regular.otf'),
+    );
+  }
+  if (goldenFileComparator case final LocalFileComparator local) {
+    goldenFileComparator = _TolerantComparator(local.basedir.resolve('x'));
+  }
   await testMain();
 }
 
-/// Guard to ensure licenses are only registered once.
-bool _licensesRegistered = false;
+Future<void> _load(String family, File file) async {
+  final bytes = file.readAsBytesSync();
+  await (FontLoader(
+    family,
+  )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+}
 
-Future<void> _registerDesignSystemLicenses() async {
-  if (_licensesRegistered) return;
-  _licensesRegistered = true;
+/// The SDK folder with the Material icon font, found from the test runner.
+Directory? _flutterRoot() {
+  var dir = File(Platform.resolvedExecutable).parent;
+  while (dir.parent.path != dir.path) {
+    final fonts = Directory('${dir.path}/bin/cache/artifacts/material_fonts');
+    if (fonts.existsSync()) return fonts;
+    dir = dir.parent;
+  }
+  return null;
+}
 
-  final oflText = await rootBundle.loadString('packages/design_system/fonts/OFL.txt');
-  LicenseRegistry.addLicense(
-    Stream.value(
-      LicenseEntry(
-        ['design_system'],
-        oflText,
-        url: 'https://github.com/google/fonts/tree/main/ofl/atkinsonhyperlegiblenext',
-      ),
-    ),
-  );
+class _TolerantComparator extends LocalFileComparator {
+  _TolerantComparator(super.testFile);
+
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    final result = await GoldenFileComparator.compareLists(
+      imageBytes,
+      await getGoldenBytes(golden),
+    );
+    if (result.passed || result.diffPercent <= goldenTolerance) {
+      result.dispose();
+      return true;
+    }
+    final error = await generateFailureOutput(result, golden, basedir);
+    result.dispose();
+    throw FlutterError(error);
+  }
 }

@@ -114,6 +114,13 @@
       },
       "$description": "Altura de botões principais e de opções de resposta."
     },
+    "lessonCard": {
+      "$value": {
+        "value": 72,
+        "unit": "px"
+      },
+      "$description": "Altura mínima do cartão de lição e do cartão de módulo; cresce com o texto."
+    },
     "icon": {
       "$value": {
         "value": 24,

@@ -1,29 +1,31 @@
-import 'package:design_system/app_colors.dart';
-import 'package:design_system/src/generated/tokens.g.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Kinds of an [AppMedal].
+import '../app_colors.dart';
+import '../generated/tokens.g.dart';
+
+/// The three medals of RN-30.
 enum MedalKind {
-  /// "Módulo concluído"
+  /// Finished a module.
   moduleCompleted,
 
-  /// "Lição com 100%"
+  /// 100% in a lesson.
   lessonPerfect,
 
-  /// "Narração"
+  /// Listened to a narration.
   narration,
 }
 
-/// Whether the medal has been earned.
-enum MedalState { earned, locked }
+/// Whether a medal was earned.
+enum MedalState {
+  /// Earned.
+  earned,
 
-/// Pill-shaped medal (full radius), earned or locked.
-///
-/// Earned: `rewardContainer` bg, `reward` 2 dp border, `emoji_events` 32
-/// in `reward`, text `onRewardContainer`. Locked: `surfaceContainer` bg,
-/// `onSurfaceVariant` text, `lock_outline`.
-///
-/// Semantics: "Medalha: Módulo concluído. Conquistada." / "… A conquistar."
+  /// Still to earn.
+  locked,
+}
+
+/// A medal (RN-30): pill with icon, name and its state in words
+/// ("Conquistada" or "A conquistar"), never by color alone.
 class AppMedal extends StatelessWidget {
   /// Creates an [AppMedal].
   const AppMedal({
@@ -33,64 +35,95 @@ class AppMedal extends StatelessWidget {
     super.key,
   });
 
-  /// Which medal this is.
+  /// Which medal.
   final MedalKind kind;
 
-  /// Whether it has been earned.
+  /// Earned or not.
   final MedalState state;
 
-  /// Optional description below the name.
+  /// Optional detail (e.g. the module name).
   final String? description;
+
+  /// Visible name of each medal (provisional texts until stage 10).
+  static String nameOf(MedalKind kind) => switch (kind) {
+    MedalKind.moduleCompleted => 'Módulo concluído',
+    MedalKind.lessonPerfect => '100% numa lição',
+    MedalKind.narration => 'Narração',
+  };
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final ext = AppColors.of(context);
-
+    final scheme = theme.colorScheme;
+    final colors = AppColors.of(context);
     final earned = state == MedalState.earned;
-
-    final (String name, String ptBrSuffix) = switch (kind) {
-      MedalKind.moduleCompleted => ('Módulo concluído', earned ? ' Conquistada.' : ' A conquistar.'),
-      MedalKind.lessonPerfect => ('Lição com 100%', earned ? ' Conquistada.' : ' A conquistar.'),
-      MedalKind.narration => ('Narração', earned ? ' Conquistada.' : ' A conquistar.'),
+    final background = earned
+        ? colors.rewardContainer
+        : scheme.surfaceContainer;
+    final foreground = earned
+        ? colors.onRewardContainer
+        : scheme.onSurfaceVariant;
+    final border = earned ? colors.reward : scheme.outline;
+    final icon = switch (kind) {
+      MedalKind.moduleCompleted => Icons.emoji_events,
+      MedalKind.lessonPerfect => Icons.star,
+      MedalKind.narration => Icons.headphones,
     };
 
-    final Color bg = earned ? ext.rewardContainer : theme.colorScheme.surfaceContainer;
-    final Color fg = earned ? ext.onRewardContainer : theme.colorScheme.onSurfaceVariant;
-    final Color borderColor = earned ? ext.reward : Colors.transparent;
-    final IconData icon = earned ? Icons.emoji_events : Icons.lock_outline;
-    final Color iconColor = earned ? ext.reward : theme.colorScheme.onSurfaceVariant;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: SpaceTokens.md,
-        vertical: SpaceTokens.xs,
-      ),
-      decoration: BoxDecoration(
-        color: bg,
-        border: Border.all(color: borderColor, width: BorderWidthTokens.selected),
-        borderRadius: BorderRadius.circular(RadiusTokens.full),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ExcludeSemantics(child: Icon(icon, size: SizeTokens.icon, color: iconColor)),
-          const SizedBox(width: SpaceTokens.xs),
-          Flexible(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(name, style: theme.textTheme.labelLarge?.copyWith(color: fg)),
-                if (description != null)
-                  Text(
-                    description!,
-                    style: theme.textTheme.bodySmall?.copyWith(color: fg),
-                  ),
-              ],
-            ),
+    return Semantics(
+      container: true,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: background,
+          border: Border.all(color: border, width: BorderWidthTokens.selected),
+          borderRadius: const BorderRadius.all(
+            Radius.circular(RadiusTokens.lg),
           ),
-        ],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: SpaceTokens.md,
+            vertical: SpaceTokens.sm,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                earned ? icon : Icons.lock_outline,
+                size: SizeTokens.iconLarge,
+                color: earned ? colors.reward : foreground,
+              ),
+              const SizedBox(width: SpaceTokens.sm),
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      nameOf(kind),
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: foreground,
+                      ),
+                    ),
+                    Text(
+                      earned ? 'Conquistada' : 'A conquistar',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: foreground,
+                      ),
+                    ),
+                    if (description != null)
+                      Text(
+                        description!,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: foreground,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

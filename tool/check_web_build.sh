@@ -2,8 +2,10 @@
 # Checks the web build for resources loaded from outside the app
 # (school lab computers with weak internet, and privacy: CLAUDE.md rules 1 and 3).
 #   - CanvasKit must be bundled locally (--no-web-resources-cdn): error otherwise.
-#   - A reference to fonts.gstatic.com means the fallback font still comes from
-#     Google: warning only, until the app bundles its own font (etapa 9).
+#   - The engine still names fonts.gstatic.com as the default fallback for
+#     missing glyphs; app/web/flutter_bootstrap.js must point that fallback at
+#     the app (fontFallbackBaseUrl): error otherwise. The app font is bundled
+#     in packages/design_system (etapa 9).
 set -euo pipefail
 
 build_dir="${1:-app/build/web}"
@@ -19,8 +21,16 @@ if ! grep -q '"useLocalCanvasKit":true' "$build_dir/flutter_bootstrap.js"; then
 fi
 echo "CanvasKit is bundled locally."
 
+if grep -q 'fonts.gstatic.com' "$build_dir/flutter_bootstrap.js"; then
+  echo "::error::flutter_bootstrap.js loads fonts from fonts.gstatic.com."
+  exit 1
+fi
 if grep -rqI 'fonts.gstatic.com' "$build_dir"; then
-  echo "::warning::The web build references fonts.gstatic.com (fallback font from Google). Bundle the app font in etapa 9."
+  if ! grep -q 'fontFallbackBaseUrl: *"assets/' "$build_dir/flutter_bootstrap.js"; then
+    echo "::error::Fallback fonts would come from fonts.gstatic.com. Set fontFallbackBaseUrl in app/web/flutter_bootstrap.js."
+    exit 1
+  fi
+  echo "Fallback fonts point at the app, not at fonts.gstatic.com."
 else
   echo "No reference to fonts.gstatic.com."
 fi

@@ -1,115 +1,149 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../app_colors.dart';
+import 'app_colors.dart';
 import 'generated/tokens.g.dart';
 
-/// Light and dark themes of the app, built from design tokens.
+/// Light and dark themes of the app, built only from the design tokens.
 abstract final class AppTheme {
-  static const String _fontFamily = 'AtkinsonHyperlegibleNext';
+  /// Family declared in the package's `pubspec.yaml`.
+  static const fontFamily = 'Atkinson Hyperlegible Next';
 
-  static ThemeData light() => _build(Brightness.light);
+  /// Package that bundles [fontFamily].
+  static const fontPackage = 'design_system';
 
-  static ThemeData dark() => _build(Brightness.dark);
+  /// Light theme.
+  static ThemeData light() =>
+      _build(_scheme(Brightness.light), AppColors.light);
 
-  static ThemeData _build(Brightness brightness) {
-    final isLight = brightness == Brightness.light;
+  /// Dark theme.
+  static ThemeData dark() => _build(_scheme(Brightness.dark), AppColors.dark);
 
-    final scheme = ColorScheme(
+  /// A [TextStyle] for [token] in the bundled font. The weight is set on the
+  /// `wght` axis too, because a variable font may ignore `fontWeight` alone.
+  static TextStyle textStyle(TextStyleToken token, {Color? color}) => TextStyle(
+    fontFamily: fontFamily,
+    package: fontPackage,
+    fontSize: token.fontSize,
+    fontWeight: FontWeight.values.firstWhere(
+      (weight) => weight.value == token.fontWeight,
+    ),
+    fontVariations: [FontVariation.weight(token.fontWeight.toDouble())],
+    letterSpacing: token.letterSpacing,
+    height: token.lineHeight,
+    color: color,
+  );
+
+  static ColorScheme _scheme(Brightness brightness) {
+    final dark = brightness == Brightness.dark;
+    Color pick(int light, int darkValue) => Color(dark ? darkValue : light);
+    return ColorScheme(
       brightness: brightness,
-      primary: Color(isLight ? LightColors.primary : DarkColors.primary),
-      onPrimary: Color(isLight ? LightColors.onPrimary : DarkColors.onPrimary),
-      primaryContainer: Color(
-        isLight ? LightColors.primaryContainer : DarkColors.primaryContainer,
+      primary: pick(LightColors.primary, DarkColors.primary),
+      onPrimary: pick(LightColors.onPrimary, DarkColors.onPrimary),
+      primaryContainer: pick(
+        LightColors.primaryContainer,
+        DarkColors.primaryContainer,
       ),
-      onPrimaryContainer: Color(
-        isLight
-            ? LightColors.onPrimaryContainer
-            : DarkColors.onPrimaryContainer,
+      onPrimaryContainer: pick(
+        LightColors.onPrimaryContainer,
+        DarkColors.onPrimaryContainer,
       ),
-      secondary: Color(isLight ? LightColors.reward : DarkColors.reward),
-      onSecondary: Color(isLight ? LightColors.onReward : DarkColors.onReward),
-      secondaryContainer: Color(
-        isLight ? LightColors.rewardContainer : DarkColors.rewardContainer,
+      secondary: pick(LightColors.reward, DarkColors.reward),
+      onSecondary: pick(LightColors.onReward, DarkColors.onReward),
+      secondaryContainer: pick(
+        LightColors.rewardContainer,
+        DarkColors.rewardContainer,
       ),
-      onSecondaryContainer: Color(
-        isLight ? LightColors.onRewardContainer : DarkColors.onRewardContainer,
+      onSecondaryContainer: pick(
+        LightColors.onRewardContainer,
+        DarkColors.onRewardContainer,
       ),
-      tertiary: Color(isLight ? LightColors.success : DarkColors.success),
-      onTertiary: Color(isLight ? LightColors.onSuccess : DarkColors.onSuccess),
-      tertiaryContainer: Color(
-        isLight ? LightColors.successContainer : DarkColors.successContainer,
+      tertiary: pick(LightColors.success, DarkColors.success),
+      onTertiary: pick(LightColors.onSuccess, DarkColors.onSuccess),
+      tertiaryContainer: pick(
+        LightColors.successContainer,
+        DarkColors.successContainer,
       ),
-      onTertiaryContainer: Color(
-        isLight
-            ? LightColors.onSuccessContainer
-            : DarkColors.onSuccessContainer,
+      onTertiaryContainer: pick(
+        LightColors.onSuccessContainer,
+        DarkColors.onSuccessContainer,
       ),
-      error: Color(isLight ? LightColors.error : DarkColors.error),
-      onError: Color(isLight ? LightColors.onError : DarkColors.onError),
-      errorContainer: Color(
-        isLight ? LightColors.errorContainer : DarkColors.errorContainer,
+      error: pick(LightColors.error, DarkColors.error),
+      onError: pick(LightColors.onError, DarkColors.onError),
+      errorContainer: pick(
+        LightColors.errorContainer,
+        DarkColors.errorContainer,
       ),
-      onErrorContainer: Color(
-        isLight ? LightColors.onErrorContainer : DarkColors.onErrorContainer,
+      onErrorContainer: pick(
+        LightColors.onErrorContainer,
+        DarkColors.onErrorContainer,
       ),
-      surface: Color(isLight ? LightColors.surface : DarkColors.surface),
-      onSurface: Color(isLight ? LightColors.onSurface : DarkColors.onSurface),
-      onSurfaceVariant: Color(
-        isLight ? LightColors.onSurfaceVariant : DarkColors.onSurfaceVariant,
+      surface: pick(LightColors.surface, DarkColors.surface),
+      onSurface: pick(LightColors.onSurface, DarkColors.onSurface),
+      onSurfaceVariant: pick(
+        LightColors.onSurfaceVariant,
+        DarkColors.onSurfaceVariant,
       ),
-      surfaceContainer: Color(
-        isLight ? LightColors.surfaceContainer : DarkColors.surfaceContainer,
+      surfaceContainerLowest: pick(LightColors.surface, DarkColors.surface),
+      surfaceContainerLow: pick(LightColors.surface, DarkColors.surface),
+      surfaceContainer: pick(
+        LightColors.surfaceContainer,
+        DarkColors.surfaceContainer,
       ),
-      surfaceContainerHigh: Color(
-        isLight
-            ? LightColors.surfaceContainerHigh
-            : DarkColors.surfaceContainerHigh,
+      surfaceContainerHigh: pick(
+        LightColors.surfaceContainerHigh,
+        DarkColors.surfaceContainerHigh,
       ),
-      inverseSurface: Color(isLight ? DarkColors.surface : LightColors.surface),
-      inversePrimary: Color(isLight ? DarkColors.primary : LightColors.primary),
-      outline: Color(isLight ? LightColors.outline : DarkColors.outline),
-      outlineVariant: Color(
-        isLight ? LightColors.outlineVariant : DarkColors.outlineVariant,
+      surfaceContainerHighest: pick(
+        LightColors.surfaceContainerHigh,
+        DarkColors.surfaceContainerHigh,
       ),
-    );
-
-    final textTheme = _buildTextTheme(scheme, isLight);
-
-    return ThemeData(
-      colorScheme: scheme,
-      textTheme: textTheme,
-      fontFamily: _fontFamily,
-      extensions: [isLight ? AppColors.light : AppColors.dark],
-      materialTapTargetSize: MaterialTapTargetSize.padded,
+      outline: pick(LightColors.outline, DarkColors.outline),
+      outlineVariant: pick(
+        LightColors.outlineVariant,
+        DarkColors.outlineVariant,
+      ),
+      inverseSurface: pick(LightColors.onSurface, DarkColors.onSurface),
+      onInverseSurface: pick(LightColors.surface, DarkColors.surface),
+      inversePrimary: pick(DarkColors.primary, LightColors.primary),
+      surfaceTint: const Color(0x00000000),
     );
   }
 
-  static TextTheme _buildTextTheme(ColorScheme scheme, bool isLight) {
-    final color = isLight
-        ? Color(LightColors.onSurface)
-        : Color(DarkColors.onSurface);
-
-    // Helper to create a TextStyle from a token with the correct color
-    TextStyle styleFromToken(TextStyleToken t, {Color? color}) => TextStyle(
-      fontSize: t.fontSize,
-      fontWeight: FontWeight(t.fontWeight),
-      fontVariations: <FontVariation>[
-        FontVariation('wght', t.fontWeight.toDouble()),
-      ],
-      letterSpacing: t.letterSpacing,
-      height: t.lineHeight,
-      color: color,
-    );
-
+  static TextTheme _textTheme(ColorScheme scheme) {
+    TextStyle style(TextStyleToken token) =>
+        textStyle(token, color: scheme.onSurface);
     return TextTheme(
-      displayLarge: styleFromToken(TypographyTokens.display, color: color),
-      headlineLarge: styleFromToken(TypographyTokens.headline, color: color),
-      titleLarge: styleFromToken(TypographyTokens.title, color: color),
-      titleMedium: styleFromToken(TypographyTokens.titleSmall, color: color),
-      bodyLarge: styleFromToken(TypographyTokens.bodyLarge, color: color),
-      bodyMedium: styleFromToken(TypographyTokens.body, color: color),
-      labelLarge: styleFromToken(TypographyTokens.label, color: color),
-      bodySmall: styleFromToken(TypographyTokens.caption, color: color),
+      displayLarge: style(TypographyTokens.display),
+      headlineLarge: style(TypographyTokens.headline),
+      titleLarge: style(TypographyTokens.title),
+      titleMedium: style(TypographyTokens.titleSmall),
+      bodyLarge: style(TypographyTokens.bodyLarge),
+      bodyMedium: style(TypographyTokens.body),
+      labelLarge: style(TypographyTokens.label),
+      bodySmall: style(TypographyTokens.caption),
+    );
+  }
+
+  static ThemeData _build(ColorScheme scheme, AppColors colors) {
+    final textTheme = _textTheme(scheme);
+    return ThemeData(
+      colorScheme: scheme,
+      scaffoldBackgroundColor: scheme.surface,
+      textTheme: textTheme,
+      fontFamily: fontFamily,
+      package: fontPackage,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+      visualDensity: VisualDensity.standard,
+      extensions: [colors],
+      // Focus is shown by the 3 dp outer ring, not by a tinted overlay.
+      focusColor: const Color(0x00000000),
+      iconTheme: IconThemeData(color: scheme.onSurface, size: SizeTokens.icon),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: scheme.primary,
+        linearTrackColor: scheme.surfaceContainerHigh,
+        linearMinHeight: SizeTokens.progressBar,
+      ),
     );
   }
 }

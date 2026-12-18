@@ -1,23 +1,30 @@
-import 'package:design_system/app_colors.dart';
-import 'package:design_system/src/components/focus_ring.dart';
-import 'package:design_system/src/generated/tokens.g.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// States an [AppAnswerOption] can be in.
-enum AnswerOptionState { normal, selected, correct, notYet, disabled }
+import '../app_colors.dart';
+import '../generated/tokens.g.dart';
+import 'focus_ring.dart';
 
-/// One answer option of an exercise: 56 dp tall at minimum, 12 dp corner,
-/// its state always said in a word (plus an icon and a color, never color
-/// alone).
-///
-/// Borders: normal `outline` 1 dp on `surface`; selected `primary` 2 dp
-/// with a check and *no* fill; correct `successContainer` bg + `success`
-/// 2 dp; "not yet" `errorContainer` + `error` 2 dp; disabled
-/// `onSurfaceVariant` text and border on `surfaceContainer`, `onTap: null`.
-///
-/// The whole option is one semantics node: `MergeSemantics` over a custom
-/// [Semantics] carrying the pt-BR state word as a suffix, so a screen
-/// reader hears "Opção A. Selecionada" once, not twice.
+/// States of [AppAnswerOption].
+enum AnswerOptionState {
+  /// Not chosen.
+  normal,
+
+  /// Chosen, not yet confirmed.
+  selected,
+
+  /// Confirmed and right.
+  correct,
+
+  /// Confirmed and not right: "Ainda não", never "Errado".
+  notYet,
+
+  /// Not available.
+  disabled,
+}
+
+/// One answer option of a challenge: 56 dp minimum height, 12 dp corners,
+/// and a state that never depends on color alone (border width, icon and,
+/// after confirming, a written word).
 class AppAnswerOption extends StatelessWidget {
   /// Creates an [AppAnswerOption].
   const AppAnswerOption({
@@ -29,115 +36,132 @@ class AppAnswerOption extends StatelessWidget {
     super.key,
   });
 
-  /// The visible option text (e.g. "Opção A").
+  /// The option text.
   final String label;
 
-  /// Current state of the option.
+  /// Current state.
   final AnswerOptionState state;
 
-  /// Called when tapped; ignored while [state] is [AnswerOptionState.disabled].
+  /// Called on tap; ignored when [state] is [AnswerOptionState.disabled].
   final VoidCallback? onPressed;
 
-  /// Optional external focus node shared with the focus ring.
+  /// Optional external focus node.
   final FocusNode? focusNode;
 
-  /// Whether to request focus on insertion.
+  /// Whether to take focus when first shown.
   final bool autofocus;
 
-  bool get _disabled => state == AnswerOptionState.disabled;
+  /// Word shown and read for the confirmed states.
+  static const correctWord = 'Certo';
 
-  String get _stateWord {
-    switch (state) {
-      case AnswerOptionState.normal:
-        return '';
-      case AnswerOptionState.selected:
-        return ' Selecionada';
-      case AnswerOptionState.correct:
-        return ' Certa';
-      case AnswerOptionState.notYet:
-        return ' Ainda não';
-      case AnswerOptionState.disabled:
-        return ' Indisponível';
-    }
-  }
-
-  bool get _isSelected =>
-      state == AnswerOptionState.selected || state == AnswerOptionState.correct;
+  /// Word shown and read for a not-yet-right answer.
+  static const notYetWord = 'Ainda não';
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    final ext = AppColors.of(context);
+    final scheme = theme.colorScheme;
+    final colors = AppColors.of(context);
+    final enabled = state != AnswerOptionState.disabled && onPressed != null;
 
-    final (Color bg, Color fg, Color borderColor, double borderWidth) =
-        switch (state) {
-          AnswerOptionState.normal =>
-            (cs.surface, cs.onSurface, cs.outline, BorderWidthTokens.defaultWidth),
-          AnswerOptionState.selected =>
-            (cs.surface, cs.onSurface, cs.primary, BorderWidthTokens.selected),
-          AnswerOptionState.correct =>
-            (ext.successContainer, ext.onSuccessContainer, ext.success, BorderWidthTokens.selected),
-          AnswerOptionState.notYet =>
-            (cs.errorContainer, cs.onErrorContainer, cs.error, BorderWidthTokens.selected),
-          AnswerOptionState.disabled =>
-            (cs.surfaceContainer, cs.onSurfaceVariant, cs.onSurfaceVariant, BorderWidthTokens.defaultWidth),
-        };
-
-    final (IconData? icon, Color? iconColor) = switch (state) {
-      AnswerOptionState.normal => (null, null),
-      AnswerOptionState.selected => (Icons.check, cs.primary),
-      AnswerOptionState.correct => (Icons.check_circle, ext.onSuccessContainer),
-      AnswerOptionState.notYet => (Icons.refresh, cs.onErrorContainer),
-      AnswerOptionState.disabled => (null, null),
+    final (background, foreground, border, borderWidth) = switch (state) {
+      AnswerOptionState.normal => (
+        scheme.surface,
+        scheme.onSurface,
+        scheme.outline,
+        BorderWidthTokens.standard,
+      ),
+      AnswerOptionState.selected => (
+        scheme.surface,
+        scheme.onSurface,
+        scheme.primary,
+        BorderWidthTokens.selected,
+      ),
+      AnswerOptionState.correct => (
+        colors.successContainer,
+        colors.onSuccessContainer,
+        colors.success,
+        BorderWidthTokens.selected,
+      ),
+      AnswerOptionState.notYet => (
+        colors.notYetContainer,
+        colors.onNotYetContainer,
+        colors.notYet,
+        BorderWidthTokens.selected,
+      ),
+      AnswerOptionState.disabled => (
+        scheme.surfaceContainer,
+        scheme.onSurfaceVariant,
+        scheme.onSurfaceVariant,
+        BorderWidthTokens.standard,
+      ),
     };
 
-    final semanticsLabel = _isSelected ? '$label$_stateWord' : '$label$_stateWord';
+    final (icon, word) = switch (state) {
+      AnswerOptionState.normal => (Icons.radio_button_unchecked, null),
+      AnswerOptionState.selected => (Icons.radio_button_checked, null),
+      AnswerOptionState.correct => (Icons.check_circle, correctWord),
+      AnswerOptionState.notYet => (Icons.replay, notYetWord),
+      AnswerOptionState.disabled => (Icons.radio_button_unchecked, null),
+    };
+
+    final shape = RoundedRectangleBorder(
+      borderRadius: const BorderRadius.all(Radius.circular(RadiusTokens.md)),
+      side: BorderSide(color: border, width: borderWidth),
+    );
 
     return MergeSemantics(
       child: Semantics(
         button: true,
-        selected: _isSelected,
-        enabled: !_disabled,
-        label: semanticsLabel,
-        child: AppFocusRingWrapper(
+        enabled: enabled,
+        selected: state == AnswerOptionState.selected,
+        inMutuallyExclusiveGroup: true,
+        child: AppFocusable(
           radius: RadiusTokens.md,
           focusNode: focusNode,
-          child: (context, node) => Material(
-            color: Colors.transparent,
+          builder: (context, node) => Material(
+            color: background,
+            shape: shape,
             child: InkWell(
               focusNode: node,
               autofocus: autofocus,
-              onTap: _disabled ? null : onPressed,
-              borderRadius: BorderRadius.circular(RadiusTokens.md),
-              child: Container(
+              canRequestFocus: enabled,
+              onTap: enabled ? onPressed : null,
+              customBorder: shape,
+              focusColor: const Color(0x00000000),
+              child: ConstrainedBox(
                 constraints: const BoxConstraints(
                   minHeight: SizeTokens.touchTargetComfortable,
+                  minWidth: double.infinity,
                 ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: SpaceTokens.md,
-                  vertical: SpaceTokens.sm,
-                ),
-                decoration: BoxDecoration(
-                  color: bg,
-                  border: Border.all(color: borderColor, width: borderWidth),
-                  borderRadius: BorderRadius.circular(RadiusTokens.md),
-                ),
-                child: Row(
-                  children: [
-                    if (icon != null) ...[
-                      ExcludeSemantics(
-                        child: Icon(icon, size: SizeTokens.icon, color: iconColor),
-                      ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: SpaceTokens.md,
+                    vertical: SpaceTokens.sm,
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(icon, size: SizeTokens.icon, color: foreground),
                       const SizedBox(width: SpaceTokens.sm),
-                    ],
-                    Expanded(
-                      child: Text(
-                        label,
-                        style: theme.textTheme.bodyMedium?.copyWith(color: fg),
+                      Expanded(
+                        child: Text(
+                          label,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: foreground,
+                          ),
+                        ),
                       ),
-                    ),
-                  ],
+                      if (word != null) ...[
+                        const SizedBox(width: SpaceTokens.sm),
+                        Text(
+                          word,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: foreground,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
               ),
             ),

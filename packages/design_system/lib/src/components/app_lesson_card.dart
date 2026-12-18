@@ -1,27 +1,29 @@
-import 'package:design_system/app_colors.dart';
-import 'package:design_system/src/components/focus_ring.dart';
-import 'package:design_system/src/generated/tokens.g.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// States of a lesson card (RN-27).
-enum LessonCardState { available, done, blocked }
+import '../app_colors.dart';
+import '../generated/tokens.g.dart';
+import 'card_shell.dart';
 
-/// Card that represents a lesson inside a module.
-///
-/// State 1: `available` — `surfaceContainer` bg, play icon, `72 dp` min height,
-/// tap goes to lesson.
-///
-/// State 2: `done` — `successContainer` bg, `onSuccessContainer` text,
-/// check icon, no tap (fully consumed).
-///
-/// State 3: `blocked` — `surface` bg, all text `onSurfaceVariant`, lock
-/// icon, NO tap regardless of callback, semantics announced but disabled.
+/// States of [AppLessonCard].
+enum LessonCardState {
+  /// Open to do.
+  available,
+
+  /// Done; can be redone.
+  done,
+
+  /// Waiting for the previous lesson (RN-27).
+  blocked,
+}
+
+/// A lesson inside a module: 72 dp minimum height, its state in words, and
+/// no action while blocked (RN-27), saying what opens it.
 class AppLessonCard extends StatelessWidget {
   /// Creates an [AppLessonCard].
   const AppLessonCard({
     required this.title,
-    this.subtitle,
     required this.state,
+    this.subtitle,
     this.onTap,
     this.focusNode,
     super.key,
@@ -30,102 +32,86 @@ class AppLessonCard extends StatelessWidget {
   /// Lesson title.
   final String title;
 
-  /// Optional subtitle (e.g. author or tagline).
+  /// Optional detail (e.g. "Lição 2 · 10 min").
   final String? subtitle;
 
-  /// Current availability state per RN-27.
+  /// Current state.
   final LessonCardState state;
 
-  /// Tappable only when [state] is [LessonCardState.available].
+  /// Called on tap; ignored while [LessonCardState.blocked].
   final VoidCallback? onTap;
 
   /// Optional external focus node.
   final FocusNode? focusNode;
 
-  bool get _tappable => state == LessonCardState.available;
+  /// Word for each state, shown and read.
+  static String stateWord(LessonCardState state) => switch (state) {
+    LessonCardState.available => 'Disponível',
+    LessonCardState.done => 'Concluída',
+    LessonCardState.blocked => 'Bloqueada: conclua a lição anterior',
+  };
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    final ext = AppColors.of(context);
+    final scheme = theme.colorScheme;
+    final colors = AppColors.of(context);
+    final (icon, background, foreground, accent) = switch (state) {
+      LessonCardState.available => (
+        Icons.play_circle,
+        scheme.surfaceContainer,
+        scheme.onSurface,
+        scheme.primary,
+      ),
+      LessonCardState.done => (
+        Icons.check_circle,
+        colors.successContainer,
+        colors.onSuccessContainer,
+        colors.onSuccessContainer,
+      ),
+      LessonCardState.blocked => (
+        Icons.lock,
+        scheme.surface,
+        scheme.onSurfaceVariant,
+        scheme.onSurfaceVariant,
+      ),
+    };
 
-    final Color bg;
-    final Color iconColor;
-    final IconData icon;
-    final Color textColor;
-
-    switch (state) {
-      case LessonCardState.available:
-        bg = cs.surfaceContainer;
-        iconColor = cs.onSurface;
-        icon = Icons.play_circle_outline;
-        textColor = cs.onSurface;
-      case LessonCardState.done:
-        bg = ext.successContainer;
-        iconColor = ext.onSuccessContainer;
-        icon = Icons.check_circle;
-        textColor = ext.onSuccessContainer;
-      case LessonCardState.blocked:
-        bg = cs.surface;
-        iconColor = cs.onSurfaceVariant;
-        icon = Icons.lock;
-        textColor = cs.onSurfaceVariant;
-    }
-
-    return AppFocusRingWrapper(
-      radius: SizeTokens.md,
+    return CardShell(
+      background: background,
+      border: scheme.outline,
+      onTap: state == LessonCardState.blocked ? null : onTap,
       focusNode: focusNode,
-      child: (context, node) => Semantics(
-        button: _tappable,
-        enabled: _tappable,
-        label: '$title. ${_stateWord(context)}',
-        child: InkWell(
-          focusNode: node,
-          onTap: _tappable ? onTap : null,
-          borderRadius: BorderRadius.circular(SizeTokens.md),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: SizeTokens.lessonMinHeight),
-            padding: const EdgeInsets.all(SpaceTokens.md),
-            decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(SizeTokens.md)),
-            child: Row(
+      child: Row(
+        children: [
+          Icon(icon, size: SizeTokens.iconLarge, color: accent),
+          const SizedBox(width: SpaceTokens.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(icon, size: SizeTokens.icon, color: iconColor),
-                const SizedBox(width: SpaceTokens.xs),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(title,
-                          style: theme.textTheme.titleMedium?.copyWith(color: textColor),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis),
-                      if (subtitle != null) ...[
-                        const SizedBox(height: SpaceTokens.xxs),
-                        Text(subtitle!,
-                            style: theme.textTheme.bodySmall?.copyWith(color: textColor),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis),
-                      ],
-                    ],
+                Text(
+                  title,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: foreground,
                   ),
+                ),
+                if (subtitle != null)
+                  Text(
+                    subtitle!,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: foreground,
+                    ),
+                  ),
+                Text(
+                  stateWord(state),
+                  style: theme.textTheme.bodySmall?.copyWith(color: accent),
                 ),
               ],
             ),
           ),
-        ),
+        ],
       ),
     );
-  }
-
-  String _stateWord(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-
-    return switch (state) {
-      LessonCardState.available => 'Disponível',
-      LessonCardState.done => 'Concluída',
-      LessonCardState.blocked => 'Bloqueada',
-    };
   }
 }

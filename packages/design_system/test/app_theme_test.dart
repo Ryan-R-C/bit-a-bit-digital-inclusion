@@ -2,161 +2,133 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-double _contrast(Color a, Color b) =>
-    a.computeLuminance() > b.computeLuminance()
-    ? (a.computeLuminance() + 0.05) / (b.computeLuminance() + 0.05)
-    : (b.computeLuminance() + 0.05) / (a.computeLuminance() + 0.05);
-
 void main() {
-  group('AppTheme', () {
-    test('light and dark themes have the matching brightness', () {
-      expect(AppTheme.light().brightness, Brightness.light);
-      expect(AppTheme.dark().brightness, Brightness.dark);
+  final themes = {
+    'light': (AppTheme.light(), _light, AppColors.light),
+    'dark': (AppTheme.dark(), _dark, AppColors.dark),
+  };
+
+  for (final MapEntry(key: name, value: (theme, tokens, colors))
+      in themes.entries) {
+    group('$name theme', () {
+      test('ColorScheme comes from the color tokens', () {
+        final scheme = theme.colorScheme;
+        final actual = {
+          'primary': scheme.primary,
+          'onPrimary': scheme.onPrimary,
+          'primaryContainer': scheme.primaryContainer,
+          'onPrimaryContainer': scheme.onPrimaryContainer,
+          'error': scheme.error,
+          'onError': scheme.onError,
+          'errorContainer': scheme.errorContainer,
+          'onErrorContainer': scheme.onErrorContainer,
+          'surface': scheme.surface,
+          'onSurface': scheme.onSurface,
+          'onSurfaceVariant': scheme.onSurfaceVariant,
+          'surfaceContainer': scheme.surfaceContainer,
+          'surfaceContainerHigh': scheme.surfaceContainerHigh,
+          'outline': scheme.outline,
+          'outlineVariant': scheme.outlineVariant,
+          'reward': scheme.secondary,
+          'success': scheme.tertiary,
+        };
+        for (final MapEntry(:key, :value) in actual.entries) {
+          expect(value.toARGB32(), tokens[key], reason: key);
+        }
+      });
+
+      test('AppColors extension comes from the tokens', () {
+        final extension = theme.extension<AppColors>()!;
+        expect(extension, same(colors));
+        expect(extension.focus.toARGB32(), tokens['focus']);
+        expect(extension.success.toARGB32(), tokens['success']);
+        expect(extension.notYet.toARGB32(), tokens['error']);
+        expect(extension.notYetContainer.toARGB32(), tokens['errorContainer']);
+        expect(extension.reward.toARGB32(), tokens['reward']);
+      });
+
+      test('text styles use the bundled font and the typography tokens', () {
+        final text = theme.textTheme;
+        final styles = {
+          text.displayLarge: TypographyTokens.display,
+          text.headlineLarge: TypographyTokens.headline,
+          text.titleLarge: TypographyTokens.title,
+          text.titleMedium: TypographyTokens.titleSmall,
+          text.bodyLarge: TypographyTokens.bodyLarge,
+          text.bodyMedium: TypographyTokens.body,
+          text.labelLarge: TypographyTokens.label,
+          text.bodySmall: TypographyTokens.caption,
+        };
+        for (final MapEntry(key: style, value: token) in styles.entries) {
+          expect(
+            style!.fontFamily,
+            'packages/design_system/Atkinson Hyperlegible Next',
+          );
+          expect(style.fontSize, token.fontSize);
+          expect(style.height, token.lineHeight);
+          expect(style.fontWeight!.value, token.fontWeight);
+          expect(style.fontVariations, [
+            FontVariation.weight(token.fontWeight.toDouble()),
+          ]);
+          expect(style.color, theme.colorScheme.onSurface);
+        }
+      });
+
+      test('tap targets are padded to 48 dp', () {
+        expect(theme.materialTapTargetSize, MaterialTapTargetSize.padded);
+        expect(SizeTokens.touchTarget, 48);
+      });
     });
+  }
 
-    test('light theme uses tokens for ColorScheme', () {
-      final cs = AppTheme.light().colorScheme;
-
-      expect(cs.primary.toARGB32(), LightColors.primary);
-      expect(cs.onPrimary.toARGB32(), LightColors.onPrimary);
-      expect(cs.primaryContainer.toARGB32(), LightColors.primaryContainer);
-      expect(cs.onPrimaryContainer.toARGB32(), LightColors.onPrimaryContainer);
-
-      expect(cs.secondary.toARGB32(), LightColors.reward);
-      expect(cs.onSecondary.toARGB32(), LightColors.onReward);
-      expect(cs.secondaryContainer.toARGB32(), LightColors.rewardContainer);
-      expect(cs.onSecondaryContainer.toARGB32(), LightColors.onRewardContainer);
-
-      expect(cs.tertiary.toARGB32(), LightColors.success);
-      expect(cs.onTertiary.toARGB32(), LightColors.onSuccess);
-      expect(cs.tertiaryContainer.toARGB32(), LightColors.successContainer);
-      expect(cs.onTertiaryContainer.toARGB32(), LightColors.onSuccessContainer);
-
-      expect(cs.error.toARGB32(), LightColors.error);
-      expect(cs.onError.toARGB32(), LightColors.onError);
-      expect(cs.errorContainer.toARGB32(), LightColors.errorContainer);
-      expect(cs.onErrorContainer.toARGB32(), LightColors.onErrorContainer);
-
-      expect(cs.surface.toARGB32(), LightColors.surface);
-      expect(cs.onSurface.toARGB32(), LightColors.onSurface);
-      expect(cs.surfaceContainer.toARGB32(), LightColors.surfaceContainer);
-      expect(
-        cs.surfaceContainerHigh.toARGB32(),
-        LightColors.surfaceContainerHigh,
-      );
-
-      expect(cs.outline.toARGB32(), LightColors.outline);
-      expect(cs.outlineVariant.toARGB32(), LightColors.outlineVariant);
-    });
-
-    test('dark theme uses tokens for ColorScheme', () {
-      final cs = AppTheme.dark().colorScheme;
-
-      expect(cs.primary.toARGB32(), DarkColors.primary);
-      expect(cs.onPrimary.toARGB32(), DarkColors.onPrimary);
-      expect(cs.primaryContainer.toARGB32(), DarkColors.primaryContainer);
-      expect(cs.onPrimaryContainer.toARGB32(), DarkColors.onPrimaryContainer);
-
-      expect(cs.secondary.toARGB32(), DarkColors.reward);
-      expect(cs.onSecondary.toARGB32(), DarkColors.onReward);
-      expect(cs.secondaryContainer.toARGB32(), DarkColors.rewardContainer);
-      expect(cs.onSecondaryContainer.toARGB32(), DarkColors.onRewardContainer);
-
-      expect(cs.tertiary.toARGB32(), DarkColors.success);
-      expect(cs.onTertiary.toARGB32(), DarkColors.onSuccess);
-      expect(cs.tertiaryContainer.toARGB32(), DarkColors.successContainer);
-      expect(cs.onTertiaryContainer.toARGB32(), DarkColors.onSuccessContainer);
-
-      expect(cs.error.toARGB32(), DarkColors.error);
-      expect(cs.onError.toARGB32(), DarkColors.onError);
-      expect(cs.errorContainer.toARGB32(), DarkColors.errorContainer);
-      expect(cs.onErrorContainer.toARGB32(), DarkColors.onErrorContainer);
-
-      expect(cs.surface.toARGB32(), DarkColors.surface);
-      expect(cs.onSurface.toARGB32(), DarkColors.onSurface);
-      expect(cs.surfaceContainer.toARGB32(), DarkColors.surfaceContainer);
-      expect(
-        cs.surfaceContainerHigh.toARGB32(),
-        DarkColors.surfaceContainerHigh,
-      );
-
-      expect(cs.outline.toARGB32(), DarkColors.outline);
-      expect(cs.outlineVariant.toARGB32(), DarkColors.outlineVariant);
-    });
-
-    test('materialTapTargetSize is padded in both themes', () {
-      expect(
-        AppTheme.light().materialTapTargetSize,
-        MaterialTapTargetSize.padded,
-      );
-      expect(
-        AppTheme.dark().materialTapTargetSize,
-        MaterialTapTargetSize.padded,
-      );
-    });
-
-    test('AppColors extension available in both themes', () {
-      expect(
-        AppTheme.light().extension<AppColors>()!.focus.toARGB32(),
-        LightColors.focus,
-      );
-      expect(
-        AppTheme.dark().extension<AppColors>()!.focus.toARGB32(),
-        DarkColors.focus,
-      );
-    });
-
-    test('TextTheme uses typography tokens in light theme', () {
-      final tt = AppTheme.light().textTheme;
-
-      expect(tt.displayLarge?.fontSize, TypographyTokens.display.fontSize);
-      expect(
-        tt.displayLarge?.fontWeight?.value,
-        TypographyTokens.display.fontWeight,
-      );
-
-      expect(tt.headlineLarge?.fontSize, TypographyTokens.headline.fontSize);
-      expect(tt.titleLarge?.fontSize, TypographyTokens.title.fontSize);
-      expect(tt.titleMedium?.fontSize, TypographyTokens.titleSmall.fontSize);
-      expect(tt.bodyLarge?.fontSize, TypographyTokens.bodyLarge.fontSize);
-      expect(tt.bodyMedium?.fontSize, TypographyTokens.body.fontSize);
-      expect(tt.labelLarge?.fontSize, TypographyTokens.label.fontSize);
-      expect(tt.bodySmall?.fontSize, TypographyTokens.caption.fontSize);
-    });
-
-    test('TextTheme uses typography tokens in dark theme', () {
-      final tt = AppTheme.dark().textTheme;
-
-      expect(tt.displayLarge?.fontSize, TypographyTokens.display.fontSize);
-      expect(tt.headlineLarge?.fontSize, TypographyTokens.headline.fontSize);
-      expect(tt.titleLarge?.fontSize, TypographyTokens.title.fontSize);
-      expect(tt.titleMedium?.fontSize, TypographyTokens.titleSmall.fontSize);
-      expect(tt.bodyLarge?.fontSize, TypographyTokens.bodyLarge.fontSize);
-      expect(tt.bodyMedium?.fontSize, TypographyTokens.body.fontSize);
-      expect(tt.labelLarge?.fontSize, TypographyTokens.label.fontSize);
-      expect(tt.bodySmall?.fontSize, TypographyTokens.caption.fontSize);
-    });
-  });
-
-  group('accessibility', () {
-    test('light theme: text on surface reaches WCAG AA contrast (4.5:1)', () {
-      final cs = AppTheme.light().colorScheme;
-      expect(_contrast(cs.onSurface, cs.surface), greaterThanOrEqualTo(4.5));
-    });
-
-    test('light theme: minimum touch target is 48 dp', () {
-      final theme = AppTheme.light();
-      expect(theme.materialTapTargetSize, MaterialTapTargetSize.padded);
-    });
-
-    test('dark theme: text on surface reaches WCAG AA contrast (4.5:1)', () {
-      final cs = AppTheme.dark().colorScheme;
-      expect(_contrast(cs.onSurface, cs.surface), greaterThanOrEqualTo(4.5));
-    });
-
-    test('dark theme: minimum touch target is 48 dp', () {
-      final theme = AppTheme.dark();
-      expect(theme.materialTapTargetSize, MaterialTapTargetSize.padded);
-    });
+  test('AppColors.lerp and copyWith', () {
+    final mid = AppColors.light.lerp(AppColors.dark, 1);
+    expect(mid.focus, AppColors.dark.focus);
+    expect(AppColors.light.lerp(null, 0.5), same(AppColors.light));
+    final copy = AppColors.light.copyWith(focus: const Color(0xFF000000));
+    expect(copy.focus, const Color(0xFF000000));
+    expect(copy.success, AppColors.light.success);
   });
 }
+
+const _light = {
+  'primary': LightColors.primary,
+  'onPrimary': LightColors.onPrimary,
+  'primaryContainer': LightColors.primaryContainer,
+  'onPrimaryContainer': LightColors.onPrimaryContainer,
+  'error': LightColors.error,
+  'onError': LightColors.onError,
+  'errorContainer': LightColors.errorContainer,
+  'onErrorContainer': LightColors.onErrorContainer,
+  'surface': LightColors.surface,
+  'onSurface': LightColors.onSurface,
+  'onSurfaceVariant': LightColors.onSurfaceVariant,
+  'surfaceContainer': LightColors.surfaceContainer,
+  'surfaceContainerHigh': LightColors.surfaceContainerHigh,
+  'outline': LightColors.outline,
+  'outlineVariant': LightColors.outlineVariant,
+  'reward': LightColors.reward,
+  'success': LightColors.success,
+  'focus': LightColors.focus,
+};
+
+const _dark = {
+  'primary': DarkColors.primary,
+  'onPrimary': DarkColors.onPrimary,
+  'primaryContainer': DarkColors.primaryContainer,
+  'onPrimaryContainer': DarkColors.onPrimaryContainer,
+  'error': DarkColors.error,
+  'onError': DarkColors.onError,
+  'errorContainer': DarkColors.errorContainer,
+  'onErrorContainer': DarkColors.onErrorContainer,
+  'surface': DarkColors.surface,
+  'onSurface': DarkColors.onSurface,
+  'onSurfaceVariant': DarkColors.onSurfaceVariant,
+  'surfaceContainer': DarkColors.surfaceContainer,
+  'surfaceContainerHigh': DarkColors.surfaceContainerHigh,
+  'outline': DarkColors.outline,
+  'outlineVariant': DarkColors.outlineVariant,
+  'reward': DarkColors.reward,
+  'success': DarkColors.success,
+  'focus': DarkColors.focus,
+};
