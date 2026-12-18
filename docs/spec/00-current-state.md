@@ -1,6 +1,6 @@
 # Estado atual (adoção)
 
-Mapa do Bit a Bit na adoção da Trama (18/12/2026), sem mudar código do app (RN-802 e RN-804). O estado do dia a dia continua em `docs/ESTADO.md`.
+Mapa do Bit a Bit na adoção da Trama (18/12/2026), sem mudar código do app, como pede o modo de adoção da Trama. O estado do dia a dia continua em `docs/ESTADO.md`.
 
 ## Stack
 
