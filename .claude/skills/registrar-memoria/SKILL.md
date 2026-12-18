@@ -6,7 +6,7 @@ argument-hint: "[o que registrar, opcional]"
 
 Registre na memória do projeto o que precisa sobreviver à compactação. Se `$ARGUMENTS` trouxer um assunto, registre esse assunto.
 
-1. Descubra a etapa em andamento pelo "Estado atual" do CLAUDE.md e pelo branch (`git branch --show-current`).
+1. Descubra a etapa em andamento pelo `docs/ESTADO.md` e pelo branch (`git branch --show-current`).
 2. Em `docs/memoria/etapa-NN.md` (crie com o modelo do `docs/memoria/README.md` se não existir), atualize:
    - **Onde parou:** o que está feito, o que está pela metade (arquivos e testes) e o próximo passo exato.
    - **Decisões** tomadas nesta conversa, com o porquê e quem decidiu.
