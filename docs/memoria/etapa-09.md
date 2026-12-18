@@ -32,6 +32,9 @@ O CI falhava na formatação e o analisador mostrava 116 problemas. Corrigido as
 - **Anel de foco pintado por fora** (`CustomPaint`), sem mudar o tamanho do componente. O campo de texto também tem o anel, além da borda `primary`.
 - **Barra de progresso em `primary` sobre `surfaceContainerHigh`.** A versão do Ryan usava `success` sobre `rewardContainer`, sem par de contraste nos tokens.
 - **Medalhas com ícones diferentes** (troféu, estrela, fone), para não depender da cor. Os nomes são provisórios até a etapa 10 e seguem a RN-30.
+- **Fonte reserva da web numa pasta vazia, de propósito:** `fontFallbackBaseUrl` aponta para `assets/fallback-fonts/`, que o build não tem. Um caractere fora da Atkinson vira quadrado (e um 404 por fonte), mas nada vai ao `fonts.gstatic.com`. Não "conserte" voltando ao Google; se faltar glifo, embuta um subconjunto da Noto nessa pasta. Revisão do PR #21.
+- **Peso fora das centenas:** `AppTheme.textStyle` usa o `FontWeight` mais próximo e põe o valor exato no eixo `wght` (teste com 450).
+- **`referencia-rapida.md` apagado** na revisão do PR #21: repetia o CLAUDE.md, já estava desatualizado e gravava um caminho local do computador do Ryan.
 - **`BorderWidthTokens.standard`** no lugar de `default`, que é palavra reservada do Dart.
 
 ## Achados sobre o ambiente, as ferramentas e as fontes
@@ -45,7 +48,7 @@ O CI falhava na formatação e o analisador mostrava 116 problemas. Corrigido as
 
 - No Figma (envio adiado pelo Ryan): os 3 componentes novos, copiados do código, e a exportação dos 13 ícones próprios em SVG para trocar os do Material.
 - Etapa 10: textos definitivos dos componentes, destinos da barra de navegação e refazer o PR #15 sobre o `main` com este pacote (achados 15-01 a 15-34).
-- `docs/memoria/referencia-rapida.md` (do Ryan, neste PR): é um retrato de 16/12 que repete o CLAUDE.md e cita uma pasta local do Windows. Decidir se fica, já que vai desatualizar.
+- Da revisão do PR #21 (18/12), para a etapa 10: destinos da barra de navegação pelo esboço aprovado ("Trilha, Medalhas, Leitura", não "Início, Medalhas, Ajustes"); diretrizes também no escuro a 200% e numa largura de 320 dp; anel de foco só com foco de teclado (`FocusManager.instance.highlightMode`), e não ao tocar num campo.
 - Logo e ícone: decisão 12.
 
 ## Armadilhas

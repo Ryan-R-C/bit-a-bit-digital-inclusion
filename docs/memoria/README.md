@@ -83,7 +83,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - Decisão 12 (nome): escolher antes do logo (etapas 2 e 9), no máximo antes da etapa 17.
 - Figma ([arquivo](https://www.figma.com/design/XZM3Qz4ShCTDodF5e2sWeM)), envio adiado pelo Ryan: faltam cartão de módulo, cartão de lição e barra de navegação (já em código, etapa 9), a página de fundamentos, a vitrine do tema escuro e a exportação dos 13 ícones próprios em SVG. O esboço das telas está no PR #20.
 - `applicationId` definitivo (decisão 12) antes de qualquer envio ao Google Play: etapa 18.
-- Etapa 10: refazer o PR #15 sobre o `main` com o pacote da etapa 9, o esboço do PR #20 e os achados 15-01 a 15-34 da revisão; confirmar os destinos da barra de navegação e os textos definitivos dos componentes. Os PRs #16 e #17 dependem do #15.
+- Etapa 10: refazer o PR #15 sobre o `main` com o pacote da etapa 9, o esboço do PR #20 e os achados 15-01 a 15-34 da revisão; confirmar os destinos da barra de navegação (o esboço aprovado tem "Trilha, Medalhas, Leitura") e os textos definitivos dos componentes; diretrizes no escuro a 200% e em 320 dp; anel de foco só com teclado (revisão do PR #21). Os PRs #16 e #17 dependem do #15.
 - Formato de áudio (Opus ou MP3): etapa 11.
 - Com o Ryan: export do MongoDB do TCC (opcional, só referência) e registro do uso na escola em 2024 (até lá, não citar números de 2024).
 - Validação jurídica (ECA Digital e LGPD) antes do lançamento.

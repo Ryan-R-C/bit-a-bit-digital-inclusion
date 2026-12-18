@@ -129,11 +129,11 @@ void main() {
         tester,
         const AppTextField(
           labelText: 'Apelido',
-          errorText: 'Escolha um apelido de 3 a 20 letras.',
+          errorText: 'Use de 2 a 20 letras ou números.',
         ),
       );
       expect(find.bySemanticsLabel(RegExp('Apelido')), findsOneWidget);
-      expect(find.text('Escolha um apelido de 3 a 20 letras.'), findsOneWidget);
+      expect(find.text('Use de 2 a 20 letras ou números.'), findsOneWidget);
       semantics.dispose();
     });
 

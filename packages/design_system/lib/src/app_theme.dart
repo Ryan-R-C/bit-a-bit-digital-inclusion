@@ -24,8 +24,13 @@ abstract final class AppTheme {
     fontFamily: fontFamily,
     package: fontPackage,
     fontSize: token.fontSize,
-    fontWeight: FontWeight.values.firstWhere(
-      (weight) => weight.value == token.fontWeight,
+    // Nearest named weight; the exact value goes on the wght axis below.
+    fontWeight: FontWeight.values.reduce(
+      (a, b) =>
+          (a.value - token.fontWeight).abs() <=
+              (b.value - token.fontWeight).abs()
+          ? a
+          : b,
     ),
     fontVariations: [FontVariation.weight(token.fontWeight.toDouble())],
     letterSpacing: token.letterSpacing,
