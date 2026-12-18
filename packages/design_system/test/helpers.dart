@@ -1,0 +1,35 @@
+import 'package:design_system/design_system.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Pumps [child] in the app theme, on a 400 dp wide phone screen.
+Future<void> pumpComponent(
+  WidgetTester tester,
+  Widget child, {
+  bool dark = false,
+  double textScale = 1,
+  bool scroll = true,
+}) async {
+  tester.view
+    ..physicalSize = const Size(400, 900)
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: dark ? AppTheme.dark() : AppTheme.light(),
+      home: MediaQuery.withClampedTextScaling(
+        minScaleFactor: textScale,
+        maxScaleFactor: textScale,
+        child: Scaffold(
+          body: scroll
+              ? SingleChildScrollView(
+                  padding: const EdgeInsets.all(SpaceTokens.md),
+                  child: child,
+                )
+              : child,
+        ),
+      ),
+    ),
+  );
+}

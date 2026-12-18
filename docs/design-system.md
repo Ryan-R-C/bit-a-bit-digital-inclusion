@@ -1,6 +1,6 @@
 # Design system
 
-Regras de uso do design system do app (etapa 2). A fonte da verdade são os tokens versionados em `design/tokens/`; o arquivo no Figma espelha esses tokens e traz os componentes. A etapa 9 transforma os tokens em tema do Flutter no pacote `packages/design_system`.
+Regras de uso do design system do app (etapa 2). A fonte da verdade são os tokens versionados em `design/tokens/`; o arquivo no Figma espelha esses tokens e traz os componentes. A etapa 9 transforma os tokens em tema e componentes do Flutter no pacote `packages/design_system` (seção "Componentes em código").
 
 - **Figma:** [Bit a Bit — Design system (nome provisório)](https://www.figma.com/design/XZM3Qz4ShCTDodF5e2sWeM), no time "Projetos". O plano Starter permite um modo por coleção, então as cores estão em duas coleções com os mesmos nomes: "Cor · Claro" e "Cor · Escuro". Os componentes usam as variáveis do tema claro.
 - **Tokens:** formato DTCG (Design Tokens Format Module 2025.10), em JSON:
@@ -61,9 +61,37 @@ Regras de uso do design system do app (etapa 2). A fonte da verdade são os toke
 | Barra de progresso | 0, 40 e 100% (sempre com o número escrito) |
 | Medalha | Módulo concluído, 100% numa lição e Narração (RN-30) × Conquistada e A conquistar |
 
-**Faltam no Figma** (pendência para uma etapa futura; o envio ao Figma foi adiado pelo Ryan): cartão de módulo (não baixado, em andamento e concluído), cartão de lição (disponível, concluída e bloqueada, pela RN-27) e barra de navegação. Também ficaram para depois as páginas de fundamentos e a vitrine do tema escuro no Figma. O arquivo tem ainda 13 ícones próprios de 24 dp como componentes.
+**Faltam no Figma** (pendência para uma etapa futura; o envio ao Figma foi adiado pelo Ryan; os três já existem em código, ver abaixo): cartão de módulo (não baixado, em andamento e concluído), cartão de lição (disponível, concluída e bloqueada, pela RN-27) e barra de navegação. Também ficaram para depois as páginas de fundamentos e a vitrine do tema escuro no Figma. O arquivo tem ainda 13 ícones próprios de 24 dp como componentes.
 
 Os textos dos componentes ("Continuar", "Ainda não", "Não use seu nome completo." etc.) são **provisórios**; os definitivos entram na etapa 10. "Ainda não" no lugar de "Errado" é decisão do stakeholder: é mais gentil para quem está aprendendo.
+
+## Componentes em código (etapa 9)
+
+O pacote `packages/design_system` exporta tudo em `package:design_system/design_system.dart`.
+
+- **Tokens gerados:** `lib/src/generated/tokens.g.dart` (Dart puro, sem Flutter) sai de `design/tokens/` por `dart run tool/generate_tokens.dart`; o teste `generated_tokens_test.dart` falha se o arquivo estiver desatualizado. Não edite o arquivo gerado.
+- **Tema:** `AppTheme.light()` e `AppTheme.dark()` só com cores dos tokens. O que o `ColorScheme` não nomeia fica em `AppColors` (extensão do tema): "Certo" (`success`), "Ainda não" (`notYet`, das cores `error`), medalha (`reward`) e foco (`focus`). Leia com `AppColors.of(context)`.
+- **Fonte:** Atkinson Hyperlegible Next variável (eixo `wght`), embutida em `packages/design_system/fonts/` com a licença OFL, registrada por `registerDesignSystemLicenses()` no `main`. Os estilos definem o peso também em `fontVariations`. Na web, `app/web/flutter_bootstrap.js` aponta a fonte reserva para o próprio app, e o app não busca nada em `fonts.gstatic.com` (`tool/check_web_build.sh` confere).
+- **Foco:** anel de 3 dp na cor `focus`, a 2 dp da borda, pintado por fora (`AppFocusRing`); o componente não muda de tamanho ao receber foco.
+- **Ícones:** os do Material, até os 13 ícones próprios do Figma serem exportados.
+
+| Componente | Estados | Como o estado aparece além da cor |
+|---|---|---|
+| `AppButton` | `filled`, `outlined`, `text` × habilitado e desabilitado | Desabilitado com cores sólidas (4,5:1), sem opacidade |
+| `AppAnswerOption` | `normal`, `selected`, `correct`, `notYet`, `disabled` | Ícone de marcado, borda de 2 dp e as palavras "Certo" e "Ainda não" |
+| `AppTextField` | normal, foco, erro e desabilitado | Mensagem de erro escrita, lida pelo leitor de tela |
+| `AppFeedbackPanel` | `correct`, `notYet` | Ícone e título "Certo" ou "Ainda não"; região ao vivo para o leitor de tela |
+| `AppProgressBar` | 0 a 100% | Número escrito ao lado ("40%") |
+| `AppMedal` | três medalhas da RN-30 × `earned`, `locked` | "Conquistada" ou "A conquistar"; cadeado; `description` diz como se ganha |
+| `AppModuleCard` | `notDownloaded`, `inProgress`, `done` | "Não baixado", "Em andamento · 40%", "Concluído"; concluído abre de novo |
+| `AppLessonCard` | `available`, `done`, `blocked` | "Disponível", "Concluída", "Bloqueada: conclua a lição anterior" (RN-27, sem ação) |
+| `AppNavigationBar` | três destinos provisórios: Início, Medalhas e Ajustes | Rótulos sempre visíveis e ícone cheio no selecionado |
+
+Cartão de módulo e de lição têm altura mínima de 72 dp (`size.lessonCard`); botão e opção, 56 dp. Nada tem altura fixa em volta de texto.
+
+**Catálogo:** `DesignCatalogPage` mostra todos os componentes e estados, com tema escuro e texto a 200%. No app, só em modo debug, na rota `/catalogo` (`flutter run -d chrome --route /catalogo` em `app/`).
+
+**Testes do pacote:** comportamento e leitor de tela (`test/components/components_test.dart`); goldens de cada componente nos temas claro e escuro e a 200% (`test/components/goldens/`, com a fonte real e tolerância de 0,5%); diretrizes do Flutter de contraste de texto, área de toque Android e iOS e rótulo em toque, nos mesmos três casos, sem estouro de layout. Depois de mudar um componente de propósito, rode `flutter test --update-goldens` em `packages/design_system` e confira as imagens antes do commit.
 
 ## Ilustração
 

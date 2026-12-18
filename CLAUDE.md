@@ -64,6 +64,8 @@ Testes, cada um na pasta do pacote:
 - Cobertura dos dados: em `packages/data`, `dart test --coverage-path=coverage/lcov.info --coverage-package='^data$'` (sem o filtro, o relatório inclui o domínio); depois, na raiz, `tool/check_coverage.sh packages/data/coverage/lcov.info 90`.
 - `packages/design_system` e `app`: `flutter test`.
 - Tabela de contraste: em `packages/design_system`, `dart run tool/contrast_report.dart` gera a tabela que vai entre os marcadores de `docs/design-system.md` (o teste confere).
+- Tokens em código: em `packages/design_system`, `dart run tool/generate_tokens.dart` reescreve `lib/src/generated/tokens.g.dart` a partir de `design/tokens/` (o teste confere).
+- Goldens: em `packages/design_system`, `flutter test --update-goldens` regrava `test/components/goldens/` depois de uma mudança visual de propósito; confira as imagens antes do commit.
 - `packages/content`: `dart run content:validate ../../content` valida o catálogo e os módulos.
 - Banco (Supabase): `tool/db/test.sh` aplica `supabase/migrations/` num PostgreSQL 16 descartável e roda os testes pgTAP de `supabase/tests/database/`. Precisa de `postgresql-16` e `postgresql-16-pgtap` e não roda como root (no contêiner: `runuser -u postgres -- tool/db/test.sh`). Passo a passo do projeto em `docs/backend.md`.
 - Origem do conteúdo: `tool/content/check_origin.sh <CONTENT_BASE_URL>` confere CORS e `Range`.
@@ -71,7 +73,8 @@ Testes, cada um na pasta do pacote:
 Builds, dentro de `app/`:
 
 - A origem do conteúdo é configuração: `--dart-define=CONTENT_BASE_URL=<endereço>` no `flutter run` ou no `flutter build`. Sem ela, o app não oferece download.
-- `flutter build web --release --no-web-resources-cdn`, e depois, na raiz, `tool/check_web_build.sh` (erro se o CanvasKit vier de CDN; aviso se houver `fonts.gstatic.com`).
+- `flutter build web --release --no-web-resources-cdn`, e depois, na raiz, `tool/check_web_build.sh` (erro se o CanvasKit vier de CDN ou se a fonte reserva puder vir de `fonts.gstatic.com`).
+- Catálogo do design system: `flutter run -d chrome --route /catalogo` (só em modo debug).
 - `flutter build apk --debug`: precisa do Android SDK, que este ambiente na nuvem não tem; roda no CI.
 
 O CI (`.github/workflows/ci.yml`) roda tudo isso em cada PR para `main`, mais os testes do banco no Supabase CLI; os builds recebem `CONTENT_BASE_URL` da variável de repositório `vars.CONTENT_BASE_URL`.

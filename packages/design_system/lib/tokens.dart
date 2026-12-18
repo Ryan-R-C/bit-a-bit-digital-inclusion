@@ -6,4 +6,5 @@ library;
 
 export 'src/tokens/color_math.dart';
 export 'src/tokens/contrast.dart';
+export 'src/tokens/token_codegen.dart';
 export 'src/tokens/token_set.dart';
