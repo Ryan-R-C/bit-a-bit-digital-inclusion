@@ -39,7 +39,10 @@
       "Bash(gh pr merge *)",
       "Bash(gh api *pulls/*/merge*)",
       "Bash(gh repo delete *)",
-      "Bash(gh repo edit *)"
+      "Bash(gh repo edit *)",
+      "Bash(uv run trama approve *)",
+      "Bash(trama approve *)",
+      "Edit(/.trama/approvals/**)"
     ]
   },
   "hooks": {
@@ -60,7 +63,8 @@
     "trama": {
       "source": {
         "source": "github",
-        "repo": "Ryan-R-C/trama"
+        "repo": "Ryan-R-C/trama",
+        "ref": "trama-agent-v0.1.0"
       }
     }
   },

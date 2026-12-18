@@ -5,7 +5,7 @@ docs_language = "pt-BR"
 
 [app]
 path = "."
-check_command = "flutter analyze && dart format --set-exit-if-changed . (testes por pacote: ver Comandos no CLAUDE.md)"
+check_command = "dart format --output=none --set-exit-if-changed . && flutter analyze"
 code_paths = ["app/**", "packages/**", "supabase/**", "tool/**"]
 
 [tools]

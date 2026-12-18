@@ -8,7 +8,7 @@ Flutter 3.50.1 (workspace Dart): `app/`, `packages/domain`, `packages/data`, `pa
 
 ## Checagem
 
-`flutter analyze && dart format --set-exit-if-changed . (testes por pacote: ver Comandos no CLAUDE.md)`
+`dart format --output=none --set-exit-if-changed . && flutter analyze`
 
 ## Testes
 
