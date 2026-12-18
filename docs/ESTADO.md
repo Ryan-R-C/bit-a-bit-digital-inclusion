@@ -18,3 +18,7 @@ Atualizado: 18/12/2026, na auditoria dos repositórios (o "Estado atual" antigo 
 
 - Decisão 12 (nome e `applicationId`) adiada; bloqueia a etapa 17 e a 18.
 - Revisão humana e validação por professor dos cinco módulos de conteúdo.
+
+## Trama
+
+- Adotada em 18/12 (PR do plugin `trama-agent`). Depois do merge dos PRs #29 e #30 do trama, o dono aprova a spec com `/trama-agent:approve spec docs/spec/02-rules.md`.

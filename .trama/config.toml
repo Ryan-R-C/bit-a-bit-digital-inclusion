@@ -1,0 +1,16 @@
+[trama]
+version = "0.1.0-dev.0"
+mode = "ADOPTION"
+docs_language = "pt-BR"
+
+[app]
+path = "."
+check_command = "dart format --output=none --set-exit-if-changed . && flutter analyze"
+code_paths = ["app/**", "packages/**", "supabase/**", "tool/**"]
+
+[tools]
+enabled = ["claude-code"]
+
+[ci]
+mode = "WARN"
+warn_since = "2026-12-18"
