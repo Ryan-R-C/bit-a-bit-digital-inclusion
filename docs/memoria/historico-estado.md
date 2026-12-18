@@ -2,7 +2,7 @@
 
 Movido do `CLAUDE.md` em 18/12/2026 sem alterações, para o arquivo de regras ficar curto. O estado vivo está em `docs/ESTADO.md`.
 
-## Estado atual (até 11/12/2026)
+## Estado atual (até 11/12/2026, mais a entrada de 18/12 da etapa 9)
 
 Histórico resumido; os detalhes de cada etapa estão em `docs/memoria/etapa-NN.md`.
 
