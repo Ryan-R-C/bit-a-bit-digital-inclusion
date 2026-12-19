@@ -9,7 +9,7 @@ Plano por fases feito numa sessão na nuvem em 14/12/2026. O Ryan implementou na
 - **Fonte:** Atkinson Hyperlegible Next variável e `OFL.txt` em `packages/design_system/fonts/`. `registerDesignSystemLicenses()` é chamada no `main` do app.
 - **Componentes:** 9, mais `AppFocusRing`/`AppFocusable` e `CardShell`. Tabela e regras em `docs/design-system.md`, na seção "Componentes em código".
 - **Catálogo:** `DesignCatalogPage` e `catalogSections`, que os testes também usam. No app, rota `/catalogo` só em debug.
-- **Testes do pacote:** 106. São 18 de comportamento e leitor de tela, 27 goldens, 27 de diretrizes (contraste de texto, toque Android e iOS, rótulo; claro, escuro e 200%, sem estouro), catálogo, tema, fonte e tokens.
+- **Testes do pacote:** 125. São 19 de comportamento e leitor de tela, 27 goldens, 45 de diretrizes (contraste de texto, toque Android e iOS, rótulo; claro, escuro, claro e escuro a 200% e claro a 200% em 320 dp, sem estouro), catálogo, tema, fonte e tokens.
 - **Web:** `app/web/flutter_bootstrap.js` aponta `fontFallbackBaseUrl` para o próprio app. `tool/check_web_build.sh` dá erro se a reserva puder vir de `fonts.gstatic.com`. Conferido no Chromium: zero requisições externas.
 
 ## Revisão do que veio da máquina do Ryan (PR #21 antes de 18/12)
@@ -48,7 +48,7 @@ O CI falhava na formatação e o analisador mostrava 116 problemas. Corrigido as
 
 - No Figma (envio adiado pelo Ryan): os 3 componentes novos, copiados do código, e a exportação dos 13 ícones próprios em SVG para trocar os do Material.
 - Etapa 10: textos definitivos dos componentes, destinos da barra de navegação e refazer o PR #15 sobre o `main` com este pacote (achados 15-01 a 15-34).
-- Da revisão do PR #21 (18/12), para a etapa 10: destinos da barra de navegação pelo esboço aprovado ("Trilha, Medalhas, Leitura", não "Início, Medalhas, Ajustes"); diretrizes também no escuro a 200% e numa largura de 320 dp; anel de foco só com foco de teclado (`FocusManager.instance.highlightMode`), e não ao tocar num campo.
+- Da revisão do PR #21 (18/12), para a etapa 10: destinos da barra de navegação pelo esboço aprovado ("Trilha, Medalhas, Leitura", não "Início, Medalhas, Ajustes"); trocar o padrão muda os goldens da barra. As outras duas sugestões (diretrizes no escuro a 200% e em 320 dp; anel de foco só com teclado) entraram neste PR, em 19/12.
 - Logo e ícone: decisão 12.
 
 ## Armadilhas

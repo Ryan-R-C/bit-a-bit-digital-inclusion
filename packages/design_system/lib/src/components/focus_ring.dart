@@ -40,7 +40,9 @@ class AppFocusRing extends StatelessWidget {
 }
 
 /// Builds a control with a [FocusNode] and shows [AppFocusRing] while that
-/// node has focus.
+/// node has focus and the focus came from the keyboard
+/// ([FocusManager.highlightMode] is traditional), as Flutter's own controls
+/// do. Touching a text field focuses it without the ring.
 ///
 /// The node is only listened to, never attached here, so the control is the
 /// single owner of its focus.
@@ -72,7 +74,19 @@ class _AppFocusableState extends State<AppFocusable> {
   FocusNode get _node => widget.focusNode ?? (_ownNode ??= FocusNode());
 
   @override
+  void initState() {
+    super.initState();
+    FocusManager.instance.addHighlightModeListener(_onHighlightModeChanged);
+  }
+
+  void _onHighlightModeChanged(FocusHighlightMode mode) => setState(() {});
+
+  bool get _keyboardFocus =>
+      FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+
+  @override
   void dispose() {
+    FocusManager.instance.removeHighlightModeListener(_onHighlightModeChanged);
     _ownNode?.dispose();
     super.dispose();
   }
@@ -83,7 +97,7 @@ class _AppFocusableState extends State<AppFocusable> {
     return ListenableBuilder(
       listenable: node,
       builder: (context, child) => AppFocusRing(
-        focused: node.hasFocus,
+        focused: node.hasFocus && _keyboardFocus,
         radius: widget.radius,
         child: child!,
       ),
