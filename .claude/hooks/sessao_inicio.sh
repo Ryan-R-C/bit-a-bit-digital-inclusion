@@ -13,13 +13,14 @@ if [ "${origem:-}" = "compact" ]; then
 fi
 echo "- Branch atual: $(git branch --show-current 2>/dev/null || echo '?')"
 
-echo "- Estado atual (CLAUDE.md):"
-awk '/^## Estado atual/{f=1;next} /^## /{f=0} f' CLAUDE.md 2>/dev/null | sed '/^$/d; s/^/  /'
+echo "- Estado atual (docs/ESTADO.md):"
+head -n 40 docs/ESTADO.md 2>/dev/null | sed '/^$/d; s/^/  /'
 
 if [ -f docs/memoria/README.md ]; then
   echo "- Memória compartilhada (docs/memoria/README.md), seções Decisões, Achados e Pendências:"
   awk '/^## Índice das etapas/{exit} /^## (Decisões|Achados e armadilhas|Pendências)/{f=1;print;next} /^## /{f=0} f' docs/memoria/README.md \
-    | sed '/^$/d; s/^/  /' | head -60
+    | sed '/^$/d; s/^/  /' | head -c 4000 | sed '$d'
+  echo "  (cortado em 4 KB; o resto está em docs/memoria/README.md)"
 fi
 
 # The last row of the memory index is the latest etapa (5a comes after 8).
