@@ -41,7 +41,18 @@ class _AppShellState extends ConsumerState<AppShell> {
 
   @override
   Widget build(BuildContext context) {
-    if (ref.watch(sessionProvider) == null) return const EnterClassScreen();
+    final session = ref.watch(sessionProvider);
+    if (session.isLoading && !session.hasValue) {
+      return Scaffold(
+        body: Center(
+          child: Semantics(
+            label: 'Carregando',
+            child: const CircularProgressIndicator(),
+          ),
+        ),
+      );
+    }
+    if (session.value == null) return const EnterClassScreen();
     return Scaffold(
       body: IndexedStack(
         index: _index,

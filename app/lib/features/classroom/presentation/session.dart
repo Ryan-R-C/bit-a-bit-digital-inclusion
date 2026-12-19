@@ -1,15 +1,21 @@
 import 'package:domain/domain.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/student_store.dart';
+
 /// The student who joined a class on this device, or null (RN-02: nothing
-/// opens before the class code).
-final sessionProvider = NotifierProvider<SessionNotifier, Student?>(
+/// opens before the class code). Loads the saved student on start.
+final sessionProvider = AsyncNotifierProvider<SessionNotifier, Student?>(
   SessionNotifier.new,
 );
 
-class SessionNotifier extends Notifier<Student?> {
+class SessionNotifier extends AsyncNotifier<Student?> {
   @override
-  Student? build() => null;
+  Future<Student?> build() async =>
+      (await ref.watch(studentStoreProvider.future)).load();
 
-  void joined(Student student) => state = student;
+  Future<void> joined(Student student) async {
+    await (await ref.read(studentStoreProvider.future)).save(student);
+    state = AsyncData(student);
+  }
 }
