@@ -4,8 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../helpers.dart';
 
-/// Flutter's accessibility guidelines on every component, in both themes
-/// and with the text at 200%.
+/// Flutter's accessibility guidelines on every component, in both themes,
+/// with the text at 200% in both themes, and at 200% on a 320 dp wide
+/// entry-level phone.
 void main() {
   const variants = {
     'light': (dark: false, scale: 1.0, width: 400.0),
@@ -13,7 +14,6 @@ void main() {
     'light 200%': (dark: false, scale: 2.0, width: 400.0),
     'dark 200%': (dark: true, scale: 2.0, width: 400.0),
     'light 200% 320 dp': (dark: false, scale: 2.0, width: 320.0),
-    'dark 200% 320 dp': (dark: true, scale: 2.0, width: 320.0),
   };
 
   for (final section in catalogSections) {

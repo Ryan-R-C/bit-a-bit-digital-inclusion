@@ -72,7 +72,10 @@ O pacote `packages/design_system` exporta tudo em `package:design_system/design_
 - **Tokens gerados:** `lib/src/generated/tokens.g.dart` (Dart puro, sem Flutter) sai de `design/tokens/` por `dart run tool/generate_tokens.dart`; o teste `generated_tokens_test.dart` falha se o arquivo estiver desatualizado. Não edite o arquivo gerado.
 - **Tema:** `AppTheme.light()` e `AppTheme.dark()` só com cores dos tokens. O que o `ColorScheme` não nomeia fica em `AppColors` (extensão do tema): "Certo" (`success`), "Ainda não" (`notYet`, das cores `error`), medalha (`reward`) e foco (`focus`). Leia com `AppColors.of(context)`.
 - **Fonte:** Atkinson Hyperlegible Next variável (eixo `wght`), embutida em `packages/design_system/fonts/` com a licença OFL, registrada por `registerDesignSystemLicenses()` no `main`. Os estilos definem o peso também em `fontVariations`. Na web, `app/web/flutter_bootstrap.js` aponta a fonte reserva para o próprio app, e o app não busca nada em `fonts.gstatic.com` (`tool/check_web_build.sh` confere).
-- **Foco:** anel de 3 dp na cor `focus`, a 2 dp da borda, pintado por fora (`AppFocusRing`); o componente não muda de tamanho ao receber foco. O anel aparece só com foco de teclado (`FocusHighlightMode.traditional`); ao tocar num campo, não.
+<<<<<<< HEAD
+=======
+- **Foco:** anel de 3 dp na cor `focus`, a 2 dp da borda, pintado por fora (`AppFocusRing`); o componente não muda de tamanho ao receber foco. Só aparece com foco de teclado (`FocusManager.instance.highlightMode`), como nos controles do Flutter: tocar num campo de texto não mostra o anel.
+>>>>>>> c94bf49a9ea0e7134610a3c93c5a8d2802a1ded2
 - **Ícones:** os do Material, até os 13 ícones próprios do Figma serem exportados.
 
 | Componente | Estados | Como o estado aparece além da cor |
@@ -91,7 +94,7 @@ Cartão de módulo e de lição têm altura mínima de 72 dp (`size.lessonCard`)
 
 **Catálogo:** `DesignCatalogPage` mostra todos os componentes e estados, com tema escuro e texto a 200%. No app, só em modo debug, na rota `/catalogo` (`flutter run -d chrome --route /catalogo` em `app/`).
 
-**Testes do pacote:** comportamento e leitor de tela (`test/components/components_test.dart`); goldens de cada componente nos temas claro e escuro e a 200% (`test/components/goldens/`, com a fonte real e tolerância de 0,5%); diretrizes do Flutter de contraste de texto, área de toque Android e iOS e rótulo em toque, nos mesmos três casos, sem estouro de layout. Depois de mudar um componente de propósito, rode `flutter test --update-goldens` em `packages/design_system` e confira as imagens antes do commit.
+**Testes do pacote:** comportamento e leitor de tela (`test/components/components_test.dart`); goldens de cada componente nos temas claro e escuro e a 200% (`test/components/goldens/`, com a fonte real e tolerância de 0,5%); diretrizes do Flutter de contraste de texto, área de toque Android e iOS e rótulo em toque, em claro, escuro, claro e escuro a 200% e claro a 200% numa largura de 320 dp (celular de entrada), sem estouro de layout. Depois de mudar um componente de propósito, rode `flutter test --update-goldens` em `packages/design_system` e confira as imagens antes do commit.
 
 ## Ilustração
 
