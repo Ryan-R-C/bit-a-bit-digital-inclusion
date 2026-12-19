@@ -1,14 +1,16 @@
-<!-- Bit a Bit - Esboço incrementado das 14 telas (parte 1/3): telas 01-05 -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Bit a Bit - Telas 01 a 05</title>
+<title>Bit a Bit - Esboço das 14 telas</title>
 <style>
 *{box-sizing:border-box}
 html{font-size:16px}
 body{margin:0;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;background:#F5F8FB;color:#13212C;font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased}
-.skin{position:fixed;inset:0;width:390px;height:844px;overflow:auto;background:#F5F8FB}
+.skin{position:relative;display:block;width:390px;height:844px;overflow:auto;background:#F5F8FB;border:1px solid #E5E9EE;border-radius:16px}
+.screens{padding:8px}
+.screen{display:inline-block;vertical-align:top;margin:16px}
+.screen>figcaption{font-size:14px;font-weight:700;color:#13212C;margin:0 0 8px}
 a,button{color:inherit;text-decoration:none;font:inherit}
 button{border:none;background:transparent;cursor:pointer;padding:0;margin:0}
 [hidden]{display:none!important}
@@ -19,8 +21,8 @@ img{max-width:100%;display:block;height:auto}
 .logo .mark path{fill:#1B5E8C}
 .logo .word{font-weight:700;font-size:20px;color:#1B5E8C;letter-spacing:-0.02em}
 .primary{border:2px solid #1B5E8C;color:#1B5E8C;border-radius:10px;padding:14px 20px;font-weight:700;font-size:16px;text-align:center;width:100%;min-height:48px}
-.secondary{border:2px solid #E5E9EE;color:#44546A;border-radius:10px;padding:12px 16px;font-weight:600;font-size:15px;width:100%;min-height:44px;background:#fff}
-.ghost{border:none;color:#44546A;font-weight:600;font-size:14px;padding:8px 12px;text-align:left;width:100%}
+.secondary{border:2px solid #E5E9EE;color:#44546A;border-radius:10px;padding:12px 16px;font-weight:600;font-size:15px;width:100%;min-height:48px;background:#fff}
+.ghost{border:none;color:#44546A;font-weight:600;font-size:14px;padding:8px 12px;text-align:left;width:100%;min-height:48px}
 .tag{font-size:13px;color:#44546A;display:block}
 input,select{border:2px solid #E5E9EE;border-radius:10px;padding:14px 16px;font-size:16px;width:100%;min-height:48px;background:#fff}
 input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
@@ -31,11 +33,31 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
 .small{font-size:14px;color:#44546A}
 .hint{font-size:13px;color:#44546A;line-height:1.5}
 .foot{font-size:13px;color:#44546A;margin-top:12px}
+.opt{border:2px solid #E5E9EE;border-radius:10px;padding:14px 16px;font-size:15px;min-height:48px;background:#fff;text-align:left;display:flex;align-items:center;justify-content:space-between;width:100%}
+.opt.right{border-color:#1B5E8C;background:#e8f4fb}
+.opt.wrong{border-color:#c84b3a;color:#c84b3a;background:#fdeeee}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.bank .word{border:2px solid #E5E9EE;border-radius:10px;padding:10px 14px;font-size:15px;background:#fff;cursor:pointer}
+.answer{border:2px dashed #1B5E8C;border-radius:10px;min-height:48px;display:flex;align-items:center;padding:0 14px;background:#fff}
+.progress{height:8px;background:#eef3f7;border-radius:4px;overflow:hidden;margin:8px 0}
+.progress>div{height:100%;background:#1B5E8C}
+.card{border:1px solid #E5E9EE;border-radius:10px;padding:14px;background:#fff;margin-bottom:10px}
+.row{display:flex;align-items:center;justify-content:space-between}
+.warn{color:#c84b3a}
 </style>
 </head>
 <body>
 
+<header style="padding:24px 24px 0">
+  <h1 style="font-size:22px;font-weight:700;margin:0">Bit a Bit - Esboço das 14 telas</h1>
+  <p class="small" style="margin:4px 0 0">Telas de 390 × 844 px, lado a lado. Os módulos seguem <code>content/modules/</code>.</p>
+</header>
+
+<div class="screens">
+
 <!-- 01 Entrar na turma -->
+<figure class="screen">
+<figcaption>01 · Entrar na turma</figcaption>
 <div class="skin">
   <header class="logo" style="padding:24px 24px 8px">
     <div class="mark" role="img" aria-label="Bit a Bit"><svg viewBox="0 0 40 40" width="32" height="32" style="display:block"><path d="M13 13h6v14h-6zM22 13h6v6h-6zM22 21h6v6h-6z"/></svg></div>
@@ -45,8 +67,8 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
     <h1 class="tag" style="font-size:20px;font-weight:700;margin:0 0 6px">Entrar na turma</h1>
     <p class="hint" style="margin:0 0 24px">Use o código que o seu professor mostrou e escolha um apelido.</p>
     <label class="tag">Código da turma</label>
-    <input type="text" maxlength="6" placeholder="ABC-234" aria-label="Código da turma">
-    <p class="small" style="margin:6px 0 18px">6 letras e números, como o professor mostrou.</p>
+    <input type="text" maxlength="7" placeholder="ABC-234" aria-label="Código da turma">
+    <p class="small" style="margin:6px 0 18px">6 letras e números, como o professor mostrou. Pode digitar com ou sem o hífen, em maiúsculas ou minúsculas.</p>
     <label class="tag">Seu apelido</label>
     <input type="text" placeholder="Lua" aria-label="Seu apelido">
     <p class="small" style="margin:6px 0 20px">Não use seu nome completo. Só o professor vê o apelido.</p>
@@ -55,8 +77,11 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
     <p class="small">Trocou de celular? Peça ao professor para liberar a troca e entre com o mesmo apelido.</p>
   </main>
 </div>
+</figure>
 
 <!-- 02 Trilha de módulos -->
+<figure class="screen">
+<figcaption>02 · Trilha de módulos</figcaption>
 <div class="skin">
   <header style="padding:16px 20px 8px">
     <div class="tag">Turma 1º A</div>
@@ -82,7 +107,7 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
         <div class="small">Baixado</div>
         <div class="small" style="margin-top:2px">0 de 3 lições · você parou na ARPANET</div>
       </div>
-      <div style="font-size:13px;color:#44546A">Baixar</div>
+      <div style="font-size:13px;color:#44546A">Continuar</div>
     </article>
     <article style="border:1px solid #E5E9EE;border-radius:10px;padding:14px;background:#fff;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;min-height:72px">
       <div style="flex:1">
@@ -107,6 +132,13 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
       </div>
       <div class="secondary">Baixar</div>
     </article>
+    <article style="border:1px solid #E5E9EE;border-radius:10px;padding:14px;background:#fff;margin-top:10px;display:flex;align-items:center;justify-content:space-between;min-height:72px">
+      <div style="flex:1">
+        <div style="font-weight:700">Arquitetura de Computadores</div>
+        <div class="small" style="color:#1B5E8C">Não baixado · 0,3 MB</div>
+      </div>
+      <div class="secondary">Baixar</div>
+    </article>
   </section>
   <nav style="display:flex;border-top:1px solid #E5E9EE">
     <button style="flex:1;padding:12px 0;color:#1B5E8C;font-weight:600;font-size:13px">Trilha</button>
@@ -114,8 +146,11 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
     <button style="flex:1;padding:12px 0;color:#44546A;font-weight:600;font-size:13px">Leitura</button>
   </nav>
 </div>
+</figure>
 
 <!-- 03 Módulo e lições -->
+<figure class="screen">
+<figcaption>03 · Módulo e lições</figcaption>
 <div class="skin">
   <header style="padding:16px 20px 8px">
     <div class="tag">Módulo · 3 lições</div>
@@ -152,8 +187,11 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
     <div class="tag" style="font-size:13px">—</div>
   </article>
 </div>
+</figure>
 
 <!-- 04 Lição (ARPANET) -->
+<figure class="screen">
+<figcaption>04 · Lição (ARPANET)</figcaption>
 <div class="skin">
   <header style="padding:16px 20px 8px">
     <div class="tag">Lição 1 de 3</div>
@@ -184,8 +222,11 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
     <button class="primary" style="margin-top:20px">Ir para os desafios (4)</button>
   </section>
 </div>
+</figure>
 
 <!-- 05 Termo do glossário -->
+<figure class="screen">
+<figcaption>05 · Termo do glossário</figcaption>
 <div class="skin">
   <header style="padding:16px 20px 8px">
     <h1 style="font-size:20px;font-weight:700;margin:0">ARPANET, a primeira rede</h1>
@@ -203,55 +244,11 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
     </div>
   </section>
 </div>
-
-</body>
-</html>
-<!-- Bit a Bit - Esboço incrementado (parte 2/3): telas 06-10 -->
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<title>Bit a Bit - Telas 06 a 10</title>
-<style>
-*{box-sizing:border-box}
-html{font-size:16px}
-body{margin:0;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;background:#F5F8FB;color:#13212C;font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased}
-.skin{position:fixed;inset:0;width:390px;height:844px;overflow:auto;background:#F5F8FB}
-a,button{color:inherit;text-decoration:none;font:inherit}
-button{border:none;background:transparent;cursor:pointer;padding:0;margin:0}
-[hidden]{display:none!important}
-img{max-width:100%;display:block;height:auto}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0}
-.logo{display:flex;align-items:center;gap:12px}
-.logo .mark{width:36px;height:36px;border:2px solid #1B5E8C;border-radius:9px;background:#fff;position:relative}
-.logo .mark path{fill:#1B5E8C}
-.logo .word{font-weight:700;font-size:20px;color:#1B5E8C;letter-spacing:-0.02em}
-.primary{border:2px solid #1B5E8C;color:#1B5E8C;border-radius:10px;padding:14px 20px;font-weight:700;font-size:16px;text-align:center;width:100%;min-height:48px}
-.secondary{border:2px solid #E5E9EE;color:#44546A;border-radius:10px;padding:12px 16px;font-weight:600;font-size:15px;width:100%;min-height:44px;background:#fff}
-.ghost{border:none;color:#44546A;font-weight:600;font-size:14px;padding:8px 12px;text-align:left;width:100%}
-.tag{font-size:13px;color:#44546A;display:block}
-input,select{border:2px solid #E5E9EE;border-radius:10px;padding:14px 16px;font-size:16px;width:100%;min-height:48px;background:#fff}
-input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
-.media-wrap{background:#eef3f7;border-radius:12px;overflow:hidden;aspect-ratio:16/9;position:relative}
-.media-wrap img{width:100%;height:100%;object-fit:cover}
-.caption{font-size:13px;color:#44546A;padding:8px 4px}
-.arrow{width:24px;height:24px;border:2px solid #1B5E8C;border-radius:6px}
-.small{font-size:14px;color:#44546A}
-.hint{font-size:13px;color:#44546A;line-height:1.5}
-.foot{font-size:13px;color:#44546A;margin-top:12px}
-.opt{border:2px solid #E5E9EE;border-radius:10px;padding:14px 16px;font-size:15px;min-height:48px;background:#fff;text-align:left;display:flex;align-items:center;justify-content:space-between;width:100%}
-.opt.right{border-color:#1B5E8C;background:#e8f4fb}
-.opt.wrong{border-color:#c84b3a;color:#c84b3a;background:#fdeeee}
-.bank{display:flex;flex-wrap:wrap;gap:8px}
-.word{border:2px solid #E5E9EE;border-radius:10px;padding:10px 14px;font-size:15px;background:#fff;cursor:pointer}
-.answer{border:2px dashed #1B5E8C;border-radius:10px;min-height:48px;display:flex;align-items:center;padding:0 14px;background:#fff}
-.progress{height:8px;background:#eef3f7;border-radius:4px;overflow:hidden;margin:8px 0}
-.progress>div{height:100%;background:#1B5E8C}
-</style>
-</head>
-<body>
+</figure>
 
 <!-- 06 Desafio: escolha -->
+<figure class="screen">
+<figcaption>06 · Desafio: escolha</figcaption>
 <div class="skin">
   <header style="padding:16px 20px 8px">
     <div class="tag">2/4</div>
@@ -260,15 +257,18 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
   <section style="padding:0 20px">
     <h2 style="font-size:15px;font-weight:600;margin:20px 0 10px;color:#44546A">Opções</h2>
     <button class="opt">Não. Isso é um boato; ela foi criada para ligar centros de pesquisa<span class="small" style="margin-left:auto">Resposta certa</span></button>
-    <button class="opt">Sim, esse era o único objetivo dela<span class="small" style="margin-left:auto">Sua resposta</span></button>
-    <button class="opt">Sim, e por isso só funcionava em quartéis<span class="small" style="margin-left:auto">Ainda não</span></button>
+    <button class="opt">Sim, esse era o único objetivo dela<span class="small" style="margin-left:auto">Sua resposta · Ainda não</span></button>
+    <button class="opt">Sim, e por isso só funcionava em quartéis</button>
     <div class="hint">A Internet Society explica que isso é um boato. Só um outro estudo, da RAND, tratava de guerra nuclear.</div>
     <div class="foot">Errar não tira pontos. Você pode refazer a lição quando quiser.</div>
     <button class="primary" style="margin-top:20px">Continuar</button>
   </section>
 </div>
+</figure>
 
 <!-- 07 Desafio: imagem -->
+<figure class="screen">
+<figcaption>07 · Desafio: imagem</figcaption>
 <div class="skin">
   <header style="padding:16px 20px 8px">
     <div class="tag">2/5</div>
@@ -287,8 +287,11 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
     <button class="primary" style="margin-top:18px">Continuar</button>
   </section>
 </div>
+</figure>
 
 <!-- 08 Desafio: montar -->
+<figure class="screen">
+<figcaption>08 · Desafio: montar</figcaption>
 <div class="skin">
   <header style="padding:16px 20px 8px">
     <div class="tag">3/4</div>
@@ -310,8 +313,11 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
     <button class="primary" style="margin-top:16px">Continuar</button>
   </section>
 </div>
+</figure>
 
 <!-- 09 Fim da lição -->
+<figure class="screen">
+<figcaption>09 · Fim da lição</figcaption>
 <div class="skin">
   <header style="padding:16px 20px 8px">
     <h1 style="font-size:22px;font-weight:700;margin:0">Lição concluída!</h1>
@@ -324,7 +330,7 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
     <div style="font-weight:700;margin-top:14px">Pontos ganhos</div>
     <div style="font-size:24px;font-weight:700;color:#1B5E8C">+13</div>
     <div class="small">10 + 1 por acerto</div>
-    <div class="progress"><div style="width:65%"></div></div>
+    <div class="progress"><div style="width:62%"></div></div>
     <div style="font-weight:700;margin-top:10px">Nível 2</div>
     <div style="font-size:20px;font-weight:700">81 pontos</div>
     <div class="small">Faltam 19 pontos para o nível 3.</div>
@@ -334,8 +340,11 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
     <button class="secondary" style="margin-top:10px">Refazer a lição</button>
   </section>
 </div>
+</figure>
 
 <!-- 10 Baixar módulo -->
+<figure class="screen">
+<figcaption>10 · Baixar módulo</figcaption>
 <div class="skin">
   <header style="padding:16px 20px 8px">
     <div class="tag">Módulo · 3 lições · 3,8 MB</div>
@@ -354,44 +363,11 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
     <div class="foot">Arquivo com defeito: “Um arquivo chegou com defeito. Vamos baixar de novo só esse.”</div>
   </section>
 </div>
-
-</body>
-</html>
-<!-- Bit a Bit - Esboço incrementado (parte 3/3): telas 11-14 -->
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<title>Bit a Bit - Telas 11 a 14</title>
-<style>
-*{box-sizing:border-box}
-html{font-size:16px}
-body{margin:0;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;background:#F5F8FB;color:#13212C;font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased}
-.skin{position:fixed;inset:0;width:390px;height:844px;overflow:auto;background:#F5F8FB}
-a,button{color:inherit;text-decoration:none;font:inherit}
-button{border:none;background:transparent;cursor:pointer;padding:0;margin:0}
-[hidden]{display:none!important}
-img{max-width:100%;display:block;height:auto}
-.logo{display:flex;align-items:center;gap:12px}
-.logo .mark{width:36px;height:36px;border:2px solid #1B5E8C;border-radius:9px;background:#fff}
-.logo .mark path{fill:#1B5E8C}
-.logo .word{font-weight:700;font-size:20px;color:#1B5E8C}
-.primary{border:2px solid #1B5E8C;color:#1B5E8C;border-radius:10px;padding:14px 20px;font-weight:700;font-size:16px;text-align:center;width:100%;min-height:48px}
-.secondary{border:2px solid #E5E9EE;color:#44546A;border-radius:10px;padding:12px 16px;font-weight:600;font-size:15px;width:100%;min-height:44px;background:#fff}
-.ghost{border:none;color:#44546A;font-weight:600;font-size:14px;padding:8px 12px;text-align:left;width:100%}
-.tag{font-size:13px;color:#44546A;display:block}
-input,select{border:2px solid #E5E9EE;border-radius:10px;padding:14px 16px;font-size:16px;width:100%;min-height:48px;background:#fff}
-input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
-.hint{font-size:13px;color:#44546A;line-height:1.5}
-.foot{font-size:13px;color:#44546A;margin-top:12px}
-.card{border:1px solid #E5E9EE;border-radius:10px;padding:14px;background:#fff;margin-bottom:10px}
-.row{display:flex;align-items:center;justify-content:space-between}
-.warn{color:#c84b3a}
-</style>
-</head>
-<body>
+</figure>
 
 <!-- 11 Professor: turma -->
+<figure class="screen">
+<figcaption>11 · Professor: turma</figcaption>
 <div class="skin">
   <header class="logo" style="padding:16px 20px 8px">
     <div class="mark" role="img" aria-label="Bit a Bit"><svg viewBox="0 0 40 40" width="32" height="32" style="display:block"><path d="M13 13h6v14h-6zM22 13h6v6h-6zM22 21h6v6h-6z"/></svg></div>
@@ -452,8 +428,11 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
     </div>
   </main>
 </div>
+</figure>
 
 <!-- 12 Professor: criar turma -->
+<figure class="screen">
+<figcaption>12 · Professor: criar turma</figcaption>
 <div class="skin">
   <header class="logo" style="padding:16px 20px 8px">
     <div class="mark" role="img" aria-label="Bit a Bit"><svg viewBox="0 0 40 40" width="32" height="32" style="display:block"><path d="M13 13h6v14h-6zM22 13h6v6h-6zM22 21h6v6h-6z"/></svg></div>
@@ -477,19 +456,22 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
       <div class="small">3 lições · BNCC EM13CO</div>
       <div style="font-weight:700;margin-top:10px">História da Internet</div>
       <div class="small">3 lições</div>
-      <div style="font-weight:700;margin-top:10px">Segurança e privacidade</div>
+      <div style="font-weight:700;margin-top:10px">Arquitetura de Computadores</div>
       <div class="small">3 lições</div>
       <div style="font-weight:700;margin-top:10px">Pensamento Computacional</div>
       <div class="small">3 lições</div>
-      <div style="font-weight:700;margin-top:10px">Inclusão e cidadania digital</div>
+      <div style="font-weight:700;margin-top:10px">Segurança Digital e Golpes</div>
       <div class="small">3 lições</div>
     </div>
     <button class="primary" style="margin-top:16px">Criar turma</button>
     <div class="foot">O código da turma é gerado na hora.</div>
   </main>
 </div>
+</figure>
 
 <!-- 13 Professor: modo apresentação -->
+<figure class="screen">
+<figcaption>13 · Professor: modo apresentação</figcaption>
 <div class="skin">
   <header style="padding:16px 20px 8px">
     <h1 style="font-size:20px;font-weight:700;margin:0">Bit a Bit · 1º A</h1>
@@ -509,8 +491,11 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
     <div class="foot">Esta tela não mostra apelidos nem progresso individual.</div>
   </section>
 </div>
+</figure>
 
 <!-- 14 Professor: entrar -->
+<figure class="screen">
+<figcaption>14 · Professor: entrar</figcaption>
 <div class="skin">
   <main style="padding:48px 24px 32px">
     <div class="logo" style="justify-content:center;margin-bottom:32px">
@@ -527,6 +512,9 @@ input:focus{outline:3px solid #1B5E8C;outline-offset:2px}
     <p class="small" style="margin-top:20px">O acesso de professor é só por convite. Não tem cadastro aberto: peça o convite à coordenação.</p>
     <p class="small">É aluno? Use o app no celular com o código da turma.</p>
   </main>
+</div>
+</figure>
+
 </div>
 
 </body>
