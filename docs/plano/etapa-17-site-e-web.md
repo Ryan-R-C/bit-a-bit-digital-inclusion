@@ -5,11 +5,15 @@
 
 ## Tarefas
 
-- [ ] Site estático em HTML e CSS, sem JavaScript obrigatório, em `site/`: apresentação, guia do professor, política de privacidade (rascunho para validação jurídica).
+- [x] Site estático em HTML e CSS, sem JavaScript obrigatório, em `site/`: apresentação, guia do professor, política de privacidade (rascunho para validação jurídica). Feito em rascunho, sem publicar (PR #19).
 - [ ] Build web do app servido em `/app`, com cache para funcionar depois do primeiro acesso; testar os modos JavaScript e WebAssembly.
 - [ ] Hospedagem estática e deploy pelo CI.
 - [ ] Lighthouse (acessibilidade e desempenho) no site e no app; teste com leitor de tela na web e registro das limitações.
 - [ ] Roteiro para testar nos computadores do laboratório (navegador e versão, tempo de carga, uso offline) e registro do resultado.
+
+## Andamento
+
+Só o primeiro item foi feito: o site está em rascunho em `site/` e não foi publicado. A etapa depende das etapas 12 e 14 e da decisão 12 (nome e domínio, adiada), e o site não vai ao ar por enquanto, pela decisão do Ryan de 18/12/2026, que também tirou do site o nome da escola e a cidade até haver autorização por escrito. A política de privacidade continua à espera da validação jurídica.
 
 ## Critério de pronto
 
