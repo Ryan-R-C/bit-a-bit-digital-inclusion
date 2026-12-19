@@ -1,13 +1,14 @@
 import 'dart:async';
 
 import 'package:app/app.dart';
+import 'package:app/features/classroom/presentation/enter_class_screen.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('app starts on the home page with the provisional title', (
+  testWidgets('app starts on the class entry, without the navigation bar', (
     tester,
   ) async {
     await tester.pumpWidget(const ProviderScope(child: App()));
@@ -16,7 +17,8 @@ void main() {
     expect(app.title, 'Inclusão Digital (provisório)');
     expect(app.theme, isNotNull);
     expect(app.darkTheme, isNotNull);
-    expect(find.text('Inclusão Digital (provisório)'), findsOneWidget);
+    expect(find.byType(EnterClassScreen), findsOneWidget);
+    expect(find.byType(AppNavigationBar), findsNothing);
     expect(
       app.theme!.textTheme.bodyMedium!.fontFamily,
       'packages/design_system/Atkinson Hyperlegible Next',
@@ -31,7 +33,9 @@ void main() {
     expect(find.byType(DesignCatalogPage), findsOneWidget);
   });
 
-  testWidgets('home page meets the accessibility guidelines', (tester) async {
+  testWidgets('entry screen meets the accessibility guidelines', (
+    tester,
+  ) async {
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(const ProviderScope(child: App()));
 

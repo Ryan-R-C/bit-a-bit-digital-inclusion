@@ -64,3 +64,14 @@ final moduleDownloaderProvider = FutureProvider<ModuleDownloader?>((ref) async {
     index: await ref.watch(moduleIndexProvider.future),
   );
 });
+
+/// The rules of the last content refresh (`rules.json`), or null before the
+/// first one.
+final gameRulesProvider = FutureProvider<GameRules?>(
+  (ref) async => (await ref.watch(moduleIndexProvider.future)).rules(),
+);
+
+/// The text, glossary and images of downloaded modules.
+final moduleContentRepositoryProvider = FutureProvider<ModuleContentRepository>(
+  (ref) async => throw UnimplementedError('Arrives in slice A.'),
+);

@@ -3,6 +3,7 @@
 library;
 
 export 'src/codecs/catalog_codec.dart';
+export 'src/content/module_content.dart';
 export 'src/codecs/module_codec.dart';
 export 'src/codecs/progress_codec.dart';
 export 'src/codecs/rules_codec.dart';
