@@ -30,6 +30,27 @@ void main() {
     );
   });
 
+  test('a catalog title that differs from the module is rejected', () {
+    editModuleEntry((entry) => entry['title'] = 'Outro título');
+    expectReport(
+      validateContent(source),
+      hasIssue(IssueCode.catalogMismatch, at: '#/modules/0/title'),
+    );
+  });
+
+  test('a catalog entry without a title is rejected', () {
+    editModuleEntry((entry) => entry.remove('title'));
+    expectReport(
+      validateContent(source),
+      hasIssue(IssueCode.missingField, at: '#/modules/0/title'),
+    );
+  });
+
+  test('a catalog entry with an empty title is rejected', () {
+    editModuleEntry((entry) => entry['title'] = '');
+    expectReport(validateContent(source), hasIssue(IssueCode.emptyText));
+  });
+
   test('a catalog size that differs from the module is rejected', () {
     editModuleEntry((entry) => entry['sizeBytes'] = 1);
     expectReport(

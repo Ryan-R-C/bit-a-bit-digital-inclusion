@@ -16,8 +16,7 @@ final class TrailModule {
 
   final CatalogEntry entry;
 
-  /// From the module content when downloaded; otherwise made from the
-  /// module id, because the catalog has no title (see the report).
+  /// From the module content when downloaded; otherwise the catalog title.
   final String title;
 
   /// Null when the module was never downloaded.
@@ -32,13 +31,6 @@ final class TrailModule {
 
   /// A newer version than the installed one is published.
   bool get hasUpdate => isInstalled && installedVersion! < entry.version;
-}
-
-/// "historia-da-computacao" becomes "Historia da computacao": only a
-/// stand-in until the catalog carries the title.
-String titleFromId(String id) {
-  final words = id.replaceAll('-', ' ');
-  return words.isEmpty ? id : words[0].toUpperCase() + words.substring(1);
 }
 
 /// The modules of the local catalog, in trail order. Empty before the first
@@ -63,7 +55,7 @@ final trailModulesProvider = FutureProvider<List<TrailModule>>((ref) async {
             (modules.containsKey(entry.id)
                 ? (await contents.content(entry.id))?.title
                 : null) ??
-            titleFromId(entry.id),
+            entry.title,
         installedVersion: installed[entry.id],
         module: modules[entry.id],
       ),

@@ -45,6 +45,7 @@ ValidationReport validateContent(ContentSource source) {
     }
     for (final entry in catalog.objects('modules', 'catalogEntry')) {
       final id = entry.id('id');
+      final title = entry.text('title');
       final version = entry.integer('version');
       final size = entry.integer('sizeBytes');
       if (id == null) continue;
@@ -81,6 +82,14 @@ ValidationReport validateContent(ContentSource source) {
             'A module in the catalog has only ready lessons. Take the module '
                 'out of the catalog or finish the lesson.',
           ),
+        );
+      }
+      if (title != null && summary.title != null && title != summary.title) {
+        sink.error(
+          IssueCode.catalogMismatch,
+          entry.at('title'),
+          'O título no catálogo é "$title", mas o módulo tem o título '
+          '"${summary.title}". Use o título do módulo no catálogo.',
         );
       }
       if (version != null &&

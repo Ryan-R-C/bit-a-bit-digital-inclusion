@@ -128,6 +128,7 @@ String catalogWithExtraModule() {
   ) as Map<String, Object?>;
   (json['modules']! as List<Object?>).add({
     'id': 'other-module',
+    'title': 'Outro módulo',
     'version': 1,
     'sizeBytes': 3 * 1024 * 1024,
     'files': [
