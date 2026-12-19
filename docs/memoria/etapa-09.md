@@ -9,7 +9,7 @@ Plano por fases feito numa sessão na nuvem em 14/12/2026. O Ryan implementou na
 - **Fonte:** Atkinson Hyperlegible Next variável e `OFL.txt` em `packages/design_system/fonts/`. `registerDesignSystemLicenses()` é chamada no `main` do app.
 - **Componentes:** 9, mais `AppFocusRing`/`AppFocusable` e `CardShell`. Tabela e regras em `docs/design-system.md`, na seção "Componentes em código".
 - **Catálogo:** `DesignCatalogPage` e `catalogSections`, que os testes também usam. No app, rota `/catalogo` só em debug.
-- **Testes do pacote:** 125. São 19 de comportamento e leitor de tela, 27 goldens, 45 de diretrizes (contraste de texto, toque Android e iOS, rótulo; claro, escuro, claro e escuro a 200% e claro a 200% em 320 dp, sem estouro), catálogo, tema, fonte e tokens.
+- **Testes do pacote:** 126. São 19 de comportamento e leitor de tela, 27 goldens, 45 de diretrizes (contraste de texto, toque Android e iOS, rótulo; claro, escuro, claro e escuro a 200% e claro a 200% em 320 dp, sem estouro), catálogo, tema, fonte e tokens.
 - **Web:** `app/web/flutter_bootstrap.js` aponta `fontFallbackBaseUrl` para o próprio app. `tool/check_web_build.sh` dá erro se a reserva puder vir de `fonts.gstatic.com`. Conferido no Chromium: zero requisições externas.
 
 ## Revisão do que veio da máquina do Ryan (PR #21 antes de 18/12)
