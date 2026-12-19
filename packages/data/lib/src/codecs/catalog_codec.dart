@@ -20,12 +20,16 @@ final class CatalogFile {
 final class CatalogEntry {
   const CatalogEntry({
     required this.id,
+    required this.title,
     required this.version,
     required this.sizeBytes,
     required this.files,
   });
 
   final String id;
+
+  /// The module title, equal to the one in `module.json`.
+  final String title;
   final int version;
 
   /// Sum of the sizes of [files]: the download size shown to the student.
@@ -58,6 +62,7 @@ Catalog decodeCatalog(String text) {
     for (final module in json.objects('modules'))
       CatalogEntry(
         id: _checked(module.string('id'), _idPattern.hasMatch, 'module id'),
+        title: module.string('title'),
         version: module.integer('version'),
         sizeBytes: module.integer('sizeBytes'),
         files: [

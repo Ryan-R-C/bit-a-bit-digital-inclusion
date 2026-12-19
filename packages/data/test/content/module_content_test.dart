@@ -180,7 +180,13 @@ void main() {
         await blobs.append(blobKey(id, version, path), file.readAsBytesSync());
       }
       await index.install(
-        CatalogEntry(id: id, version: version, sizeBytes: 0, files: const []),
+        CatalogEntry(
+          id: id,
+          title: 'História da Computação',
+          version: version,
+          sizeBytes: 0,
+          files: const [],
+        ),
       );
     }
 

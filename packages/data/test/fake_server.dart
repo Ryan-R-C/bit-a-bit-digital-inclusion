@@ -65,12 +65,21 @@ final class FakeContentServer implements ContentRemote {
             'sha256': sha256.convert(value).toString(),
           },
     ];
+    final moduleTitle =
+        (jsonDecode(
+              utf8.decode(
+                files['$prefix'
+                    'module.json']!,
+              ),
+            ) as Map<String, Object?>)['title']!
+            as String;
     final catalog =
         jsonDecode(utf8.decode(files['catalog.json']!)) as Map<String, Object?>;
     final modules = (catalog['modules']! as List<Object?>)
       ..removeWhere((m) => (m! as Map<String, Object?>)['id'] == moduleId)
       ..add({
         'id': moduleId,
+        'title': moduleTitle,
         'version': version,
         'sizeBytes': moduleFiles.fold<int>(
           0,

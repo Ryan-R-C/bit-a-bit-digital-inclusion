@@ -57,6 +57,7 @@ void main() {
     );
 
     expect(find.textContaining('Não baixado'), findsNWidgets(2));
+    expect(find.text('Outro módulo'), findsOneWidget);
     expect(find.textContaining('Para baixar · 3,0 MB'), findsOneWidget);
     expect(find.text('Baixar (3,0 MB)'), findsOneWidget);
     expect(find.text('Continuar'), findsNothing);
