@@ -12,6 +12,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sembast/sembast_memory.dart';
 
+import '../../support/empty_device.dart';
+
 final class _MemoryStudentStore implements StudentStore {
   Student? saved;
 
@@ -51,6 +53,7 @@ Future<void> _pump(
       overrides: [
         classroomGatewayProvider.overrideWithValue(gateway),
         studentStoreProvider.overrideWith((ref) async => store),
+        ...emptyDeviceOverrides(),
       ],
       child: MaterialApp(
         theme: theme ?? AppTheme.light(),

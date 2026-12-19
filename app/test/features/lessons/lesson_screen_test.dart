@@ -176,7 +176,8 @@ void main() {
     final button = find.widgetWithText(AppButton, 'Começar os desafios');
     await tester.ensureVisible(button);
     await tester.tap(button);
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
 
     final screen = tester.widget<ChallengeScreen>(find.byType(ChallengeScreen));
     expect(screen.moduleId, 'm1');
