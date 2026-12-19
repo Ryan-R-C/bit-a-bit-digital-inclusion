@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:app/app.dart';
+import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,6 +17,18 @@ void main() {
     expect(app.theme, isNotNull);
     expect(app.darkTheme, isNotNull);
     expect(find.text('Inclusão Digital (provisório)'), findsOneWidget);
+    expect(
+      app.theme!.textTheme.bodyMedium!.fontFamily,
+      'packages/design_system/Atkinson Hyperlegible Next',
+    );
+  });
+
+  testWidgets('debug builds open the design catalog', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: App()));
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    unawaited(navigator.pushNamed(designCatalogRoute));
+    await tester.pumpAndSettle();
+    expect(find.byType(DesignCatalogPage), findsOneWidget);
   });
 
   testWidgets('home page meets the accessibility guidelines', (tester) async {
