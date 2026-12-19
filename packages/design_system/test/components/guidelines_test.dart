@@ -8,9 +8,12 @@ import '../helpers.dart';
 /// and with the text at 200%.
 void main() {
   const variants = {
-    'light': (dark: false, scale: 1.0),
-    'dark': (dark: true, scale: 1.0),
-    'light 200%': (dark: false, scale: 2.0),
+    'light': (dark: false, scale: 1.0, width: 400.0),
+    'dark': (dark: true, scale: 1.0, width: 400.0),
+    'light 200%': (dark: false, scale: 2.0, width: 400.0),
+    'dark 200%': (dark: true, scale: 2.0, width: 400.0),
+    'light 200% 320 dp': (dark: false, scale: 2.0, width: 320.0),
+    'dark 200% 320 dp': (dark: true, scale: 2.0, width: 320.0),
   };
 
   for (final section in catalogSections) {
@@ -22,6 +25,7 @@ void main() {
           Builder(builder: section.builder),
           dark: variant.dark,
           textScale: variant.scale,
+          width: variant.width,
         );
         expect(tester.takeException(), isNull, reason: 'layout overflow');
         await expectLater(tester, meetsGuideline(textContrastGuideline));

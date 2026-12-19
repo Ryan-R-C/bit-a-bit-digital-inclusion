@@ -72,7 +72,7 @@ O pacote `packages/design_system` exporta tudo em `package:design_system/design_
 - **Tokens gerados:** `lib/src/generated/tokens.g.dart` (Dart puro, sem Flutter) sai de `design/tokens/` por `dart run tool/generate_tokens.dart`; o teste `generated_tokens_test.dart` falha se o arquivo estiver desatualizado. Não edite o arquivo gerado.
 - **Tema:** `AppTheme.light()` e `AppTheme.dark()` só com cores dos tokens. O que o `ColorScheme` não nomeia fica em `AppColors` (extensão do tema): "Certo" (`success`), "Ainda não" (`notYet`, das cores `error`), medalha (`reward`) e foco (`focus`). Leia com `AppColors.of(context)`.
 - **Fonte:** Atkinson Hyperlegible Next variável (eixo `wght`), embutida em `packages/design_system/fonts/` com a licença OFL, registrada por `registerDesignSystemLicenses()` no `main`. Os estilos definem o peso também em `fontVariations`. Na web, `app/web/flutter_bootstrap.js` aponta a fonte reserva para o próprio app, e o app não busca nada em `fonts.gstatic.com` (`tool/check_web_build.sh` confere).
-- **Foco:** anel de 3 dp na cor `focus`, a 2 dp da borda, pintado por fora (`AppFocusRing`); o componente não muda de tamanho ao receber foco.
+- **Foco:** anel de 3 dp na cor `focus`, a 2 dp da borda, pintado por fora (`AppFocusRing`); o componente não muda de tamanho ao receber foco. O anel aparece só com foco de teclado (`FocusHighlightMode.traditional`); ao tocar num campo, não.
 - **Ícones:** os do Material, até os 13 ícones próprios do Figma serem exportados.
 
 | Componente | Estados | Como o estado aparece além da cor |
@@ -85,7 +85,7 @@ O pacote `packages/design_system` exporta tudo em `package:design_system/design_
 | `AppMedal` | três medalhas da RN-30 × `earned`, `locked` | "Conquistada" ou "A conquistar"; cadeado; `description` diz como se ganha |
 | `AppModuleCard` | `notDownloaded`, `inProgress`, `done` | "Não baixado", "Em andamento · 40%", "Concluído"; concluído abre de novo |
 | `AppLessonCard` | `available`, `done`, `blocked` | "Disponível", "Concluída", "Bloqueada: conclua a lição anterior" (RN-27, sem ação) |
-| `AppNavigationBar` | três destinos provisórios: Início, Medalhas e Ajustes | Rótulos sempre visíveis e ícone cheio no selecionado |
+| `AppNavigationBar` | três destinos: Trilha, Medalhas e Leitura | Rótulos sempre visíveis e ícone cheio no selecionado |
 
 Cartão de módulo e de lição têm altura mínima de 72 dp (`size.lessonCard`); botão e opção, 56 dp. Nada tem altura fixa em volta de texto.
 
