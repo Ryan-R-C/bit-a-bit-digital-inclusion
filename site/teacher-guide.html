@@ -4,81 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bit a Bit - Guia do Professor</title>
-    <style>
-        body {
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 1rem;
-        }
-        nav {
-            position: sticky;
-            top: 0;
-            background: #fff;
-            padding: 1rem;
-            border-bottom: 1px solid #e5e5e5;
-        }
-        nav a {
-            margin-right: 1rem;
-            text-decoration: none;
-            color: #0066cc;
-        }
-        .btn {
-            display: inline-block;
-            padding: 0.75rem 1.5rem;
-            background: #0066cc;
-            color: white;
-            text-decoration: none;
-            border-radius: 4px;
-            border: none;
-            cursor: pointer;
-        }
-        .btn:hover {
-            background: #0052a3;
-        }
-        section {
-            margin: 2rem 0;
-        }
-        h1, h2, h3 {
-            color: #1a1a1a;
-        }
-        .card {
-            border: 1px solid #e5e5e5;
-            border-radius: 8px;
-            padding: 1.5rem;
-            margin: 1rem 0;
-        }
-        pre {
-            background: #f5f5f5;
-            padding: 1rem;
-            border-radius: 4px;
-            overflow-x: auto;
-        }
-        code {
-            background: #f5f5f5;
-            padding: 0.2rem 0.4rem;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 1rem 0;
-        }
-        th, td {
-            border: 1px solid #e5e5e5;
-            padding: 0.75rem;
-            text-align: left;
-        }
-        th {
-            background: #f5f5f5;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <nav>
-        <span style="font-weight: bold; color: #0066cc;">Bit a Bit</span>
+        <span class="logo">Bit a Bit</span>
         |
         <a href="index.html">Apresentação</a>
         <a href="teacher-guide.html">Guia do Professor</a>
@@ -103,26 +33,27 @@
         <ol>
             <li>Os alunos entram anônimos com o código da turma</li>
             <li>Eles escolhem um apelido (não usam nome real)</li>
-            <li>Sem e-mail, telefone ou foto é exigido (LGPD)</li>
+            <li>Não é exigido e-mail, telefone nem foto (LGPD)</li>
         </ol>
 
         <h2>3. Progresso dos alunos</h2>
-        <p>Os professores podem ver o progresso por módulo e lição.</p>
+        <p>O app está sendo feito para que o professor veja o progresso de cada aluno por módulo e lição. Essa parte ainda está em desenvolvimento.</p>
 
         <h2>4. Medalhas</h2>
         <p>Os alunos ganham medalhas por conquistar metas:</p>
         <ul>
             <li><strong>Módulo concluído:</strong> terminar todas as lições de um módulo</li>
-            <li><strong>Perfeito!</strong> acertar 100% de um quiz</li>
+            <li><strong>100% de acertos:</strong> chegar a 100% de acertos numa lição, em qualquer tentativa</li>
             <li><strong>Narração completa:</strong> ouvir a narração completa de uma lição</li>
         </ul>
 
-        <h2>5. Recursos de acessibilidade</h2>
+        <h2>5. Acessibilidade</h2>
+        <p>O app está sendo feito para atender a estas metas, que ainda serão testadas antes do lançamento:</p>
         <ul>
-            <li>Todos os elementos têm labels semânticos</li>
-            <li>Texto escalável até 200%</li>
+            <li>Rótulos para leitor de tela em todos os elementos</li>
+            <li>Texto ampliável até 200% sem quebrar o layout</li>
             <li>Contraste adequado (WCAG 2.1 AA)</li>
-            <li>Tap targets de 48x48dp</li>
+            <li>Áreas de toque de 48 × 48 dp</li>
         </ul>
 
         <h2>Contato</h2>
