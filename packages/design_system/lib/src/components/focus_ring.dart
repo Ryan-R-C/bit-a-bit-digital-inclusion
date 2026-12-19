@@ -40,7 +40,8 @@ class AppFocusRing extends StatelessWidget {
 }
 
 /// Builds a control with a [FocusNode] and shows [AppFocusRing] while that
-/// node has focus.
+/// node has focus *and* the user is navigating with a keyboard
+/// ([FocusHighlightMode.traditional]), so tapping a field shows no ring.
 ///
 /// The node is only listened to, never attached here, so the control is the
 /// single owner of its focus.
@@ -68,11 +69,26 @@ class AppFocusable extends StatefulWidget {
 
 class _AppFocusableState extends State<AppFocusable> {
   FocusNode? _ownNode;
+  bool _keyboardMode = true;
 
   FocusNode get _node => widget.focusNode ?? (_ownNode ??= FocusNode());
 
   @override
+  void initState() {
+    super.initState();
+    _keyboardMode =
+        FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+    FocusManager.instance.addHighlightModeListener(_onHighlightModeChanged);
+  }
+
+  void _onHighlightModeChanged(FocusHighlightMode mode) {
+    final keyboard = mode == FocusHighlightMode.traditional;
+    if (keyboard != _keyboardMode) setState(() => _keyboardMode = keyboard);
+  }
+
+  @override
   void dispose() {
+    FocusManager.instance.removeHighlightModeListener(_onHighlightModeChanged);
     _ownNode?.dispose();
     super.dispose();
   }
@@ -83,7 +99,7 @@ class _AppFocusableState extends State<AppFocusable> {
     return ListenableBuilder(
       listenable: node,
       builder: (context, child) => AppFocusRing(
-        focused: node.hasFocus,
+        focused: node.hasFocus && _keyboardMode,
         radius: widget.radius,
         child: child!,
       ),
