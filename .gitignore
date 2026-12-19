@@ -4,3 +4,6 @@ build/
 *.iml
 .DS_Store
 coverage/
+
+# Output of failed golden tests (flutter test)
+**/test/**/failures/

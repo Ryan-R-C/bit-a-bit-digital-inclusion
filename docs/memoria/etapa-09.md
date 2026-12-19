@@ -9,7 +9,7 @@ Plano por fases feito numa sessão na nuvem em 14/12/2026. O Ryan implementou na
 - **Fonte:** Atkinson Hyperlegible Next variável e `OFL.txt` em `packages/design_system/fonts/`. `registerDesignSystemLicenses()` é chamada no `main` do app.
 - **Componentes:** 9, mais `AppFocusRing`/`AppFocusable` e `CardShell`. Tabela e regras em `docs/design-system.md`, na seção "Componentes em código".
 - **Catálogo:** `DesignCatalogPage` e `catalogSections`, que os testes também usam. No app, rota `/catalogo` só em debug.
-- **Testes do pacote:** 106. São 18 de comportamento e leitor de tela, 27 goldens, 27 de diretrizes (contraste de texto, toque Android e iOS, rótulo; claro, escuro e 200%, sem estouro), catálogo, tema, fonte e tokens.
+- **Testes do pacote:** 125. São 19 de comportamento e leitor de tela, 27 goldens, 45 de diretrizes (contraste de texto, toque Android e iOS, rótulo; claro, escuro, claro e escuro a 200% e claro a 200% em 320 dp, sem estouro), catálogo, tema, fonte e tokens.
 - **Web:** `app/web/flutter_bootstrap.js` aponta `fontFallbackBaseUrl` para o próprio app. `tool/check_web_build.sh` dá erro se a reserva puder vir de `fonts.gstatic.com`. Conferido no Chromium: zero requisições externas.
 
 ## Revisão do que veio da máquina do Ryan (PR #21 antes de 18/12)
@@ -32,6 +32,9 @@ O CI falhava na formatação e o analisador mostrava 116 problemas. Corrigido as
 - **Anel de foco pintado por fora** (`CustomPaint`), sem mudar o tamanho do componente. O campo de texto também tem o anel, além da borda `primary`.
 - **Barra de progresso em `primary` sobre `surfaceContainerHigh`.** A versão do Ryan usava `success` sobre `rewardContainer`, sem par de contraste nos tokens.
 - **Medalhas com ícones diferentes** (troféu, estrela, fone), para não depender da cor. Os nomes são provisórios até a etapa 10 e seguem a RN-30.
+- **Fonte reserva da web numa pasta vazia, de propósito:** `fontFallbackBaseUrl` aponta para `assets/fallback-fonts/`, que o build não tem. Um caractere fora da Atkinson vira quadrado (e um 404 por fonte), mas nada vai ao `fonts.gstatic.com`. Não "conserte" voltando ao Google; se faltar glifo, embuta um subconjunto da Noto nessa pasta. Revisão do PR #21.
+- **Peso fora das centenas:** `AppTheme.textStyle` usa o `FontWeight` mais próximo e põe o valor exato no eixo `wght` (teste com 450).
+- **`referencia-rapida.md` apagado** na revisão do PR #21: repetia o CLAUDE.md, já estava desatualizado e gravava um caminho local do computador do Ryan.
 - **`BorderWidthTokens.standard`** no lugar de `default`, que é palavra reservada do Dart.
 
 ## Achados sobre o ambiente, as ferramentas e as fontes
@@ -45,7 +48,7 @@ O CI falhava na formatação e o analisador mostrava 116 problemas. Corrigido as
 
 - No Figma (envio adiado pelo Ryan): os 3 componentes novos, copiados do código, e a exportação dos 13 ícones próprios em SVG para trocar os do Material.
 - Etapa 10: textos definitivos dos componentes, destinos da barra de navegação e refazer o PR #15 sobre o `main` com este pacote (achados 15-01 a 15-34).
-- `docs/memoria/referencia-rapida.md` (do Ryan, neste PR): é um retrato de 16/12 que repete o CLAUDE.md e cita uma pasta local do Windows. Decidir se fica, já que vai desatualizar.
+- Da revisão do PR #21 (18/12), para a etapa 10: destinos da barra de navegação pelo esboço aprovado ("Trilha, Medalhas, Leitura", não "Início, Medalhas, Ajustes"); trocar o padrão muda os goldens da barra. As outras duas sugestões (diretrizes no escuro a 200% e em 320 dp; anel de foco só com teclado) entraram neste PR, em 19/12.
 - Logo e ícone: decisão 12.
 
 ## Armadilhas
