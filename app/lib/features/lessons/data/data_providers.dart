@@ -73,5 +73,8 @@ final gameRulesProvider = FutureProvider<GameRules?>(
 
 /// The text, glossary and images of downloaded modules.
 final moduleContentRepositoryProvider = FutureProvider<ModuleContentRepository>(
-  (ref) async => throw UnimplementedError('Arrives in slice A.'),
+  (ref) async => LocalModuleContentRepository(
+    index: await ref.watch(moduleIndexProvider.future),
+    blobs: (await ref.watch(localStorageProvider.future)).blobs,
+  ),
 );
