@@ -23,7 +23,9 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-MIGRATION = "supabase/migrations/20261209120000_classrooms.sql"
+# Every migration: a later one may redefine a rule, and then all copies
+# must still agree.
+MIGRATIONS = "supabase/migrations/*.sql"
 CLASS_CODE = "packages/domain/lib/src/classroom/class_code.dart"
 NICKNAME = "packages/domain/lib/src/classroom/nickname.dart"
 CLASSROOM = "packages/domain/lib/src/classroom/classroom.dart"
@@ -37,18 +39,21 @@ ID_IN_SCHEMA = r'"pattern": "(\^\[a-z[^"]*)"'
 
 @dataclass(frozen=True)
 class Source:
-    """One place a rule is written: a file and how to read the value."""
+    """One place a rule is written: a file (or a glob of files, read in
+    name order) and how to read the value."""
 
     path: str
     pattern: str
-    # How many matches the file must have (all of them must agree).
+    # How many matches there must be (all of them must agree); None for
+    # one or more.
     count: int | None = 1
 
     def read(self, root: Path) -> tuple[list[str], str | None]:
-        file = root / self.path
-        if not file.is_file():
+        files = sorted(root.glob(self.path))
+        if not files or not all(file.is_file() for file in files):
             return [], f"{self.path}: file not found"
-        values = re.findall(self.pattern, file.read_text(encoding="utf-8"))
+        text = "\n".join(file.read_text(encoding="utf-8") for file in files)
+        values = re.findall(self.pattern, text)
         if not values:
             return [], f"{self.path}: pattern not found: {self.pattern}"
         if self.count is not None and len(values) != self.count:
@@ -70,45 +75,53 @@ RULES = (
         "class code alphabet",
         (
             Source(CLASS_CODE, r"static const alphabet = '([^']+)';"),
-            Source(MIGRATION, r"alphabet constant text := '([^']+)';"),
-            Source(MIGRATION, r"check \(code ~ '\^\[([^\]]+)\]\{\d+\}\$'\)"),
+            Source(MIGRATIONS, r"alphabet constant text := '([^']+)';",
+                   count=None),
+            Source(MIGRATIONS, r"check \(code ~ '\^\[([^\]]+)\]\{\d+\}\$'\)",
+                   count=None),
         ),
     ),
     Rule(
         "class code length",
         (
             Source(CLASS_CODE, r"static const length = (\d+);"),
-            Source(MIGRATION, r"while char_length\(code\) < (\d+) loop"),
-            Source(MIGRATION, r"exit when char_length\(code\) = (\d+);"),
-            Source(MIGRATION, r"check \(code ~ '\^\[[^\]]+\]\{(\d+)\}\$'\)"),
+            Source(MIGRATIONS, r"while char_length\(code\) < (\d+) loop",
+                   count=None),
+            Source(MIGRATIONS, r"exit when char_length\(code\) = (\d+);",
+                   count=None),
+            Source(MIGRATIONS, r"check \(code ~ '\^\[[^\]]+\]\{(\d+)\}\$'\)",
+                   count=None),
         ),
     ),
     Rule(
         "nickname minimum length (RN-50)",
         (
             Source(NICKNAME, r"static const minLength = (\d+);"),
-            Source(MIGRATION, r"char_length\(value\) between (\d+) and \d+"),
+            Source(MIGRATIONS, r"char_length\(value\) between (\d+) and \d+",
+                   count=None),
         ),
     ),
     Rule(
         "nickname maximum length (RN-50)",
         (
             Source(NICKNAME, r"static const maxLength = (\d+);"),
-            Source(MIGRATION, r"char_length\(value\) between \d+ and (\d+)"),
+            Source(MIGRATIONS, r"char_length\(value\) between \d+ and (\d+)",
+                   count=None),
         ),
     ),
     Rule(
         "nickname characters (RN-50)",
         (
             Source(NICKNAME, r"_allowed = RegExp\(r'([^']+)'\);"),
-            Source(MIGRATION, r"and value ~ '([^']+)'"),
+            Source(MIGRATIONS, r"and value ~ '([^']+)'", count=None),
         ),
     ),
     Rule(
         "longest class, in months (RN-41)",
         (
             Source(CLASSROOM, r"static const maxMonths = (\d+);"),
-            Source(MIGRATION, r"created_on \+ interval '(\d+) months'"),
+            Source(MIGRATIONS, r"created_on \+ interval '(\d+) months'",
+                   count=None),
         ),
     ),
     Rule(
@@ -116,9 +129,9 @@ RULES = (
         (
             Source(DATA_CATALOG, r"_idPattern = RegExp\(r'([^']+)'\);"),
             Source(CONTENT_JSON, r"_idPattern = RegExp\(r'([^']+)'\);"),
-            Source(MIGRATION, r"bool_and\(id ~ '([^']+)'\)"),
-            Source(MIGRATION, r"module_id ~ '([^']+)'"),
-            Source(MIGRATION, r"lesson_id ~ '([^']+)'"),
+            Source(MIGRATIONS, r"bool_and\(id ~ '([^']+)'\)", count=None),
+            Source(MIGRATIONS, r"module_id ~ '([^']+)'", count=None),
+            Source(MIGRATIONS, r"lesson_id ~ '([^']+)'", count=None),
             # In the JSON schemas, every pattern that starts with "^[a-z" is
             # an id; the others (non-blank text, dates, URLs, media) differ.
             Source(SCHEMA_MODULE, ID_IN_SCHEMA, count=None),

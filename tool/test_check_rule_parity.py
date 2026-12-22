@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_rule_parity as parity  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+FIRST_MIGRATION = "supabase/migrations/20261209120000_classrooms.sql"
 
 # One edit per rule, on one side only: (file, text, replacement, rule).
 DRIFTS = (
@@ -28,9 +29,9 @@ DRIFTS = (
      "static const length = 7;", "class code length"),
     (parity.NICKNAME, "static const minLength = 2;",
      "static const minLength = 3;", "nickname minimum length"),
-    (parity.MIGRATION, "between 2 and 20", "between 2 and 24",
+    (FIRST_MIGRATION, "between 2 and 20", "between 2 and 24",
      "nickname maximum length"),
-    (parity.MIGRATION, "'^[A-Za-z0-9À-ÖØ-öø-ÿ ]+$'",
+    (FIRST_MIGRATION, "'^[A-Za-z0-9À-ÖØ-öø-ÿ ]+$'",
      "'^[A-Za-z0-9À-ÖØ-öø-ÿ _]+$'", "nickname characters"),
     (parity.CLASSROOM, "static const maxMonths = 13;",
      "static const maxMonths = 12;", "longest class"),
@@ -44,10 +45,11 @@ DRIFTS = (
 def copy_rule_files() -> Path:
     """A temporary tree with only the files the rules read."""
     tmp = Path(tempfile.mkdtemp())
-    for path in {source.path for rule in parity.RULES for source in rule.sources}:
-        target = tmp / path
+    patterns = {source.path for rule in parity.RULES for source in rule.sources}
+    for file in {f for pattern in patterns for f in ROOT.glob(pattern)}:
+        target = tmp / file.relative_to(ROOT)
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / path, target)
+        shutil.copyfile(file, target)
     return tmp
 
 
@@ -81,6 +83,27 @@ class RuleParityTest(unittest.TestCase):
                     any(p.startswith(rule) and "differ" in p for p in problems),
                     problems,
                 )
+
+    def test_a_later_migration_must_agree_too(self) -> None:
+        tmp = self.fresh_copy()
+        later = tmp / "supabase/migrations/29990101000000_later.sql"
+        later.write_text(
+            "create or replace function private.is_valid_nickname(value text)\n"
+            "returns boolean language sql immutable as $$\n"
+            "  select char_length(value) between 2 and 30\n"
+            "    and value ~ '^[A-Za-z0-9À-ÖØ-öø-ÿ ]+$'\n$$;\n",
+            encoding="utf-8",
+        )
+        problems = parity.check(tmp)
+        self.assertTrue(
+            any(p.startswith("nickname maximum length") and "differ" in p
+                for p in problems),
+            problems,
+        )
+        self.assertFalse(
+            any(p.startswith("nickname characters") for p in problems),
+            problems,
+        )
 
     def test_a_moved_value_fails(self) -> None:
         tmp = self.fresh_copy()
