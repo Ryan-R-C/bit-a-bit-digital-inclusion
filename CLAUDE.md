@@ -21,7 +21,7 @@ Leia nesta ordem quando precisar de contexto:
 4. **Conteúdo é dado.** Lições, desafios, glossário e áudio ficam em arquivos versionados, separados do código.
 5. **Não invente regra nem decisão.** Enquanto uma decisão bloqueante ou uma pergunta aberta das RN estiver aberta, não implemente o que depende dela. Ambiguidade vira pergunta para o Ryan e entra em "Pendências" na memória.
 6. **Nunca escreva conteúdo didático ou habilidade da BNCC de memória.** Confira na fonte oficial e marque o que precisa de validação por professor.
-7. **Código em inglês.** Identificadores, nomes de pacotes, pastas e arquivos de código, chaves dos arquivos de conteúdo, comentários, testes e mensagens de log ficam em inglês. Ficam em português: o texto que o aluno e o professor veem (conteúdo e interface), a documentação em `docs/`, as mensagens de commit e os PRs.
+7. **Tudo em inglês, menos o que o aluno e o professor leem.** Ficam em inglês: identificadores, nomes de pacotes, pastas e arquivos de código, chaves dos arquivos de conteúdo, comentários, testes, mensagens de log, os documentos novos em `docs/`, as mensagens de commit e o título e o corpo dos PRs. Ficam em português: o texto que o aluno e o professor veem (conteúdo e interface), as regras de negócio e as questões de produto, e os documentos que já existem em `docs/`, até alguém traduzi-los de propósito, num PR só para isso.
 
 ## Arquitetura (decisões 2, 3, 4, 9 e 10, fechadas na etapa 1)
 
@@ -45,7 +45,7 @@ Cada item da "Ordem de implementação" é uma etapa. Use `/proxima-etapa` para 
 ## Git e GitHub
 
 - Um branch por etapa, `etapa-NN/<slug>`, e um PR para `main` por etapa. Nunca faça push direto em `main` nem merge de PR: o Ryan revisa e faz o merge.
-- Commits no padrão `tipo(escopo): resumo`, em português (ex.: `feat(domain): pontos por lição concluída`).
+- Commits no padrão `tipo(escopo): resumo`, em inglês (ex.: `feat(domain): points for a completed lesson`).
 - Nas sessões na nuvem o GraphQL do GitHub não está disponível, então `gh pr create` e `gh issue create` falham. Use REST: `gh api repos/{owner}/{repo}/pulls -f title='...' -f head="$(git branch --show-current)" -f base=main -F body=@/tmp/pr.md`.
 
 ## Comandos
