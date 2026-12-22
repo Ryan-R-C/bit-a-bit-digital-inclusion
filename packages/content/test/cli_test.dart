@@ -16,7 +16,7 @@ void main() {
     final dir = Directory.systemTemp.createTempSync('content-cli-');
     addTearDown(() => dir.deleteSync(recursive: true));
     File('${dir.path}/catalog.json').writeAsStringSync(
-      '{"schemaVersion": 1, "modules": [{"id": "x", "version": 1, '
+      '{"schemaVersion": 1, "modules": [{"id": "x", "title": "X", "version": 1, '
       '"sizeBytes": 0}]}',
     );
     final out = StringBuffer();

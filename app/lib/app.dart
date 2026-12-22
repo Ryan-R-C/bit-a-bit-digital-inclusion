@@ -1,4 +1,4 @@
-import 'package:app/features/lessons/presentation/home_page.dart';
+import 'package:app/shell/app_shell.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,7 +18,7 @@ class App extends StatelessWidget {
       title: appTitle,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      home: const HomePage(title: appTitle),
+      home: const AppShell(),
       routes: {
         if (kDebugMode)
           designCatalogRoute: (context) => const DesignCatalogPage(),

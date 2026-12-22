@@ -85,6 +85,59 @@ void main() {
     });
   });
 
+  group('focus ring by input mode', () {
+    Future<void> pumpField(WidgetTester tester, FocusNode node) =>
+        pumpComponent(
+          tester,
+          AppButton(label: 'Continuar', onPressed: () {}, focusNode: node),
+        );
+    AppFocusRing ring(WidgetTester tester) =>
+        tester.widget(find.byType(AppFocusRing));
+
+    tearDown(
+      () => FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.automatic,
+    );
+
+    testWidgets('no ring when focused in touch mode', (tester) async {
+      FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.alwaysTouch;
+      final node = FocusNode();
+      addTearDown(node.dispose);
+      await pumpField(tester, node);
+      node.requestFocus();
+      await tester.pump();
+      expect(node.hasFocus, isTrue);
+      expect(ring(tester).focused, isFalse);
+    });
+
+    testWidgets('ring when focused in keyboard mode', (tester) async {
+      FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.alwaysTraditional;
+      final node = FocusNode();
+      addTearDown(node.dispose);
+      await pumpField(tester, node);
+      node.requestFocus();
+      await tester.pump();
+      expect(ring(tester).focused, isTrue);
+    });
+
+    testWidgets('reacts when the mode changes while focused', (tester) async {
+      FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.alwaysTouch;
+      final node = FocusNode();
+      addTearDown(node.dispose);
+      await pumpField(tester, node);
+      node.requestFocus();
+      await tester.pump();
+      expect(ring(tester).focused, isFalse);
+      FocusManager.instance.highlightStrategy =
+          FocusHighlightStrategy.alwaysTraditional;
+      await tester.pump();
+      expect(ring(tester).focused, isTrue);
+    });
+  });
+
   group('AppAnswerOption', () {
     testWidgets('one semantics node with the selected state', (tester) async {
       final semantics = tester.ensureSemantics();
@@ -327,10 +380,10 @@ void main() {
       ),
       scroll: false,
     );
-    for (final label in ['Início', 'Medalhas', 'Ajustes']) {
+    for (final label in ['Trilha', 'Medalhas', 'Leitura']) {
       expect(find.text(label), findsOneWidget);
     }
-    await tester.tap(find.text('Ajustes'));
+    await tester.tap(find.text('Leitura'));
     expect(selected, 2);
   });
 }

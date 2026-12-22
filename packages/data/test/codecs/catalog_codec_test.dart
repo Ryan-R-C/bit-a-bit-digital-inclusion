@@ -13,6 +13,7 @@ void main() {
 
     final entry = catalog.modules.single;
     expect(entry.id, 'example-module');
+    expect(entry.title, 'Módulo de exemplo');
     expect(entry.version, 1);
     expect(entry.files.map((file) => file.path), contains('module.json'));
     expect(
@@ -30,12 +31,24 @@ void main() {
       'modules': [
         {
           'id': 'm',
+          'title': 'M',
           'version': 1,
           'sizeBytes': 1,
           'files': [
             {'path': '../secret', 'sizeBytes': 1, 'sha256': 'a' * 64},
           ],
         },
+      ],
+    });
+
+    expect(() => decodeCatalog(json), throwsFormatException);
+  });
+
+  test('rejects an entry without a title', () {
+    final json = jsonEncode({
+      'schemaVersion': 1,
+      'modules': [
+        {'id': 'm', 'version': 1, 'sizeBytes': 0, 'files': <Object?>[]},
       ],
     });
 

@@ -3,6 +3,7 @@
   "modules": [
     {
       "id": "example-module",
+      "title": "Módulo de exemplo",
       "version": 1,
       "sizeBytes": 5906,
       "files": [
