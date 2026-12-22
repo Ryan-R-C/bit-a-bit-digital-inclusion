@@ -22,12 +22,16 @@ class ModuleSummary {
   ModuleSummary(
     this.issues, {
     this.version,
+    this.title,
     required this.sizeBytes,
     this.lessonStatuses = const {},
   });
 
   final List<ValidationIssue> issues;
   final int? version;
+
+  /// The `title` of `module.json`, which the catalog repeats.
+  final String? title;
   final int sizeBytes;
 
   /// The status of each lesson, by lesson file path.
@@ -40,6 +44,7 @@ ModuleSummary checkModule(ContentSource source, String moduleDir) {
   return ModuleSummary(
     checker.issues,
     version: checker.version,
+    title: checker.title,
     sizeBytes: checker.sizeBytes,
     lessonStatuses: checker.statusByFile,
   );
@@ -53,6 +58,7 @@ class _ModuleChecker {
   final issues = <ValidationIssue>[];
 
   int? version;
+  String? title;
   int sizeBytes = 0;
   final statusByFile = <String, String>{};
 
@@ -106,10 +112,9 @@ class _ModuleChecker {
     } else {
       this.version = version;
     }
-    module
-      ..boolean('isExample', required: false)
-      ..text('title')
-      ..text('description');
+    module.boolean('isExample', required: false);
+    title = module.text('title');
+    module.text('description');
 
     readSources(module);
     readImages(module);

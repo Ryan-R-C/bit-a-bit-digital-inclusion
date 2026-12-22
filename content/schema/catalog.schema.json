@@ -34,6 +34,11 @@
           "type": "string",
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
         },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Igual ao title do module.json; é o que a Trilha mostra antes de o módulo ser baixado."
+        },
         "version": {
           "type": "integer",
           "minimum": 1
@@ -51,6 +56,7 @@
       },
       "required": [
         "id",
+        "title",
         "version",
         "sizeBytes",
         "files"
