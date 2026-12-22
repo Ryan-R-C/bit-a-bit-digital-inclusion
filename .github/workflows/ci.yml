@@ -58,6 +58,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+      # The class code, nickname, class length and content id rules are
+      # written in Dart and in SQL; this fails when one side changes alone.
+      - name: Check rules shared by Dart and SQL
+        run: |
+          python3 -I tool/test_check_rule_parity.py
+          python3 -I tool/check_rule_parity.py
       - name: Install PostgreSQL 16 and pgTAP
         run: |
           sudo apt-get update -q
