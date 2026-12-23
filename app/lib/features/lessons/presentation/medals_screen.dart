@@ -29,7 +29,8 @@ final _libraryProvider = FutureProvider<_Library>((ref) async {
 });
 
 /// The medals tab (RN-30): every medal of the downloaded modules, earned or
-/// still to earn, each with the way to earn it.
+/// still to earn, each with the way to earn it. Above them, a place for the
+/// class goal (RN-32), which stays empty until the teacher can set one.
 class MedalsScreen extends ConsumerWidget {
   const MedalsScreen({super.key});
 
@@ -69,6 +70,7 @@ class _MedalList extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(SpaceTokens.md),
       children: [
+        const _ClassGoal(),
         for (final medal in availableMedals(library.modules))
           Padding(
             padding: const EdgeInsets.only(bottom: SpaceTokens.sm),
@@ -110,7 +112,38 @@ class _Message extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.all(SpaceTokens.md),
-      children: [Text(text, textAlign: TextAlign.center)],
+      children: [
+        const _ClassGoal(),
+        Text(text, textAlign: TextAlign.center),
+      ],
+    );
+  }
+}
+
+/// The class goal (RN-32): the teacher sets a number of lessons for the whole
+/// class, and students see only the class bar, with no student named. Until
+/// the class client exists (etapa 14), it only says where the bar will be.
+class _ClassGoal extends StatelessWidget {
+  const _ClassGoal();
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: SpaceTokens.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Semantics(
+            header: true,
+            child: Text('Meta da turma', style: text.titleMedium),
+          ),
+          const SizedBox(height: SpaceTokens.xs),
+          const Text(
+            'Quando o professor criar uma meta, a barra da turma aparece aqui.',
+          ),
+        ],
+      ),
     );
   }
 }
