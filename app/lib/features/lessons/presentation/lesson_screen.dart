@@ -8,8 +8,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../challenges/presentation/challenge_screen.dart';
 import '../data/data_providers.dart';
 import 'glossary_sheet.dart';
+import 'simplified_reading.dart';
 
-/// Reading screen of one lesson: text, images and glossary.
+/// Reading screen of one lesson: text, images and glossary. When the lesson
+/// has a simplified text, a switch chooses which one is shown (RN-05).
 class LessonScreen extends ConsumerWidget {
   const LessonScreen({
     required this.moduleId,
@@ -91,7 +93,7 @@ class _NotFoundView extends StatelessWidget {
   );
 }
 
-class _LessonView extends StatelessWidget {
+class _LessonView extends ConsumerWidget {
   const _LessonView({
     required this.moduleId,
     required this.content,
@@ -104,10 +106,11 @@ class _LessonView extends StatelessWidget {
   final LessonContent lesson;
   final ModuleContentRepository repository;
 
-  List<GlossaryEntry> get _terms {
+  /// The glossary entries of [blocks], each once, in reading order.
+  List<GlossaryEntry> _terms(List<ContentBlock> blocks) {
     final seen = <String>{};
     final terms = <GlossaryEntry>[];
-    for (final block in lesson.body) {
+    for (final block in blocks) {
       if (block is! ParagraphBlock) continue;
       for (final id in block.glossaryIds) {
         final entry = content.glossary[id];
@@ -118,9 +121,12 @@ class _LessonView extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final text = Theme.of(context).textTheme;
-    final terms = _terms;
+    final hasSimplified = lesson.simplifiedBody.isNotEmpty;
+    final simplified = ref.watch(simplifiedReadingProvider) && hasSimplified;
+    final blocks = simplified ? lesson.simplifiedBody : lesson.body;
+    final terms = _terms(blocks);
     return Scaffold(
       appBar: AppBar(
         title: Text(content.title, style: text.titleMedium),
@@ -149,7 +155,11 @@ class _LessonView extends StatelessWidget {
                   child: Text(lesson.title, style: text.headlineMedium),
                 ),
                 const SizedBox(height: SpaceTokens.md),
-                for (final block in lesson.body) ...[
+                if (hasSimplified) ...[
+                  const SimplifiedReadingSwitch(subtitle: 'Frases mais curtas'),
+                  const SizedBox(height: SpaceTokens.md),
+                ],
+                for (final block in blocks) ...[
                   _buildBlock(context, block),
                   const SizedBox(height: SpaceTokens.md),
                 ],
