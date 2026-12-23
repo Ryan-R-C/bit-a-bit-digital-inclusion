@@ -2,16 +2,18 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Pumps [child] in the app theme, on a 400 dp wide phone screen.
+/// Pumps [child] in the app theme, on a phone screen [width] dp wide
+/// (400 by default; 320 is an entry-level phone).
 Future<void> pumpComponent(
   WidgetTester tester,
   Widget child, {
   bool dark = false,
   double textScale = 1,
   bool scroll = true,
+  double width = 400,
 }) async {
   tester.view
-    ..physicalSize = const Size(400, 900)
+    ..physicalSize = Size(width, 900)
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(

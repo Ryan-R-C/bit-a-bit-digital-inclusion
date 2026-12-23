@@ -21,7 +21,7 @@ Leia nesta ordem quando precisar de contexto:
 4. **Conteúdo é dado.** Lições, desafios, glossário e áudio ficam em arquivos versionados, separados do código.
 5. **Não invente regra nem decisão.** Enquanto uma decisão bloqueante ou uma pergunta aberta das RN estiver aberta, não implemente o que depende dela. Ambiguidade vira pergunta para o Ryan e entra em "Pendências" na memória.
 6. **Nunca escreva conteúdo didático ou habilidade da BNCC de memória.** Confira na fonte oficial e marque o que precisa de validação por professor.
-7. **Código em inglês.** Identificadores, nomes de pacotes, pastas e arquivos de código, chaves dos arquivos de conteúdo, comentários, testes e mensagens de log ficam em inglês. Ficam em português: o texto que o aluno e o professor veem (conteúdo e interface), a documentação em `docs/`, as mensagens de commit e os PRs.
+7. **Tudo em inglês, menos o que o aluno e o professor leem.** Ficam em inglês: identificadores, nomes de pacotes, pastas e arquivos de código, chaves dos arquivos de conteúdo, comentários, testes, mensagens de log, os documentos novos em `docs/`, as mensagens de commit e o título e o corpo dos PRs. Ficam em português: o texto que o aluno e o professor veem (conteúdo e interface), as regras de negócio e as questões de produto, e os documentos que já existem em `docs/`, até alguém traduzi-los de propósito, num PR só para isso.
 
 ## Arquitetura (decisões 2, 3, 4, 9 e 10, fechadas na etapa 1)
 
@@ -45,7 +45,7 @@ Cada item da "Ordem de implementação" é uma etapa. Use `/proxima-etapa` para 
 ## Git e GitHub
 
 - Um branch por etapa, `etapa-NN/<slug>`, e um PR para `main` por etapa. Nunca faça push direto em `main` nem merge de PR: o Ryan revisa e faz o merge.
-- Commits no padrão `tipo(escopo): resumo`, em português (ex.: `feat(domain): pontos por lição concluída`).
+- Commits no padrão `tipo(escopo): resumo`, em inglês (ex.: `feat(domain): points for a completed lesson`).
 - Nas sessões na nuvem o GraphQL do GitHub não está disponível, então `gh pr create` e `gh issue create` falham. Use REST: `gh api repos/{owner}/{repo}/pulls -f title='...' -f head="$(git branch --show-current)" -f base=main -F body=@/tmp/pr.md`.
 
 ## Comandos
@@ -105,7 +105,7 @@ O estado atual fica em `docs/ESTADO.md` (no máximo 30 linhas), que o hook `Sess
 
 Este repositório adotou a Trama em modo `ADOPTION` (`.trama/config.toml`). Com o plugin `trama-agent`, a skill de entrada `using-trama` entra no início de cada sessão, lê o estado e chama a skill da etapa.
 
-- **Instalar:** ao confiar na pasta, o Claude Code oferece o plugin declarado em `.claude/settings.json`. À mão: `/plugin marketplace add Ryan-R-C/trama#trama-agent-v0.1.0` (o mesmo ref do `.claude/settings.json`; com outro, o Claude Code recusa) e `/plugin install trama-agent@trama`. As skills chamam `uv run trama`, então o CLI precisa estar no PATH: `uv tool install "git+https://github.com/Ryan-R-C/trama@trama-agent-v0.1.0#subdirectory=tools/trama"`, na mesma versão do plugin. Só funciona depois do merge dos PRs #29 e #30 do trama e da tag `trama-agent-v0.1.0`, que fixa a versão do plugin.
+- **Instalar:** ao confiar na pasta, o Claude Code oferece o plugin declarado em `.claude/settings.json`. À mão: `/plugin marketplace add Ryan-R-C/trama#trama-agent-v0.1.0` (o mesmo ref do `.claude/settings.json`; com outro, o Claude Code recusa) e `/plugin install trama-agent@trama`. As skills chamam `uv run trama`, então o CLI precisa estar no PATH: `uv tool install "git+https://github.com/Ryan-R-C/trama@trama-agent-v0.1.0#subdirectory=tools/trama"`, na mesma versão do plugin. Só funciona quando existir no trama a tag `trama-agent-v0.1.0`, que fixa a versão do plugin.
 - **Portões:** só o dono digita `/trama-agent:approve spec docs/spec/02-rules.md` e `/trama-agent:approve plan <plano>`. Nenhuma sessão roda `trama approve` nem edita `.trama/approvals/`.
 - **Fontes:** regras em `docs/regras-de-negocio.md`, `docs/questoes-de-produto.md`, indexadas com hash em `docs/spec/02-rules.md`. Plano: `docs/plano/` (etapas; índice em `docs/plano/README.md`). Mudou uma regra? Atualize o hash no mesmo commit; isso reabre o portão da spec.
 - **Plano:** quando a Trama chamar `trama-agent:plan`, converta só o próximo pedaço do plano do projeto em tarefas de `docs/plans/`. Não replaneje o projeto.

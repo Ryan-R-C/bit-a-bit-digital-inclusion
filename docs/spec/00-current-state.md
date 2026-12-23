@@ -1,29 +1,29 @@
-# Estado atual (adoção)
+# Current state (adoption)
 
-Mapa do Bit a Bit na adoção da Trama (18/12/2026), sem mudar código do app, como pede o modo de adoção da Trama. O estado do dia a dia continua em `docs/ESTADO.md`.
+Map of Bit a Bit when it adopted Trama (2026-12-18), without changing app code, as Trama's adoption mode requires. The day-to-day status stays in `docs/ESTADO.md`.
 
 ## Stack
 
-Flutter 3.50.1 (workspace Dart): `app/`, `packages/domain`, `packages/data`, `packages/design_system`, `packages/content`; Supabase (PostgreSQL) em `supabase/`.
+Flutter 3.50.1 (Dart workspace): `app/`, `packages/domain`, `packages/data`, `packages/design_system`, `packages/content`; Supabase (PostgreSQL) in `supabase/`.
 
-## Checagem
+## Check
 
 `dart format --output=none --set-exit-if-changed . && flutter analyze`
 
-## Testes
+## Tests
 
-`dart test` e `flutter test` por pacote, cobertura de 90% exigida no domínio e nos dados, goldens no design system, pgTAP no banco. O CI roda tudo em cada PR para `main`.
+`dart test` and `flutter test` per package, 90% coverage required in domain and data, goldens in the design system, pgTAP in the database. CI runs all of it on every PR to `main`.
 
-## Fontes da verdade
+## Sources of truth
 
-- `docs/regras-de-negocio.md`: regras de negócio (RN-xx)
-- `docs/questoes-de-produto.md`: decisões de produto, abertas e fechadas
-- Plano: `docs/plano/` (etapas; índice em `docs/plano/README.md`).
+- `docs/regras-de-negocio.md`: business rules (RN-xx)
+- `docs/questoes-de-produto.md`: product decisions, open and closed
+- Plan: `docs/plano/` (steps; index in `docs/plano/README.md`).
 
-## Skills e hooks do projeto
+## Project skills and hooks
 
-`proxima-etapa`, `registrar-memoria`; hook de início em `.claude/hooks/sessao_inicio.sh` (estado e memória).
+`proxima-etapa`, `registrar-memoria`; session-start hook in `.claude/hooks/sessao_inicio.sh` (status and memory).
 
-## Lacunas conhecidas
+## Known gaps
 
-As etapas 10 a 12 estão em branches que não compilam (auditoria de 18/12). A decisão 12 (nome) está adiada.
+Steps 10 to 12 are on branches that do not compile (audit of Dec 18). Decision 12 (the name) is postponed.

@@ -81,6 +81,18 @@ void main() {
     });
   }
 
+  test('a weight between hundreds keeps the exact wght axis', () {
+    const token = TextStyleToken(
+      fontSize: 16,
+      fontWeight: 450,
+      letterSpacing: 0,
+      lineHeight: 1.5,
+    );
+    final style = AppTheme.textStyle(token);
+    expect(style.fontWeight, FontWeight.w400);
+    expect(style.fontVariations, [const FontVariation.weight(450)]);
+  });
+
   test('AppColors.lerp and copyWith', () {
     final mid = AppColors.light.lerp(AppColors.dark, 1);
     expect(mid.focus, AppColors.dark.focus);

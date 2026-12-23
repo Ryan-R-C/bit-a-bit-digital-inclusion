@@ -33,12 +33,12 @@ class AppNavigationBar extends StatelessWidget {
     super.key,
   });
 
-  /// Provisional destinations until stage 10 confirms them.
+  /// The student's three tabs: trail, medals and reading.
   static const provisionalDestinations = [
     AppDestination(
-      label: 'Início',
-      icon: Icons.home_outlined,
-      selectedIcon: Icons.home,
+      label: 'Trilha',
+      icon: Icons.route_outlined,
+      selectedIcon: Icons.route,
     ),
     AppDestination(
       label: 'Medalhas',
@@ -46,9 +46,9 @@ class AppNavigationBar extends StatelessWidget {
       selectedIcon: Icons.emoji_events,
     ),
     AppDestination(
-      label: 'Ajustes',
-      icon: Icons.settings_outlined,
-      selectedIcon: Icons.settings,
+      label: 'Leitura',
+      icon: Icons.chrome_reader_mode_outlined,
+      selectedIcon: Icons.chrome_reader_mode,
     ),
   ];
 

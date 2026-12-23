@@ -81,7 +81,7 @@ final List<CatalogSection> catalogSections = [
       const AppTextField(
         labelText: 'Apelido',
         helperText: 'Não use seu nome completo.',
-        errorText: 'Escolha um apelido de 3 a 20 letras.',
+        errorText: 'Use de 2 a 20 letras ou números.',
       ),
       const AppTextField(labelText: 'Apelido', enabled: false),
     ]),
