@@ -22,28 +22,24 @@ const nextLessonId = 'l2';
 /// The test module with a second lesson after [lessonId].
 Module twoLessonModule() {
   final first = buildModule().lessons.single;
-  return Module(
-    id: moduleId,
-    lessons: [first, Lesson(id: nextLessonId, questions: first.questions)],
-  );
+  final second = Lesson(id: nextLessonId, questions: first.questions);
+  return Module(id: moduleId, lessons: [first, second]);
 }
 
 ModuleContent twoLessonContent() {
   final content = buildContent();
+  final second = LessonContent(
+    id: nextLessonId,
+    title: 'Segunda lição',
+    body: const [],
+    simplifiedBody: const [],
+    questions: const {},
+  );
   return ModuleContent(
     id: content.id,
     title: content.title,
     description: content.description,
-    lessons: [
-      ...content.lessons,
-      LessonContent(
-        id: nextLessonId,
-        title: 'Segunda lição',
-        body: const [],
-        simplifiedBody: const [],
-        questions: const {},
-      ),
-    ],
+    lessons: [...content.lessons, second],
     glossary: content.glossary,
     images: content.images,
   );
