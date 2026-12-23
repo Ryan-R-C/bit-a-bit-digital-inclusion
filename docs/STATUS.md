@@ -19,3 +19,7 @@ Updated: 2026-12-22, after stage 10 was merged (the old "Estado atual" moved to 
 
 - Decision 12 (name and `applicationId`) postponed; blocks stages 17 and 18.
 - Human review and teacher validation of the five content modules.
+
+## Trama
+
+- Adopted on 2026-12-18 (PR #23, `trama-agent` plugin). Once the tag `trama-agent-v0.1.0` exists in trama, the owner approves the spec with `/trama-agent:approve spec docs/spec/02-rules.md`.
