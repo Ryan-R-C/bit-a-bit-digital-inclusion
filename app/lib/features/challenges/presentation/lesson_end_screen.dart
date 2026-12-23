@@ -5,13 +5,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../lessons/data/data_providers.dart';
+import '../../lessons/presentation/lesson_screen.dart';
+import '../../lessons/presentation/progress_notifier.dart';
 import 'attempt_gain.dart';
 import 'challenge_screen.dart';
 
 /// The end of a lesson attempt: the real score, whether it reached the
 /// passing percentage of the rules (RN-22), points and new medals. The tone
 /// is encouraging: a miss takes nothing away and the lesson can be redone
-/// any time (RN-23).
+/// any time (RN-23). When the attempt opened the next lesson of the module
+/// (RN-27), "Próxima lição" goes straight to it.
 class LessonEndScreen extends ConsumerWidget {
   const LessonEndScreen({
     required this.moduleId,
@@ -38,6 +41,11 @@ class LessonEndScreen extends ConsumerWidget {
     final score = result.score;
     final passed = rules != null && score.passes(rules);
     final percent = (score.correctCount * 100 / score.questionCount).round();
+    final lessonOrder = ref.watch(_endLessonOrderProvider(moduleId)).value;
+    final progress = ref.watch(progressProvider).value;
+    final next = passed && lessonOrder != null && progress != null
+        ? _unlockedNext(lessonOrder, progress)
+        : null;
 
     return Scaffold(
       appBar: AppBar(title: Text(lessonTitle ?? 'Fim da lição')),
@@ -127,8 +135,18 @@ class LessonEndScreen extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (next != null) ...[
+                    AppButton(
+                      label: 'Próxima lição',
+                      onPressed: () => _openNext(context, next.id),
+                    ),
+                    const SizedBox(height: SpaceTokens.xs),
+                  ],
                   AppButton(
                     label: 'Refazer a lição',
+                    variant: next == null
+                        ? AppButtonVariant.filled
+                        : AppButtonVariant.outlined,
                     onPressed: () => Navigator.of(context).pushReplacement(
                       MaterialPageRoute<void>(
                         builder: (_) => ChallengeScreen(
@@ -149,6 +167,28 @@ class LessonEndScreen extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  /// The lesson after this one, when the lock rule of the domain opens it
+  /// (RN-27), the same rule as the module screen; null on the last lesson
+  /// of the module.
+  Lesson? _unlockedNext(Module module, StudentProgress progress) {
+    final index = module.indexOfLesson(result.lessonId);
+    if (index < 0 || index + 1 >= module.lessons.length) return null;
+    final next = module.lessons[index + 1];
+    return isLessonOpen(module, next.id, progress) ? next : null;
+  }
+
+  /// Opens [lessonId] in place of the lesson screen under this one, so the
+  /// stack stays Module → Lesson.
+  void _openNext(BuildContext context, String lessonId) {
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) navigator.pop();
+    navigator.pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => LessonScreen(moduleId: moduleId, lessonId: lessonId),
       ),
     );
   }
@@ -176,6 +216,13 @@ class LessonEndScreen extends ConsumerWidget {
     ),
   };
 }
+
+/// The rules of the module, for the order of its lessons (RN-27).
+final _endLessonOrderProvider = FutureProvider.autoDispose
+    .family<Module?, String>((ref, moduleId) async {
+      final repository = await ref.watch(moduleRepositoryProvider.future);
+      return repository.module(moduleId);
+    });
 
 final _endContentProvider = FutureProvider.autoDispose
     .family<ModuleContent?, String>((ref, moduleId) async {
