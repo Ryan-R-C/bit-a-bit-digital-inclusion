@@ -271,10 +271,7 @@ void main() {
 
     final semantics = tester.getSemantics(_switch);
     expect(semantics.label, contains('Leitura simplificada'));
-    expect(
-      semantics,
-      containsSemantics(hasToggledState: true, isToggled: false),
-    );
+    expect(semantics, isSemantics(hasToggledState: true, isToggled: false));
     expect(tester.getSize(_switch).height, greaterThanOrEqualTo(48));
     handle.dispose();
   });
