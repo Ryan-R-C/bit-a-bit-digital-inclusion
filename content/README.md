@@ -87,3 +87,5 @@ cwebp -q 75 -resize 1024 0 entrada.png -o media/figura.webp
 ```bash
 ffmpeg -i narracao.wav -ac 1 -c:a libmp3lame -b:a 32k media/licao.mp3
 ```
+
+Narration with a synthesized voice (Piper, free and offline), lesson by lesson: see `docs/narration.md`.

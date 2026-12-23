@@ -35,6 +35,13 @@ jobs:
       - name: Validate content
         working-directory: packages/content
         run: dart run content:validate ../../content
+      # The authors' narration script (docs/narration.md); ffmpeg is
+      # installed so its end-to-end tests run instead of being skipped.
+      - name: Test narration script
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg
+          python3 -I tool/content/test_narrate.py
       - name: Test domain
         working-directory: packages/domain
         run: dart test --coverage-path=coverage/lcov.info
