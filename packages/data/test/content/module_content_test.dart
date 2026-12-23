@@ -99,6 +99,21 @@ void main() {
       expect((lesson.body.single as ParagraphBlock).glossaryIds, isEmpty);
     });
 
+    test('reads the narration of a lesson', () {
+      final lesson = _decode(
+        _module(),
+        _lesson({
+          'audio': {'file': 'media/l.opus', 'durationSeconds': 42},
+        }),
+      ).lessons.single;
+      expect(lesson.audio!.file, 'media/l.opus');
+      expect(lesson.audio!.duration, const Duration(seconds: 42));
+    });
+
+    test('a lesson without narration has no audio', () {
+      expect(_decode(_module(), _lesson({})).lessons.single.audio, isNull);
+    });
+
     test('malformed JSON is a FormatException', () {
       expect(
         () => decodeModuleContent('{', (_) => ''),
@@ -226,6 +241,40 @@ void main() {
         repository.content(id),
         throwsA(isA<FormatException>()),
       );
+    });
+
+    /// Gives the lesson `eniac` of [version] a narration in [file].
+    Future<void> addNarration(int version, String file) async {
+      final key = blobKey(id, version, 'lessons/eniac.json');
+      final lesson = jsonDecode(
+        utf8.decode((await blobs.read(key))!),
+      ) as Map<String, Object?>;
+      lesson['audio'] = {'file': file, 'durationSeconds': 3};
+      await blobs.delete(key);
+      await blobs.append(key, utf8.encode(jsonEncode(lesson)));
+    }
+
+    test('the narration key of a downloaded lesson', () async {
+      await install(1);
+      await addNarration(1, 'media/eniac.opus');
+      await blobs.append(blobKey(id, 1, 'media/eniac.opus'), [1, 2, 3]);
+
+      expect(
+        await repository.narrationKey(id, 'eniac'),
+        blobKey(id, 1, 'media/eniac.opus'),
+      );
+    });
+
+    test('no narration key without the module, the lesson, the audio or '
+        'its file', () async {
+      expect(await repository.narrationKey(id, 'eniac'), isNull);
+      await install(1);
+      expect(await repository.narrationKey(id, 'eniac'), isNull);
+      expect(await repository.narrationKey(id, 'nope'), isNull);
+      // A new version, so the cached content of version 1 is not used.
+      await install(2);
+      await addNarration(2, 'media/eniac.opus');
+      expect(await repository.narrationKey(id, 'eniac'), isNull);
     });
 
     test('caches by id and version', () async {

@@ -51,6 +51,15 @@ LessonContent _lesson(JsonReader lesson) => LessonContent(
     for (final question in lesson.objects('questions'))
       question.string('id'): _question(question),
   },
+  audio: switch (lesson.optionalObject('audio')) {
+    final audio? => _audio(audio),
+    null => null,
+  },
+);
+
+LessonAudio _audio(JsonReader audio) => LessonAudio(
+  file: audio.string('file'),
+  duration: Duration(seconds: audio.integer('durationSeconds')),
 );
 
 List<ContentBlock> _blocks(JsonReader lesson, String key) => [

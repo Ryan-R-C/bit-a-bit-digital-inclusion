@@ -8,10 +8,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../challenges/presentation/challenge_screen.dart';
 import '../data/data_providers.dart';
 import 'glossary_sheet.dart';
+import 'narration_bar.dart';
 import 'simplified_reading.dart';
 
-/// Reading screen of one lesson: text, images and glossary. When the lesson
-/// has a simplified text, a switch chooses which one is shown (RN-05).
+/// Reading screen of one lesson: narration, text, images and glossary. When
+/// the lesson has a simplified text, a switch chooses which one is shown
+/// (RN-05).
 class LessonScreen extends ConsumerWidget {
   const LessonScreen({
     required this.moduleId,
@@ -155,6 +157,14 @@ class _LessonView extends ConsumerWidget {
                   child: Text(lesson.title, style: text.headlineMedium),
                 ),
                 const SizedBox(height: SpaceTokens.md),
+                if (lesson.audio case final audio?) ...[
+                  NarrationBar(
+                    moduleId: moduleId,
+                    lessonId: lesson.id,
+                    audio: audio,
+                  ),
+                  const SizedBox(height: SpaceTokens.md),
+                ],
                 if (hasSimplified) ...[
                   const SimplifiedReadingSwitch(subtitle: 'Frases mais curtas'),
                   const SizedBox(height: SpaceTokens.md),

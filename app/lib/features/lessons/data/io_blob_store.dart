@@ -13,18 +13,19 @@ final class IoBlobStore implements BlobStore {
   /// "No space left on device" on Linux and Android.
   static const _noSpaceErrorCode = 28;
 
-  File _file(String key) =>
+  /// The file of [key] on the device; it may not exist.
+  File fileOf(String key) =>
       File([root.path, ...key.split('/')].join(Platform.pathSeparator));
 
   @override
   Future<int> length(String key) async {
-    final file = _file(key);
+    final file = fileOf(key);
     return await file.exists() ? file.length() : 0;
   }
 
   @override
   Future<void> append(String key, List<int> bytes) async {
-    final file = _file(key);
+    final file = fileOf(key);
     try {
       await file.parent.create(recursive: true);
       await file.writeAsBytes(bytes, mode: FileMode.append, flush: true);
@@ -38,13 +39,13 @@ final class IoBlobStore implements BlobStore {
 
   @override
   Future<Uint8List?> read(String key) async {
-    final file = _file(key);
+    final file = fileOf(key);
     return await file.exists() ? file.readAsBytes() : null;
   }
 
   @override
   Future<void> delete(String key) async {
-    final file = _file(key);
+    final file = fileOf(key);
     if (await file.exists()) await file.delete();
   }
 

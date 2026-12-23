@@ -25,9 +25,27 @@ class ProgressNotifier extends AsyncNotifier<StudentProgress> {
     final current = await future;
     final modules = await (await ref.read(moduleRepositoryProvider.future))
         .downloadedModules();
-    final next = current
-        .recordAttempt(moduleId, result, rules)
-        .keepMedals(modules);
+    await _store(
+      current.recordAttempt(moduleId, result, rules).keepMedals(modules),
+    );
+  }
+
+  /// Records that the narration of a lesson was listened to the end (the
+  /// narration medal, RN-30), unless it already was.
+  Future<void> recordNarrationCompleted(
+    String moduleId,
+    String lessonId,
+  ) async {
+    final current = await future;
+    if (current.lesson(moduleId, lessonId).narrationCompleted) return;
+    final modules = await (await ref.read(moduleRepositoryProvider.future))
+        .downloadedModules();
+    await _store(
+      current.recordNarrationCompleted(moduleId, lessonId).keepMedals(modules),
+    );
+  }
+
+  Future<void> _store(StudentProgress next) async {
     await (await ref.read(progressRepositoryProvider.future)).save(next);
     await (await ref.read(syncQueueProvider.future)).enqueue(next);
     state = AsyncData(next);
