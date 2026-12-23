@@ -10,14 +10,14 @@ void main() {
     final root = await Directory.systemTemp.createTemp('blobs');
     addTearDown(() => root.delete(recursive: true));
     final store = IoBlobStore(root);
-    await store.append('m/1/media/l.opus', [1, 2, 3]);
+    await store.append('m/1/media/l.mp3', [1, 2, 3]);
 
-    final path = narrationFilePath(store, 'm/1/media/l.opus')!;
+    final path = narrationFilePath(store, 'm/1/media/l.mp3')!;
 
     expect(File(path).readAsBytesSync(), [1, 2, 3]);
   });
 
   test('module files kept elsewhere have no path', () {
-    expect(narrationFilePath(MemoryBlobStore(), 'm/1/media/l.opus'), isNull);
+    expect(narrationFilePath(MemoryBlobStore(), 'm/1/media/l.mp3'), isNull);
   });
 }

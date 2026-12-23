@@ -61,11 +61,11 @@ final class LessonContent {
   final LessonAudio? audio;
 }
 
-/// The narration of a lesson: an Opus file of the module, mono at 32 kbps.
+/// The narration of a lesson: an MP3 file of the module, mono at 32 kbps.
 final class LessonAudio {
   const LessonAudio({required this.file, required this.duration});
 
-  /// Path inside the module, such as `media/eniac.opus`.
+  /// Path inside the module, such as `media/eniac.mp3`.
   final String file;
 
   final Duration duration;

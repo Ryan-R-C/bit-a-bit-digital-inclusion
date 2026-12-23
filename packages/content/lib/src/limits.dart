@@ -26,6 +26,6 @@ const maxValidatorNameLength = 40;
 
 const imageExtensions = {'.webp'};
 
-/// Narration is Opus in an Ogg container (chosen by Ryan on 23/12/2026):
-/// best quality at 32 kbps, played by Android and the browsers.
-const audioExtensions = {'.opus'};
+/// Narration is MP3 (Ryan, 23/12/2026, replacing Opus from earlier that
+/// day): the format that every phone and browser plays.
+const audioExtensions = {'.mp3'};

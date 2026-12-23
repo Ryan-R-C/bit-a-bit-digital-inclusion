@@ -6,7 +6,7 @@ import 'package:test/test.dart';
 import 'helpers.dart';
 
 const grayImage = '$moduleDir/media/example-gray-square.webp';
-const audioFile = '$moduleDir/media/example-lesson-1.opus';
+const audioFile = '$moduleDir/media/example-lesson-1.mp3';
 
 void main() {
   late MemorySource source;
@@ -149,8 +149,8 @@ void main() {
       );
     });
 
-    for (final extension in ['ogg', 'mp3', 'm4a']) {
-      test('narration in .$extension is rejected: only Opus is used', () {
+    for (final extension in ['opus', 'ogg', 'm4a']) {
+      test('narration in .$extension is rejected: only MP3 is used', () {
         editJson(source, lesson1File, (json) {
           (json['audio']! as Map<String, Object?>)['file'] =
               'media/a.$extension';

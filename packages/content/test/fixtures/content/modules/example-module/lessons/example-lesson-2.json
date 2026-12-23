@@ -22,7 +22,7 @@
     }
   ],
   "audio": {
-    "file": "media/example-lesson-2.opus",
+    "file": "media/example-lesson-2.mp3",
     "durationSeconds": 3
   },
   "questions": [

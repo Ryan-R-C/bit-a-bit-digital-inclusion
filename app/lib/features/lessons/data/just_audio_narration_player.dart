@@ -43,7 +43,7 @@ final class JustAudioNarrationPlayer implements NarrationPlayer {
     final bytes = await _blobs.read(key);
     if (bytes == null) throw StateError('No narration file at $key.');
     await _player.setAudioSource(
-      AudioSource.uri(Uri.dataFromBytes(bytes, mimeType: 'audio/ogg')),
+      AudioSource.uri(Uri.dataFromBytes(bytes, mimeType: 'audio/mpeg')),
     );
   }
 
