@@ -75,9 +75,8 @@ Harness twoLessonHarness(int correct) {
 Widget opener(String label, WidgetBuilder next) => Builder(
   builder: (context) => Scaffold(
     body: TextButton(
-      onPressed: () {
-        Navigator.of(context).push(MaterialPageRoute<void>(builder: next));
-      },
+      onPressed: () =>
+          Navigator.of(context).push(MaterialPageRoute<void>(builder: next)),
       child: Text(label),
     ),
   ),
