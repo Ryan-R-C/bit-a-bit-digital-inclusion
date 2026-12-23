@@ -1,5 +1,7 @@
 # Bit a Bit — Digital Inclusion
 
+![Bit a Bit interface in light and dark themes: lesson cards (available, completed, locked), answer options with "right" and "not yet" feedback, module progress bars and the bottom navigation](docs/assets/cover.png)
+
 A free app that teaches computing basics to Brazilian public-school students aged 15 to 17: the history of computing and of the internet, how a computer works, computational thinking, and online safety and scams. It is built for the worst case of a public school: an entry-level Android phone, an old lab computer and an internet connection that drops.
 
 This is the final version of the app from Ryan Costa's undergraduate final project (TCC, February 2024, React + Node/Express + MongoDB), used at the time by high-school students. The new version keeps the purpose and the content and rewrites everything else: new layout, Flutter code, publication on the web and on Google Play (iOS after launch). The TCC code is not reused.
