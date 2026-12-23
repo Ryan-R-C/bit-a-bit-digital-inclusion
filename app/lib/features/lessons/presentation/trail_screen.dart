@@ -175,6 +175,7 @@ class _Summary extends StatelessWidget {
     final points = totalPoints(progress, rules);
     final level = levelFor(points, rules);
     final inLevel = points % rules.pointsPerLevel;
+    final missing = rules.pointsPerLevel - inLevel;
     return [
       Semantics(
         container: true,
@@ -187,8 +188,8 @@ class _Summary extends StatelessWidget {
       AppProgressBar(
         value: inLevel / rules.pointsPerLevel,
         label:
-            'Faltam ${rules.pointsPerLevel - inLevel} pontos para o '
-            'nível ${level + 1}',
+            '${missing == 1 ? 'Falta 1 ponto' : 'Faltam $missing pontos'} '
+            'para o nível ${level + 1}',
       ),
       const SizedBox(height: SpaceTokens.md),
     ];

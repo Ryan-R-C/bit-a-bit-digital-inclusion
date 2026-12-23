@@ -2,6 +2,7 @@ import 'package:app/features/lessons/presentation/module_screen.dart';
 import 'package:app/features/lessons/presentation/trail_screen.dart';
 import 'package:data/data.dart';
 import 'package:design_system/design_system.dart';
+import 'package:domain/domain.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'module_test_support.dart';
@@ -24,6 +25,35 @@ void main() {
       find.textContaining('Progresso geral: 1 de 2 lições concluídas'),
       findsOne,
     );
+  });
+
+  group('level boundaries', () {
+    // RN-28 and RN-29: 10 points per completed lesson plus 1 per right
+    // answer, one level every 50 points. Each list has the right answers of
+    // each completed lesson.
+    for (final (correctCounts, points, level, remaining, inLevel) in [
+      ([2, 2, 2, 3], 49, 1, 'Falta 1 ponto para o nível 2', 0.98),
+      ([2, 2, 3, 3], 50, 2, 'Faltam 50 pontos para o nível 3', 0.0),
+      (List.filled(8, 5), 120, 3, 'Faltam 30 pontos para o nível 4', 0.4),
+    ]) {
+      testWidgets('$points points is level $level', (tester) async {
+        final device = await openDevice(tester);
+        await pumpScreen(
+          tester,
+          const TrailScreen(),
+          device.overrides(
+            progress: MemoryProgress(_progressWith(correctCounts)),
+          ),
+        );
+
+        expect(find.text('Nível $level · $points pontos'), findsOneWidget);
+        expect(find.text(remaining), findsOneWidget);
+        final bar = tester.widget<AppProgressBar>(
+          find.widgetWithText(AppProgressBar, remaining),
+        );
+        expect(bar.value, closeTo(inLevel, 1e-9));
+      });
+    }
   });
 
   testWidgets('a downloaded module shows its title from the content, '
@@ -270,6 +300,19 @@ void main() {
     }
   });
 }
+
+/// One completed lesson per entry, with that many right answers.
+StudentProgress _progressWith(List<int> correctCounts) => StudentProgress(
+  lessons: [
+    for (final (index, correct) in correctCounts.indexed)
+      LessonProgress(
+        moduleId: 'example-module',
+        lessonId: 'lesson-$index',
+        best: LessonScore(correctCount: correct, questionCount: correct),
+        completed: true,
+      ),
+  ],
+);
 
 class _OfflineRemote extends FixtureRemote {
   @override
