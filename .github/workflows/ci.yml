@@ -58,6 +58,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+      # The class code, nickname, class length and content id rules are
+      # written in Dart and in SQL; this fails when one side changes alone.
+      - name: Check rules shared by Dart and SQL
+        run: |
+          python3 -I tool/test_check_rule_parity.py
+          python3 -I tool/check_rule_parity.py
       - name: Install PostgreSQL 16 and pgTAP
         run: |
           sudo apt-get update -q
@@ -127,3 +133,15 @@ jobs:
         run: >-
           flutter build apk --debug
           --dart-define=CONTENT_BASE_URL="$CONTENT_BASE_URL"
+
+  shell:
+    name: Lint shell scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      # ShellCheck comes with the GitHub-hosted Ubuntu image.
+      - name: ShellCheck
+        run: |
+          shellcheck --version
+          git ls-files -z 'tool/*.sh' | xargs -0 shellcheck

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:app/features/challenges/presentation/challenge_screen.dart';
@@ -46,12 +47,31 @@ class _FakeRepository implements ModuleContentRepository {
           simplifiedBody: const [],
           questions: const {},
         ),
+        LessonContent(
+          id: 'l2',
+          title: 'Lição com leitura simplificada',
+          body: const [
+            ParagraphBlock(
+              text: 'Texto normal, com frases longas e detalhadas.',
+              glossaryIds: ['bit'],
+            ),
+          ],
+          simplifiedBody: const [
+            ParagraphBlock(text: 'Texto curto.', glossaryIds: ['byte']),
+          ],
+          questions: const {},
+        ),
       ],
       glossary: const {
         'bit': GlossaryEntry(
           id: 'bit',
           term: 'Bit',
           definition: 'Menor unidade de informação.',
+        ),
+        'byte': GlossaryEntry(
+          id: 'byte',
+          term: 'Byte',
+          definition: 'Oito bits juntos.',
         ),
       },
       images: const {
@@ -96,6 +116,29 @@ Widget _app({
 }
 
 const _lesson = LessonScreen(moduleId: 'm1', lessonId: 'l1');
+const _simplifiable = LessonScreen(moduleId: 'm1', lessonId: 'l2');
+
+const _normalText = 'Texto normal, com frases longas e detalhadas.';
+const _simplifiedText = 'Texto curto.';
+
+Finder get _switch =>
+    find.widgetWithText(SwitchListTile, 'Leitura simplificada');
+
+Future<void> _toggleSimplified(WidgetTester tester) async {
+  await tester.tap(_switch);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _open(WidgetTester tester, Widget screen) async {
+  final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+  unawaited(navigator.push(MaterialPageRoute<void>(builder: (_) => screen)));
+  await tester.pumpAndSettle();
+}
+
+Future<void> _back(WidgetTester tester) async {
+  tester.state<NavigatorState>(find.byType(Navigator)).pop();
+  await tester.pumpAndSettle();
+}
 
 void main() {
   testWidgets('shows loading indicator, then title, text and credit', (
@@ -184,6 +227,92 @@ void main() {
     expect(screen.lessonId, 'l1');
   });
 
+  testWidgets('no simplified reading switch when the lesson has no '
+      'simplified text', (tester) async {
+    await tester.pumpWidget(_app(home: _lesson));
+    await tester.pumpAndSettle();
+    expect(find.byType(SwitchListTile), findsNothing);
+    expect(find.text('Leitura simplificada'), findsNothing);
+  });
+
+  testWidgets('simplified reading switch starts off with the normal text', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app(home: _simplifiable));
+    await tester.pumpAndSettle();
+
+    expect(_switch, findsOneWidget);
+    expect(find.text('Frases mais curtas'), findsOneWidget);
+    expect(tester.widget<SwitchListTile>(_switch).value, isFalse);
+    expect(find.text(_normalText), findsOneWidget);
+    expect(find.text(_simplifiedText), findsNothing);
+  });
+
+  testWidgets('turning the switch on shows only the simplified text, and '
+      'off brings the normal text back', (tester) async {
+    await tester.pumpWidget(_app(home: _simplifiable));
+    await tester.pumpAndSettle();
+
+    await _toggleSimplified(tester);
+    expect(tester.widget<SwitchListTile>(_switch).value, isTrue);
+    expect(find.text(_simplifiedText), findsOneWidget);
+    expect(find.text(_normalText), findsNothing);
+
+    await _toggleSimplified(tester);
+    expect(tester.widget<SwitchListTile>(_switch).value, isFalse);
+    expect(find.text(_normalText), findsOneWidget);
+    expect(find.text(_simplifiedText), findsNothing);
+  });
+
+  testWidgets('the switch announces its label and state', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(_app(home: _simplifiable));
+    await tester.pumpAndSettle();
+
+    final semantics = tester.getSemantics(_switch);
+    expect(semantics.label, contains('Leitura simplificada'));
+    expect(semantics, isSemantics(hasToggledState: true, isToggled: false));
+    expect(tester.getSize(_switch).height, greaterThanOrEqualTo(48));
+    handle.dispose();
+  });
+
+  testWidgets('glossary terms follow the text that is shown', (tester) async {
+    await tester.pumpWidget(_app(home: _simplifiable));
+    await tester.pumpAndSettle();
+
+    expect(find.widgetWithText(AppButton, 'Bit'), findsOneWidget);
+    expect(find.widgetWithText(AppButton, 'Byte'), findsNothing);
+
+    await _toggleSimplified(tester);
+    expect(find.widgetWithText(AppButton, 'Byte'), findsOneWidget);
+    expect(find.widgetWithText(AppButton, 'Bit'), findsNothing);
+
+    await tester.tap(find.widgetWithText(AppButton, 'Glossário'));
+    await tester.pumpAndSettle();
+    expect(find.text('Oito bits juntos.'), findsOneWidget);
+    expect(find.text('Menor unidade de informação.'), findsNothing);
+  });
+
+  testWidgets('the choice is kept when another lesson is opened', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app(home: const Scaffold(body: Text('início'))));
+    await tester.pumpAndSettle();
+
+    await _open(tester, _simplifiable);
+    await _toggleSimplified(tester);
+    await _back(tester);
+
+    await _open(tester, _lesson);
+    expect(find.text('Primeiro parágrafo da lição.'), findsOneWidget);
+    await _back(tester);
+
+    await _open(tester, _simplifiable);
+    expect(tester.widget<SwitchListTile>(_switch).value, isTrue);
+    expect(find.text(_simplifiedText), findsOneWidget);
+    expect(find.text(_normalText), findsNothing);
+  });
+
   for (final (name, home) in [
     ('unknown lesson', const LessonScreen(moduleId: 'm1', lessonId: 'zz')),
     ('unknown module', const LessonScreen(moduleId: 'zz', lessonId: 'l1')),
@@ -222,6 +351,22 @@ void main() {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(_app(home: _lesson, theme: theme, scale: scale));
       await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      handle.dispose();
+    });
+
+    testWidgets('with the simplified reading switch, meets accessibility '
+        'guidelines ($name)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        _app(home: _simplifiable, theme: theme, scale: scale),
+      );
+      await tester.pumpAndSettle();
+      expect(_switch, findsOneWidget);
+      await _toggleSimplified(tester);
       expect(tester.takeException(), isNull);
       await expectLater(tester, meetsGuideline(textContrastGuideline));
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));

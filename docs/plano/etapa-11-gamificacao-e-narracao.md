@@ -10,7 +10,7 @@
 - [ ] Processo de geração da narração para autores (fora do app): ferramenta, voz, formato e taxa de bits; áudio gerado antes, revisado e empacotado no módulo. Registrar na memória.
 - [ ] Player de áudio acessível (play, pausa, velocidade), funcionando sem rede.
 - [ ] Alternar entre texto normal e simplificado.
-- [ ] Meta coletiva da turma só como espaço reservado até a etapa 14.
+- [x] Meta coletiva da turma só como espaço reservado até a etapa 14 (aba Medalhas, RN-32).
 
 ## Critério de pronto
 
