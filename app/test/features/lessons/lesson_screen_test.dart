@@ -20,6 +20,12 @@ final Uint8List _png = Uint8List.fromList(const [
   0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82, //
 ]);
 
+class _FakeNarrations implements NarrationRepository {
+  @override
+  Future<String?> narrationKey(String moduleId, String lessonId) async =>
+      lessonId == 'l3' ? 'm1/1/media/l3.opus' : null;
+}
+
 class _FakeRepository implements ModuleContentRepository {
   _FakeRepository({this.withImageBytes = true});
 
@@ -61,6 +67,17 @@ class _FakeRepository implements ModuleContentRepository {
           ],
           questions: const {},
         ),
+        LessonContent(
+          id: 'l3',
+          title: 'Lição com narração',
+          body: const [ParagraphBlock(text: 'Texto narrado.')],
+          simplifiedBody: const [],
+          questions: const {},
+          audio: const LessonAudio(
+            file: 'media/l3.opus',
+            duration: Duration(seconds: 90),
+          ),
+        ),
       ],
       glossary: const {
         'bit': GlossaryEntry(
@@ -101,6 +118,9 @@ Widget _app({
     overrides: [
       moduleContentRepositoryProvider.overrideWith(
         (ref) async => repository ?? _FakeRepository(),
+      ),
+      narrationRepositoryProvider.overrideWith(
+        (ref) async => _FakeNarrations(),
       ),
     ],
     child: MaterialApp(
@@ -225,6 +245,27 @@ void main() {
     final screen = tester.widget<ChallengeScreen>(find.byType(ChallengeScreen));
     expect(screen.moduleId, 'm1');
     expect(screen.lessonId, 'l1');
+  });
+
+  testWidgets('a lesson with narration offers it under the title (RN-13)', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        home: const LessonScreen(moduleId: 'm1', lessonId: 'l3'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.widgetWithText(AppButton, 'Ouvir narração'), findsOneWidget);
+    expect(find.text('0:00 de 1:30'), findsOneWidget);
+  });
+
+  testWidgets('a lesson without narration has no player', (tester) async {
+    await tester.pumpWidget(_app(home: _lesson));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ouvir narração'), findsNothing);
   });
 
   testWidgets('no simplified reading switch when the lesson has no '

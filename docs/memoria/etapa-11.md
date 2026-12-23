@@ -4,10 +4,10 @@ Started on 23/12/2026 in a cloud session, in small PRs. Plan in `docs/plano/etap
 
 ## Where each item is
 
-- **Simplified reading, "do not use" test, "Próxima lição":** swarm PRs #36, #34 and #35.
-- **Class goal placeholder** (RN-32): PR #39, in the Medals tab.
-- **Narration format:** PR #40. Opus only (`.opus`), mono at 32 kbps; the validator and the schema reject `.ogg`, `.mp3` and `.m4a`.
-- **Narration player:** branch `etapa-11/player-de-narracao`. The bar is not on the lesson screen yet, because `lesson_screen.dart` is changed by #36; it goes in after #36 merges.
+- **Simplified reading:** swarm PR #36 (merged). **"Do not use" test and "Próxima lição":** swarm PRs #34 and #35.
+- **Class goal placeholder** (RN-32): PR #39 (merged), in the Medals tab.
+- **Narration format:** PR #40 (merged). Opus only (`.opus`), mono at 32 kbps; the validator and the schema reject `.ogg`, `.mp3` and `.m4a`.
+- **Narration player:** PR #41. `NarrationBar` sits under the lesson title when the lesson has narration (added after #36 merged).
 - **Narration production process for authors** (tool, voice): not started. RN-12 allows AI voices only with human review; the tool and the voice are Ryan's call.
 
 ## Decisions
@@ -30,5 +30,5 @@ Started on 23/12/2026 in a cloud session, in small PRs. Plan in `docs/plano/etap
 
 ## Pending
 
-- Wire `NarrationBar` into the lesson screen after #36 merges, and check airplane mode on a device.
+- Check the narration in airplane mode on a device (no Android SDK in the cloud), once a module has narration.
 - Ryan: narration tool and voice (RN-12), then narrate the five modules after the text review.
