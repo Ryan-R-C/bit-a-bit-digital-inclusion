@@ -10,7 +10,7 @@ Bit a Bit adopted Trama with its architecture already decided. Trama looks for a
 
 The architecture is the one already written in:
 
-- `CLAUDE.md`: section "Arquitetura (decisões 2, 3, 4, 9 e 10, fechadas na etapa 1)"
+- `CLAUDE.md`: section "Architecture (decisions 2, 3, 4, 9 and 10, closed in stage 1)"
 - `docs/questoes-de-produto.md`: the record of each of those decisions
 
 Adopting Trama changes none of it.

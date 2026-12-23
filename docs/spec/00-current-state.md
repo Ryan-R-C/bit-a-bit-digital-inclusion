@@ -1,6 +1,6 @@
 # Current state (adoption)
 
-Map of Bit a Bit when it adopted Trama (2026-12-18), without changing app code, as Trama's adoption mode requires. The day-to-day status stays in `docs/ESTADO.md`.
+Map of Bit a Bit when it adopted Trama (2026-12-18), without changing app code, as Trama's adoption mode requires. The day-to-day status stays in `docs/STATUS.md`.
 
 ## Stack
 

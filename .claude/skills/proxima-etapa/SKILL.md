@@ -1,21 +1,21 @@
 ---
 name: proxima-etapa
-description: Retoma a implementação do Bit a Bit na próxima etapa da "Ordem de implementação" do CLAUDE.md, a partir do docs/ESTADO.md e da memória em docs/memoria/, e fecha a etapa gravando a memória antes do /compact.
-argument-hint: "[número da etapa, opcional]"
+description: Resumes the Bit a Bit implementation at the next stage of the "Implementation order" in CLAUDE.md, from docs/STATUS.md and the memory in docs/memoria/, and closes the stage by writing the memory before /compact.
+argument-hint: "[stage number, optional]"
 disable-model-invocation: true
 ---
 
-Trabalhe na etapa $ARGUMENTS da "Ordem de implementação" do CLAUDE.md. Se nenhum número foi passado, use a etapa que o `docs/ESTADO.md` indica como próxima.
+Work on stage $ARGUMENTS of the "Implementation order" in CLAUDE.md. If no number was given, use the stage that `docs/STATUS.md` names as next.
 
-1. **Situe-se.** Leia `docs/memoria/README.md`, a memória da última etapa (`docs/memoria/etapa-NN.md`), o `docs/ESTADO.md` e o arquivo da etapa em `docs/plano/`. Rode `git log --oneline -15` e `git status` e confira o que já existe no código. Se o estado escrito não bater com o código, diga isso antes de continuar.
-2. **Confira os bloqueios.** Liste as decisões de `docs/questoes-de-produto.md` (ou RN de `docs/regras-de-negocio.md`) de que a etapa depende. Se alguma estiver aberta, pare e pergunte; não invente.
-3. **Apresente um plano curto e espere o meu ok.** O que a etapa entrega, arquivos que vai criar, testes previstos e pontos ambíguos (que viram perguntas).
-4. **Crie o branch** `etapa-NN/<slug>` a partir de `origin/main`.
-5. **Implemente em fatias pequenas, com teste primeiro.** Para cada fatia: escreva o teste, veja falhar, implemente, veja passar. Respeite as "Regras que não se negociam" do CLAUDE.md (menores, acessibilidade, offline, conteúdo como dado).
-6. **Confira.** Rode os comandos da seção "Comandos" do CLAUDE.md (testes, análise estática e formatação). Se algum ainda não existir, diga.
-7. **Feche a etapa.**
-   - Atualize `docs/ESTADO.md` (no máximo 30 linhas): data, o que ficou pronto, o que ficou pendente e a próxima etapa; o histórico vai para `docs/memoria/`. Se os comandos mudaram, atualize "Comandos".
-   - Marque o status da etapa em `docs/plano/README.md`.
-8. **Registre a memória da etapa.** Escreva `docs/memoria/etapa-NN.md` seguindo o modelo do `docs/memoria/README.md`, com o que precisa sobreviver à compactação: decisões (e por quê), achados sobre o ambiente e as ferramentas, regras de implementação que não estão nas RN, pendências e armadilhas. Atualize no `docs/memoria/README.md` o índice das etapas e as seções de decisões, achados e pendências que valem para o projeto inteiro. Seja conciso.
-9. **Entregue.** Commit (`tipo(escopo): resumo`), `git push -u origin HEAD` e PR para `main` com `gh api` (REST; ver CLAUDE.md), com o resumo da etapa, as decisões e as pendências. Não faça merge.
-10. **Peça a compactação.** Termine com: o PR, o que ficou de fora, a próxima etapa e o pedido para eu rodar `/compact` antes dela.
+1. **Get your bearings.** Read `docs/memoria/README.md`, the memory of the last stage (`docs/memoria/etapa-NN.md`), `docs/STATUS.md` and the stage file in `docs/plano/`. Run `git log --oneline -15` and `git status` and check what already exists in the code. If the written status does not match the code, say so before going on.
+2. **Check the blockers.** List the decisions in `docs/questoes-de-produto.md` (or RNs in `docs/regras-de-negocio.md`) the stage depends on. If any is open, stop and ask; do not invent.
+3. **Present a short plan and wait for my ok.** What the stage delivers, files you will create, planned tests and ambiguous points (which become questions).
+4. **Create the branch** `etapa-NN/<slug>` from `origin/main`.
+5. **Implement in small slices, test first.** For each slice: write the test, see it fail, implement, see it pass. Follow the "Non-negotiable rules" in CLAUDE.md (minors, accessibility, offline, content as data).
+6. **Check.** Run the commands in the "Commands" section of CLAUDE.md (tests, static analysis and formatting). If any does not exist yet, say so.
+7. **Close the stage.**
+   - Update `docs/STATUS.md` (at most 30 lines): date, what is done, what is pending and the next stage; the history goes to `docs/memoria/`. If the commands changed, update "Commands" (and `AGENTS.md`).
+   - Mark the stage status in `docs/plano/README.md`.
+8. **Record the stage memory.** Write `docs/memoria/etapa-NN.md` following the template in `docs/memoria/README.md`, with what must survive compaction: decisions (and why), findings about the environment and the tools, implementation rules that are not in the RNs, open items and pitfalls. In `docs/memoria/README.md`, update the index of stages and the decisions, findings and open-items sections that apply to the whole project. Be concise.
+9. **Deliver.** Commit (`type(scope): summary`, in English), `git push -u origin HEAD` and a PR to `main` with `gh api` (REST; see CLAUDE.md), with the stage summary, the decisions and the open items. Do not merge.
+10. **Ask for compaction.** End with: the PR, what was left out, the next stage and the request for me to run `/compact` before it.
