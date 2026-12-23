@@ -3,7 +3,9 @@ import 'package:domain/domain.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'content_config.dart';
+import 'just_audio_narration_player.dart';
 import 'local_storage.dart';
+import 'narration_player.dart';
 
 /// The local storage, opened once.
 final localStorageProvider = FutureProvider<LocalStorage>((ref) async {
@@ -71,10 +73,27 @@ final gameRulesProvider = FutureProvider<GameRules?>(
   (ref) async => (await ref.watch(moduleIndexProvider.future)).rules(),
 );
 
-/// The text, glossary and images of downloaded modules.
-final moduleContentRepositoryProvider = FutureProvider<ModuleContentRepository>(
+/// The one reader of downloaded modules, so its cache is shared.
+final _localContentProvider = FutureProvider<LocalModuleContentRepository>(
   (ref) async => LocalModuleContentRepository(
     index: await ref.watch(moduleIndexProvider.future),
     blobs: (await ref.watch(localStorageProvider.future)).blobs,
   ),
 );
+
+/// The text, glossary and images of downloaded modules.
+final moduleContentRepositoryProvider = FutureProvider<ModuleContentRepository>(
+  (ref) => ref.watch(_localContentProvider.future),
+);
+
+/// Finds the narration file of a downloaded lesson.
+final narrationRepositoryProvider = FutureProvider<NarrationRepository>(
+  (ref) => ref.watch(_localContentProvider.future),
+);
+
+/// Makes a narration player for a lesson screen, which disposes it.
+final narrationPlayerFactoryProvider =
+    FutureProvider<NarrationPlayer Function()>((ref) async {
+      final blobs = (await ref.watch(localStorageProvider.future)).blobs;
+      return () => JustAudioNarrationPlayer(blobs);
+    });

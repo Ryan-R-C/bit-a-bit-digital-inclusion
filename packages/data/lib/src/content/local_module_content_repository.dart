@@ -6,9 +6,10 @@ import '../storage/blob_store.dart';
 import 'module_content.dart';
 import 'module_content_codec.dart';
 
-/// The text and images of the downloaded modules, read without network
-/// (RN-33).
-final class LocalModuleContentRepository implements ModuleContentRepository {
+/// The text, images and narration of the downloaded modules, read without
+/// network (RN-33).
+final class LocalModuleContentRepository
+    implements ModuleContentRepository, NarrationRepository {
   LocalModuleContentRepository({required this._index, required this._blobs});
 
   final ModuleIndex _index;
@@ -28,6 +29,16 @@ final class LocalModuleContentRepository implements ModuleContentRepository {
     final image = (await _load(moduleId, version)).images[imageId];
     if (image == null) return null;
     return _blobs.read(blobKey(moduleId, version, image.file));
+  }
+
+  @override
+  Future<String?> narrationKey(String moduleId, String lessonId) async {
+    final version = (await _index.installedVersions())[moduleId];
+    if (version == null) return null;
+    final audio = (await _load(moduleId, version)).lesson(lessonId)?.audio;
+    if (audio == null) return null;
+    final key = blobKey(moduleId, version, audio.file);
+    return await _blobs.length(key) > 0 ? key : null;
   }
 
   Future<ModuleContent> _load(String id, int version) async {

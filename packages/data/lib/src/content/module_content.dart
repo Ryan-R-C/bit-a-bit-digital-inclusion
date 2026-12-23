@@ -42,6 +42,7 @@ final class LessonContent {
     required List<ContentBlock> body,
     required List<ContentBlock> simplifiedBody,
     required Map<String, QuestionContent> questions,
+    this.audio,
   }) : body = List.unmodifiable(body),
        simplifiedBody = List.unmodifiable(simplifiedBody),
        questions = Map.unmodifiable(questions);
@@ -55,6 +56,19 @@ final class LessonContent {
 
   /// By question id.
   final Map<String, QuestionContent> questions;
+
+  /// The narration (RN-13), or null while the lesson has none.
+  final LessonAudio? audio;
+}
+
+/// The narration of a lesson: an Opus file of the module, mono at 32 kbps.
+final class LessonAudio {
+  const LessonAudio({required this.file, required this.duration});
+
+  /// Path inside the module, such as `media/eniac.opus`.
+  final String file;
+
+  final Duration duration;
 }
 
 sealed class ContentBlock {
@@ -132,4 +146,12 @@ abstract interface class ModuleContentRepository {
 
   /// The bytes of an image of a downloaded module, or null.
   Future<Uint8List?> imageBytes(String moduleId, String imageId);
+}
+
+/// Finds the narration file of a downloaded lesson, without network.
+abstract interface class NarrationRepository {
+  /// The [BlobStore] key of the narration of a lesson, or null when the
+  /// module is not downloaded, the lesson has no narration or its file is
+  /// missing.
+  Future<String?> narrationKey(String moduleId, String lessonId);
 }
