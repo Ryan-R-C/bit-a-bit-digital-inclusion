@@ -1,102 +1,106 @@
-# Bit a Bit — Inclusão Digital (TCC 2.0)
+# Bit a Bit — Digital Inclusion (TCC 2.0)
 
-Versão final do app de ensino de computação do TCC do Ryan (fev. 2024, React + Node/Express + MongoDB, usado por alunos do ensino médio da Escola Monsenhor Seckler, em Porto Feliz/SP): novo layout, código reescrito em Flutter e publicação na web e no Google Play (iOS depois do lançamento). Reaproveita o propósito e o conteúdo, não o código. "Bit a Bit" é só o nome de trabalho do repositório: na etapa 1 ele e "Trilha Digital" tiveram conflito de marca, e a decisão 12 está adiada.
+Final version of the computing-education app from Ryan's TCC (undergraduate final project, Feb. 2024, React + Node/Express + MongoDB, used by high-school students at Escola Monsenhor Seckler, in Porto Feliz/SP): new layout, code rewritten in Flutter, and publication on the web and on Google Play (iOS after launch). It reuses the purpose and the content, not the code. "Bit a Bit" is only the repository's working name: in stage 1 it and "Trilha Digital" had a trademark conflict, and decision 12 is postponed.
 
-## Fontes da verdade
+This file is the full rule set for agents. `AGENTS.md` is a short summary of it for other agents: when you change a rule, a command or a path here, update `AGENTS.md` in the same commit.
 
-Leia nesta ordem quando precisar de contexto:
+## Sources of truth
 
-1. `docs/memoria/README.md`: memória compartilhada do projeto (decisões, achados, armadilhas, pendências e índice das etapas). **Comece sempre por ela.**
-2. `docs/memoria/etapa-NN.md`: o que cada etapa deixou para as próximas.
-3. `docs/questoes-de-produto.md`: questões de produto, com as 12 decisões bloqueantes. Cópia do documento no Claude; não edite sem pedido.
-4. `docs/plano/`: plano de implementação por etapa (criado na etapa 0).
-5. `docs/regras-de-negocio.md`: regras de negócio (RN-01 a RN-50) e as perguntas P-01 a P-08, respondidas em 05/12/2026.
-6. Versão do TCC (só leitura): `github.com/Ryan-R-C/computer-education-for-teenagers-app` e `github.com/Ryan-R-C/computer-education-backend`. Clone em `/tmp` com `git clone --depth 1`; nunca versione esse código aqui.
+Read in this order when you need context:
 
-## Regras que não se negociam
+1. `docs/memoria/README.md`: the project's shared memory (decisions, findings, pitfalls, open items and the index of stages). **Always start there.**
+2. `docs/memoria/etapa-NN.md`: what each stage left for the next ones.
+3. `docs/questoes-de-produto.md`: product questions, with the 12 blocking decisions. A copy of the document kept in Claude; do not edit without being asked.
+4. `docs/plano/`: implementation plan per stage (created in stage 0).
+5. `docs/regras-de-negocio.md`: business rules (RN-01 to RN-50) and questions P-01 to P-08, answered on 05/12/2026.
+6. TCC version (read only): `github.com/Ryan-R-C/computer-education-for-teenagers-app` and `github.com/Ryan-R-C/computer-education-backend`. Clone into `/tmp` with `git clone --depth 1`; never commit that code here.
 
-1. **Menores de idade.** Alunos de 15 a 17 anos. Valem o ECA Digital (Lei 15.211/2025, em vigor desde 17/03/2026) e a LGPD. O aluno entra com código da turma e apelido; nada de e-mail, telefone, foto ou data de nascimento. Sem chat, perfil público, ranking individual público, anúncios, compras, moedas virtuais, caixas de recompensa ou analytics de terceiros.
-2. **Acessibilidade é requisito, não extra.** Leitor de tela, texto escalável sem quebrar layout, contraste, nada só por cor, áreas de toque grandes, narração em áudio e leitura simplificada.
-3. **Pior cenário da escola pública.** Celular Android de entrada, computador antigo de laboratório e internet que cai: app leve e offline depois de baixar o módulo.
-4. **Conteúdo é dado.** Lições, desafios, glossário e áudio ficam em arquivos versionados, separados do código.
-5. **Não invente regra nem decisão.** Enquanto uma decisão bloqueante ou uma pergunta aberta das RN estiver aberta, não implemente o que depende dela. Ambiguidade vira pergunta para o Ryan e entra em "Pendências" na memória.
-6. **Nunca escreva conteúdo didático ou habilidade da BNCC de memória.** Confira na fonte oficial e marque o que precisa de validação por professor.
-7. **Tudo em inglês, menos o que o aluno e o professor leem.** Ficam em inglês: identificadores, nomes de pacotes, pastas e arquivos de código, chaves dos arquivos de conteúdo, comentários, testes, mensagens de log, os documentos novos em `docs/`, as mensagens de commit e o título e o corpo dos PRs. Ficam em português: o texto que o aluno e o professor veem (conteúdo e interface), as regras de negócio e as questões de produto, e os documentos que já existem em `docs/`, até alguém traduzi-los de propósito, num PR só para isso.
+Most of these docs are still in Portuguese; they will be translated separately.
 
-## Arquitetura (decisões 2, 3, 4, 9 e 10, fechadas na etapa 1)
+## Non-negotiable rules
 
-- Flutter (Android e web em `/app` no lançamento; iOS depois), Clean Architecture por funcionalidade (`lessons`, `challenges`, `classroom`), domínio em Dart puro testado sem Flutter, estado com Riverpod, banco local com fila de sincronização (em conflito, vale o maior progresso).
-- Design system como pacote separado no repositório, espelhando tokens do Figma, com tema claro e escuro.
-- Site em HTML (apresentação, guia do professor, privacidade) fora do Flutter, por SEO e acessibilidade.
-- Backend: Supabase (PostgreSQL), com regras de acesso por turma no banco, login do professor e entrada anônima do aluno vinculada à turma. Não há API própria. O diagrama do documento de produto no Claude ainda mostra FastAPI e está desatualizado.
-- Testes: unitários do domínio, widget, golden (layout), diretrizes de acessibilidade (contraste e área de toque), integração dos fluxos principais. CI no GitHub Actions; o build do iOS em macOS entra depois do lançamento.
+1. **Minors.** Students aged 15 to 17. The ECA Digital (Law 15.211/2025, in force since 17/03/2026) and the LGPD apply. Students sign in with a class code and a nickname; no email, phone number, photo or date of birth. No chat, public profile, public individual ranking, ads, purchases, virtual currencies, loot boxes or third-party analytics.
+2. **Accessibility is a requirement, not an extra.** Screen readers, scalable text without breaking the layout, contrast, nothing conveyed by color alone, large touch targets, audio narration and simplified reading.
+3. **Worst case of a public school.** Entry-level Android phone, old lab computer and an internet connection that drops: the app is light and works offline once a module is downloaded.
+4. **Content is data.** Lessons, challenges, glossary and audio live in versioned files, separate from the code.
+5. **Do not invent rules or decisions.** While a blocking decision or an open RN question is open, do not implement what depends on it. Ambiguity becomes a question for Ryan and goes into "Pendências" (open items) in the memory.
+6. **Never write teaching content or a BNCC skill from memory.** Check the official source and mark what needs validation by a teacher.
+7. **English in the repository.** Everything committed is in English: identifiers, package, folder and code file names, content file keys, comments, tests, log messages, docs, commit messages and PRs. What stays in Portuguese: the text that students and teachers see (content, interface and site copy). Older docs in `docs/` that are still in Portuguese stay as they are until they are translated; never rename code identifiers just to translate them.
 
-## Como trabalhar: uma etapa por vez, com memória e compactação
+## Architecture (decisions 2, 3, 4, 9 and 10, closed in stage 1)
 
-Cada item da "Ordem de implementação" é uma etapa. Use `/proxima-etapa` para retomar. O ciclo é:
+- Flutter (Android and web at `/app` at launch; iOS later), Clean Architecture per feature (`lessons`, `challenges`, `classroom`), domain in pure Dart tested without Flutter, state with Riverpod, local database with a sync queue (on conflict, the higher progress wins).
+- Design system as a separate package in the repository, mirroring Figma tokens, with light and dark themes.
+- Site in HTML (presentation, teacher guide, privacy) outside Flutter, for SEO and accessibility.
+- Backend: Supabase (PostgreSQL), with per-class access rules in the database, teacher login and anonymous student sign-in tied to the class. There is no custom API. The diagram in the product document in Claude still shows FastAPI and is out of date.
+- Tests: domain unit tests, widget, golden (layout), accessibility guidelines (contrast and touch target), integration of the main flows. CI on GitHub Actions; the iOS build on macOS comes after launch.
 
-1. **Situar-se:** leia a memória (`docs/memoria/README.md` e a da última etapa), o `docs/ESTADO.md` e o plano da etapa; rode `git log --oneline -15` e `git status`.
-2. **Plano curto:** apresente o plano da etapa e espere o ok do Ryan.
-3. **Implementar** em fatias pequenas, com teste primeiro.
-4. **Verificar:** testes, análise estática e formatação (ver "Comandos").
-5. **Fechar:** atualize `docs/ESTADO.md`, grave `docs/memoria/etapa-NN.md`, atualize o índice e as decisões em `docs/memoria/README.md`, faça commit e abra o PR da etapa.
-6. **Compactar:** peça ao Ryan para rodar `/compact`. Depois da compactação, o hook `SessionStart` reinjeta `docs/ESTADO.md` e a memória; releia a memória antes de começar a etapa seguinte. Se o contexto estiver muito cheio no meio de uma etapa, rode `/registrar-memoria` antes de compactar.
+## How to work: one stage at a time, with memory and compaction
 
-## Git e GitHub
+Each item of the "Implementation order" is a stage (`etapa`). Use `/proxima-etapa` to resume. The cycle is:
 
-- Um branch por etapa, `etapa-NN/<slug>`, e um PR para `main` por etapa. Nunca faça push direto em `main` nem merge de PR: o Ryan revisa e faz o merge.
-- Commits no padrão `tipo(escopo): resumo`, em inglês (ex.: `feat(domain): points for a completed lesson`).
-- Nas sessões na nuvem o GraphQL do GitHub não está disponível, então `gh pr create` e `gh issue create` falham. Use REST: `gh api repos/{owner}/{repo}/pulls -f title='...' -f head="$(git branch --show-current)" -f base=main -F body=@/tmp/pr.md`.
+1. **Get your bearings:** read the memory (`docs/memoria/README.md` and the one for the last stage), `docs/STATUS.md` and the stage plan; run `git log --oneline -15` and `git status`.
+2. **Short plan:** present the stage plan and wait for Ryan's ok.
+3. **Implement** in small slices, test first.
+4. **Verify:** tests, static analysis and formatting (see "Commands").
+5. **Close:** update `docs/STATUS.md`, write `docs/memoria/etapa-NN.md`, update the index and the decisions in `docs/memoria/README.md`, commit and open the stage PR.
+6. **Compact:** ask Ryan to run `/compact`. After compaction, the `SessionStart` hook re-injects `docs/STATUS.md` and the memory; reread the memory before starting the next stage. If the context gets too full in the middle of a stage, run `/registrar-memoria` before compacting.
 
-## Comandos
+## Git and GitHub
 
-O repositório é um workspace do Dart (`pubspec.yaml` na raiz) com `app/`, `packages/domain`, `packages/data`, `packages/design_system` e `packages/content`. O Flutter fica fixado em 3.50.1 no `pubspec.yaml` da raiz, e o CI lê a versão de lá. Ele vem do ambiente na nuvem `bit-a-bit-digital-inclusion` (script de configuração); no ambiente Default, instale à mão com os comandos de `docs/memoria/etapa-00.md`. Confira com `flutter --version`.
+- One branch per stage, `etapa-NN/<slug>`, and one PR to `main` per stage. Never push directly to `main` and never merge a PR: Ryan reviews and merges.
+- Commits follow `type(scope): summary`, in English (e.g. `feat(domain): points per completed lesson`).
+- In cloud sessions GitHub's GraphQL API is not available, so `gh pr create` and `gh issue create` fail. Use REST: `gh api repos/{owner}/{repo}/pulls -f title='...' -f head="$(git branch --show-current)" -f base=main -F body=@/tmp/pr.md`.
 
-Na raiz:
+## Commands
 
-- `flutter pub get`: resolve todos os pacotes (um só `pubspec.lock`, versionado).
-- `dart format --set-exit-if-changed .` e `flutter analyze`: formatação e análise de todos os pacotes (lints em `analysis_options.yaml`).
+The repository is a Dart workspace (`pubspec.yaml` at the root) with `app/`, `packages/domain`, `packages/data`, `packages/design_system` and `packages/content`. Flutter is pinned to 3.50.1 in the root `pubspec.yaml`, and CI reads the version from there. It comes from the `bit-a-bit-digital-inclusion` cloud environment (setup script); in the Default environment, install it by hand with the commands in `docs/memoria/etapa-00.md`. Check with `flutter --version`.
 
-Testes, cada um na pasta do pacote:
+At the root:
 
-- `packages/content`, `packages/domain` e `packages/data`: `dart test`.
-- Cobertura do domínio: em `packages/domain`, `dart test --coverage-path=coverage/lcov.info`; depois, na raiz, `tool/check_coverage.sh packages/domain/coverage/lcov.info 90` (o CI exige 90%).
-- Cobertura dos dados: em `packages/data`, `dart test --coverage-path=coverage/lcov.info --coverage-package='^data$'` (sem o filtro, o relatório inclui o domínio); depois, na raiz, `tool/check_coverage.sh packages/data/coverage/lcov.info 90`.
-- `packages/design_system` e `app`: `flutter test`.
-- Tabela de contraste: em `packages/design_system`, `dart run tool/contrast_report.dart` gera a tabela que vai entre os marcadores de `docs/design-system.md` (o teste confere).
-- Tokens em código: em `packages/design_system`, `dart run tool/generate_tokens.dart` reescreve `lib/src/generated/tokens.g.dart` a partir de `design/tokens/` (o teste confere).
-- Goldens: em `packages/design_system`, `flutter test --update-goldens` regrava `test/components/goldens/` depois de uma mudança visual de propósito; confira as imagens antes do commit.
-- `packages/content`: `dart run content:validate ../../content` valida o catálogo e os módulos.
-- Banco (Supabase): `tool/db/test.sh` aplica `supabase/migrations/` num PostgreSQL 16 descartável e roda os testes pgTAP de `supabase/tests/database/`. Precisa de `postgresql-16` e `postgresql-16-pgtap` e não roda como root (no contêiner: `runuser -u postgres -- tool/db/test.sh`). Passo a passo do projeto em `docs/backend.md`.
-- Origem do conteúdo: `tool/content/check_origin.sh <CONTENT_BASE_URL>` confere CORS e `Range`.
+- `flutter pub get`: resolves all packages (a single `pubspec.lock`, committed).
+- `dart format --set-exit-if-changed .` and `flutter analyze`: formatting and analysis of all packages (lints in `analysis_options.yaml`).
 
-Builds, dentro de `app/`:
+Tests, each in the package folder:
 
-- A origem do conteúdo é configuração: `--dart-define=CONTENT_BASE_URL=<endereço>` no `flutter run` ou no `flutter build`. Sem ela, o app não oferece download.
-- `flutter build web --release --no-web-resources-cdn`, e depois, na raiz, `tool/check_web_build.sh` (erro se o CanvasKit vier de CDN ou se a fonte reserva puder vir de `fonts.gstatic.com`).
-- Catálogo do design system: `flutter run -d chrome --route /catalogo` (só em modo debug).
-- `flutter build apk --debug`: precisa do Android SDK, que este ambiente na nuvem não tem; roda no CI.
+- `packages/content`, `packages/domain` and `packages/data`: `dart test`.
+- Domain coverage: in `packages/domain`, `dart test --coverage-path=coverage/lcov.info`; then, at the root, `tool/check_coverage.sh packages/domain/coverage/lcov.info 90` (CI requires 90%).
+- Data coverage: in `packages/data`, `dart test --coverage-path=coverage/lcov.info --coverage-package='^data$'` (without the filter, the report includes the domain); then, at the root, `tool/check_coverage.sh packages/data/coverage/lcov.info 90`.
+- `packages/design_system` and `app`: `flutter test`.
+- Contrast table: in `packages/design_system`, `dart run tool/contrast_report.dart` generates the table that goes between the markers in `docs/design-system.md` (the test checks it).
+- Tokens in code: in `packages/design_system`, `dart run tool/generate_tokens.dart` rewrites `lib/src/generated/tokens.g.dart` from `design/tokens/` (the test checks it).
+- Goldens: in `packages/design_system`, `flutter test --update-goldens` rewrites `test/components/goldens/` after an intentional visual change; check the images before committing.
+- `packages/content`: `dart run content:validate ../../content` validates the catalog and the modules.
+- Database (Supabase): `tool/db/test.sh` applies `supabase/migrations/` to a throwaway PostgreSQL 16 and runs the pgTAP tests in `supabase/tests/database/`. It needs `postgresql-16` and `postgresql-16-pgtap` and does not run as root (in the container: `runuser -u postgres -- tool/db/test.sh`). Project walkthrough in `docs/backend.md`.
+- Content origin: `tool/content/check_origin.sh <CONTENT_BASE_URL>` checks CORS and `Range`.
 
-O CI (`.github/workflows/ci.yml`) roda tudo isso em cada PR para `main`, mais os testes do banco no Supabase CLI; os builds recebem `CONTENT_BASE_URL` da variável de repositório `vars.CONTENT_BASE_URL`.
+Builds, inside `app/`:
 
-## Ordem de implementação
+- The content origin is configuration: `--dart-define=CONTENT_BASE_URL=<address>` in `flutter run` or `flutter build`. Without it, the app offers no download.
+- `flutter build web --release --no-web-resources-cdn`, then, at the root, `tool/check_web_build.sh` (fails if CanvasKit comes from a CDN or if the fallback font could come from `fonts.gstatic.com`).
+- Design system catalog: `flutter run -d chrome --route /catalogo` (debug mode only).
+- `flutter build apk --debug`: needs the Android SDK, which this cloud environment does not have; it runs in CI.
 
-Refinada na etapa 0 em 24 etapas e ajustada na etapa 1 (26, com a etapa 5 dividida por módulo); a tabela com dependências, decisões que bloqueiam e status está em `docs/plano/README.md`, e as tarefas em `docs/plano/etapa-NN-<slug>.md`.
+CI (`.github/workflows/ci.yml`) runs all of this on every PR to `main`, plus the database tests on the Supabase CLI; the builds get `CONTENT_BASE_URL` from the repository variable `vars.CONTENT_BASE_URL`.
 
-0. Fundação (feita). 1. Decisões e regras de negócio (feita). 2. Design system no Figma. 3. Protótipo e teste com alunos. 4. Formato do conteúdo. 5a, 5b e 5c. Reescrita dos três módulos do TCC, um por etapa. 6. Projeto Flutter e CI. 7. Domínio. 8. Dados offline. 9. Design system em código. 10. Telas do aluno. 11. Gamificação e narração. 12. Acessibilidade e testes. 13. Backend e turmas. 14. Professor e sincronização. 15. Módulo Pensamento Computacional. 16. Módulo Segurança e Golpes. 17. Site e web. 18. Preparação do Google Play. 19. Beta fechado. 20. Correções do beta. 21. Piloto. 22. Correções do piloto. 23. Publicação e estudo de caso.
+## Implementation order
 
-Fora de escopo agora: tutor de IA para alunos, chat, ranking público, compras e outros idiomas. Depois do lançamento: iOS e os módulos "Como a internet e os dados funcionam" e "IA no dia a dia".
+Refined in stage 0 into 24 stages and adjusted in stage 1 (26, with stage 5 split per module); the table with dependencies, blocking decisions and status is in `docs/plano/README.md`, and the tasks in `docs/plano/etapa-NN-<slug>.md`.
 
-## Onde estamos
+0. Foundation (done). 1. Decisions and business rules (done). 2. Design system in Figma. 3. Prototype and test with students. 4. Content format. 5a, 5b and 5c. Rewrite of the three TCC modules, one per stage. 6. Flutter project and CI. 7. Domain. 8. Offline data. 9. Design system in code. 10. Student screens. 11. Gamification and narration. 12. Accessibility and tests. 13. Backend and classes. 14. Teacher and sync. 15. Computational Thinking module. 16. Security and Scams module. 17. Site and web. 18. Google Play preparation. 19. Closed beta. 20. Beta fixes. 21. Pilot. 22. Pilot fixes. 23. Publication and case study.
 
-O estado atual fica em `docs/ESTADO.md` (no máximo 30 linhas), que o hook `SessionStart` injeta no início e depois de cada `/compact`. Atualize esse arquivo ao fechar cada etapa ou sessão. O histórico das etapas fica em `docs/memoria/` (o antigo "Estado atual" está em `docs/memoria/historico-estado.md`). Não escreva estado nem histórico neste arquivo.
+Out of scope for now: AI tutor for students, chat, public ranking, purchases and other languages. After launch: iOS and the modules "How the internet and data work" and "AI in everyday life".
 
-## Não faça
+## Where we are
 
-- Não comece etapa com dependência ou bloqueio aberto em `docs/plano/README.md` (ex.: a 10 depende da 3 e da 9).
-- Não empilhe etapas numa mesma branch nem misture arquivos de outra etapa; cada etapa sai de `origin/main`.
-- Não faça commit de reformatação de pacotes que você não mexeu.
-- Não use dado fixo, `TODO` ou teste sem assert real para fingir uma entrega.
-- Não diminua os mínimos de contraste nem de área de toque para um teste passar.
-- Não marque etapa como feita antes do merge do PR com CI verde.
-- Use `package:material_ui/material_ui.dart`, nunca `package:flutter/material.dart` (achado de 05/12 em `docs/memoria/`).
+The current status lives in `docs/STATUS.md` (at most 30 lines), which the `SessionStart` hook injects at the start and after each `/compact`. Update that file when you close each stage or session. The history of the stages lives in `docs/memoria/` (the old "Estado atual" is in `docs/memoria/historico-estado.md`). Do not write status or history in this file.
+
+## Do not
+
+- Do not start a stage with an open dependency or blocker in `docs/plano/README.md` (e.g. stage 10 depends on 3 and 9).
+- Do not stack stages on one branch or mix in files from another stage; each stage branches off `origin/main`.
+- Do not commit reformatting of packages you did not touch.
+- Do not use hard-coded data, a `TODO` or a test without a real assertion to fake a delivery.
+- Do not lower the contrast or touch-target minimums to make a test pass.
+- Do not mark a stage as done before its PR is merged with CI green.
+- Use `package:material_ui/material_ui.dart`, never `package:flutter/material.dart` (finding from 05/12 in `docs/memoria/`).
