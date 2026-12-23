@@ -1,0 +1,95 @@
+/* Shared styles for the static site. Colors come from design/tokens/color.light.json. */
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1rem;
+    background: #F7F9FB; /* surface */
+    color: #15202A; /* onSurface */
+}
+nav {
+    position: sticky;
+    top: 0;
+    background: #F7F9FB; /* surface */
+    padding: 1rem;
+    border-bottom: 1px solid #C3CDD6; /* outlineVariant */
+}
+nav a {
+    margin-right: 1rem;
+    text-decoration: none;
+    color: #1B5E8C; /* primary */
+}
+a {
+    color: #1B5E8C; /* primary */
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1B5E8C; /* primary */
+}
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: #1B5E8C; /* primary */
+    color: #FFFFFF; /* onPrimary */
+    text-decoration: none;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+.btn:hover {
+    background: #0A324F; /* onPrimaryContainer */
+}
+section {
+    margin: 2rem 0;
+}
+h1, h2, h3 {
+    color: #15202A; /* onSurface */
+}
+.card {
+    background: #FFFFFF;
+    border: 1px solid #C3CDD6; /* outlineVariant */
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+}
+.note {
+    background: #D2E5F4; /* primaryContainer */
+    color: #0A324F; /* onPrimaryContainer */
+    border-left: 4px solid #1B5E8C; /* primary */
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+}
+pre {
+    background: #EBF0F5; /* surfaceContainer */
+    padding: 1rem;
+    border-radius: 4px;
+    overflow-x: auto;
+}
+code {
+    background: #EBF0F5; /* surfaceContainer */
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+th, td {
+    border: 1px solid #C3CDD6; /* outlineVariant */
+    padding: 0.75rem;
+    text-align: left;
+}
+th {
+    background: #EBF0F5; /* surfaceContainer */
+}
+footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid #C3CDD6; /* outlineVariant */
+    font-size: 0.9rem;
+    color: #43515E; /* onSurfaceVariant */
+}

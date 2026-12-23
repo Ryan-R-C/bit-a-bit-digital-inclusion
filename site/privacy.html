@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bit a Bit - Política de Privacidade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <span class="logo">Bit a Bit</span>
+        |
+        <a href="index.html">Apresentação</a>
+        <a href="teacher-guide.html">Guia do Professor</a>
+        <a href="privacy.html">Política de Privacidade</a>
+    </nav>
+
+    <section>
+        <h1>Política de Privacidade</h1>
+        <p>Última atualização: dezembro de 2026</p>
+
+        <div class="card">
+            <h2>1. Introdução</h2>
+            <p>O aplicativo Bit a Bit respeita a privacidade dos alunos, especialmente menores de idade (15-17 anos). Esta política descreve quais dados são coletados, como são usados e quando são apagados.</p>
+        </div>
+
+        <div class="card">
+            <h2>2. Dados coletados</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dado</th>
+                        <th>Onde é armazenado</th>
+                        <th>Quem vê</th>
+                        <th>Quando some</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>E-mail do professor</td>
+                        <td>auth.users (Supabase)</td>
+                        <td>O próprio professor e administrador</td>
+                        <td>Quando a conta é apagada</td>
+                    </tr>
+                    <tr>
+                        <td>Turma (nome, código, módulos, datas)</td>
+                        <td>public.classrooms</td>
+                        <td>Professor da turma; aluno vê apenas sua turma</td>
+                        <td>Na data de fim ou quando professor apaga</td>
+                    </tr>
+                    <tr>
+                        <td>Apelido do aluno</td>
+                        <td>public.students</td>
+                        <td>O próprio aluno e professor</td>
+                        <td>Com a turma ou quando professor remove</td>
+                    </tr>
+                    <tr>
+                        <td>Progresso por lição</td>
+                        <td>public.lesson_progress</td>
+                        <td>O próprio aluno e professor</td>
+                        <td>Com o aluno</td>
+                    </tr>
+                    <tr>
+                        <td>Tentativas de código errado</td>
+                        <td>private.join_attempts</td>
+                        <td>Ninguém</td>
+                        <td>Em 1 dia</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>3. O que NÃO é coletado</h2>
+            <ul>
+                <li>Nenhum e-mail ou telefone de aluno</li>
+                <li>Nenhuma foto ou documento de identidade</li>
+                <li>Nenhum tracking ou analytics de terceiros</li>
+                <li>Nenhum chat ou ranking individual público</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>4. Dados dos servidores</h2>
+            <p>O Supabase guarda registros técnicos (IP, navegador) nos logs de autenticação. A retenção depende do plano Supabase. Esses logs são acessíveis apenas ao administrador do projeto e não são usados para identificação de alunos.</p>
+        </div>
+
+        <div class="card">
+            <h2>5. Conformidade e Rascunho</h2>
+            <p>O aplicativo foi projetado com base na Lei Geral de Proteção de Dados (Lei nº 13.709/2018) e no Estatuto Digital da Criança e do Adolescente (ECA Digital, <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/Lei/L15211.htm">Lei nº 15.211/2025</a>). <strong>Nota:</strong> Esta política de privacidade é um rascunho em desenvolvimento e ainda passará por validação jurídica formal antes do lançamento oficial.</p>
+        </div>
+
+        <div class="card">
+            <h2>6. Segurança</h2>
+            <ul>
+                <li>Conexão via HTTPS</li>
+                <li>Regras de acesso (RLS) no banco</li>
+                <li>Sessões com tempo limite</li>
+                <li>Chave pública no app; chave secreta nunca no app</li>
+            </ul>
+        </div>
+
+        <h2>Contato</h2>
+        <p>Para dúvidas sobre privacidade, entre em contato com a coordenação do projeto ou com o desenvolvedor (Ryan) através do repositório oficial do projeto.</p>
+    </section>
+
+    <footer>
+        <p>© 2026 Bit a Bit - Projeto TCC de Ryan</p>
+    </footer>
+</body>
+</html>
