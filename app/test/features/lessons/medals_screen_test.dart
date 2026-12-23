@@ -283,6 +283,33 @@ void main() {
     );
   });
 
+  testWidgets('reserves a place for the class goal, with no number and no '
+      'student named, until the teacher sets one (RN-32)', (tester) async {
+    await _pump(tester);
+
+    expect(find.text('Meta da turma'), findsOneWidget);
+    expect(
+      find.text(
+        'Quando o professor criar uma meta, a barra da turma aparece aqui.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.byType(AppProgressBar), findsNothing);
+  });
+
+  testWidgets('keeps the class goal above the medals', (tester) async {
+    await _pump(
+      tester,
+      modules: [_history],
+      contents: {_historyId: _content(_historyId, 'História da Computação')},
+    );
+
+    expect(
+      tester.getTopLeft(find.text('Meta da turma')).dy,
+      lessThan(tester.getTopLeft(find.byType(AppMedal).first).dy),
+    );
+  });
+
   testWidgets('shows no streak, ranking or countdown (RN-43)', (tester) async {
     await _pump(
       tester,
