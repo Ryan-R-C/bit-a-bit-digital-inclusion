@@ -25,4 +25,7 @@ const audioHeaderAllowanceBytes = 8 * 1024;
 const maxValidatorNameLength = 40;
 
 const imageExtensions = {'.webp'};
-const audioExtensions = {'.opus', '.ogg', '.mp3', '.m4a'};
+
+/// Narration is Opus in an Ogg container (chosen by Ryan on 23/12/2026):
+/// best quality at 32 kbps, played by Android and the browsers.
+const audioExtensions = {'.opus'};

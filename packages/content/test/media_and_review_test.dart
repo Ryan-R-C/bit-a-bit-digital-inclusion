@@ -149,6 +149,20 @@ void main() {
       );
     });
 
+    for (final extension in ['ogg', 'mp3', 'm4a']) {
+      test('narration in .$extension is rejected: only Opus is used', () {
+        editJson(source, lesson1File, (json) {
+          (json['audio']! as Map<String, Object?>)['file'] =
+              'media/a.$extension';
+        });
+        source.writeBytes('$moduleDir/media/a.$extension', Uint8List(10));
+        expectReport(
+          validate(),
+          hasIssue(IssueCode.audioFormat, at: '#/audio/file'),
+        );
+      });
+    }
+
     test('audio above about 32 kbps is rejected', () {
       // 3 seconds at 128 kbps.
       source.writeBytes(audioFile, Uint8List(3 * 128000 ~/ 8));
