@@ -26,6 +26,8 @@ trap cleanup EXIT
 db=(psql -X -q -v ON_ERROR_STOP=1 "host=$work port=$port user=postgres dbname=postgres")
 
 "${db[@]}" -f "$root/tool/db/supabase_shim.sql"
+# "$user" is PostgreSQL's own search_path entry, not a shell variable.
+# shellcheck disable=SC2016
 "${db[@]}" -c 'alter database postgres set search_path = "$user", public, extensions'
 for migration in "$root"/supabase/migrations/*.sql; do
   echo "migration: $(basename "$migration")"

@@ -34,7 +34,11 @@ status() { head -1 | awk '{print $2}'; }
 for file in catalog.json rules.json; do
   response="$(curl -sS -D - -o /dev/null -H "Origin: $origin" "$base/$file")"
   code="$(status <<<"$response")"
-  [[ "$code" == 200 ]] && check "$file answers 200" ok || check "$file answers 200" fail "got $code"
+  if [[ "$code" == 200 ]]; then
+    check "$file answers 200" ok
+  else
+    check "$file answers 200" fail "got $code"
+  fi
   allow="$(header access-control-allow-origin <<<"$response")"
   if [[ "$allow" == "*" || "$allow" == "$origin" ]]; then
     check "$file allows the web app (CORS)" ok
@@ -46,15 +50,22 @@ done
 response="$(curl -sS -D - -o /dev/null -H "Origin: $origin" \
   -H 'Range: bytes=10-' "$base/catalog.json")"
 code="$(status <<<"$response")"
-[[ "$code" == 206 ]] && check "Range answers 206" ok || check "Range answers 206" fail "got $code"
+if [[ "$code" == 206 ]]; then
+  check "Range answers 206" ok
+else
+  check "Range answers 206" fail "got $code"
+fi
 range="$(header content-range <<<"$response")"
-[[ "$range" == bytes\ 10-* ]] && check "Content-Range starts at byte 10" ok \
-  || check "Content-Range starts at byte 10" fail "Content-Range: '${range}'"
+if [[ "$range" == bytes\ 10-* ]]; then
+  check "Content-Range starts at byte 10" ok
+else
+  check "Content-Range starts at byte 10" fail "Content-Range: '${range}'"
+fi
 
 response="$(curl -sS -D - -o /dev/null -X OPTIONS -H "Origin: $origin" \
   -H 'Access-Control-Request-Method: GET' \
   -H 'Access-Control-Request-Headers: range' "$base/catalog.json")"
-allowed="$(header access-control-allow-headers <<<"$response" | tr 'A-Z' 'a-z')"
+allowed="$(header access-control-allow-headers <<<"$response" | tr '[:upper:]' '[:lower:]')"
 if [[ "$allowed" == "*" || ",${allowed// /}," == *",range,"* ]]; then
   check "CORS preflight allows the Range header" ok
 else
