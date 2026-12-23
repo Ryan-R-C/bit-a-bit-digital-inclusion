@@ -11,9 +11,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../challenges/challenge_fakes.dart';
 
-const _key = 'm1/1/media/l1.opus';
+const _key = 'm1/1/media/l1.mp3';
 const _audio = LessonAudio(
-  file: 'media/l1.opus',
+  file: 'media/l1.mp3',
   duration: Duration(minutes: 3, seconds: 20),
 );
 

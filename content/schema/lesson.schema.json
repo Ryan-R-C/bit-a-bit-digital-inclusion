@@ -149,7 +149,7 @@
       "properties": {
         "file": {
           "type": "string",
-          "pattern": "^media/[^\\\\]+\\.opus$"
+          "pattern": "^media/[^\\\\]+\\.mp3$"
         },
         "durationSeconds": {
           "type": "integer",

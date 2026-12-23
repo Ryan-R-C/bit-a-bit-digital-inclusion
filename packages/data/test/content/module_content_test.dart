@@ -103,10 +103,10 @@ void main() {
       final lesson = _decode(
         _module(),
         _lesson({
-          'audio': {'file': 'media/l.opus', 'durationSeconds': 42},
+          'audio': {'file': 'media/l.mp3', 'durationSeconds': 42},
         }),
       ).lessons.single;
-      expect(lesson.audio!.file, 'media/l.opus');
+      expect(lesson.audio!.file, 'media/l.mp3');
       expect(lesson.audio!.duration, const Duration(seconds: 42));
     });
 
@@ -256,12 +256,12 @@ void main() {
 
     test('the narration key of a downloaded lesson', () async {
       await install(1);
-      await addNarration(1, 'media/eniac.opus');
-      await blobs.append(blobKey(id, 1, 'media/eniac.opus'), [1, 2, 3]);
+      await addNarration(1, 'media/eniac.mp3');
+      await blobs.append(blobKey(id, 1, 'media/eniac.mp3'), [1, 2, 3]);
 
       expect(
         await repository.narrationKey(id, 'eniac'),
-        blobKey(id, 1, 'media/eniac.opus'),
+        blobKey(id, 1, 'media/eniac.mp3'),
       );
     });
 
@@ -273,7 +273,7 @@ void main() {
       expect(await repository.narrationKey(id, 'nope'), isNull);
       // A new version, so the cached content of version 1 is not used.
       await install(2);
-      await addNarration(2, 'media/eniac.opus');
+      await addNarration(2, 'media/eniac.mp3');
       expect(await repository.narrationKey(id, 'eniac'), isNull);
     });
 

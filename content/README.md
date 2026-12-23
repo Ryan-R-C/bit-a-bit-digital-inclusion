@@ -40,7 +40,7 @@ Há um exemplo completo em `packages/content/test/fixtures/content/`. É só par
 | IA | Texto feito com ajuda de IA tem `aiAssistance` na lição; narração gerada tem `aiAssistance` no `audio`. Os dois registram quem revisou e quando. **Só quem revisou de fato (Ryan ou professor) preenche `reviewedBy` e `reviewedOn`.** Numa lição `draft`, os dois podem faltar juntos, com o aviso "não revisado"; numa `ready`, são obrigatórios. | RN-12 |
 | Rascunho e publicação | Módulo do catálogo só tem lições `ready`. Módulo fora do catálogo com todas as lições `draft` é um rascunho não publicado (só aviso); com alguma `ready`, é erro. "Pacote" da RN-12 é o módulo publicado. | RN-10, RN-12 |
 | Imagens | Em WebP, até 200 KB, com `alt`, `license` e `credit`. Nenhuma imagem do TCC entra. | RN-11 |
-| Narração | Em mono, a 32 kbps, em Opus (`.opus`; decisão do Ryan em 23/12/2026). Com `status: "ready"`, é obrigatória; com `status: "draft"`, a falta só gera aviso. | RN-05, RN-13 |
+| Narração | Mono, 32 kbps, MP3 (`.mp3`; Ryan's decision on 23/12/2026, replacing Opus). Com `status: "ready"`, é obrigatória; com `status: "draft"`, a falta só gera aviso. | RN-05, RN-13 |
 | Perguntas | `singleChoiceText`, `singleChoiceImage` ou `buildAnswer`. Toda pergunta tem `explanation`. | RN-14, RN-19 |
 | Escolha única | Pelo menos duas opções e exatamente uma com `isCorrect: true`. | RN-15 |
 | Montar a resposta | `answer` é a resposta na ordem certa e usa só palavras de `words`; as palavras que sobram são os distratores. | RN-16 |
@@ -85,5 +85,5 @@ cwebp -q 75 -resize 1024 0 entrada.png -o media/figura.webp
 ```
 
 ```bash
-ffmpeg -i narracao.wav -ac 1 -c:a libopus -b:a 32k media/licao.opus
+ffmpeg -i narracao.wav -ac 1 -c:a libmp3lame -b:a 32k media/licao.mp3
 ```

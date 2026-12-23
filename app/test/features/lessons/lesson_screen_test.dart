@@ -23,7 +23,7 @@ final Uint8List _png = Uint8List.fromList(const [
 class _FakeNarrations implements NarrationRepository {
   @override
   Future<String?> narrationKey(String moduleId, String lessonId) async =>
-      lessonId == 'l3' ? 'm1/1/media/l3.opus' : null;
+      lessonId == 'l3' ? 'm1/1/media/l3.mp3' : null;
 }
 
 class _FakeRepository implements ModuleContentRepository {
@@ -74,7 +74,7 @@ class _FakeRepository implements ModuleContentRepository {
           simplifiedBody: const [],
           questions: const {},
           audio: const LessonAudio(
-            file: 'media/l3.opus',
+            file: 'media/l3.mp3',
             duration: Duration(seconds: 90),
           ),
         ),
