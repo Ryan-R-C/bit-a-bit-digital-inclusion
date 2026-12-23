@@ -1,6 +1,6 @@
 # Bit a Bit — Digital Inclusion
 
-![Bit a Bit interface in light and dark themes: lesson cards (available, completed, locked), answer options with "right" and "not yet" feedback, module progress bars and the bottom navigation](docs/assets/cover.png)
+![Four real screens of Bit a Bit in dark mode: the trail with downloaded modules, the History of the Internet module, the ARPANET lesson with a photo of the first IMP, and a challenge answered correctly](docs/assets/cover.png)
 
 A free app that teaches computing basics to Brazilian public-school students aged 15 to 17: the history of computing and of the internet, how a computer works, computational thinking, and online safety and scams. It is built for the worst case of a public school: an entry-level Android phone, an old lab computer and an internet connection that drops.
 
