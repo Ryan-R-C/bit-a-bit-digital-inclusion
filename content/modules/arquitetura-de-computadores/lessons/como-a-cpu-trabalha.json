@@ -167,6 +167,13 @@
       ]
     }
   ],
+  "audio": {
+    "file": "media/como-a-cpu-trabalha.mp3",
+    "durationSeconds": 111,
+    "aiAssistance": {
+      "tool": "Piper 1.9.2, voz pt_BR-cadu-medium"
+    }
+  },
   "questions": [
     {
       "id": "cpu-cycle",
