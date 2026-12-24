@@ -1,25 +1,26 @@
 # Status — Bit a Bit
 
-Updated: 2026-12-22, after stage 10 was merged (the old "Estado atual" moved to `docs/memoria/historico-estado.md`).
+Updated: 2026-12-24, after the first autonomous window (the old "Estado atual" is in `docs/memoria/historico-estado.md`).
 
 ## Where we are
 
-- On `main`: stages 0, 1, 4, 5a, 5b, 5c, 6, 7, 8, 13, 15 and 16 done; stage 2 partly done (PR #14). Status of each stage: `docs/plano/README.md`.
-- Stage 9 (design system in code) done in PR #21. Still pending from it: 3 components and 13 icons in Figma, and the logo (decision 12).
-- Stage 10 (student screens) done in PR #24, redone without code from PR #15. Still pending from it: the stage 3 results, the real class client (stage 14), simplified reading and narration (stage 11).
-- PR #20 (sketch of the 14 screens, `docs/esboco-telas.html`): design approved by Ryan on 18/12 and review fixes made on 19/12; waiting for merge.
-- PRs #15, #16 and #17 (stages 10, 11 and 12): still open, but built out of order (before stage 9 and without stage 3). The stage 12 branch imports `package:app/app_state.dart`, which does not exist, has duplicated state and button, a daily-streak medal (against RN-43 and RN-30) and narration as a `TODO`. Decided on 18/12: close all three without merging and redo stages 10 to 12. Do not build anything on top of them.
-- PR #19 (stage 17, site): open, with the review fixes made on 19/12. Decided on 18/12: the school name and the city come off the site until there is written authorization, and the site does not go live for now. Publishing also depends on decision 12 and on the legal review of the privacy policy.
+- On `main`: stages 0, 1, 4, 5a, 5b, 5c, 6, 7, 8, 9, 10, 13, 15 and 16 done; stage 2 partly done (PR #14); stage 17 partly done (site on `main` via #19, not live). Status of each stage: `docs/plano/README.md`.
+- Stage 11 (gamification and narration), in progress. On `main` (23/12): #34, #35, #36/#42, #39, #41, #44 (MP3 replacing Opus from #40), #45 (closes #25) and #46 (Piper script).
+- Stage 11, open as one stack (24/12), with green CI on each PR. Merge in this order: [#49](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/49) CI on stacked PRs, [#50](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/50) narration process in the memory, [#56](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/56) pronunciation list, then the narration of the five modules: [#51](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/51), [#52](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/52), [#53](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/53), [#54](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/54) and [#55](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/55). This STATUS comes last, and it includes #47.
+- Narration: 15 lessons, about 29 minutes, 6.6 MB of MP3 at 32 kbps mono, all `draft` with no `reviewedBy` (RN-12). The modules are not in the catalog yet.
+- Also open, from other sessions: #47 (STATUS from GitHub, contained in this one) and #48 (stage 12 goldens, closes #26).
 
 ## Next step (just one)
 
-- Stage 11 (gamification and narration), after Ryan picks the audio format and approves the player dependency. The test script with students and the authorization request to the school (stage 3) move in parallel.
+- Ryan listens to the narration and fills `reviewedBy` (RN-12); then close stage 11 (index row in `docs/memoria/README.md`, plan ticks) and move to stage 12.
 
-## Blockers and open questions
+## Waiting on Ryan
 
-- Decision 12 (name and `applicationId`) postponed; blocks stages 17 and 18.
-- Human review and teacher validation of the five content modules.
-
-## Trama
-
-- Adopted on 2026-12-18 (PR #23, `trama-agent` plugin). Once the tag `trama-agent-v0.1.0` exists in trama, the owner approves the spec with `/trama-agent:approve spec docs/spec/02-rules.md`.
+- Stage 12 questions:
+  - A theme switch in a Settings screen, or follow the system theme?
+  - `flutter_localizations`, a new direct dependency, so TalkBack stops reading "Back" in English?
+  - Device tests (`integration_test` and an emulator in CI)?
+  - Who runs TalkBack and NVDA, and on which phone and computer?
+- Found by #48, not fixed: at 200% text the class-code helper is cut and "processamento" breaks without a hyphen; app bar titles are cut even at 100%; the Reading tab still says narration comes later (fixing any of these means regenerating #48's goldens).
+- Decision 12 (name and `applicationId`) postponed; blocks publishing the site and stage 18. Teacher validation of the five modules; stage 3 waits on the school.
+- Trama: once the first release tag exists, the owner approves the spec with `/trama-agent:approve spec docs/spec/02-rules.md`.
