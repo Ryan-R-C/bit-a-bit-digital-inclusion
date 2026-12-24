@@ -2,7 +2,7 @@
 -- merged with the stored row, as LessonProgress.merge and
 -- LessonScore.isBetterThan in packages/domain, whoever writes it.
 begin;
-select plan(23);
+select plan(24);
 select tests.seed();
 
 -- A lesson row as text: completed|best|max|narration.
@@ -87,6 +87,13 @@ select is(tests.progress(tests.id('d1'), 'babbage'), 'true|4/4|4|false',
 select tests.send(tests.id('d1'), 'babbage', true, 2, 2, 2, false);
 select is(tests.progress(tests.id('d1'), 'babbage'), 'true|4/4|4|false',
   'equal ratio: fewer right answers does not');
+
+-- A worse ratio with more right answers: the score stays, but the right
+-- answers count for points (maxCorrectCount in LessonProgress, RN-28).
+update public.lesson_progress set best_correct = 6, best_total = 10
+where student_id = tests.id('d1') and lesson_id = 'babbage';
+select is(tests.progress(tests.id('d1'), 'babbage'), 'true|4/4|6|false',
+  'a discarded score still raises max_correct');
 
 update public.lesson_progress set narration_completed = true
 where student_id = tests.id('d1') and lesson_id = 'abaco';

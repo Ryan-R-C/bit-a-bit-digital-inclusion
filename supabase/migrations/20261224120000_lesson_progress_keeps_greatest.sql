@@ -11,6 +11,10 @@ create function private.keep_greatest_progress() returns trigger
 language plpgsql security invoker
 set search_path = ''
 as $$
+declare
+  -- Right answers of the incoming attempt, even if its score is not kept:
+  -- they still count for points (maxCorrectCount in LessonProgress).
+  sent_correct integer := new.best_correct;
 begin
   new.completed := old.completed or new.completed;
   new.narration_completed :=
@@ -38,8 +42,8 @@ begin
   end if;
 
   -- greatest ignores nulls, so a missing score does not count.
-  new.max_correct :=
-    greatest(old.max_correct, new.max_correct, new.best_correct);
+  new.max_correct := greatest(
+    old.max_correct, new.max_correct, new.best_correct, sent_correct);
 
   -- updated_at is the time of the last change the merge let through.
   new.updated_at := old.updated_at;
