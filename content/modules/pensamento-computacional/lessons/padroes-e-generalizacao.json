@@ -150,6 +150,13 @@
       ]
     }
   ],
+  "audio": {
+    "file": "media/padroes-e-generalizacao.mp3",
+    "durationSeconds": 90,
+    "aiAssistance": {
+      "tool": "Piper 1.9.2, voz pt_BR-cadu-medium"
+    }
+  },
   "questions": [
     {
       "id": "pattern-shapes",
