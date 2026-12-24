@@ -31,6 +31,16 @@ FAKE_TTS = (
     " for i in range(44100)));w.close()\" {wav}"
 )
 
+# Like FAKE_TTS, and also saves the text it was given to the file in {out}.
+RECORDING_TTS = (
+    f"{sys.executable} -I -c \"import math,struct,sys,wave;"
+    "open(sys.argv[2],'w',encoding='utf-8').write(sys.stdin.read());"
+    "w=wave.open(sys.argv[1],'wb');w.setnchannels(1);w.setsampwidth(2);"
+    "w.setframerate(22050);"
+    "w.writeframes(b''.join(struct.pack('<h',int(8000*math.sin(i/8)))"
+    " for i in range(44100)));w.close()\" {wav} {out}"
+)
+
 LESSON = {
     "id": "eniac",
     "title": "O ENIAC",
@@ -57,6 +67,40 @@ class LessonTextTest(unittest.TestCase):
     def test_a_lesson_without_a_title_is_refused(self):
         with self.assertRaises(SystemExit):
             narrate.lesson_text(dict(LESSON, title="  "))
+
+
+class SpokenTest(unittest.TestCase):
+    SAYINGS = {"MC 500": "eme cê quinhentos", "GHz": "gigahertz"}
+
+    def test_written_forms_become_how_they_are_said(self):
+        self.assertEqual(
+            narrate.spoken("O MC 500 tinha 2,9 GHz.", self.SAYINGS),
+            "O eme cê quinhentos tinha 2,9 gigahertz.",
+        )
+
+    def test_only_whole_words_change(self):
+        text = "O MC 5000 e o GHzX ficam como estão."
+        self.assertEqual(narrate.spoken(text, self.SAYINGS), text)
+
+    def test_the_longest_written_form_wins(self):
+        sayings = {"MC": "eme cê", "MC 500": "eme cê quinhentos"}
+        self.assertEqual(
+            narrate.spoken("MC 500 e MC", sayings),
+            "eme cê quinhentos e eme cê",
+        )
+
+    def test_the_shipped_list_pairs_non_empty_strings(self):
+        sayings = narrate.load_pronunciations(narrate.PRONUNCIATIONS)
+        self.assertTrue(sayings)
+        for written, said in sayings.items():
+            self.assertTrue(written.strip() and said.strip(), written)
+
+    def test_a_list_that_is_not_pairs_of_strings_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp, "p.json")
+            bad.write_text('{"GHz": 1}', encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                narrate.load_pronunciations(bad)
 
 
 class TtsCommandTest(unittest.TestCase):
@@ -104,6 +148,19 @@ class NarrateTest(unittest.TestCase):
                 narrate.narrate(lesson_file, silent_tts, None, "Teste 1.0")
 
             self.assertEqual(mp3.read_bytes(), b"reviewed narration")
+
+    def test_the_tts_hears_the_spoken_forms(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lesson_file = self._lesson_file(tmp)
+            heard = Path(tmp, "heard.txt")
+            template = RECORDING_TTS.replace("{out}", str(heard))
+
+            narrate.narrate(
+                lesson_file, template, None, "Teste 1.0",
+                {"ENIAC": "êniac"},
+            )
+
+            self.assertTrue(heard.read_text(encoding="utf-8").startswith("O êniac."))
 
     def test_a_blank_tool_name_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:

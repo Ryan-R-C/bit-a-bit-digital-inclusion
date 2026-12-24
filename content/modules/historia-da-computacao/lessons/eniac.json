@@ -96,6 +96,13 @@
       "imageId": "eniac-changing-a-tube"
     }
   ],
+  "audio": {
+    "file": "media/eniac.mp3",
+    "durationSeconds": 91,
+    "aiAssistance": {
+      "tool": "Piper 1.9.2, voz pt_BR-cadu-medium"
+    }
+  },
   "questions": [
     {
       "id": "eniac-size",

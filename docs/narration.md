@@ -36,9 +36,19 @@ PATH="$HOME/.venvs/piper/bin:$PATH" python3 tool/content/narrate.py content/modu
 
 The script reads the lesson title and the paragraphs of its body, in order, and writes `media/LESSON.mp3` in the module. It prints an `audio` block and does not change the lesson file. If any step fails, a narration already in `media/` stays as it was.
 
-1. Listen to the whole file. Check pronunciation, especially names, acronyms and numbers. If a word comes out wrong, rewrite it in the lesson's text, or ask Ryan; never change the meaning just to suit the voice.
+1. Listen to the whole file. Check pronunciation, especially names, acronyms and numbers. If a word comes out wrong, add it to `tool/content/pronunciations.json` (see below) or rewrite it in the lesson's text, or ask Ryan; never change the meaning just to suit the voice.
 2. Paste the printed `audio` block into the lesson. Add `reviewedBy` and `reviewedOn` to its `aiAssistance` only after listening to all of it (RN-12).
 3. Run the validator: `dart run content:validate ../../content` in `packages/content`.
+
+### Pronunciation list
+
+`tool/content/pronunciations.json` maps a written form to how the voice should say it, for example `"MC 500": "eme cê quinhentos"`: Piper reads "MC" as the Roman numeral 1100, and "GHz" letter by letter. The script swaps each form, as a whole word, only in the text it sends to the voice; the lesson text stays as written. The longest form wins, so `"MC 500"` is used before a shorter `"MC"`. Another list can be given with `--pronunciations`.
+
+To hear how Piper will read a word before recording, in the Piper venv:
+
+```bash
+python -c "from piper import PiperVoice; v = PiperVoice.load('$HOME/piper-voices/pt_BR-cadu-medium.onnx'); print(v.phonemize('MC 500'))"
+```
 
 Narrate a lesson only after its text has been reviewed. Each text change means generating the audio again, and the old binary stays in the git history.
 

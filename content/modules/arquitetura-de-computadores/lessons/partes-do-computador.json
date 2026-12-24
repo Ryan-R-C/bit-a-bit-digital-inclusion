@@ -140,6 +140,13 @@
       ]
     }
   ],
+  "audio": {
+    "file": "media/partes-do-computador.mp3",
+    "durationSeconds": 92,
+    "aiAssistance": {
+      "tool": "Piper 1.9.2, voz pt_BR-cadu-medium"
+    }
+  },
   "questions": [
     {
       "id": "parts-software",
