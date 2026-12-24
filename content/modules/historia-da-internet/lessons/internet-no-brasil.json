@@ -106,6 +106,13 @@
       ]
     }
   ],
+  "audio": {
+    "file": "media/internet-no-brasil.mp3",
+    "durationSeconds": 108,
+    "aiAssistance": {
+      "tool": "Piper 1.9.2, voz pt_BR-cadu-medium"
+    }
+  },
   "questions": [
     {
       "id": "brazil-rnp",

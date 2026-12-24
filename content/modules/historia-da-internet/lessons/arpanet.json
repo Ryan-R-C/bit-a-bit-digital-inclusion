@@ -137,6 +137,13 @@
       ]
     }
   ],
+  "audio": {
+    "file": "media/arpanet.mp3",
+    "durationSeconds": 122,
+    "aiAssistance": {
+      "tool": "Piper 1.9.2, voz pt_BR-cadu-medium"
+    }
+  },
   "questions": [
     {
       "id": "arpanet-year",
