@@ -20,5 +20,6 @@ export 'src/ports/repositories.dart';
 export 'src/progress/completion.dart';
 export 'src/progress/lesson_progress.dart';
 export 'src/progress/lesson_score.dart';
+export 'src/progress/progress_sync.dart';
 export 'src/progress/student_progress.dart';
 export 'src/rules/game_rules.dart';
