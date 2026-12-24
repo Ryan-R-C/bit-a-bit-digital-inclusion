@@ -131,6 +131,13 @@
       ]
     }
   ],
+  "audio": {
+    "file": "media/computador-pessoal.mp3",
+    "durationSeconds": 114,
+    "aiAssistance": {
+      "tool": "Piper 1.9.2, voz pt_BR-cadu-medium"
+    }
+  },
   "questions": [
     {
       "id": "pc-institute",
