@@ -151,6 +151,13 @@
       ]
     }
   ],
+  "audio": {
+    "file": "media/como-os-golpes-funcionam.mp3",
+    "durationSeconds": 151,
+    "aiAssistance": {
+      "tool": "Piper 1.9.2, voz pt_BR-cadu-medium"
+    }
+  },
   "questions": [
     {
       "id": "social-engineering",
