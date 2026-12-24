@@ -21,6 +21,10 @@
     {
       "role": "Rascunho do texto com IA (aguardando revisão humana)",
       "name": "Claude, da Anthropic"
+    },
+    {
+      "role": "Narração com voz sintética (aguardando revisão humana)",
+      "name": "Piper, com a voz pt_BR-cadu-medium"
     }
   ],
   "sources": [

@@ -82,6 +82,13 @@
       ]
     }
   ],
+  "audio": {
+    "file": "media/programadoras-do-eniac.mp3",
+    "durationSeconds": 81,
+    "aiAssistance": {
+      "tool": "Piper 1.9.2, voz pt_BR-cadu-medium"
+    }
+  },
   "questions": [
     {
       "id": "programmers-how",
