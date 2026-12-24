@@ -151,6 +151,13 @@
       ]
     }
   ],
+  "audio": {
+    "file": "media/proteger-contas-e-dados.mp3",
+    "durationSeconds": 141,
+    "aiAssistance": {
+      "tool": "Piper 1.9.2, voz pt_BR-cadu-medium"
+    }
+  },
   "questions": [
     {
       "id": "strong-password",

@@ -1,4 +1,5 @@
 import 'package:design_system/design_system.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -207,6 +208,23 @@ void main() {
       );
       expect(find.bySemanticsLabel(RegExp('Apelido')), findsOneWidget);
       expect(find.text('Use de 2 a 20 letras ou números.'), findsOneWidget);
+      semantics.dispose();
+    });
+
+    testWidgets('a long helper is never cut at 200% text', (tester) async {
+      const helper =
+          '6 letras e números, como o professor mostrou. Pode digitar com ou '
+          'sem o hífen, em maiúsculas ou minúsculas.';
+      final semantics = tester.ensureSemantics();
+      await pumpComponent(
+        tester,
+        const AppTextField(labelText: 'Código da turma', helperText: helper),
+        textScale: 2,
+        width: 360,
+      );
+      final paragraph = tester.renderObject<RenderParagraph>(find.text(helper));
+      expect(paragraph.didExceedMaxLines, isFalse);
+      expect(find.bySemanticsLabel(helper), findsOneWidget);
       semantics.dispose();
     });
 

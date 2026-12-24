@@ -45,6 +45,10 @@
     {
       "role": "Ilustrações das mensagens de exemplo (desenhadas por script)",
       "name": "Projeto Bit a Bit"
+    },
+    {
+      "role": "Narração com voz sintética (aguardando revisão humana)",
+      "name": "Piper, com a voz pt_BR-cadu-medium"
     }
   ],
   "sources": [

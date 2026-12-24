@@ -73,6 +73,12 @@ class MemoryProgress implements ProgressRepository {
   Future<void> save(StudentProgress progress) async => value = progress;
 }
 
+/// A device whose saved progress cannot be read.
+class BrokenProgress extends MemoryProgress {
+  @override
+  Future<StudentProgress> load() async => throw StateError('unreadable');
+}
+
 /// Titles and descriptions of the example module, as slice A would read.
 class FakeContent implements ModuleContentRepository {
   @override

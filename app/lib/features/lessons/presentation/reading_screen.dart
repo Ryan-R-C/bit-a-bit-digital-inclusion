@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'simplified_reading.dart';
 
-/// The reading tab: the simplified reading switch and how text size works.
-/// The narration comes in a later version.
+/// The reading tab: the simplified reading switch, how text size works and
+/// where to find the narration.
 class ReadingScreen extends StatelessWidget {
   const ReadingScreen({super.key});
 
@@ -21,7 +21,7 @@ class ReadingScreen extends StatelessWidget {
           SizedBox(height: SpaceTokens.md),
           Text(
             'O tamanho do texto acompanha a configuração de fonte do celular. '
-            'A narração em áudio chega numa próxima versão.',
+            'Para ouvir uma lição, toque em "Ouvir narração", no começo dela.',
           ),
         ],
       ),

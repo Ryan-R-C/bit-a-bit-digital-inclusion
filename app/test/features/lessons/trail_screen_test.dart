@@ -298,6 +298,116 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+
+    for (final (dark, scale) in [(false, 1.0), (true, 1.0), (false, 2.0)]) {
+      group('states (dark: $dark, text x$scale)', () {
+        Future<void> expectGuidelines(WidgetTester tester) async {
+          await expectAccessible(tester);
+          expect(tester.takeException(), isNull);
+        }
+
+        testWidgets('while downloading', (tester) async {
+          final handle = tester.ensureSemantics();
+          final device = await openDevice(tester);
+          final remote = GatedRemote();
+          await pumpScreen(
+            tester,
+            const TrailScreen(),
+            device.overrides(remote: remote),
+            dark: dark,
+            textScale: scale,
+          );
+          await tester.tap(find.textContaining('Baixar ('));
+          await settle(tester);
+
+          expect(find.textContaining('Baixando'), findsOneWidget);
+          await expectGuidelines(tester);
+
+          remote.release.complete();
+          await settle(tester);
+          handle.dispose();
+        });
+
+        testWidgets('after a failed download', (tester) async {
+          final handle = tester.ensureSemantics();
+          final device = await openDevice(tester);
+          await pumpScreen(
+            tester,
+            const TrailScreen(),
+            device.overrides(
+              remote: FailingRemote(
+                const ContentUnavailableException('offline'),
+              ),
+            ),
+            dark: dark,
+            textScale: scale,
+          );
+          await tester.tap(find.textContaining('Baixar ('));
+          await settle(tester);
+
+          expect(find.text('Tentar de novo'), findsOneWidget);
+          await expectGuidelines(tester);
+          handle.dispose();
+        });
+
+        testWidgets('empty, then a failed search', (tester) async {
+          final handle = tester.ensureSemantics();
+          final device = await openDevice(tester, withCatalog: false);
+          await pumpScreen(
+            tester,
+            const TrailScreen(),
+            device.overrides(remote: _OfflineRemote()),
+            dark: dark,
+            textScale: scale,
+          );
+
+          expect(find.textContaining('Ainda não há módulos'), findsOneWidget);
+          await expectGuidelines(tester);
+
+          await tester.tap(find.text('Procurar módulos novos'));
+          await settle(tester);
+
+          expect(find.textContaining('Sem internet agora'), findsOneWidget);
+          await expectGuidelines(tester);
+          handle.dispose();
+        });
+
+        testWidgets('empty without a content origin', (tester) async {
+          final handle = tester.ensureSemantics();
+          final device = await openDevice(tester, withCatalog: false);
+          await pumpScreen(
+            tester,
+            const TrailScreen(),
+            device.overrides(),
+            dark: dark,
+            textScale: scale,
+          );
+
+          expect(find.textContaining('de onde baixar'), findsOneWidget);
+          await expectGuidelines(tester);
+          handle.dispose();
+        });
+
+        testWidgets('when the device data cannot be opened', (tester) async {
+          final handle = tester.ensureSemantics();
+          final device = await openDevice(tester);
+          await pumpScreen(
+            tester,
+            const TrailScreen(),
+            device.overrides(progress: BrokenProgress()),
+            dark: dark,
+            textScale: scale,
+          );
+
+          expect(
+            find.textContaining('Não foi possível abrir os módulos'),
+            findsOneWidget,
+          );
+          await expectGuidelines(tester);
+          handle.dispose();
+        });
+      });
+    }
   });
 }
 

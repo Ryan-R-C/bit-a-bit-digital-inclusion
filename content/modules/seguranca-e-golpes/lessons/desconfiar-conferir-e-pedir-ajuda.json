@@ -162,6 +162,13 @@
       ]
     }
   ],
+  "audio": {
+    "file": "media/desconfiar-conferir-e-pedir-ajuda.mp3",
+    "durationSeconds": 156,
+    "aiAssistance": {
+      "tool": "Piper 1.9.2, voz pt_BR-cadu-medium"
+    }
+  },
   "questions": [
     {
       "id": "new-number",

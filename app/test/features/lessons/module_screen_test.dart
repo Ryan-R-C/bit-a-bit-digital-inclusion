@@ -124,6 +124,28 @@ void main() {
           expect(find.byType(AppLessonCard), findsNWidgets(2));
         });
       }
+
+      for (final (name, broken, message) in [
+        ('not downloaded', false, 'não está baixado'),
+        ('cannot be opened', true, 'Não foi possível abrir este módulo'),
+      ]) {
+        testWidgets('dark: $dark, text x$scale, module $name', (tester) async {
+          final handle = tester.ensureSemantics();
+          final device = await openDevice(tester, installed: broken);
+          await pumpScreen(
+            tester,
+            const ModuleScreen(moduleId: 'example-module'),
+            device.overrides(progress: broken ? BrokenProgress() : null),
+            dark: dark,
+            textScale: scale,
+          );
+
+          expect(find.textContaining(message), findsOneWidget);
+          await expectAccessible(tester);
+          expect(tester.takeException(), isNull);
+          handle.dispose();
+        });
+      }
     }
   });
 }
