@@ -137,6 +137,7 @@ Widget _app({
 
 const _lesson = LessonScreen(moduleId: 'm1', lessonId: 'l1');
 const _simplifiable = LessonScreen(moduleId: 'm1', lessonId: 'l2');
+const _narrated = LessonScreen(moduleId: 'm1', lessonId: 'l3');
 
 const _normalText = 'Texto normal, com frases longas e detalhadas.';
 const _simplifiedText = 'Texto curto.';
@@ -250,11 +251,7 @@ void main() {
   testWidgets('a lesson with narration offers it under the title (RN-13)', (
     tester,
   ) async {
-    await tester.pumpWidget(
-      _app(
-        home: const LessonScreen(moduleId: 'm1', lessonId: 'l3'),
-      ),
-    );
+    await tester.pumpWidget(_app(home: _narrated));
     await tester.pumpAndSettle();
 
     expect(find.widgetWithText(AppButton, 'Ouvir narração'), findsOneWidget);
@@ -392,6 +389,21 @@ void main() {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(_app(home: _lesson, theme: theme, scale: scale));
       await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      handle.dispose();
+    });
+
+    testWidgets('with the narration bar, meets accessibility guidelines '
+        '($name)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        _app(home: _narrated, theme: theme, scale: scale),
+      );
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(AppButton, 'Ouvir narração'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await expectLater(tester, meetsGuideline(textContrastGuideline));
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
