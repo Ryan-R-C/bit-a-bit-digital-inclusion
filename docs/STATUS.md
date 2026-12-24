@@ -1,25 +1,27 @@
 # Status — Bit a Bit
 
-Updated: 2026-12-22, after stage 10 was merged (the old "Estado atual" moved to `docs/memoria/historico-estado.md`).
+Updated: 2026-12-24, from GitHub (the old "Estado atual" is in `docs/memoria/historico-estado.md`).
 
 ## Where we are
 
-- On `main`: stages 0, 1, 4, 5a, 5b, 5c, 6, 7, 8, 13, 15 and 16 done; stage 2 partly done (PR #14). Status of each stage: `docs/plano/README.md`.
-- Stage 9 (design system in code) done in PR #21. Still pending from it: 3 components and 13 icons in Figma, and the logo (decision 12).
-- Stage 10 (student screens) done in PR #24, redone without code from PR #15. Still pending from it: the stage 3 results, the real class client (stage 14), simplified reading and narration (stage 11).
-- PR #20 (sketch of the 14 screens, `docs/esboco-telas.html`): design approved by Ryan on 18/12 and review fixes made on 19/12; waiting for merge.
-- PRs #15, #16 and #17 (stages 10, 11 and 12): still open, but built out of order (before stage 9 and without stage 3). The stage 12 branch imports `package:app/app_state.dart`, which does not exist, has duplicated state and button, a daily-streak medal (against RN-43 and RN-30) and narration as a `TODO`. Decided on 18/12: close all three without merging and redo stages 10 to 12. Do not build anything on top of them.
-- PR #19 (stage 17, site): open, with the review fixes made on 19/12. Decided on 18/12: the school name and the city come off the site until there is written authorization, and the site does not go live for now. Publishing also depends on decision 12 and on the legal review of the privacy policy.
+- On `main`: stages 0, 1, 4, 5a, 5b, 5c, 6, 7, 8, 9, 10, 13, 15 and 16 done; stage 2 partly done (PR #14). Status of each stage: `docs/plano/README.md`.
+- Stage 9 still pending: 3 components and 13 icons in Figma, and the logo (decision 12). Stage 10 still pending: the stage 3 results and the real class client (stage 14).
+- Stage 11 (gamification and narration): in progress, all merged on 2026-12-23. "Do not use" test (#34), "Próxima lição" (#35), simplified reading (#36, kept after a restart in #42), class goal placeholder (#39), offline narration player with `just_audio` (#41), narration in MP3 mono at 32 kbps (#44, replacing Opus from #40), narration script with Piper for authors (#46), level boundary tests (#45, closes #25).
+- Stage 17 (site): the static site is on `main` (#19, merged on 2026-12-23). The school name and the city stay off it, and it does not go live until decision 12 and the legal review of the privacy policy.
+- Also merged on 2026-12-23: #20 (screen sketch), #22 and #28 (agent docs), #23 (Trama adoption), #29 to #33 (database CI and fixes), #37 (English README, AGENTS.md, MIT license), #38 and #43 (README cover).
+- PRs #15, #16 and #17 were closed without merging, as decided on 18/12. Issue #26 keeps the parts of #17 to reuse in stage 12.
+- No open PRs. CI on `main` is green (Flutter, Android and web builds, both database jobs, ShellCheck).
 
 ## Next step (just one)
 
-- Stage 11 (gamification and narration), after Ryan picks the audio format and approves the player dependency. The test script with students and the authorization request to the school (stage 3) move in parallel.
+- Close stage 11: record the narration process (tool, voice, format) in `docs/memoria/etapa-11.md`, then check the narration in airplane mode on a device. Stage 12 (accessibility and tests) comes after it, reusing #26.
 
 ## Blockers and open questions
 
-- Decision 12 (name and `applicationId`) postponed; blocks stages 17 and 18.
-- Human review and teacher validation of the five content modules.
+- Decision 12 (name and `applicationId`) postponed; blocks publishing the site (stage 17) and stage 18.
+- Human review and teacher validation of the five content modules; then Ryan narrates them (RN-12).
+- Stage 3 (test with students and the school's authorization) waits on the school.
 
 ## Trama
 
-- Adopted on 2026-12-18 (PR #23, `trama-agent` plugin). Once the tag `trama-agent-v0.1.0` exists in trama, the owner approves the spec with `/trama-agent:approve spec docs/spec/02-rules.md`.
+- Adopted on 2026-12-23 (PR #23, `trama-agent` plugin). Once the first release tag exists in trama, the owner approves the spec with `/trama-agent:approve spec docs/spec/02-rules.md`.
