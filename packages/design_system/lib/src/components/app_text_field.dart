@@ -39,7 +39,7 @@ class AppTextField extends StatelessWidget {
   /// Example shown while empty (e.g. `ABC-234`).
   final String? hintText;
 
-  /// Guidance below the field.
+  /// Guidance below the field, shown in full at any text size.
   final String? helperText;
 
   /// Error below the field; replaces [helperText] while not null.
@@ -94,9 +94,17 @@ class AppTextField extends StatelessWidget {
     final decoration = InputDecoration(
       labelText: labelText,
       hintText: hintText,
-      helperText: helperText,
+      // A widget, not `helperText`: that one always has a line cap (null is
+      // one line), and guidance must never end in "…" with large text.
+      helper: helperText == null
+          ? null
+          : Text(
+              helperText!,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
       errorText: errorText,
-      helperMaxLines: 4,
       errorMaxLines: 4,
       counterText: '',
       floatingLabelBehavior: FloatingLabelBehavior.always,
@@ -123,9 +131,6 @@ class AppTextField extends StatelessWidget {
         color: enabled ? scheme.onSurface : scheme.onSurfaceVariant,
       ),
       hintStyle: theme.textTheme.bodyMedium?.copyWith(
-        color: scheme.onSurfaceVariant,
-      ),
-      helperStyle: theme.textTheme.bodySmall?.copyWith(
         color: scheme.onSurfaceVariant,
       ),
       errorStyle: theme.textTheme.bodySmall?.copyWith(color: scheme.error),
