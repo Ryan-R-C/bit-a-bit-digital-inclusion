@@ -1,8 +1,9 @@
 name: CI
 
 on:
+  # Every pull request, whatever its base, so a PR stacked on another
+  # open PR is checked too (Ryan, 24/12/2026: stacked PRs).
   pull_request:
-    branches: [main]
   push:
     branches: [main]
 
