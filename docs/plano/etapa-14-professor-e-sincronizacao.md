@@ -7,7 +7,7 @@
 
 - [ ] Telas do professor: entrar, criar turma, ver e compartilhar o código, escolher módulos, acompanhar progresso (por apelido, só para o professor e nunca projetado para a turma, RN-39), apagar a turma.
 - [ ] Modo de apresentação para aula com projetor (texto grande, sem dados de alunos na tela).
-- [ ] Enviar a fila de sincronização ao servidor quando a rede voltar; conflito "vale o maior progresso"; reenvio idempotente.
+- [ ] Enviar a fila de sincronização ao servidor quando a rede voltar; conflito "vale o maior progresso"; reenvio idempotente. Em parte: o caso de uso no domínio (#68) e a mescla no banco (#69); falta ligar no app, com o cliente do Supabase.
 - [ ] Meta coletiva da turma (sem ranking individual).
 - [ ] Testes de sincronização com rede caindo e com dois aparelhos.
 
