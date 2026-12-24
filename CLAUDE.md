@@ -82,7 +82,7 @@ Builds, inside `app/`:
 - Design system catalog: `flutter run -d chrome --route /catalogo` (debug mode only).
 - `flutter build apk --debug`: needs the Android SDK, which this cloud environment does not have; it runs in CI.
 
-CI (`.github/workflows/ci.yml`) runs all of this on every PR to `main`, plus the database tests on the Supabase CLI; the builds get `CONTENT_BASE_URL` from the repository variable `vars.CONTENT_BASE_URL`.
+CI (`.github/workflows/ci.yml`) runs all of this on every PR, whatever its base (so stacked PRs are checked too), and on each push to `main`, plus the database tests on the Supabase CLI; the builds get `CONTENT_BASE_URL` from the repository variable `vars.CONTENT_BASE_URL`.
 
 ## Implementation order
 
