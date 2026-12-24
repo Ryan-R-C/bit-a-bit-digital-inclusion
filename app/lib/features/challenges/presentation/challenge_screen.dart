@@ -413,17 +413,21 @@ class _ChallengeBodyState extends ConsumerState<_ChallengeBody> {
                       spacing: SpaceTokens.xs,
                       runSpacing: SpaceTokens.xs,
                       children: [
+                        // Merged, so the hint is read with each word and
+                        // not with the "Sua resposta" box.
                         for (final index in _chosenWordIndexes)
-                          Semantics(
-                            hint: _confirmed ? null : 'Toque para tirar',
-                            child: AppButton(
-                              label: words[index],
-                              icon: _confirmed ? null : Icons.close,
-                              onPressed: _confirmed
-                                  ? null
-                                  : () => setState(
-                                      () => _chosenWordIndexes.remove(index),
-                                    ),
+                          MergeSemantics(
+                            child: Semantics(
+                              hint: _confirmed ? null : 'Toque para tirar',
+                              child: AppButton(
+                                label: words[index],
+                                icon: _confirmed ? null : Icons.close,
+                                onPressed: _confirmed
+                                    ? null
+                                    : () => setState(
+                                        () => _chosenWordIndexes.remove(index),
+                                      ),
+                              ),
                             ),
                           ),
                       ],
@@ -519,61 +523,70 @@ class _ImageOption extends ConsumerWidget {
     );
     final spoken = word == null ? alt : '$alt, $word';
 
-    return Semantics(
-      button: true,
-      enabled: onPressed != null,
-      selected: state == AnswerOptionState.selected,
-      inMutuallyExclusiveGroup: true,
-      label: spoken,
-      excludeSemantics: true,
-      onTap: onPressed,
-      child: Material(
-        color: background,
-        shape: shape,
-        child: InkWell(
-          onTap: onPressed,
-          customBorder: shape,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: SizeTokens.touchTargetComfortable,
-              minWidth: double.infinity,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(SpaceTokens.sm),
-              child: Row(
-                children: [
-                  Icon(icon, size: SizeTokens.icon, color: foreground),
-                  const SizedBox(width: SpaceTokens.sm),
-                  Expanded(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        minHeight: SizeTokens.touchTarget,
-                        maxHeight: 96,
+    final enabled = onPressed != null;
+
+    // Like AppAnswerOption: the ink well's tap and focus merge into one node
+    // whose label is the alternative text, so keyboards and screen readers
+    // reach image options the same way as text options.
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        enabled: enabled,
+        selected: state == AnswerOptionState.selected,
+        inMutuallyExclusiveGroup: true,
+        label: spoken,
+        child: Material(
+          color: background,
+          shape: shape,
+          child: InkWell(
+            onTap: onPressed,
+            canRequestFocus: enabled,
+            customBorder: shape,
+            child: ExcludeSemantics(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minHeight: SizeTokens.touchTargetComfortable,
+                  minWidth: double.infinity,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(SpaceTokens.sm),
+                  child: Row(
+                    children: [
+                      Icon(icon, size: SizeTokens.icon, color: foreground),
+                      const SizedBox(width: SpaceTokens.sm),
+                      Expanded(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            minHeight: SizeTokens.touchTarget,
+                            maxHeight: 96,
+                          ),
+                          child: bytes.when(
+                            data: (data) => data == null
+                                ? _Missing(color: foreground, alt: alt)
+                                : Image.memory(
+                                    data,
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (_, _, _) =>
+                                        _Missing(color: foreground, alt: alt),
+                                  ),
+                            loading: () => const SizedBox.shrink(),
+                            error: (_, _) =>
+                                _Missing(color: foreground, alt: alt),
+                          ),
+                        ),
                       ),
-                      child: bytes.when(
-                        data: (data) => data == null
-                            ? _Missing(color: foreground, alt: alt)
-                            : Image.memory(
-                                data,
-                                fit: BoxFit.contain,
-                                errorBuilder: (_, _, _) =>
-                                    _Missing(color: foreground, alt: alt),
-                              ),
-                        loading: () => const SizedBox.shrink(),
-                        error: (_, _) => _Missing(color: foreground, alt: alt),
-                      ),
-                    ),
+                      if (word != null) ...[
+                        const SizedBox(width: SpaceTokens.sm),
+                        Text(
+                          word,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: foreground,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
-                  if (word != null) ...[
-                    const SizedBox(width: SpaceTokens.sm),
-                    Text(
-                      word,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: foreground,
-                      ),
-                    ),
-                  ],
-                ],
+                ),
               ),
             ),
           ),
