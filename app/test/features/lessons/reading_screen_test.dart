@@ -12,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 
 const _note =
     'O tamanho do texto acompanha a configuração de fonte do celular. '
-    'A narração em áudio chega numa próxima versão.';
+    'Para ouvir uma lição, toque em "Ouvir narração", no começo dela.';
 
 /// One lesson with a normal and a simplified text.
 class _FakeRepository implements ModuleContentRepository {
