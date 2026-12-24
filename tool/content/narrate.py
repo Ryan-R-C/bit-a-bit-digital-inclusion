@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shlex
 import shutil
 import subprocess
@@ -34,6 +35,11 @@ from pathlib import Path
 # The content format: MP3, mono, 32 kbps (content/README.md).
 BITRATE = "32k"
 EXTENSION = ".mp3"
+
+# How the TTS should say written forms it would misread, such as "MC 500"
+# (a computer, not the Roman numeral 1100). Only the TTS input changes; the
+# lesson text stays as written.
+PRONUNCIATIONS = Path(__file__).resolve().parent / "pronunciations.json"
 
 
 def lesson_text(lesson: dict) -> str:
@@ -49,6 +55,28 @@ def lesson_text(lesson: dict) -> str:
         if block.get("type") == "paragraph"
     ]
     return "\n\n".join([title, *paragraphs])
+
+
+def load_pronunciations(path: Path) -> dict[str, str]:
+    """The written form -> spoken form pairs in [path]."""
+    sayings = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(sayings, dict) or not all(
+        isinstance(k, str) and isinstance(v, str) and k.strip() and v.strip()
+        for k, v in sayings.items()
+    ):
+        sys.exit(f"{path} must map each written form to how it is said.")
+    return sayings
+
+
+def spoken(text: str, sayings: dict[str, str]) -> str:
+    """[text] with each written form, as a whole word, replaced by its saying."""
+    if not sayings:
+        return text
+    forms = sorted(sayings, key=len, reverse=True)
+    pattern = re.compile(
+        r"(?<!\w)(" + "|".join(re.escape(f) for f in forms) + r")(?!\w)"
+    )
+    return pattern.sub(lambda match: sayings[match.group(1)], text)
 
 
 def tts_command(template: str | None, voice: str | None, wav: str) -> list[str]:
@@ -84,7 +112,11 @@ def _duration_seconds(path: Path) -> int:
 
 
 def narrate(
-    lesson_file: Path, template: str | None, voice: str | None, tool: str
+    lesson_file: Path,
+    template: str | None,
+    voice: str | None,
+    tool: str,
+    sayings: dict[str, str] | None = None,
 ) -> dict:
     """Writes the narration next to the lesson and returns its `audio`."""
     if not tool.strip():
@@ -97,7 +129,8 @@ def narrate(
         encoded = Path(tmp, f"narration{EXTENSION}")
         _run(
             tts_command(template, voice, str(wav)),
-            input=lesson_text(lesson), text=True, encoding="utf-8",
+            input=spoken(lesson_text(lesson), sayings or {}),
+            text=True, encoding="utf-8",
         )
         if not wav.is_file() or wav.stat().st_size == 0:
             sys.exit("The TTS wrote no audio.")
@@ -126,8 +159,15 @@ def main() -> None:
         "--tool", required=True,
         help='tool and voice, for aiAssistance (e.g. "Piper 1.9.2, voz ...")',
     )
+    parser.add_argument(
+        "--pronunciations", type=Path, default=PRONUNCIATIONS,
+        help="JSON of written form -> how the TTS should say it",
+    )
     args = parser.parse_args()
-    block = narrate(args.lesson, args.tts, args.voice, args.tool)
+    block = narrate(
+        args.lesson, args.tts, args.voice, args.tool,
+        load_pronunciations(args.pronunciations),
+    )
     print(json.dumps({"audio": block}, ensure_ascii=False, indent=2))
     print(
         "\nListen to the whole narration before pasting this block into the "
