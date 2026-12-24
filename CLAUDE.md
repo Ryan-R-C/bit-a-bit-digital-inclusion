@@ -70,6 +70,7 @@ Tests, each in the package folder:
 - Contrast table: in `packages/design_system`, `dart run tool/contrast_report.dart` generates the table that goes between the markers in `docs/design-system.md` (the test checks it).
 - Tokens in code: in `packages/design_system`, `dart run tool/generate_tokens.dart` rewrites `lib/src/generated/tokens.g.dart` from `design/tokens/` (the test checks it).
 - Goldens: in `packages/design_system`, `flutter test --update-goldens` rewrites `test/components/goldens/` after an intentional visual change; check the images before committing.
+- App goldens: in `app/`, `flutter test --update-goldens test/golden` rewrites `test/golden/goldens/` (the main screens in light, dark and text at 200%). Only `test/golden/` loads the real fonts; the guideline tests keep the test font, because `textContrastGuideline` misreads anti-aliased glyphs.
 - `packages/content`: `dart run content:validate ../../content` validates the catalog and the modules.
 - Database (Supabase): `tool/db/test.sh` applies `supabase/migrations/` to a throwaway PostgreSQL 16 and runs the pgTAP tests in `supabase/tests/database/`. It needs `postgresql-16` and `postgresql-16-pgtap` and does not run as root (in the container: `runuser -u postgres -- tool/db/test.sh`). Project walkthrough in `docs/backend.md`.
 - Content origin: `tool/content/check_origin.sh <CONTENT_BASE_URL>` checks CORS and `Range`.
