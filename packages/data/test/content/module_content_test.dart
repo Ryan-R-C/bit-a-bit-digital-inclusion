@@ -185,13 +185,15 @@ void main() {
     late LocalModuleContentRepository repository;
     const id = 'historia-da-computacao';
 
-    Future<void> install(int version, {bool withImage = true}) async {
+    /// Copies the real module from `content/`; without [withMedia], none of
+    /// its `media/` files (images and narration).
+    Future<void> install(int version, {bool withMedia = true}) async {
       final root = Directory('$_modules/$id');
       for (final file in root.listSync(recursive: true).whereType<File>()) {
         final path = file.path
             .substring(root.path.length + 1)
             .replaceAll(Platform.pathSeparator, '/');
-        if (!withImage && path.startsWith('media/')) continue;
+        if (!withMedia && path.startsWith('media/')) continue;
         await blobs.append(blobKey(id, version, path), file.readAsBytesSync());
       }
       await index.install(
@@ -229,7 +231,7 @@ void main() {
     });
 
     test('an unknown image, or a file that is missing, is null', () async {
-      await install(1, withImage: false);
+      await install(1, withMedia: false);
       expect(await repository.imageBytes(id, 'nope'), isNull);
       expect(await repository.imageBytes(id, 'eniac-changing-a-tube'), isNull);
     });
@@ -243,20 +245,25 @@ void main() {
       );
     });
 
-    /// Gives the lesson `eniac` of [version] a narration in [file].
-    Future<void> addNarration(int version, String file) async {
+    /// Gives the lesson `eniac` of [version] a narration in [file], or none
+    /// when [file] is null, whatever the real lesson has.
+    Future<void> setNarration(int version, String? file) async {
       final key = blobKey(id, version, 'lessons/eniac.json');
       final lesson = jsonDecode(
         utf8.decode((await blobs.read(key))!),
       ) as Map<String, Object?>;
-      lesson['audio'] = {'file': file, 'durationSeconds': 3};
+      if (file == null) {
+        lesson.remove('audio');
+      } else {
+        lesson['audio'] = {'file': file, 'durationSeconds': 3};
+      }
       await blobs.delete(key);
       await blobs.append(key, utf8.encode(jsonEncode(lesson)));
     }
 
     test('the narration key of a downloaded lesson', () async {
-      await install(1);
-      await addNarration(1, 'media/eniac.mp3');
+      await install(1, withMedia: false);
+      await setNarration(1, 'media/eniac.mp3');
       await blobs.append(blobKey(id, 1, 'media/eniac.mp3'), [1, 2, 3]);
 
       expect(
@@ -268,12 +275,14 @@ void main() {
     test('no narration key without the module, the lesson, the audio or '
         'its file', () async {
       expect(await repository.narrationKey(id, 'eniac'), isNull);
-      await install(1);
+      await install(1, withMedia: false);
+      await setNarration(1, null);
       expect(await repository.narrationKey(id, 'eniac'), isNull);
       expect(await repository.narrationKey(id, 'nope'), isNull);
-      // A new version, so the cached content of version 1 is not used.
-      await install(2);
-      await addNarration(2, 'media/eniac.mp3');
+      // A new version, so the cached content of version 1 is not used. The
+      // lesson names a narration, but its file was not downloaded.
+      await install(2, withMedia: false);
+      await setNarration(2, 'media/eniac.mp3');
       expect(await repository.narrationKey(id, 'eniac'), isNull);
     });
 
