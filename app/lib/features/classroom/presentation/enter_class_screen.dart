@@ -18,6 +18,8 @@ class EnterClassScreen extends ConsumerStatefulWidget {
 class _EnterClassScreenState extends ConsumerState<EnterClassScreen> {
   final _code = TextEditingController();
   final _nickname = TextEditingController();
+  final _codeFocus = FocusNode();
+  final _nicknameFocus = FocusNode();
   String? _codeError;
   String? _nicknameError;
   String? _problem;
@@ -27,6 +29,8 @@ class _EnterClassScreenState extends ConsumerState<EnterClassScreen> {
   void dispose() {
     _code.dispose();
     _nickname.dispose();
+    _codeFocus.dispose();
+    _nicknameFocus.dispose();
     super.dispose();
   }
 
@@ -64,7 +68,16 @@ class _EnterClassScreenState extends ConsumerState<EnterClassScreen> {
           ? null
           : _nicknameMessage(nicknameError);
     });
-    if (code == null || nicknameError != null) return;
+    // Focus on the first field with an error, so screen readers read the
+    // error and the keyboard lands where the fix goes.
+    if (code == null) {
+      _codeFocus.requestFocus();
+      return;
+    }
+    if (nicknameError != null) {
+      _nicknameFocus.requestFocus();
+      return;
+    }
 
     setState(() => _busy = true);
     try {
@@ -121,6 +134,7 @@ class _EnterClassScreenState extends ConsumerState<EnterClassScreen> {
                         'minúsculas.',
                     errorText: _codeError,
                     controller: _code,
+                    focusNode: _codeFocus,
                     maxLength: 7,
                     keyboardType: TextInputType.text,
                     textCapitalization: TextCapitalization.characters,
@@ -138,6 +152,7 @@ class _EnterClassScreenState extends ConsumerState<EnterClassScreen> {
                         'apelido.',
                     errorText: _nicknameError,
                     controller: _nickname,
+                    focusNode: _nicknameFocus,
                     keyboardType: TextInputType.text,
                     textCapitalization: TextCapitalization.words,
                     textInputAction: TextInputAction.done,

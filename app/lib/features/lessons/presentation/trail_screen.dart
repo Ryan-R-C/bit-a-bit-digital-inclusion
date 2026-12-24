@@ -71,7 +71,10 @@ class _TrailScreenState extends ConsumerState<TrailScreen> {
               completion: trailCompletion(installed, student),
             ),
             const SizedBox(height: SpaceTokens.md),
-            Text('Módulos', style: theme.textTheme.titleLarge),
+            Semantics(
+              header: true,
+              child: Text('Módulos', style: theme.textTheme.titleLarge),
+            ),
             const SizedBox(height: SpaceTokens.xs),
             if (canRefresh) ...[
               AppButton(

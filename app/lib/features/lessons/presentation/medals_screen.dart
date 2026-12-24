@@ -134,8 +134,10 @@ class _ClassGoal extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // A node of its own, so the heading does not take in the text.
           Semantics(
             header: true,
+            container: true,
             child: Text('Meta da turma', style: text.titleMedium),
           ),
           const SizedBox(height: SpaceTokens.xs),
