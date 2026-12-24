@@ -25,8 +25,8 @@ import '../features/lessons/module_test_support.dart' as device;
 import '../support/empty_device.dart';
 
 /// The main student screens in the light and dark themes and with the text
-/// at 200%, on the logical size of an entry-level Android phone (rule 3 of
-/// CLAUDE.md). Each golden first checks that the layout threw nothing (no
+/// at 200%, on the logical width of an entry-level Android phone (rule 3 of
+/// CLAUDE.md); at 200% the screen is twice as tall, to show the whole page. Each golden first checks that the layout threw nothing (no
 /// overflow). The accessibility guidelines run in each screen's own test,
 /// with the Ahem font (see `flutter_test_config.dart` here).
 ///
@@ -131,6 +131,11 @@ typedef _Variant = ({bool dark, double scale});
 /// Logical size of an entry-level Android phone.
 const _phone = Size(360, 800);
 
+/// At 200% the screen is twice as tall, so the golden also shows what the
+/// student reaches by scrolling (review of #26: at 360x800 the button of the
+/// entry screen fell below the image).
+const _tallPhone = Size(360, 1600);
+
 const _golden = ValueKey('golden');
 
 const _explanation =
@@ -144,7 +149,7 @@ Future<void> _pump(
   _Variant variant,
 ) async {
   tester.view
-    ..physicalSize = _phone
+    ..physicalSize = variant.scale > 1 ? _tallPhone : _phone
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(

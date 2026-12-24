@@ -5,9 +5,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Share of pixels a golden may differ by (plan, question 4): font
-/// rasterization can change a few pixels between machines.
-const goldenTolerance = 0.005;
+/// Share of pixels a screen golden may differ by: about 29 pixels on a
+/// 360x800 screen. Much stricter than the design system's 0.005, because on a
+/// whole screen 0.005 lets a changed word pass (review of #26: a changed
+/// heading differed by 0.05%). All goldens matched exactly (0%) on Linux x64
+/// when they were made; raise this only to just above noise measured in CI.
+const goldenTolerance = 0.0001;
 
 /// Loads the real fonts (not Ahem), so the screen goldens show real line
 /// breaks, and compares goldens with [goldenTolerance]. Same setup as
@@ -30,12 +33,16 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
     ),
   );
   final materialFonts = _flutterRoot();
-  if (materialFonts != null) {
-    await _load(
-      'MaterialIcons',
-      File('${materialFonts.path}/MaterialIcons-Regular.otf'),
+  if (materialFonts == null) {
+    throw StateError(
+      'Material icon font not found under the Flutter SDK: the goldens would '
+      'draw icons as boxes.',
     );
   }
+  await _load(
+    'MaterialIcons',
+    File('${materialFonts.path}/MaterialIcons-Regular.otf'),
+  );
   if (goldenFileComparator case final LocalFileComparator local) {
     goldenFileComparator = _TolerantComparator(local.basedir.resolve('x'));
   }
