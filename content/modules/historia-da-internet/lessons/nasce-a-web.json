@@ -126,6 +126,13 @@
       ]
     }
   ],
+  "audio": {
+    "file": "media/nasce-a-web.mp3",
+    "durationSeconds": 93,
+    "aiAssistance": {
+      "tool": "Piper 1.9.2, voz pt_BR-cadu-medium"
+    }
+  },
   "questions": [
     {
       "id": "web-inventor",
