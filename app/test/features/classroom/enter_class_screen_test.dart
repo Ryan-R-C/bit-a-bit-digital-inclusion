@@ -116,6 +116,26 @@ void main() {
       expect(gateway.calls, isEmpty);
     });
 
+    testWidgets('moves focus to the code field, so its error is read', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await _pump(tester, gateway: gateway, store: store);
+      await _fill(tester, 'ABC-OIL', 'x');
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pump();
+      await _enter(tester);
+
+      expect(
+        find.semantics.byLabel(_codeField).evaluate().single,
+        isSemantics(
+          isFocused: true,
+          hint: 'O código tem 6 letras e números, como ABC-234.',
+        ),
+      );
+      handle.dispose();
+    });
+
     testWidgets('has a limit of 7 characters and the right keyboard config', (
       tester,
     ) async {
@@ -130,6 +150,27 @@ void main() {
   });
 
   group('nickname', () {
+    testWidgets('with a valid code, moves focus to the nickname error', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await _pump(tester, gateway: gateway, store: store);
+      await _fill(tester, 'ABC-234', 'x');
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pump();
+      await _enter(tester);
+
+      expect(
+        find.semantics.byLabel(_nicknameField).evaluate().single,
+        isSemantics(
+          isFocused: true,
+          hint: 'O apelido precisa ter pelo menos 2 caracteres.',
+        ),
+      );
+      expect(gateway.calls, isEmpty);
+      handle.dispose();
+    });
+
     const cases = {
       'L': 'pelo menos 2 caracteres',
       'Abcdefghijklmnopqrstu': 'no máximo 20 caracteres',

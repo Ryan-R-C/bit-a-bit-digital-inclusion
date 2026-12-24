@@ -118,8 +118,10 @@ class _NarrationBarState extends ConsumerState<NarrationBar> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // A node of its own, so the heading does not take in the time.
           Semantics(
             header: true,
+            container: true,
             child: Text('Narração', style: text.titleMedium),
           ),
           const SizedBox(height: SpaceTokens.xxs),
