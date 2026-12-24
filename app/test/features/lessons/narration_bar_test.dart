@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../challenges/challenge_fakes.dart';
+import 'module_test_support.dart' show expectAccessible;
 
 const _key = 'm1/1/media/l1.mp3';
 const _audio = LessonAudio(
@@ -227,21 +228,40 @@ void main() {
     expect(player.disposed, isTrue);
   });
 
-  for (final variant in [
-    ('light', false, 1.0),
-    ('dark', true, 1.0),
-    ('light at 200%', false, 2.0),
-  ]) {
-    testWidgets('meets the accessibility guidelines (${variant.$1})', (
-      tester,
-    ) async {
-      final handle = tester.ensureSemantics();
-      await _pump(tester, dark: variant.$2, textScale: variant.$3);
+  for (final (dark, scale) in [(false, 1.0), (true, 1.0), (false, 2.0)]) {
+    group('accessibility guidelines (dark: $dark, text x$scale)', () {
+      testWidgets('before playing', (tester) async {
+        final handle = tester.ensureSemantics();
+        await _pump(tester, dark: dark, textScale: scale);
 
-      await expectLater(tester, meetsGuideline(textContrastGuideline));
-      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-      handle.dispose();
+        await expectAccessible(tester);
+        expect(tester.takeException(), isNull);
+        handle.dispose();
+      });
+
+      testWidgets('after the narration ended', (tester) async {
+        final handle = tester.ensureSemantics();
+        final (_, player) = await _pump(tester, dark: dark, textScale: scale);
+        await _tap(tester, 'Ouvir narração');
+        player.emit(NarrationStatus.completed);
+        await tester.pumpAndSettle();
+
+        expect(find.text('Você ouviu a narração até o fim.'), findsOneWidget);
+        await expectAccessible(tester);
+        expect(tester.takeException(), isNull);
+        handle.dispose();
+      });
+
+      testWidgets('when the narration cannot be played', (tester) async {
+        final handle = tester.ensureSemantics();
+        await _pump(tester, failToOpen: true, dark: dark, textScale: scale);
+        await _tap(tester, 'Ouvir narração');
+
+        expect(find.text('Não foi possível tocar a narração.'), findsOneWidget);
+        await expectAccessible(tester);
+        expect(tester.takeException(), isNull);
+        handle.dispose();
+      });
     });
   }
 }
