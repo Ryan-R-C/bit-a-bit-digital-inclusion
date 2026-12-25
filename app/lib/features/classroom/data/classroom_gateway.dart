@@ -1,6 +1,9 @@
 import 'package:domain/domain.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'supabase_classroom_gateway.dart';
+import 'supabase_config.dart';
+
 /// What happened when a student tried to enter a class (RN-02, RN-51).
 ///
 /// The cases mirror the answers of `join_classroom` in
@@ -39,8 +42,8 @@ abstract interface class ClassroomGateway {
   Future<JoinResult> join(ClassCode code, Nickname nickname);
 }
 
-/// Stand-in until the Supabase client exists (etapa 14): accepts any valid
-/// code and makes the student locally. It checks nothing about the class.
+/// Stand-in for builds without a Supabase project: accepts any valid code
+/// and makes the student locally. It checks nothing about the class.
 final class SimulatedClassroomGateway implements ClassroomGateway {
   const SimulatedClassroomGateway();
 
@@ -49,6 +52,9 @@ final class SimulatedClassroomGateway implements ClassroomGateway {
       Joined(Student(nickname: nickname, classroomId: code.value));
 }
 
-final classroomGatewayProvider = Provider<ClassroomGateway>(
-  (ref) => const SimulatedClassroomGateway(),
-);
+final classroomGatewayProvider = Provider<ClassroomGateway>((ref) {
+  final client = ref.watch(supabaseClientProvider);
+  return client == null
+      ? const SimulatedClassroomGateway()
+      : SupabaseClassroomGateway(client);
+});
