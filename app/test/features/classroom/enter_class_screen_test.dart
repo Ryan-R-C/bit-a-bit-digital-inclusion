@@ -28,11 +28,13 @@ final class _FakeGateway implements ClassroomGateway {
   _FakeGateway(this.result);
 
   JoinResult? result;
+  Exception? failure;
   final calls = <(ClassCode, Nickname)>[];
 
   @override
   Future<JoinResult> join(ClassCode code, Nickname nickname) async {
     calls.add((code, nickname));
+    if (failure case final failure?) throw failure;
     return result ?? Joined(Student(nickname: nickname, classroomId: 'c1'));
   }
 }
@@ -221,6 +223,32 @@ void main() {
         expect(store.saved, isNull);
         expect(find.byIcon(Icons.error_outline), findsOneWidget);
       });
+    });
+
+    testWidgets('a connection failure asks to try again', (tester) async {
+      final handle = tester.ensureSemantics();
+      gateway.failure = Exception('offline');
+      await _pump(tester, gateway: gateway, store: store);
+      await _fill(tester, 'ABC-234', 'Lua');
+      await _enter(tester);
+
+      const message =
+          'Não conseguimos conectar. Confira a internet e tente de novo.';
+      expect(tester.takeException(), isNull);
+      expect(
+        tester.getSemantics(find.text(message)),
+        isSemantics(label: message, isLiveRegion: true),
+      );
+      expect(find.byIcon(Icons.error_outline), findsOneWidget);
+      expect(store.saved, isNull);
+
+      // The student can try again, and the message goes away.
+      gateway.failure = null;
+      await _enter(tester);
+      expect(gateway.calls, hasLength(2));
+      expect(find.text(message), findsNothing);
+      expect(store.saved, isNotNull);
+      handle.dispose();
     });
 
     testWidgets('joined saves the student and opens the shell', (tester) async {
