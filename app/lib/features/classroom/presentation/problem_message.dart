@@ -26,6 +26,30 @@ class ProblemMessage extends StatelessWidget {
   }
 }
 
+/// An action went well: an icon and words, announced by screen readers.
+class DoneMessage extends StatelessWidget {
+  const DoneMessage(this.message, {super.key});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.check_circle_outline, color: theme.colorScheme.primary),
+          const SizedBox(width: SpaceTokens.xs),
+          Expanded(child: Text(message, style: theme.textTheme.bodyLarge)),
+        ],
+      ),
+    );
+  }
+}
+
 /// The request did not reach the server, on either side of the app.
 const connectionProblem =
     'Não conseguimos conectar. Confira a internet e tente de novo.';

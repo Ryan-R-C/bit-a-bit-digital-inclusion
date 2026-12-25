@@ -7,39 +7,53 @@ import 'class_dates.dart';
 import 'class_screen.dart';
 import 'create_class_screen.dart';
 import 'problem_message.dart';
+import 'teacher_classes.dart';
 import 'teacher_session.dart';
 
-/// The signed-in teacher's classes. A stored account that turns out not to be
-/// a teacher's is signed out.
-final _classesProvider = FutureProvider.autoDispose<List<TeacherClass>>(
-  (ref) async {
-    final gateway = ref.watch(teacherGatewayProvider)!;
-    if (!await gateway.isTeacher()) {
-      await ref.read(teacherSessionProvider.notifier).signOut();
-      return const [];
-    }
-    return gateway.classes();
-  },
-  // The screen says it failed and offers to try again.
-  retry: (retryCount, error) => null,
-);
-
-/// Opens the create screen and reloads the list if a class was created.
-Future<void> _createClass(BuildContext context, WidgetRef ref) async {
-  final created = await Navigator.of(context).push<bool>(
-    MaterialPageRoute<bool>(builder: (context) => const CreateClassScreen()),
-  );
-  if (created ?? false) ref.invalidate(_classesProvider);
-}
-
 /// Where a teacher lands (RN-36, RN-38).
-class TeacherHomeScreen extends ConsumerWidget {
+class TeacherHomeScreen extends ConsumerStatefulWidget {
   const TeacherHomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TeacherHomeScreen> createState() => _TeacherHomeScreenState();
+}
+
+class _TeacherHomeScreenState extends ConsumerState<TeacherHomeScreen> {
+  /// The name of the class just deleted, until the teacher moves on.
+  String? _deleted;
+
+  void _refresh() {
+    ref
+      ..invalidate(teacherClassesProvider)
+      ..invalidate(expiryWarningsProvider);
+  }
+
+  /// Opens the create screen and reloads the list if a class was created.
+  Future<void> _createClass() async {
+    setState(() => _deleted = null);
+    final created = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(builder: (context) => const CreateClassScreen()),
+    );
+    if ((created ?? false) && mounted) _refresh();
+  }
+
+  /// Opens a class, which pops with its name if it was deleted.
+  Future<void> _openClass(TeacherClass teacherClass) async {
+    setState(() => _deleted = null);
+    final deleted = await Navigator.of(context).push<String>(
+      MaterialPageRoute<String>(
+        builder: (context) => ClassScreen(teacherClass),
+      ),
+    );
+    if (deleted != null && mounted) setState(() => _deleted = deleted);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final classes = ref.watch(_classesProvider);
+    final classes = ref.watch(teacherClassesProvider);
+    // The list does not wait for the warnings, nor fail with them.
+    final warnings = ref.watch(expiryWarningsProvider).value ?? const {};
     return Scaffold(
       body: SafeArea(
         child: Align(
@@ -59,6 +73,10 @@ class TeacherHomeScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: SpaceTokens.lg),
+                  if (_deleted case final name?) ...[
+                    DoneMessage('A turma $name foi apagada.'),
+                    const SizedBox(height: SpaceTokens.md),
+                  ],
                   ...switch (classes) {
                     AsyncValue(isLoading: true) => [
                       Center(
@@ -71,13 +89,15 @@ class TeacherHomeScreen extends ConsumerWidget {
                     AsyncError() => [
                       const ProblemMessage(connectionProblem),
                       const SizedBox(height: SpaceTokens.md),
-                      AppButton(
-                        label: 'Tentar de novo',
-                        onPressed: () => ref.invalidate(_classesProvider),
-                      ),
+                      AppButton(label: 'Tentar de novo', onPressed: _refresh),
                     ],
                     AsyncValue(value: final list?) when list.isNotEmpty => [
-                      for (final one in list) _ClassCard(one),
+                      for (final one in list)
+                        _ClassCard(
+                          one,
+                          daysLeft: warnings[one.id],
+                          onTap: () => _openClass(one),
+                        ),
                     ],
                     _ => [
                       Text(
@@ -89,10 +109,7 @@ class TeacherHomeScreen extends ConsumerWidget {
                   // Not while the list is loading or could not be read.
                   if (classes case AsyncData(isLoading: false)) ...[
                     const SizedBox(height: SpaceTokens.md),
-                    AppButton(
-                      label: 'Criar turma',
-                      onPressed: () => _createClass(context, ref),
-                    ),
+                    AppButton(label: 'Criar turma', onPressed: _createClass),
                   ],
                   const SizedBox(height: SpaceTokens.lg),
                   AppButton(
@@ -113,9 +130,18 @@ class TeacherHomeScreen extends ConsumerWidget {
 
 /// One class: a button that opens it.
 class _ClassCard extends StatelessWidget {
-  const _ClassCard(this.teacherClass);
+  const _ClassCard(
+    this.teacherClass, {
+    required this.daysLeft,
+    required this.onTap,
+  });
 
   final TeacherClass teacherClass;
+
+  /// Null unless the class is deleted soon.
+  final int? daysLeft;
+
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -126,11 +152,7 @@ class _ClassCard extends StatelessWidget {
       child: CardShell(
         background: scheme.surfaceContainer,
         border: scheme.outline,
-        onTap: () => Navigator.of(context).push<void>(
-          MaterialPageRoute<void>(
-            builder: (context) => ClassScreen(teacherClass),
-          ),
-        ),
+        onTap: onTap,
         child: Row(
           children: [
             Expanded(
@@ -147,6 +169,10 @@ class _ClassCard extends StatelessWidget {
                     'Termina em ${formatDay(teacherClass.endsOn)}',
                     style: theme.textTheme.bodyMedium,
                   ),
+                  if (daysLeft case final days?) ...[
+                    const SizedBox(height: SpaceTokens.xs),
+                    ExpiryWarning(days),
+                  ],
                 ],
               ),
             ),

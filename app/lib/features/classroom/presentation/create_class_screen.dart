@@ -3,22 +3,12 @@ import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../lessons/data/data_providers.dart';
 import '../data/teacher_gateway.dart';
+import 'catalog_modules.dart';
 import 'class_code_screen.dart';
 import 'class_dates.dart';
 import 'date_picker_localizations.dart';
 import 'problem_message.dart';
-
-/// The modules a class may use, from the catalog kept on the device.
-final _catalogModulesProvider = FutureProvider.autoDispose<List<CatalogEntry>>(
-  (ref) async {
-    final index = await ref.watch(moduleIndexProvider.future);
-    return (await index.catalog())?.modules ?? const [];
-  },
-  // Without a catalog the modules are simply chosen later.
-  retry: (retryCount, error) => null,
-);
 
 /// The longest class name the database accepts.
 const _nameLength = 40;
@@ -166,7 +156,7 @@ class _CreateClassScreenState extends ConsumerState<CreateClassScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final catalog = ref.watch(_catalogModulesProvider);
+    final catalog = ref.watch(catalogModulesProvider);
     final modules = catalog.value ?? const <CatalogEntry>[];
     final endsOn = _endsOn;
     return PopScope(
@@ -253,21 +243,19 @@ class _CreateClassScreenState extends ConsumerState<CreateClassScreen> {
                         style: theme.textTheme.bodyLarge,
                       ),
                       for (final module in modules)
-                        CheckboxListTile(
-                          title: Text(module.title),
+                        ModuleCheckbox(
+                          title: module.title,
                           value: _modules.contains(module.id),
-                          controlAffinity: ListTileControlAffinity.leading,
-                          contentPadding: EdgeInsets.zero,
                           enabled: !_busy,
                           onChanged: (chosen) => setState(
-                            () => chosen!
+                            () => chosen
                                 ? _modules.add(module.id)
                                 : _modules.remove(module.id),
                           ),
                         ),
                     ] else if (!catalog.isLoading)
                       Text(
-                        'Você pode escolher os módulos depois.',
+                        chooseModulesLater,
                         style: theme.textTheme.bodyLarge,
                       ),
                     const SizedBox(height: SpaceTokens.lg),
