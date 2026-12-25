@@ -25,6 +25,7 @@ class AppTextField extends StatelessWidget {
     this.textCapitalization = TextCapitalization.none,
     this.inputFormatters,
     this.maxLength,
+    this.buildCounter,
     this.autocorrect = true,
     this.enableSuggestions = true,
     this.obscureText = false,
@@ -74,8 +75,11 @@ class AppTextField extends StatelessWidget {
   /// Input formatters.
   final List<TextInputFormatter>? inputFormatters;
 
-  /// Maximum length; no counter is shown.
+  /// Maximum length.
   final int? maxLength;
+
+  /// Builds the character counter below the field; without it none is shown.
+  final InputCounterWidgetBuilder? buildCounter;
 
   /// Whether to autocorrect.
   final bool autocorrect;
@@ -114,7 +118,8 @@ class AppTextField extends StatelessWidget {
             ),
       errorText: errorText,
       errorMaxLines: 4,
-      counterText: '',
+      // An empty text also hides the counter [buildCounter] would build.
+      counterText: buildCounter == null ? '' : null,
       floatingLabelBehavior: FloatingLabelBehavior.always,
       filled: true,
       fillColor: enabled
@@ -159,6 +164,7 @@ class AppTextField extends StatelessWidget {
         textCapitalization: textCapitalization,
         inputFormatters: inputFormatters,
         maxLength: maxLength,
+        buildCounter: buildCounter,
         autocorrect: autocorrect,
         enableSuggestions: enableSuggestions,
         obscureText: obscureText,
