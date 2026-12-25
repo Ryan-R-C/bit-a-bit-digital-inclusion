@@ -1,3 +1,4 @@
+import 'package:app/features/lessons/presentation/progress_sync_triggers.dart';
 import 'package:app/shell/app_shell.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/foundation.dart';
@@ -18,6 +19,8 @@ class App extends StatelessWidget {
       title: appTitle,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
+      // Around the navigator, so it stays active under every screen.
+      builder: (context, child) => ProgressSyncTriggers(child: child!),
       home: const AppShell(),
       routes: {
         if (kDebugMode)
