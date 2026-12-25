@@ -197,6 +197,27 @@ void main() {
   });
 
   group('AppTextField', () {
+    testWidgets('shows a counter only when given one', (tester) async {
+      await pumpComponent(
+        tester,
+        AppTextField(
+          labelText: 'Nome',
+          maxLength: 40,
+          buildCounter: (
+            context, {
+            required currentLength,
+            required isFocused,
+            required maxLength,
+          }) => Text('$currentLength/$maxLength'),
+        ),
+      );
+      expect(find.text('0/40'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'Lua');
+      await tester.pump();
+      expect(find.text('3/40'), findsOneWidget);
+    });
+
     testWidgets('label and error are read by screen readers', (tester) async {
       final semantics = tester.ensureSemantics();
       await pumpComponent(

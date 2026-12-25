@@ -3,6 +3,7 @@ import 'package:app/features/classroom/data/teacher_gateway.dart';
 import 'package:app/shell/app_shell.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,6 +20,7 @@ Future<void> pumpShell(
   double textScale = 1,
   Widget home = const AppShell(),
   bool settle = true,
+  List<Override> overrides = const [],
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -28,6 +30,7 @@ Future<void> pumpShell(
           (ref) async => store ?? MemoryStudentStore(),
         ),
         ...emptyDeviceOverrides(),
+        ...overrides,
       ],
       child: MaterialApp(
         theme: theme ?? AppTheme.light(),

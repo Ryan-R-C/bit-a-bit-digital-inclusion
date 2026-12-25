@@ -55,17 +55,51 @@ final class SupabaseTeacherGateway implements TeacherGateway {
         .from('classrooms')
         .select('id, name, code, ends_on, module_ids')
         .order('name', ascending: true);
-    return [
-      for (final row in rows)
-        TeacherClass(
-          id: row['id'] as String,
-          name: row['name'] as String,
-          code: ClassCode(row['code'] as String),
-          endsOn: DateTime.parse(row['ends_on'] as String),
-          moduleIds: List<String>.from(row['module_ids'] as List),
-        ),
-    ];
+    return [for (final row in rows) _teacherClass(row)];
   }
+
+  @override
+  Future<CreateClassResult> createClass(
+    String name,
+    DateTime endsOn,
+    List<String> moduleIds,
+  ) async {
+    try {
+      final row = await _client.rpc<Map<String, dynamic>>(
+        'create_classroom',
+        params: {
+          'classroom_name': name,
+          'end_date': _day(endsOn),
+          'modules': moduleIds,
+        },
+      );
+      return ClassCreated(_teacherClass(row));
+    } on PostgrestException catch (error) {
+      // 23514 is a check constraint; its name says which field was wrong.
+      if (error.code == '23514') {
+        if (error.message.contains('classrooms_name_check')) {
+          return const InvalidClassName();
+        }
+        if (error.message.contains('classrooms_ends_')) {
+          return const InvalidEndDate();
+        }
+      }
+      rethrow;
+    }
+  }
+
+  static TeacherClass _teacherClass(Map<String, dynamic> row) => TeacherClass(
+    id: row['id'] as String,
+    name: row['name'] as String,
+    code: ClassCode(row['code'] as String),
+    endsOn: DateTime.parse(row['ends_on'] as String),
+    moduleIds: List<String>.from(row['module_ids'] as List),
+  );
+
+  static String _day(DateTime date) =>
+      '${date.year.toString().padLeft(4, '0')}-'
+      '${date.month.toString().padLeft(2, '0')}-'
+      '${date.day.toString().padLeft(2, '0')}';
 
   @override
   Future<void> signOut() async {

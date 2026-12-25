@@ -47,6 +47,29 @@ final class TeacherClass {
   final List<String> moduleIds;
 }
 
+/// What happened when a teacher asked for a new class (RN-37).
+sealed class CreateClassResult {
+  const CreateClassResult();
+}
+
+/// The class exists, with its new code.
+final class ClassCreated extends CreateClassResult {
+  const ClassCreated(this.teacherClass);
+
+  final TeacherClass teacherClass;
+}
+
+/// The server refused the name: empty or too long.
+final class InvalidClassName extends CreateClassResult {
+  const InvalidClassName();
+}
+
+/// The server refused the end date: not after today, or more than 13 months
+/// away.
+final class InvalidEndDate extends CreateClassResult {
+  const InvalidEndDate();
+}
+
 /// The teacher's account and classes. Teachers sign in with e-mail and
 /// password, by invitation only: there is no sign-up in the app.
 abstract interface class TeacherGateway {
@@ -63,6 +86,15 @@ abstract interface class TeacherGateway {
 
   /// The signed-in teacher's classes, ordered by name.
   Future<List<TeacherClass>> classes();
+
+  /// Creates a class ending on [endsOn] (only the day counts), with the
+  /// modules of [moduleIds], which may be empty. Network and server failures
+  /// are thrown.
+  Future<CreateClassResult> createClass(
+    String name,
+    DateTime endsOn,
+    List<String> moduleIds,
+  );
 
   /// Forgets the session on this device, with or without a connection.
   Future<void> signOut();
