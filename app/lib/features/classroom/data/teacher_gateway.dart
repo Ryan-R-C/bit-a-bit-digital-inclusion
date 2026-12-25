@@ -47,6 +47,22 @@ final class TeacherClass {
   final List<String> moduleIds;
 }
 
+/// A student of a class, as their teacher sees them (RN-39).
+final class StudentSummary {
+  const StudentSummary({
+    required this.id,
+    required this.nickname,
+    required this.completedLessons,
+  });
+
+  final String id;
+
+  final String nickname;
+
+  /// How many lessons the student has completed, in all modules.
+  final int completedLessons;
+}
+
 /// What happened when a teacher asked for a new class (RN-37).
 sealed class CreateClassResult {
   const CreateClassResult();
@@ -95,6 +111,19 @@ abstract interface class TeacherGateway {
     DateTime endsOn,
     List<String> moduleIds,
   );
+
+  /// The students of one of the teacher's classes, ordered by nickname,
+  /// ignoring case and accents. Network and server failures are thrown.
+  Future<List<StudentSummary>> students(String classId);
+
+  /// Lets the next entry with this student's nickname, on another device,
+  /// take the student over (RN-51). Returns when that window closes, in the
+  /// device's time. Network and server failures are thrown.
+  Future<DateTime> allowDeviceChange(String studentId);
+
+  /// Removes the student from the class, deleting their progress in it.
+  /// Network and server failures are thrown.
+  Future<void> removeStudent(String studentId);
 
   /// Forgets the session on this device, with or without a connection.
   Future<void> signOut();

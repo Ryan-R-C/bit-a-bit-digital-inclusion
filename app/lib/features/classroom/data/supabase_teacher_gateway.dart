@@ -88,6 +88,59 @@ final class SupabaseTeacherGateway implements TeacherGateway {
     }
   }
 
+  @override
+  Future<List<StudentSummary>> students(String classId) async {
+    // The filter is on the embedded rows: a student with no completed lesson
+    // still comes, with an empty list.
+    final rows = await _client
+        .from('students')
+        .select('id, nickname, lesson_progress(lesson_id)')
+        .eq('classroom_id', classId)
+        .eq('lesson_progress.completed', true);
+    return [
+      for (final row in rows)
+        StudentSummary(
+          id: row['id'] as String,
+          nickname: row['nickname'] as String,
+          completedLessons: (row['lesson_progress'] as List).length,
+        ),
+    ]..sort((a, b) => _sortKey(a.nickname).compareTo(_sortKey(b.nickname)));
+  }
+
+  @override
+  Future<DateTime> allowDeviceChange(String studentId) async {
+    final closesAt = await _client.rpc<String>(
+      'allow_device_change',
+      params: {'student': studentId},
+    );
+    return DateTime.parse(closesAt).toLocal();
+  }
+
+  @override
+  Future<void> removeStudent(String studentId) =>
+      _client.from('students').delete().eq('id', studentId);
+
+  /// [nickname] in lower case and without accents. Nicknames have Latin
+  /// letters, digits and spaces only (RN-50).
+  static String _sortKey(String nickname) {
+    var key = nickname.toLowerCase();
+    for (final MapEntry(key: letter, value: accented) in _accents.entries) {
+      key = key.replaceAll(RegExp('[$accented]'), letter);
+    }
+    return key;
+  }
+
+  static const _accents = {
+    'a': 'àáâãäå',
+    'c': 'ç',
+    'e': 'èéêë',
+    'i': 'ìíîï',
+    'n': 'ñ',
+    'o': 'òóôõöø',
+    'u': 'ùúûü',
+    'y': 'ýÿ',
+  };
+
   static TeacherClass _teacherClass(Map<String, dynamic> row) => TeacherClass(
     id: row['id'] as String,
     name: row['name'] as String,

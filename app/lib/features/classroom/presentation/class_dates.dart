@@ -20,6 +20,11 @@ DateTime lastEndDate(DateTime today) {
   return today.day < end.day ? DateTime(end.year, end.month, today.day) : end;
 }
 
+/// A time of day as people in Brazil write it: hh:mm.
+String formatTime(DateTime time) =>
+    '${time.hour.toString().padLeft(2, '0')}:'
+    '${time.minute.toString().padLeft(2, '0')}';
+
 /// A date as people in Brazil write it: dd/mm/aaaa.
 String formatDay(DateTime date) =>
     '${date.day.toString().padLeft(2, '0')}/'

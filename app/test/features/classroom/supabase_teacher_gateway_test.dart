@@ -14,6 +14,9 @@ const _logout = 'POST /auth/v1/logout';
 const _teachers = 'GET /rest/v1/teachers';
 const _classrooms = 'GET /rest/v1/classrooms';
 const _createClassroom = 'POST /rest/v1/rpc/create_classroom';
+const _students = 'GET /rest/v1/students';
+const _allow = 'POST /rest/v1/rpc/allow_device_change';
+const _remove = 'DELETE /rest/v1/students';
 
 String _jwt() {
   String part(Object json) =>
@@ -42,6 +45,9 @@ final class _Server {
   int createStatusCode = 200;
   Map<String, Object> createError = {};
   final requests = <http.Request>[];
+  List<Map<String, Object>> students = [];
+  int studentsStatusCode = 200;
+  int allowStatusCode = 200;
 
   List<String> get calls => [
     for (final request in requests) '${request.method} ${request.url.path}',
@@ -102,6 +108,20 @@ final class _Server {
           'created_on': '2026-12-25',
           'ends_on': '2027-02-05',
         },
+      ),
+      '/rest/v1/students' when studentsStatusCode != 200 => (
+        studentsStatusCode,
+        {'message': 'failed'},
+      ),
+      '/rest/v1/students' when request.method == 'DELETE' => (204, ''),
+      '/rest/v1/students' => (200, students),
+      '/rest/v1/rpc/allow_device_change' when allowStatusCode != 200 => (
+        allowStatusCode,
+        {'code': '42501', 'message': 'not your student'},
+      ),
+      '/rest/v1/rpc/allow_device_change' => (
+        200,
+        '2026-12-25T17:20:00.123456+00:00',
       ),
       _ => (404, {'message': 'unknown path'}),
     };
@@ -335,6 +355,116 @@ void main() {
       expect(
         container.read(teacherGatewayProvider),
         isA<SupabaseTeacherGateway>(),
+      );
+    });
+  });
+
+  group('students', () {
+    Map<String, Object> row(String id, String nickname, [int completed = 0]) =>
+        {
+          'id': id,
+          'nickname': nickname,
+          'lesson_progress': [
+            for (var i = 0; i < completed; i++) {'lesson_id': 'lesson-$i'},
+          ],
+        };
+
+    test('asks for one class and only the completed lessons', () async {
+      final server = _Server()..students = [row('s1', 'Lua', 2)];
+
+      final students = await server.gateway.students('class-1');
+
+      expect(server.calls, [_students]);
+      final query = server.requests.single.url.queryParameters;
+      expect(query['select'], 'id,nickname,lesson_progress(lesson_id)');
+      expect(query['classroom_id'], 'eq.class-1');
+      expect(query['lesson_progress.completed'], 'eq.true');
+      expect(students.single.id, 's1');
+      expect(students.single.nickname, 'Lua');
+      expect(students.single.completedLessons, 2);
+    });
+
+    test('orders by nickname ignoring case and accents', () async {
+      final server = _Server()
+        ..students = [
+          row('1', 'bia'),
+          row('2', 'Érica'),
+          row('3', 'Zeca'),
+          row('4', 'Ana'),
+          row('5', 'edu'),
+          row('6', 'Ícaro'),
+          row('7', 'Çiro'),
+        ];
+
+      final students = await server.gateway.students('class-1');
+
+      expect(
+        [for (final student in students) student.nickname],
+        ['Ana', 'bia', 'Çiro', 'edu', 'Érica', 'Ícaro', 'Zeca'],
+      );
+    });
+
+    test('a failure is thrown', () async {
+      final server = _Server()..studentsStatusCode = 500;
+      await expectLater(
+        server.gateway.students('class-1'),
+        throwsA(isA<PostgrestException>()),
+      );
+      server.offline = true;
+      await expectLater(
+        server.gateway.students('class-1'),
+        throwsA(isA<http.ClientException>()),
+      );
+    });
+
+    test('allowing a device change returns when the window closes', () async {
+      final server = _Server();
+
+      final closesAt = await server.gateway.allowDeviceChange('s1');
+
+      expect(server.calls, [_allow]);
+      expect(jsonDecode(server.requests.single.body), {'student': 's1'});
+      expect(closesAt.isUtc, isFalse);
+      expect(
+        closesAt.isAtSameMomentAs(
+          DateTime.utc(2026, 12, 25, 17, 20, 0, 123, 456),
+        ),
+        isTrue,
+      );
+    });
+
+    test('a refused or lost device change is thrown', () async {
+      final server = _Server()..allowStatusCode = 403;
+      await expectLater(
+        server.gateway.allowDeviceChange('s1'),
+        throwsA(isA<PostgrestException>()),
+      );
+      server.offline = true;
+      await expectLater(
+        server.gateway.allowDeviceChange('s1'),
+        throwsA(isA<http.ClientException>()),
+      );
+    });
+
+    test('removes one student', () async {
+      final server = _Server();
+
+      await server.gateway.removeStudent('s1');
+
+      expect(server.calls, [_remove]);
+      expect(server.requests.single.url.queryParameters, {'id': 'eq.s1'});
+    });
+
+    test('a failed removal is thrown', () async {
+      final server = _Server()..studentsStatusCode = 500;
+      await expectLater(
+        server.gateway.removeStudent('s1'),
+        throwsA(isA<PostgrestException>()),
+      );
+      server.offline = true;
+      await expectLater(
+        server.gateway.removeStudent('s1'),
+        throwsA(isA<http.ClientException>()),
       );
     });
   });

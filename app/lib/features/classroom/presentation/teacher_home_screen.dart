@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/teacher_gateway.dart';
 import 'class_dates.dart';
+import 'class_screen.dart';
 import 'create_class_screen.dart';
 import 'problem_message.dart';
 import 'teacher_session.dart';
@@ -110,6 +111,7 @@ class TeacherHomeScreen extends ConsumerWidget {
   }
 }
 
+/// One class: a button that opens it.
 class _ClassCard extends StatelessWidget {
   const _ClassCard(this.teacherClass);
 
@@ -118,27 +120,39 @@ class _ClassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.only(bottom: SpaceTokens.md),
-      child: Padding(
-        padding: const EdgeInsets.all(SpaceTokens.md),
-        // One stop for screen readers per class.
-        child: MergeSemantics(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(teacherClass.name, style: theme.textTheme.titleMedium),
-              const SizedBox(height: SpaceTokens.xs),
-              Text(
-                'Código: ${teacherClass.code.display}',
-                style: theme.textTheme.bodyLarge,
-              ),
-              Text(
-                'Termina em ${formatDay(teacherClass.endsOn)}',
-                style: theme.textTheme.bodyMedium,
-              ),
-            ],
+    final scheme = theme.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: SpaceTokens.md),
+      child: CardShell(
+        background: scheme.surfaceContainer,
+        border: scheme.outline,
+        onTap: () => Navigator.of(context).push<void>(
+          MaterialPageRoute<void>(
+            builder: (context) => ClassScreen(teacherClass),
           ),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(teacherClass.name, style: theme.textTheme.titleMedium),
+                  const SizedBox(height: SpaceTokens.xs),
+                  Text(
+                    'Código: ${teacherClass.code.display}',
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                  Text(
+                    'Termina em ${formatDay(teacherClass.endsOn)}',
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: SpaceTokens.xs),
+            Icon(Icons.chevron_right, color: scheme.primary),
+          ],
         ),
       ),
     );

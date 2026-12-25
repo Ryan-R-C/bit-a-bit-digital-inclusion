@@ -19,6 +19,14 @@ final class FakeTeacherGateway implements TeacherGateway {
   Completer<void>? createGate;
   final creations = <(String, DateTime, List<String>)>[];
 
+  Map<String, List<StudentSummary>> studentsByClass = {};
+  Exception? studentsFailure;
+  Completer<void>? studentsGate;
+  Exception? actionFailure;
+  DateTime closesAt = DateTime(2026, 12, 25, 14, 5);
+  final deviceChanges = <String>[];
+  final removals = <String>[];
+
   @override
   bool hasTeacherSession = false;
 
@@ -64,6 +72,33 @@ final class FakeTeacherGateway implements TeacherGateway {
     );
     list = [...list, created];
     return ClassCreated(created);
+  }
+
+  @override
+  Future<List<StudentSummary>> students(String classId) async {
+    await studentsGate?.future;
+    if (studentsFailure case final failure?) throw failure;
+    return studentsByClass[classId] ?? const [];
+  }
+
+  @override
+  Future<DateTime> allowDeviceChange(String studentId) async {
+    deviceChanges.add(studentId);
+    if (actionFailure case final failure?) throw failure;
+    return closesAt;
+  }
+
+  @override
+  Future<void> removeStudent(String studentId) async {
+    removals.add(studentId);
+    if (actionFailure case final failure?) throw failure;
+    studentsByClass = {
+      for (final MapEntry(:key, :value) in studentsByClass.entries)
+        key: [
+          for (final student in value)
+            if (student.id != studentId) student,
+        ],
+    };
   }
 
   @override
