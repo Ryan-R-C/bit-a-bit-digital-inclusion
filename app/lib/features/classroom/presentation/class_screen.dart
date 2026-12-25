@@ -1,10 +1,14 @@
+import 'package:data/data.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/teacher_gateway.dart';
+import 'catalog_modules.dart';
 import 'class_dates.dart';
+import 'class_modules_screen.dart';
 import 'problem_message.dart';
+import 'teacher_classes.dart';
 
 /// The students of one class, by its id.
 final _studentsProvider = FutureProvider.autoDispose
@@ -14,8 +18,15 @@ final _studentsProvider = FutureProvider.autoDispose
       retry: (retryCount, error) => null,
     );
 
-/// One of the teacher's classes and its students' progress. Only the teacher
-/// sees it, and it is not meant to be projected (RN-39).
+/// The part of the class screen an action belongs to.
+enum _Area { modules, students, deletion }
+
+/// How the last action went, shown in its part of the screen.
+typedef _Notice = ({_Area area, String message, bool failed});
+
+/// One of the teacher's classes: its modules, its students' progress and its
+/// deletion. Only the teacher sees it, and it is not meant to be projected
+/// (RN-39). Pops with the class name if the class was deleted.
 class ClassScreen extends ConsumerStatefulWidget {
   const ClassScreen(this.teacherClass, {super.key});
 
@@ -28,9 +39,10 @@ class ClassScreen extends ConsumerStatefulWidget {
 class _ClassScreenState extends ConsumerState<ClassScreen> {
   final _noticeKey = GlobalKey();
 
-  /// How the last action on a student went: done, or why not.
-  String? _done;
-  String? _problem;
+  /// The class as it is now: its modules may be changed here.
+  late TeacherClass _class = widget.teacherClass;
+
+  _Notice? _notice;
   bool _busy = false;
 
   Future<void> _openOptions(StudentSummary student) async {
@@ -50,13 +62,15 @@ class _ClassScreenState extends ConsumerState<ClassScreen> {
     }
   }
 
-  Future<void> _allowDeviceChange(StudentSummary student) => _run(() async {
-    final closesAt = await ref
-        .read(teacherGatewayProvider)!
-        .allowDeviceChange(student.id);
-    return 'Troca liberada. Até ${formatTime(closesAt)}, ${student.nickname} '
-        'pode entrar no novo aparelho com o mesmo apelido.';
-  });
+  Future<void> _allowDeviceChange(StudentSummary student) =>
+      _run(_Area.students, () async {
+        final closesAt = await ref
+            .read(teacherGatewayProvider)!
+            .allowDeviceChange(student.id);
+        return 'Troca liberada. Até ${formatTime(closesAt)}, '
+            '${student.nickname} pode entrar no novo aparelho com o mesmo '
+            'apelido.';
+      });
 
   Future<void> _remove(StudentSummary student) async {
     final confirmed = await showDialog<bool>(
@@ -65,50 +79,96 @@ class _ClassScreenState extends ConsumerState<ClassScreen> {
       builder: (context) => _RemoveDialog(student),
     );
     if (!(confirmed ?? false) || !mounted) return;
-    await _run(() async {
+    await _run(_Area.students, () async {
       await ref.read(teacherGatewayProvider)!.removeStudent(student.id);
-      if (mounted) {
-        ref.invalidate(_studentsProvider(widget.teacherClass.id));
-      }
+      if (mounted) ref.invalidate(_studentsProvider(_class.id));
       return '${student.nickname} não está mais na turma.';
     });
   }
 
-  /// Runs an action on a student and shows how it went.
-  Future<void> _run(Future<String> Function() action) async {
-    setState(() {
-      _busy = true;
-      _done = null;
-      _problem = null;
-    });
-    String? done;
-    String? problem;
-    try {
-      done = await action();
-    } on Exception catch (error) {
-      debugPrint('Could not change the student: $error');
-      problem = connectionProblem;
-    }
-    if (!mounted) return;
-    setState(() {
-      _busy = false;
-      _done = done;
-      _problem = problem;
-    });
-    // The message is above the list, which may be scrolled past it.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final notice = _noticeKey.currentContext;
-      if (notice != null) Scrollable.ensureVisible(notice, alignment: 0.5);
+  Future<void> _changeModules() async {
+    setState(() => _notice = null);
+    final updated = await Navigator.of(context).push<TeacherClass>(
+      MaterialPageRoute<TeacherClass>(
+        builder: (context) => ClassModulesScreen(_class),
+      ),
+    );
+    if (updated == null || !mounted) return;
+    // The home shows this class from its list.
+    ref.invalidate(teacherClassesProvider);
+    setState(() => _class = updated);
+    _show((area: _Area.modules, message: 'Módulos salvos.', failed: false));
+  }
+
+  Future<void> _delete() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      barrierLabel: 'Fechar',
+      builder: (context) => _DeleteDialog(_class),
+    );
+    if (!(confirmed ?? false) || !mounted) return;
+    await _run(_Area.deletion, () async {
+      await ref.read(teacherGatewayProvider)!.deleteClass(_class.id);
+      if (mounted) {
+        ref.invalidate(teacherClassesProvider);
+        Navigator.of(context).pop(_class.name);
+      }
+      return null;
     });
   }
+
+  /// Runs an action and shows how it went, unless it has nothing to say.
+  Future<void> _run(_Area area, Future<String?> Function() action) async {
+    setState(() {
+      _busy = true;
+      _notice = null;
+    });
+    _Notice? notice;
+    try {
+      final done = await action();
+      if (done != null) notice = (area: area, message: done, failed: false);
+    } on Exception catch (error) {
+      debugPrint('Could not change the class: $error');
+      notice = (area: area, message: connectionProblem, failed: true);
+    }
+    // A deleted class is leaving the screen.
+    if (!mounted || (area == _Area.deletion && notice == null)) return;
+    setState(() => _busy = false);
+    if (notice != null) _show(notice);
+  }
+
+  void _show(_Notice notice) {
+    setState(() => _notice = notice);
+    // The screen may be scrolled away from the message.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final context = _noticeKey.currentContext;
+      if (context != null) Scrollable.ensureVisible(context, alignment: 0.5);
+    });
+  }
+
+  List<Widget> _noticeIn(_Area area) => [
+    if (_notice case (area: final at, :final message, :final failed)
+        when at == area)
+      Padding(
+        key: _noticeKey,
+        padding: const EdgeInsets.only(bottom: SpaceTokens.md),
+        child: failed ? ProblemMessage(message) : DoneMessage(message),
+      ),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final teacherClass = widget.teacherClass;
+    final teacherClass = _class;
     final code = teacherClass.code;
     final students = ref.watch(_studentsProvider(teacherClass.id));
-    return Scaffold(
+    final catalog = ref.watch(catalogModulesProvider);
+    final titles = {
+      for (final module in catalog.value ?? const <CatalogEntry>[])
+        module.id: module.title,
+    };
+    final daysLeft = ref.watch(expiryWarningsProvider).value?[teacherClass.id];
+    final scaffold = Scaffold(
       body: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
@@ -142,6 +202,10 @@ class _ClassScreenState extends ConsumerState<ClassScreen> {
                     'Termina em ${formatDay(teacherClass.endsOn)}',
                     style: theme.textTheme.bodyLarge,
                   ),
+                  if (daysLeft != null) ...[
+                    const SizedBox(height: SpaceTokens.xs),
+                    ExpiryWarning(daysLeft),
+                  ],
                   const SizedBox(height: SpaceTokens.md),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -162,17 +226,40 @@ class _ClassScreenState extends ConsumerState<ClassScreen> {
                   const SizedBox(height: SpaceTokens.lg),
                   Semantics(
                     header: true,
+                    child: Text(
+                      'Módulos da turma',
+                      style: theme.textTheme.titleLarge,
+                    ),
+                  ),
+                  const SizedBox(height: SpaceTokens.sm),
+                  ..._noticeIn(_Area.modules),
+                  if (teacherClass.moduleIds.isEmpty)
+                    Text(
+                      'Nenhum módulo escolhido ainda.',
+                      style: theme.textTheme.bodyLarge,
+                    )
+                  else if (!catalog.isLoading)
+                    for (final id in teacherClass.moduleIds)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: SpaceTokens.xs),
+                        child: Text(
+                          titles[id] ?? id,
+                          style: theme.textTheme.bodyLarge,
+                        ),
+                      ),
+                  const SizedBox(height: SpaceTokens.sm),
+                  AppButton(
+                    label: 'Mudar módulos',
+                    variant: AppButtonVariant.outlined,
+                    onPressed: _busy ? null : _changeModules,
+                  ),
+                  const SizedBox(height: SpaceTokens.lg),
+                  Semantics(
+                    header: true,
                     child: Text('Alunos', style: theme.textTheme.titleLarge),
                   ),
                   const SizedBox(height: SpaceTokens.sm),
-                  if (_done != null || _problem != null)
-                    Padding(
-                      key: _noticeKey,
-                      padding: const EdgeInsets.only(bottom: SpaceTokens.md),
-                      child: _problem != null
-                          ? ProblemMessage(_problem!)
-                          : _DoneMessage(_done!),
-                    ),
+                  ..._noticeIn(_Area.students),
                   ...switch (students) {
                     AsyncValue(isLoading: true, hasValue: false) ||
                     AsyncValue(isLoading: true, hasError: true) => [
@@ -212,7 +299,20 @@ class _ClassScreenState extends ConsumerState<ClassScreen> {
                   AppButton(
                     label: 'Voltar para suas turmas',
                     variant: AppButtonVariant.outlined,
-                    onPressed: () => Navigator.of(context).pop(),
+                    onPressed: _busy
+                        ? null
+                        : () => Navigator.of(context).maybePop(),
+                  ),
+                  // Apart from everything else: it cannot be undone.
+                  const SizedBox(height: SpaceTokens.lg),
+                  const Divider(),
+                  const SizedBox(height: SpaceTokens.lg),
+                  ..._noticeIn(_Area.deletion),
+                  AppButton(
+                    label: 'Apagar turma',
+                    icon: Icons.delete_outline,
+                    variant: AppButtonVariant.outlined,
+                    onPressed: _busy ? null : _delete,
                   ),
                 ],
               ),
@@ -221,29 +321,44 @@ class _ClassScreenState extends ConsumerState<ClassScreen> {
         ),
       ),
     );
+    // Leaving in the middle of an action would hide how it went.
+    return PopScope(canPop: !_busy, child: scaffold);
   }
 }
 
-/// An action went well: an icon and words, announced by screen readers.
-class _DoneMessage extends StatelessWidget {
-  const _DoneMessage(this.message);
+/// Deleting a class deletes what its students left in it (RN-42), so it is
+/// confirmed.
+class _DeleteDialog extends StatelessWidget {
+  const _DeleteDialog(this.teacherClass);
 
-  final String message;
+  final TeacherClass teacherClass;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Semantics(
-      container: true,
-      liveRegion: true,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(Icons.check_circle_outline, color: theme.colorScheme.primary),
-          const SizedBox(width: SpaceTokens.xs),
-          Expanded(child: Text(message, style: theme.textTheme.bodyLarge)),
-        ],
+    final title = 'Apagar a turma ${teacherClass.name}?';
+    return AlertDialog(
+      scrollable: true,
+      // Narrow margins leave room for large text on small phones.
+      insetPadding: const EdgeInsets.all(SpaceTokens.md),
+      semanticLabel: title,
+      title: Text(title),
+      content: Text(
+        'Os apelidos, o progresso e as sessões dos alunos desta turma serão '
+        'apagados. Isso não pode ser desfeito.',
+        style: theme.textTheme.bodyLarge,
       ),
+      actions: [
+        AppButton(
+          label: 'Cancelar',
+          variant: AppButtonVariant.text,
+          onPressed: () => Navigator.of(context).pop(false),
+        ),
+        AppButton(
+          label: 'Apagar',
+          onPressed: () => Navigator.of(context).pop(true),
+        ),
+      ],
     );
   }
 }

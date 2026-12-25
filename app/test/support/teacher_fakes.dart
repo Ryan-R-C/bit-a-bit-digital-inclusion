@@ -23,9 +23,15 @@ final class FakeTeacherGateway implements TeacherGateway {
   Exception? studentsFailure;
   Completer<void>? studentsGate;
   Exception? actionFailure;
+  Completer<void>? actionGate;
   DateTime closesAt = DateTime(2026, 12, 25, 14, 5);
   final deviceChanges = <String>[];
   final removals = <String>[];
+
+  Map<String, int> warnings = {};
+  Exception? warningsFailure;
+  final moduleUpdates = <(String, List<String>)>[];
+  final deletions = <String>[];
 
   @override
   bool hasTeacherSession = false;
@@ -99,6 +105,43 @@ final class FakeTeacherGateway implements TeacherGateway {
             if (student.id != studentId) student,
         ],
     };
+  }
+
+  @override
+  Future<TeacherClass> updateModules(
+    String classId,
+    List<String> moduleIds,
+  ) async {
+    moduleUpdates.add((classId, moduleIds));
+    await actionGate?.future;
+    if (actionFailure case final failure?) throw failure;
+    final old = list.firstWhere((one) => one.id == classId);
+    final updated = TeacherClass(
+      id: old.id,
+      name: old.name,
+      code: old.code,
+      endsOn: old.endsOn,
+      moduleIds: moduleIds,
+    );
+    list = [for (final one in list) one.id == classId ? updated : one];
+    return updated;
+  }
+
+  @override
+  Future<void> deleteClass(String classId) async {
+    deletions.add(classId);
+    await actionGate?.future;
+    if (actionFailure case final failure?) throw failure;
+    list = [
+      for (final one in list)
+        if (one.id != classId) one,
+    ];
+  }
+
+  @override
+  Future<Map<String, int>> expiryWarnings() async {
+    if (warningsFailure case final failure?) throw failure;
+    return warnings;
   }
 
   @override

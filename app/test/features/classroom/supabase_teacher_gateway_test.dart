@@ -17,6 +17,9 @@ const _createClassroom = 'POST /rest/v1/rpc/create_classroom';
 const _students = 'GET /rest/v1/students';
 const _allow = 'POST /rest/v1/rpc/allow_device_change';
 const _remove = 'DELETE /rest/v1/students';
+const _update = 'PATCH /rest/v1/classrooms';
+const _delete = 'DELETE /rest/v1/classrooms';
+const _warnings = 'GET /rest/v1/classroom_expiry_warnings';
 
 String _jwt() {
   String part(Object json) =>
@@ -48,6 +51,8 @@ final class _Server {
   List<Map<String, Object>> students = [];
   int studentsStatusCode = 200;
   int allowStatusCode = 200;
+  List<Map<String, Object>> warnings = [];
+  int warningsStatusCode = 200;
 
   List<String> get calls => [
     for (final request in requests) '${request.method} ${request.url.path}',
@@ -92,7 +97,25 @@ final class _Server {
         classroomsStatusCode,
         {'message': 'failed'},
       ),
+      '/rest/v1/classrooms' when request.method == 'DELETE' => (204, ''),
+      '/rest/v1/classrooms' when request.method == 'PATCH' => (
+        200,
+        {
+          'id': 'class-1',
+          'name': '1º A',
+          'code': 'ABC234',
+          'module_ids':
+              (jsonDecode(request.body) as Map<String, dynamic>)['module_ids']
+                  as Object,
+          'ends_on': '2027-12-18',
+        },
+      ),
       '/rest/v1/classrooms' => (200, classes),
+      '/rest/v1/classroom_expiry_warnings' when warningsStatusCode != 200 => (
+        warningsStatusCode,
+        {'message': 'failed'},
+      ),
+      '/rest/v1/classroom_expiry_warnings' => (200, warnings),
       '/rest/v1/rpc/create_classroom' when createStatusCode != 200 => (
         createStatusCode,
         createError,
@@ -464,6 +487,98 @@ void main() {
       server.offline = true;
       await expectLater(
         server.gateway.removeStudent('s1'),
+        throwsA(isA<http.ClientException>()),
+      );
+    });
+  });
+
+  group('class settings', () {
+    test('changes the modules and returns the updated class', () async {
+      final server = _Server();
+
+      final updated = await server.gateway.updateModules('class-1', [
+        'example-module',
+        'other-module',
+      ]);
+
+      expect(server.calls, [_update]);
+      final request = server.requests.single;
+      expect(jsonDecode(request.body), {
+        'module_ids': ['example-module', 'other-module'],
+      });
+      expect(request.url.queryParameters['id'], 'eq.class-1');
+      expect(
+        request.url.queryParameters['select'],
+        'id,name,code,ends_on,module_ids',
+      );
+      expect(updated.id, 'class-1');
+      expect(updated.name, '1º A');
+      expect(updated.code.value, 'ABC234');
+      expect(updated.endsOn, DateTime(2027, 12, 18));
+      expect(updated.moduleIds, ['example-module', 'other-module']);
+    });
+
+    test('a failed module change is thrown', () async {
+      final server = _Server()..classroomsStatusCode = 500;
+      await expectLater(
+        server.gateway.updateModules('class-1', const []),
+        throwsA(isA<PostgrestException>()),
+      );
+      server.offline = true;
+      await expectLater(
+        server.gateway.updateModules('class-1', const []),
+        throwsA(isA<http.ClientException>()),
+      );
+    });
+
+    test('deletes one class', () async {
+      final server = _Server();
+
+      await server.gateway.deleteClass('class-1');
+
+      expect(server.calls, [_delete]);
+      expect(server.requests.single.url.queryParameters, {'id': 'eq.class-1'});
+    });
+
+    test('a failed deletion is thrown', () async {
+      final server = _Server()..classroomsStatusCode = 500;
+      await expectLater(
+        server.gateway.deleteClass('class-1'),
+        throwsA(isA<PostgrestException>()),
+      );
+      server.offline = true;
+      await expectLater(
+        server.gateway.deleteClass('class-1'),
+        throwsA(isA<http.ClientException>()),
+      );
+    });
+
+    test('reads the days left of the classes about to be deleted', () async {
+      final server = _Server()
+        ..warnings = [
+          {'id': 'class-1', 'days_left': 7},
+          {'id': 'class-2', 'days_left': 0},
+        ];
+
+      final warnings = await server.gateway.expiryWarnings();
+
+      expect(server.calls, [_warnings]);
+      expect(
+        server.requests.single.url.queryParameters['select'],
+        'id,days_left',
+      );
+      expect(warnings, {'class-1': 7, 'class-2': 0});
+    });
+
+    test('a failed read of the warnings is thrown', () async {
+      final server = _Server()..warningsStatusCode = 500;
+      await expectLater(
+        server.gateway.expiryWarnings(),
+        throwsA(isA<PostgrestException>()),
+      );
+      server.offline = true;
+      await expectLater(
+        server.gateway.expiryWarnings(),
         throwsA(isA<http.ClientException>()),
       );
     });

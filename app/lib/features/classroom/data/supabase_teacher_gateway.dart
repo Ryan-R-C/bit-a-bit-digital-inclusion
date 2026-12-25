@@ -53,7 +53,7 @@ final class SupabaseTeacherGateway implements TeacherGateway {
   Future<List<TeacherClass>> classes() async {
     final rows = await _client
         .from('classrooms')
-        .select('id, name, code, ends_on, module_ids')
+        .select(_classColumns)
         .order('name', ascending: true);
     return [for (final row in rows) _teacherClass(row)];
   }
@@ -119,6 +119,37 @@ final class SupabaseTeacherGateway implements TeacherGateway {
   @override
   Future<void> removeStudent(String studentId) =>
       _client.from('students').delete().eq('id', studentId);
+
+  @override
+  Future<TeacherClass> updateModules(
+    String classId,
+    List<String> moduleIds,
+  ) async {
+    final row = await _client
+        .from('classrooms')
+        .update({'module_ids': moduleIds})
+        .eq('id', classId)
+        .select(_classColumns)
+        .single();
+    return _teacherClass(row);
+  }
+
+  @override
+  Future<void> deleteClass(String classId) =>
+      _client.from('classrooms').delete().eq('id', classId);
+
+  @override
+  Future<Map<String, int>> expiryWarnings() async {
+    // The view has only the teacher's classes that end within 7 days.
+    final rows = await _client
+        .from('classroom_expiry_warnings')
+        .select('id, days_left');
+    return {
+      for (final row in rows) row['id'] as String: row['days_left'] as int,
+    };
+  }
+
+  static const _classColumns = 'id, name, code, ends_on, module_ids';
 
   /// [nickname] in lower case and without accents. Nicknames have Latin
   /// letters, digits and spaces only (RN-50).

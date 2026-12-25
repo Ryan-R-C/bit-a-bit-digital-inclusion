@@ -125,6 +125,18 @@ abstract interface class TeacherGateway {
   /// Network and server failures are thrown.
   Future<void> removeStudent(String studentId);
 
+  /// Replaces the modules one of the teacher's classes uses (RN-37) and
+  /// returns the class as it is now. Network and server failures are thrown.
+  Future<TeacherClass> updateModules(String classId, List<String> moduleIds);
+
+  /// Deletes the class, with its students' sessions, nicknames and progress
+  /// (RN-41, RN-42). Network and server failures are thrown.
+  Future<void> deleteClass(String classId);
+
+  /// The days left of each of the teacher's classes that is deleted in 7 days
+  /// or less, by class id (RN-41). Network and server failures are thrown.
+  Future<Map<String, int>> expiryWarnings();
+
   /// Forgets the session on this device, with or without a connection.
   Future<void> signOut();
 }
