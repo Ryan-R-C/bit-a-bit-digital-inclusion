@@ -8,7 +8,9 @@ import 'progress_sync_providers.dart';
 
 /// Syncs the progress when a student is on the device: at app start, right
 /// after entering a class, and each time the app comes back to the
-/// foreground. Saved attempts trigger it from the progress notifier.
+/// foreground. These ask the server even with nothing waiting, so progress
+/// from another device or from before a change of phone (RN-51) arrives.
+/// Saved attempts trigger it from the progress notifier.
 class ProgressSyncTriggers extends ConsumerStatefulWidget {
   const ProgressSyncTriggers({required this.child, super.key});
 
@@ -45,7 +47,7 @@ class _ProgressSyncTriggersState extends ConsumerState<ProgressSyncTriggers> {
 
   void _sync() {
     final runner = ref.read(progressSyncProvider);
-    if (runner != null) unawaited(runner.run());
+    if (runner != null) unawaited(runner.run(fetch: true));
   }
 
   @override

@@ -152,6 +152,45 @@ void main() {
     expect(await queued(c), isNull);
   });
 
+  test('RN-51 a fetch with nothing waiting brings the server progress, as '
+      'on a new phone', () async {
+    final remote = _FakeRemote()..server = _completed('l2');
+    final c = container(remote);
+    await c.read(progressProvider.future);
+
+    await c.read(progressSyncProvider)!.run();
+    expect(remote.pushed, isEmpty, reason: 'nothing waiting, no fetch');
+
+    await c.read(progressSyncProvider)!.run(fetch: true);
+    expect(remote.pushed, [StudentProgress.empty]);
+    final state = c.read(progressProvider).value!;
+    expect(state.lesson('m1', 'l2').completed, isTrue);
+    expect(await stored(c), state);
+    expect(await queued(c), isNull);
+  });
+
+  test('a fetch asked during a run is not lost', () async {
+    final remote = _FakeRemote()..gate = Completer<void>();
+    final c = container(remote);
+    await seed(c, _completed('l1'));
+    await c.read(progressProvider.future);
+    final runner = c.read(progressSyncProvider)!;
+
+    final first = runner.run();
+    await _until(() => remote.pushed.length == 1);
+    final second = runner.run(fetch: true);
+    remote
+      ..server = remote.server.merge(_completed('l2'))
+      ..gate!.complete();
+    await Future.wait([first, second]);
+
+    expect(remote.pushed, hasLength(2));
+    expect(
+      c.read(progressProvider).value!.lesson('m1', 'l2').completed,
+      isTrue,
+    );
+  });
+
   test('RN-34 an attempt recorded during a push is not lost, and a second '
       'run sends it', () async {
     final remote = _FakeRemote()

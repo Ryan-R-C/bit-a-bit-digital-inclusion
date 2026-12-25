@@ -15,7 +15,8 @@ final class ProgressSyncRunner {
   /// Builds the sync once the local storage is open.
   final Future<ProgressSync> Function() load;
 
-  /// Called after the server progress was saved on the device.
+  /// Called after the server progress was saved on the device (a send or a
+  /// fetch).
   final Future<void> Function() onSent;
 
   /// How long a push may take before it counts as failed, so a request that
@@ -24,36 +25,48 @@ final class ProgressSyncRunner {
 
   Future<void>? _running;
   bool _again = false;
+  bool _fetchAgain = false;
 
   /// Syncs now. A call made while a sync is running asks for exactly one
   /// more run after it, so what was saved meanwhile is not left waiting.
-  Future<void> run() {
+  ///
+  /// With [fetch], the server is asked even when nothing is waiting, so
+  /// progress from another device (or from before a change of phone,
+  /// RN-51) reaches this one.
+  Future<void> run({bool fetch = false}) {
     if (_running case final running?) {
       _again = true;
+      _fetchAgain = _fetchAgain || fetch;
       return running;
     }
-    return _running = _runUntilSettled();
+    return _running = _runUntilSettled(fetch);
   }
 
-  Future<void> _runUntilSettled() async {
+  Future<void> _runUntilSettled(bool fetch) async {
     try {
+      var nextFetch = fetch;
       do {
         _again = false;
-        await _runOnce();
+        final thisFetch = nextFetch;
+        _fetchAgain = false;
+        await _runOnce(fetch: thisFetch);
+        nextFetch = _fetchAgain;
       } while (_again);
     } finally {
       _running = null;
     }
   }
 
-  Future<void> _runOnce() async {
+  Future<void> _runOnce({required bool fetch}) async {
     final sync = await load();
     final outcome = await ProgressSync(
       repository: sync.repository,
       queue: sync.queue,
       remote: _TimedRemote(sync.remote, timeout),
-    ).run();
-    if (outcome == SyncOutcome.sent) await onSent();
+    ).run(fetch: fetch);
+    if (outcome == SyncOutcome.sent || outcome == SyncOutcome.fetched) {
+      await onSent();
+    }
   }
 }
 
