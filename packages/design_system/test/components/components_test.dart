@@ -197,6 +197,27 @@ void main() {
   });
 
   group('AppTextField', () {
+    testWidgets('shows a counter only when given one', (tester) async {
+      await pumpComponent(
+        tester,
+        AppTextField(
+          labelText: 'Nome',
+          maxLength: 40,
+          buildCounter: (
+            context, {
+            required currentLength,
+            required isFocused,
+            required maxLength,
+          }) => Text('$currentLength/$maxLength'),
+        ),
+      );
+      expect(find.text('0/40'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'Lua');
+      await tester.pump();
+      expect(find.text('3/40'), findsOneWidget);
+    });
+
     testWidgets('label and error are read by screen readers', (tester) async {
       final semantics = tester.ensureSemantics();
       await pumpComponent(
@@ -226,6 +247,29 @@ void main() {
       expect(paragraph.didExceedMaxLines, isFalse);
       expect(find.bySemanticsLabel(helper), findsOneWidget);
       semantics.dispose();
+    });
+
+    testWidgets('can hide a password and ask for autofill', (tester) async {
+      await pumpComponent(
+        tester,
+        const AppTextField(
+          labelText: 'Senha',
+          obscureText: true,
+          autofillHints: [AutofillHints.password],
+        ),
+      );
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.obscureText, isTrue);
+      expect(field.autofillHints, [AutofillHints.password]);
+    });
+
+    testWidgets('shows the text and asks for no autofill by default', (
+      tester,
+    ) async {
+      await pumpComponent(tester, const AppTextField(labelText: 'Apelido'));
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.obscureText, isFalse);
+      expect(field.autofillHints, isEmpty);
     });
 
     testWidgets('typing calls onChanged', (tester) async {
