@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/teacher_gateway.dart';
+import 'class_dates.dart';
+import 'create_class_screen.dart';
 import 'problem_message.dart';
 import 'teacher_session.dart';
 
@@ -20,6 +22,14 @@ final _classesProvider = FutureProvider.autoDispose<List<TeacherClass>>(
   // The screen says it failed and offers to try again.
   retry: (retryCount, error) => null,
 );
+
+/// Opens the create screen and reloads the list if a class was created.
+Future<void> _createClass(BuildContext context, WidgetRef ref) async {
+  final created = await Navigator.of(context).push<bool>(
+    MaterialPageRoute<bool>(builder: (context) => const CreateClassScreen()),
+  );
+  if (created ?? false) ref.invalidate(_classesProvider);
+}
 
 /// Where a teacher lands (RN-36, RN-38).
 class TeacherHomeScreen extends ConsumerWidget {
@@ -75,6 +85,14 @@ class TeacherHomeScreen extends ConsumerWidget {
                       ),
                     ],
                   },
+                  // Not while the list is loading or could not be read.
+                  if (classes case AsyncData(isLoading: false)) ...[
+                    const SizedBox(height: SpaceTokens.md),
+                    AppButton(
+                      label: 'Criar turma',
+                      onPressed: () => _createClass(context, ref),
+                    ),
+                  ],
                   const SizedBox(height: SpaceTokens.lg),
                   AppButton(
                     label: 'Sair',
@@ -97,10 +115,6 @@ class _ClassCard extends StatelessWidget {
 
   final TeacherClass teacherClass;
 
-  static String _date(DateTime date) =>
-      '${date.day.toString().padLeft(2, '0')}/'
-      '${date.month.toString().padLeft(2, '0')}/${date.year}';
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -120,7 +134,7 @@ class _ClassCard extends StatelessWidget {
                 style: theme.textTheme.bodyLarge,
               ),
               Text(
-                'Termina em ${_date(teacherClass.endsOn)}',
+                'Termina em ${formatDay(teacherClass.endsOn)}',
                 style: theme.textTheme.bodyMedium,
               ),
             ],
