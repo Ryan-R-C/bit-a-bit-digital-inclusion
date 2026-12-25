@@ -4,8 +4,7 @@ Updated: 2026-12-25, after the fourth autonomous window (morning, São Paulo) (t
 
 ## Where we are
 
-- On `main`: stages 0, 1, 4, 5a, 5b, 5c, 6, 7, 8, 9, 10, 13, 15 and 16 done; stage 2 and stage 17 partly done (the site is on `main`, not live). Stage 11 up to #64, stage 12 up to #67 (via #65 and #71), and stage 14's sync use case (#68) are on `main`. Status of each stage: `docs/plano/README.md`.
-- Stage 14, open as one stack with green CI on each PR. Merge in this order, and only once each base is `main` (I switch the next base right after each merge):
+- On `main`: stages 0, 1, 4, 5a, 5b, 5c, 6, 7, 8, 9, 10, 13, 15 and 16 done; stage 2 and stage 17 partly done (the site is on `main`, not live). Stage 11 up to #64, stage 12 up to #67 (via #65 and #71), and stage 14's sync use case (#68) are on `main`. Status of each stage: `docs/plano/README.md`. Stage 14, open as one stack with green CI on each PR. Merge in this order, and only once each base is `main` (I switch the next base right after each merge):
   1. [#72](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/72) brings #69 (progress never goes back on the server) and #70 (the previous STATUS) to `main`.
   2. [#73](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/73) Supabase client and student entry through `join_classroom`; INTERNET permission in the release APK.
   3. [#74](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/74) progress sent to the server (upsert migration).
