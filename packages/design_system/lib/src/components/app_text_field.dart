@@ -27,6 +27,8 @@ class AppTextField extends StatelessWidget {
     this.maxLength,
     this.autocorrect = true,
     this.enableSuggestions = true,
+    this.obscureText = false,
+    this.autofillHints = const [],
     super.key,
   });
 
@@ -80,6 +82,12 @@ class AppTextField extends StatelessWidget {
 
   /// Whether to show keyboard suggestions.
   final bool enableSuggestions;
+
+  /// Whether to hide what is typed (passwords).
+  final bool obscureText;
+
+  /// What the platform may autofill here (see [AutofillHints]).
+  final List<String> autofillHints;
 
   @override
   Widget build(BuildContext context) {
@@ -153,6 +161,8 @@ class AppTextField extends StatelessWidget {
         maxLength: maxLength,
         autocorrect: autocorrect,
         enableSuggestions: enableSuggestions,
+        obscureText: obscureText,
+        autofillHints: autofillHints,
         style: theme.textTheme.bodyLarge?.copyWith(
           color: enabled ? scheme.onSurface : scheme.onSurfaceVariant,
         ),

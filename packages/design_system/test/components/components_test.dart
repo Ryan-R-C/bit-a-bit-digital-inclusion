@@ -228,6 +228,29 @@ void main() {
       semantics.dispose();
     });
 
+    testWidgets('can hide a password and ask for autofill', (tester) async {
+      await pumpComponent(
+        tester,
+        const AppTextField(
+          labelText: 'Senha',
+          obscureText: true,
+          autofillHints: [AutofillHints.password],
+        ),
+      );
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.obscureText, isTrue);
+      expect(field.autofillHints, [AutofillHints.password]);
+    });
+
+    testWidgets('shows the text and asks for no autofill by default', (
+      tester,
+    ) async {
+      await pumpComponent(tester, const AppTextField(labelText: 'Apelido'));
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(field.obscureText, isFalse);
+      expect(field.autofillHints, isEmpty);
+    });
+
     testWidgets('typing calls onChanged', (tester) async {
       String? value;
       await pumpComponent(
