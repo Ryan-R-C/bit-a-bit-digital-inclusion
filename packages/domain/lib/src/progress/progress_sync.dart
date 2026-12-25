@@ -9,6 +9,10 @@ enum SyncOutcome {
   /// The server took what was waiting.
   sent,
 
+  /// Nothing was waiting, and the server progress was brought to the
+  /// device (see [ProgressSync.run]'s `fetch`).
+  fetched,
+
   /// The push failed; everything stays on the device to be sent later.
   failed,
 }
@@ -27,9 +31,14 @@ final class ProgressSync {
   final SyncQueue queue;
   final ProgressRemote remote;
 
-  Future<SyncOutcome> run() async {
+  /// With [fetch], it asks the server even when nothing is waiting, so a
+  /// student who enters the class on a new phone gets their progress back
+  /// (RN-51), and progress made on another device arrives at start.
+  Future<SyncOutcome> run({bool fetch = false}) async {
     final pending = await queue.pending();
-    if (pending == null) return SyncOutcome.nothingToSend;
+    if (pending == null) {
+      return fetch ? _fetch() : SyncOutcome.nothingToSend;
+    }
 
     final StudentProgress server;
     try {
@@ -45,5 +54,18 @@ final class ProgressSync {
     // again, which is harmless, and the server progress is not missed.
     await queue.markSent(pending);
     return SyncOutcome.sent;
+  }
+
+  Future<SyncOutcome> _fetch() async {
+    final StudentProgress server;
+    try {
+      server = await remote.push(StudentProgress.empty);
+    } on Exception {
+      return SyncOutcome.failed;
+    }
+    final local = await repository.load();
+    final merged = local.merge(server);
+    if (merged != local) await repository.save(merged);
+    return SyncOutcome.fetched;
   }
 }

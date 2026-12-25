@@ -143,6 +143,44 @@ void main() {
     });
   });
 
+  group('RN-51 fetching the server progress with nothing to send', () {
+    test(
+      'with fetch, an empty queue still brings the server progress',
+      () async {
+        remote.stored = record(StudentProgress.empty, l2, 8);
+
+        expect(await sync.run(fetch: true), SyncOutcome.fetched);
+        expect(remote.pushed, [StudentProgress.empty]);
+        expect(queue.sent, isEmpty);
+        expect(repository.stored.lesson('history', 'l2').completed, isTrue);
+      },
+    );
+
+    test(
+      'with fetch and nothing new on the server, nothing is saved',
+      () async {
+        expect(await sync.run(fetch: true), SyncOutcome.fetched);
+        expect(repository.saves, 0);
+      },
+    );
+
+    test('a failed fetch leaves the device untouched', () async {
+      remote.failure = Exception('network down');
+
+      expect(await sync.run(fetch: true), SyncOutcome.failed);
+      expect(repository.saves, 0);
+    });
+
+    test('with fetch and something pending, it is a normal send', () async {
+      await finishOnDevice(l1, 9);
+      final waiting = queue.snapshot!;
+
+      expect(await sync.run(fetch: true), SyncOutcome.sent);
+      expect(remote.pushed, [waiting]);
+      expect(queue.snapshot, isNull);
+    });
+  });
+
   group('RN-35 the greater progress comes back to the device', () {
     test('a lesson completed only on the server is completed here', () async {
       remote.stored = record(StudentProgress.empty, l2, 8);
