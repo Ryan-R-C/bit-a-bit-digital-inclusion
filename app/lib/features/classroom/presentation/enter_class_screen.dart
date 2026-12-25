@@ -55,6 +55,9 @@ class _EnterClassScreenState extends ConsumerState<EnterClassScreen> {
     Joined() => '',
   };
 
+  static const _connectionProblem =
+      'Não conseguimos conectar. Confira a internet e tente de novo.';
+
   Future<void> _submit() async {
     final code = ClassCode.tryParse(_code.text);
     final nicknameText = composeLatinAccents(_nickname.text);
@@ -81,9 +84,16 @@ class _EnterClassScreenState extends ConsumerState<EnterClassScreen> {
 
     setState(() => _busy = true);
     try {
-      final result = await ref
-          .read(classroomGatewayProvider)
-          .join(code, Nickname(nicknameText));
+      final JoinResult result;
+      try {
+        result = await ref
+            .read(classroomGatewayProvider)
+            .join(code, Nickname(nicknameText));
+      } on Exception catch (error) {
+        debugPrint('Could not join the class: $error');
+        if (mounted) setState(() => _problem = _connectionProblem);
+        return;
+      }
       if (!mounted) return;
       switch (result) {
         case Joined(:final student):
