@@ -14,6 +14,10 @@ final class FakeTeacherGateway implements TeacherGateway {
   List<TeacherClass> list = [];
   final signIns = <(String, String)>[];
   int signOuts = 0;
+  CreateClassResult? createResult;
+  Exception? createFailure;
+  Completer<void>? createGate;
+  final creations = <(String, DateTime, List<String>)>[];
 
   @override
   bool hasTeacherSession = false;
@@ -37,6 +41,29 @@ final class FakeTeacherGateway implements TeacherGateway {
   Future<List<TeacherClass>> classes() async {
     if (classesFailure case final failure?) throw failure;
     return list;
+  }
+
+  /// Adds the class to [list], unless [createResult] or [createFailure]
+  /// says otherwise.
+  @override
+  Future<CreateClassResult> createClass(
+    String name,
+    DateTime endsOn,
+    List<String> moduleIds,
+  ) async {
+    creations.add((name, endsOn, moduleIds));
+    await createGate?.future;
+    if (createFailure case final failure?) throw failure;
+    if (createResult case final result?) return result;
+    final created = TeacherClass(
+      id: 'new',
+      name: name,
+      code: ClassCode('ABC234'),
+      endsOn: endsOn,
+      moduleIds: moduleIds,
+    );
+    list = [...list, created];
+    return ClassCreated(created);
   }
 
   @override

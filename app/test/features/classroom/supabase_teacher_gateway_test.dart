@@ -13,6 +13,7 @@ const _token = 'POST /auth/v1/token';
 const _logout = 'POST /auth/v1/logout';
 const _teachers = 'GET /rest/v1/teachers';
 const _classrooms = 'GET /rest/v1/classrooms';
+const _createClassroom = 'POST /rest/v1/rpc/create_classroom';
 
 String _jwt() {
   String part(Object json) =>
@@ -38,6 +39,8 @@ final class _Server {
   int teachersStatusCode = 200;
   int classroomsStatusCode = 200;
   List<Map<String, Object>> classes = [];
+  int createStatusCode = 200;
+  Map<String, Object> createError = {};
   final requests = <http.Request>[];
 
   List<String> get calls => [
@@ -84,6 +87,22 @@ final class _Server {
         {'message': 'failed'},
       ),
       '/rest/v1/classrooms' => (200, classes),
+      '/rest/v1/rpc/create_classroom' when createStatusCode != 200 => (
+        createStatusCode,
+        createError,
+      ),
+      '/rest/v1/rpc/create_classroom' => (
+        200,
+        {
+          'id': 'class-2',
+          'teacher_id': 'teacher-1',
+          'name': '2º B',
+          'code': 'XYZ789',
+          'module_ids': ['example-module'],
+          'created_on': '2026-12-25',
+          'ends_on': '2027-02-05',
+        },
+      ),
       _ => (404, {'message': 'unknown path'}),
     };
     return http.Response(
@@ -208,6 +227,84 @@ void main() {
       server.gateway.classes(),
       throwsA(isA<PostgrestException>()),
     );
+  });
+
+  group('createClass', () {
+    Future<CreateClassResult> create(_Server server) => server.gateway
+        .createClass('2º B', DateTime(2027, 2, 5), ['example-module']);
+
+    Map<String, Object> violation(String constraint) => {
+      'code': '23514',
+      'message':
+          'new row for relation "classrooms" violates check constraint '
+          '"$constraint"',
+    };
+
+    test('calls create_classroom and returns the new class', () async {
+      final server = _Server();
+      await _signIn(server);
+
+      final result = await create(server);
+
+      expect(server.calls.last, _createClassroom);
+      expect(jsonDecode(server.requests.last.body), {
+        'classroom_name': '2º B',
+        'end_date': '2027-02-05',
+        'modules': ['example-module'],
+      });
+      final created = (result as ClassCreated).teacherClass;
+      expect(created.id, 'class-2');
+      expect(created.name, '2º B');
+      expect(created.code.display, 'XYZ-789');
+      expect(created.endsOn, DateTime(2027, 2, 5));
+      expect(created.moduleIds, ['example-module']);
+    });
+
+    test('a refused name is answered as such', () async {
+      final server = _Server()
+        ..createStatusCode = 400
+        ..createError = violation('classrooms_name_check');
+
+      expect(await create(server), isA<InvalidClassName>());
+    });
+
+    for (final constraint in [
+      'classrooms_ends_after_creation',
+      'classrooms_ends_within_13_months',
+    ]) {
+      test('a date refused by $constraint is answered as such', () async {
+        final server = _Server()
+          ..createStatusCode = 400
+          ..createError = violation(constraint);
+
+        expect(await create(server), isA<InvalidEndDate>());
+      });
+    }
+
+    test('any other refusal propagates', () async {
+      final server = _Server()
+        ..createStatusCode = 400
+        ..createError = violation('classrooms_module_ids_check');
+
+      await expectLater(create(server), throwsA(isA<PostgrestException>()));
+    });
+
+    test('a user who is not a teacher gets the failure', () async {
+      final server = _Server()
+        ..createStatusCode = 403
+        ..createError = {
+          'code': '42501',
+          'message': 'only teachers create classes',
+        };
+
+      await expectLater(create(server), throwsA(isA<PostgrestException>()));
+    });
+
+    test('a network failure propagates', () async {
+      final server = _Server()..offline = true;
+
+      await expectLater(create(server), throwsA(isA<Exception>()));
+    });
   });
 
   test('sign out ends the session, even without a connection', () async {
