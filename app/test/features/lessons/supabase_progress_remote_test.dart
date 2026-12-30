@@ -386,11 +386,12 @@ void main() {
   });
 }
 
-/// Keeps what is upserted, one row per lesson, and drops the connection on
-/// one method and table while [drop] is set.
+/// Keeps what is upserted, one row per lesson and one per medal, and drops
+/// the connection on one method and table while [drop] is set.
 final class _FlakyServer {
   (String, Exception)? drop;
   final rows = <Object?, Map<String, Object?>>{};
+  final medals = <Object?, Map<String, Object?>>{};
   final upserts = <String>[];
 
   SupabaseProgressRemote remote({bool retry = true}) {
@@ -419,6 +420,13 @@ final class _FlakyServer {
       status,
       request: request,
     );
+    if (request.method == 'POST' && table == 'kept_medals') {
+      for (final row in jsonDecode(request.body) as List<Object?>) {
+        final fields = row! as Map<String, Object?>;
+        medals[(fields['kind'], fields['module_id'])] = fields;
+      }
+      return reply(null, 201);
+    }
     if (request.method == 'POST') {
       upserts.add(request.body);
       for (final row in jsonDecode(request.body) as List<Object?>) {
@@ -427,11 +435,12 @@ final class _FlakyServer {
       }
       return reply(null, 201);
     }
-    if (table == 'students') {
-      return reply([
+    return switch (table) {
+      'students' => reply([
         {'id': _studentId},
-      ]);
-    }
-    return reply(rows.values.toList());
+      ]),
+      'kept_medals' => reply(medals.values.toList()),
+      _ => reply(rows.values.toList()),
+    };
   }
 }
