@@ -54,6 +54,10 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 19/12/2026 | Telas do aluno refeitas sem código do PR #15: entrada simulada até a etapa 14 (`SimulatedClassroomGateway`); NFC do apelido por `composeLatinAccents` no domínio, sem dependência; catálogo com `title` obrigatório igual ao do `module.json`; texto dos módulos lido por `ModuleContent` no pacote `data`; destinos da barra Trilha, Medalhas e Leitura | Achados 15-01 a 15-34, esboço do PR #20 e decisões de 18/12; detalhes em `etapa-10.md` | Claude (base, integração) e agentes com modelos menores (fatias), etapa 10 |
 | 23/12/2026 | Narração só em Opus (`.opus`, contêiner Ogg), mono a 32 kbps; o validador e o JSON Schema recusam `.ogg`, `.mp3` e `.m4a` | Melhor qualidade a 32 kbps; Android e navegadores tocam Opus | Ryan, etapa 11 (substituída no mesmo dia) |
 | 23/12/2026 | Narration in MP3 only (`.mp3`), mono at 32 kbps; the validator and the JSON Schema reject `.opus`, `.ogg` and `.m4a`. Made with `tool/content/narrate.py` (Piper, voice `pt_BR-cadu-medium`), steps in `docs/narration.md` | Compatibility with old phones and every browser; a free, offline tool with CC0 voice data | Ryan (format and direction), Claude (tool and voice), etapa 11 |
+| 24/12/2026 | `supabase_flutter` 2.18.6 in the app; Supabase starts only when `SUPABASE_URL` and `SUPABASE_ANON_KEY` are given with `--dart-define` (no address or key in the repository) | The teacher screens and the real sync need it | Ryan approved the dependency, etapa 14 |
+| 25/12/2026 | Entry failure copy: "Não conseguimos conectar. Confira a internet e tente de novo."; a progress push that takes more than 1 minute counts as failed | Reused by every teacher screen | Ryan, etapa 14 (#73, #75) |
+| 25/12/2026 | The teacher enters through a "Sou professor" link on the student entry screen (shown only when Supabase is configured); no teacher sign-in while a student is on the device, since Supabase keeps one session per device | A teacher sign-in would drop the student's anonymous session | Ryan, etapa 14 (#76) |
+| 25/12/2026 | A class can be created with no modules; the teacher picks them later on the class screen | The catalog is empty until the modules are reviewed | Ryan, etapa 14 (#77) |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
@@ -97,7 +101,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - Segurança e Golpes: revisar os exemplos datados até 09/12/2027 (tabela em `docs/conteudo/revisao-professor.md`); encaixar o catálogo do detector de golpes numa versão 2 do módulo quando o projeto existir.
 - Crédito das figuras próprias diz "Projeto Bit a Bit" (nome de trabalho): atualizar quando a decisão 12 fechar.
 - **Com o Ryan (`docs/backend.md`):** criar o projeto Supabase em `sa-east-1`, configurar a autenticação, aplicar as migrações, convidar os professores, publicar o conteúdo no bucket `content`, rodar `tool/content/check_origin.sh` e criar a variável `CONTENT_BASE_URL` no GitHub. Conferir que a entrada anônima funciona com o cadastro por e-mail desligado.
-- Etapa 14: cliente `supabase_flutter` (dependência nova, pedir aprovação), sincronização com a junção RN-35 no servidor, medalhas guardadas e telas do professor (incluindo "liberar troca de aparelho" e o aviso de 7 dias).
+- Etapa 14 (stack #72 to #79, open on 25/12): medals stored on the server, the class goal (RN-32, open), the presentation mode, sync tests with two devices against a real project, and what a removed student's device does (it keeps the saved student today; question in #78).
 - Jurídico: RN-51 e o que o Supabase registra por conta própria (IP no log de autenticação), para a política de privacidade.
 - "Em qual lição os alunos desistem", só agregado por turma (RN-45): registrar o início da tentativa à parte, na etapa 21 (o domínio descarta a tentativa abandonada).
 

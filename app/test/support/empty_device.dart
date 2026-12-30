@@ -8,11 +8,11 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 /// A device with nothing downloaded and no content origin, so the tabs of
 /// the shell load at once in widget tests (no sembast, no network).
-List<Override> emptyDeviceOverrides() => [
+List<Override> emptyDeviceOverrides({SyncQueue? queue}) => [
   moduleRepositoryProvider.overrideWith((ref) async => _NoModules()),
   moduleContentRepositoryProvider.overrideWith((ref) async => _NoContent()),
   progressRepositoryProvider.overrideWith((ref) async => _EmptyProgress()),
-  syncQueueProvider.overrideWith((ref) async => _NoQueue()),
+  syncQueueProvider.overrideWith((ref) async => queue ?? _NoQueue()),
   gameRulesProvider.overrideWith((ref) async => null),
   moduleDownloaderProvider.overrideWith((ref) async => null),
   contentUpdaterProvider.overrideWith((ref) async => null),

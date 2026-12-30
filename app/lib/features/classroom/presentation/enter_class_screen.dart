@@ -4,7 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/classroom_gateway.dart';
+import '../data/teacher_gateway.dart';
+import 'problem_message.dart';
 import 'session.dart';
+import 'teacher_sign_in_screen.dart';
 
 /// Screen 01 of the sketch: class code and nickname, nothing else (RN-01,
 /// RN-02, RN-50).
@@ -81,9 +84,16 @@ class _EnterClassScreenState extends ConsumerState<EnterClassScreen> {
 
     setState(() => _busy = true);
     try {
-      final result = await ref
-          .read(classroomGatewayProvider)
-          .join(code, Nickname(nicknameText));
+      final JoinResult result;
+      try {
+        result = await ref
+            .read(classroomGatewayProvider)
+            .join(code, Nickname(nicknameText));
+      } on Exception catch (error) {
+        debugPrint('Could not join the class: $error');
+        if (mounted) setState(() => _problem = connectionProblem);
+        return;
+      }
       if (!mounted) return;
       switch (result) {
         case Joined(:final student):
@@ -99,7 +109,6 @@ class _EnterClassScreenState extends ConsumerState<EnterClassScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final problem = _problem;
     return Scaffold(
       body: SafeArea(
@@ -163,23 +172,7 @@ class _EnterClassScreenState extends ConsumerState<EnterClassScreen> {
                   ),
                   const SizedBox(height: SpaceTokens.lg),
                   if (problem != null) ...[
-                    Semantics(
-                      container: true,
-                      liveRegion: true,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(Icons.error_outline, color: scheme.error),
-                          const SizedBox(width: SpaceTokens.xs),
-                          Expanded(
-                            child: Text(
-                              problem,
-                              style: theme.textTheme.bodyLarge,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    ProblemMessage(problem),
                     const SizedBox(height: SpaceTokens.md),
                   ],
                   AppButton(label: 'Entrar', onPressed: _busy ? null : _submit),
@@ -195,6 +188,22 @@ class _EnterClassScreenState extends ConsumerState<EnterClassScreen> {
                     'troca e entre com o mesmo apelido.',
                     style: theme.textTheme.bodySmall,
                   ),
+                  // Teachers have accounts only where there is a server.
+                  if (ref.watch(teacherGatewayProvider) != null) ...[
+                    const SizedBox(height: SpaceTokens.md),
+                    AppButton(
+                      label: 'Sou professor',
+                      variant: AppButtonVariant.text,
+                      onPressed: _busy
+                          ? null
+                          : () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (context) =>
+                                    const TeacherSignInScreen(),
+                              ),
+                            ),
+                    ),
+                  ],
                 ],
               ),
             ),

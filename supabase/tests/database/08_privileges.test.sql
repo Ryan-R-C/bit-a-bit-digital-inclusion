@@ -54,14 +54,21 @@ select throws_ok(
   $$ update public.students set relink_until = now() + interval '1 day'
      where id = tests.id('d1') $$,
   '42501', null, 'a student cannot open their own device change window');
-select throws_ok(
-  $$ update public.lesson_progress set student_id = tests.id('d2')
-     where student_id = tests.id('d1') $$,
-  '42501', null, 'a student cannot give their progress to a classmate');
-select throws_ok(
-  $$ update public.lesson_progress set lesson_id = 'babbage'
-     where student_id = tests.id('d1') $$,
-  '42501', null, 'a student cannot move progress to another lesson');
+-- Students may update the key columns, because the app's upsert sets
+-- them (20261225120000_lesson_progress_upsert.sql), but the merge trigger
+-- keeps the stored keys: the row stays where it was.
+update public.lesson_progress set student_id = tests.id('d2')
+where student_id = tests.id('d1');
+select is(
+  (select count(*)::int from public.lesson_progress
+   where student_id = tests.id('d1') and lesson_id = 'abaco'),
+  1, 'a student cannot give their progress to a classmate');
+update public.lesson_progress set lesson_id = 'babbage'
+where student_id = tests.id('d1');
+select is(
+  (select count(*)::int from public.lesson_progress
+   where student_id = tests.id('d1') and lesson_id = 'abaco'),
+  1, 'a student cannot move progress to another lesson');
 select throws_ok(
   $$ delete from public.lesson_progress where student_id = tests.id('d1') $$,
   '42501', null, 'a student cannot delete progress (it only moves forward)');

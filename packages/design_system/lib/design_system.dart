@@ -14,6 +14,7 @@ export 'src/components/app_module_card.dart';
 export 'src/components/app_navigation_bar.dart';
 export 'src/components/app_progress_bar.dart';
 export 'src/components/app_text_field.dart';
+export 'src/components/card_shell.dart';
 export 'src/components/focus_ring.dart';
 export 'src/generated/tokens.g.dart';
 export 'src/license.dart';

@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/classroom/presentation/enter_class_screen.dart';
 import '../features/classroom/presentation/session.dart';
+import '../features/classroom/presentation/teacher_home_screen.dart';
+import '../features/classroom/presentation/teacher_session.dart';
 import '../features/lessons/presentation/medals_screen.dart';
 import '../features/lessons/presentation/reading_screen.dart';
 import '../features/lessons/presentation/trail_screen.dart';
@@ -28,7 +30,8 @@ const shellDestinations = [
 ];
 
 /// Entry screen until the student joins a class (RN-02); then the three
-/// tabs with the navigation bar (15-13: no bar before joining).
+/// tabs with the navigation bar (15-13: no bar before joining). A signed-in
+/// teacher gets the teacher home instead (RN-36).
 class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key});
 
@@ -52,7 +55,11 @@ class _AppShellState extends ConsumerState<AppShell> {
         ),
       );
     }
-    if (session.value == null) return const EnterClassScreen();
+    if (session.value == null) {
+      return ref.watch(teacherSessionProvider)
+          ? const TeacherHomeScreen()
+          : const EnterClassScreen();
+    }
     return Scaffold(
       body: IndexedStack(
         index: _index,
