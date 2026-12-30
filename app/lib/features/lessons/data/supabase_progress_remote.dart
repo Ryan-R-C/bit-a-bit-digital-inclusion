@@ -10,10 +10,12 @@ final class NoStudentException implements Exception {
   String toString() => 'NoStudentException: the session has no student.';
 }
 
-/// The server side of the progress sync, on the `lesson_progress` table.
+/// The server side of the progress sync, on the `lesson_progress` and
+/// `kept_medals` tables.
 ///
-/// The database keeps the greatest of each field on every update (RN-35), so
-/// the device just upserts what it has. Failures are thrown as exceptions.
+/// The database keeps the greatest of each field on every update (RN-35) and
+/// never drops a medal (RN-30), so the device just upserts what it has.
+/// Failures are thrown as exceptions.
 final class SupabaseProgressRemote implements ProgressRemote {
   const SupabaseProgressRemote(this._client);
 
@@ -27,13 +29,32 @@ final class SupabaseProgressRemote implements ProgressRemote {
         for (final lesson in progress.lessons) _toRow(studentId, lesson),
       ], onConflict: 'student_id,module_id,lesson_id');
     }
+    if (progress.keptMedals.isNotEmpty) {
+      await _client
+          .from(_medalsTable)
+          .upsert(
+            [
+              for (final medal in progress.keptMedals)
+                _toMedalRow(studentId, medal),
+            ],
+            onConflict: 'student_id,kind,module_id',
+            ignoreDuplicates: true,
+          );
+    }
     // Rows of lessons the app no longer has are kept too, so the merge on the
     // device does not lose them.
     final rows = await _client
         .from(_progressTable)
         .select()
         .eq('student_id', studentId);
-    return StudentProgress(lessons: rows.map(_fromRow));
+    final medals = await _client
+        .from(_medalsTable)
+        .select()
+        .eq('student_id', studentId);
+    return StudentProgress(
+      lessons: rows.map(_fromRow),
+      keptMedals: medals.map(_fromMedalRow).toSet(),
+    );
   }
 
   /// Row level security shows a student only their own row.
@@ -44,6 +65,28 @@ final class SupabaseProgressRemote implements ProgressRemote {
   }
 
   static const _progressTable = 'lesson_progress';
+  static const _medalsTable = 'kept_medals';
+
+  static const _moduleCompleted = 'module_completed';
+  static const _perfectLesson = 'perfect_lesson';
+  static const _fullNarration = 'full_narration';
+
+  /// The lesson medals belong to no module, so their `module_id` is empty.
+  static Map<String, Object?> _toMedalRow(String studentId, Medal medal) {
+    final (kind, moduleId) = switch (medal) {
+      ModuleCompletedMedal(:final moduleId) => (_moduleCompleted, moduleId),
+      PerfectLessonMedal() => (_perfectLesson, ''),
+      FullNarrationMedal() => (_fullNarration, ''),
+    };
+    return {'student_id': studentId, 'kind': kind, 'module_id': moduleId};
+  }
+
+  static Medal _fromMedalRow(Map<String, dynamic> row) => switch (row['kind']) {
+    _moduleCompleted => ModuleCompletedMedal(row['module_id'] as String),
+    _perfectLesson => const PerfectLessonMedal(),
+    _fullNarration => const FullNarrationMedal(),
+    final kind => throw FormatException('Unknown medal "$kind".'),
+  };
 
   static Map<String, Object?> _toRow(String studentId, LessonProgress lesson) =>
       {
