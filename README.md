@@ -15,6 +15,8 @@ This is the final version of the app from Ryan Costa's undergraduate final proje
 - **Offline.** The app is light and works without internet once a module is downloaded.
 - **Content is data.** Lessons, challenges, glossary and audio are versioned files, separate from the code, and every fact cites a source.
 
+![Student screens in the light theme, from the app's golden tests with test data: joining a class with a code and a nickname, a lesson with audio narration, a challenge answered "not yet" with the explanation, and medals without a ranking](docs/assets/screens-light.png)
+
 ## Status
 
 In development, not released yet. The domain rules, the offline data layer, the content format and validator, the design system in code, the backend schema (Supabase) and the student screens are in place; the five content modules are drafts waiting for human review and teacher validation. Narration, the teacher's side and sync, the site, the Google Play release, the beta and the school pilot are still ahead.
@@ -30,6 +32,8 @@ In development, not released yet. The domain rules, the offline data layer, the 
 - **Design system:** a separate package with tokens mirrored from Figma, light and dark themes, golden tests and accessibility-guideline tests; the Atkinson Hyperlegible Next font is bundled (no Google Fonts at runtime).
 - **Backend:** Supabase (PostgreSQL) with per-class access rules in the database, teacher login and anonymous student sign-in tied to a class; no custom API. Migrations are tested with pgTAP.
 - **CI:** GitHub Actions (format, analyze, tests, coverage, database tests on PostgreSQL 16 and on the Supabase CLI, web and Android builds).
+
+![Offline-first data flow: versioned content checked in CI is served as catalog.json, rules.json and modules from a content server, each module is downloaded with size and SHA-256 checks into the Flutter app (domain, data with the local sembast store and sync queue, design system, features); syncing progress with Supabase is the next stage, and on conflict the higher progress wins lesson by lesson (RN-35)](docs/assets/offline-first.png)
 
 ## Getting started
 
