@@ -58,6 +58,7 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 25/12/2026 | Entry failure copy: "Não conseguimos conectar. Confira a internet e tente de novo."; a progress push that takes more than 1 minute counts as failed | Reused by every teacher screen | Ryan, etapa 14 (#73, #75) |
 | 25/12/2026 | The teacher enters through a "Sou professor" link on the student entry screen (shown only when Supabase is configured); no teacher sign-in while a student is on the device, since Supabase keeps one session per device | A teacher sign-in would drop the student's anonymous session | Ryan, etapa 14 (#76) |
 | 25/12/2026 | A class can be created with no modules; the teacher picks them later on the class screen | The catalog is empty until the modules are reviewed | Ryan, etapa 14 (#77) |
+| 30/12/2026 | Aluno que não existe mais no servidor (removido, turma apagada ou troca de aparelho liberada): o aparelho volta à tela de entrada e apaga o progresso guardado nele; os módulos baixados ficam | O servidor já apagou o progresso (RN-42) e os computadores do laboratório são compartilhados | Ryan, ao revisar o #78 |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
