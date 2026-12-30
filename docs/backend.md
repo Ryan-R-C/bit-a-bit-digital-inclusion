@@ -96,6 +96,7 @@ O Storage guarda os arquivos em cache por cerca de uma hora: depois de trocar `c
 | Apelido do aluno | `public.students` | o próprio aluno e o professor da turma (RN-03, RN-39) | com a turma, ou quando o professor remove o aluno |
 | Sessão anônima | `auth.users`, sem e-mail | ninguém | com o aluno; sessão que não entrou em turma some em 1 dia |
 | Progresso por lição | `public.lesson_progress` | o próprio aluno e o professor da turma | com o aluno |
+| Medals kept (RN-30): kind and, for a module medal, the module | `public.kept_medals` (`supabase/migrations/20261230120000_kept_medals.sql`) | only the student | with the student |
 | Tentativas de código errado | `private.join_attempts` | ninguém (fora da API) | em 1 dia |
 
 **Para validar com o jurídico:** o Supabase guarda registros técnicos próprios (por exemplo, IP e navegador no log de autenticação), com retenção definida pelo plano. A política de privacidade precisa citar isso.
