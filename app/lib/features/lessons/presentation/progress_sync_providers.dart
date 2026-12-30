@@ -2,6 +2,7 @@ import 'package:domain/domain.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../classroom/data/supabase_config.dart';
+import '../../classroom/presentation/session.dart';
 import '../data/data_providers.dart';
 import '../data/progress_sync_runner.dart';
 import '../data/supabase_progress_remote.dart';
@@ -25,5 +26,7 @@ final progressSyncProvider = Provider<ProgressSyncRunner?>((ref) {
       remote: remote,
     ),
     onSent: () => ref.read(progressProvider.notifier).refreshFromDevice(),
+    onStudentGone: (confirmed) =>
+        ref.read(sessionProvider.notifier).leave(confirmed: confirmed),
   );
 });

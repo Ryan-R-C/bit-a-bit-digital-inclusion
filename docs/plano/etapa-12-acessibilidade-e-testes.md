@@ -6,7 +6,7 @@
 ## Tarefas
 
 - [ ] Rótulos, ordem de leitura e anúncios (por exemplo, "resposta certa") em todas as telas.
-- [ ] Texto a 200% sem cortar nem sobrepor, em goldens das telas principais.
+- [ ] Texto a 200% sem cortar nem sobrepor, em goldens das telas principais. Telas do professor com goldens a 200% (PR da branch `etapa-12/teacher-goldens`).
 - [ ] Testes de diretrizes (contraste, área de toque, rótulos) em todas as telas.
 - [ ] Testes de integração dos fluxos principais (entrada, lição completa, download).
 - [ ] Roteiro manual com TalkBack e leitor de tela na web (VoiceOver depois do lançamento, com o iOS), em `docs/accessibility/manual-script.md` (#58; nome em inglês pela regra 7 do `CLAUDE.md`); executar no Android e registrar.

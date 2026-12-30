@@ -16,6 +16,10 @@ final progressProvider =
 class ProgressNotifier extends AsyncNotifier<StudentProgress> {
   Future<void>? _lastChange;
 
+  /// Set while there is no student, so what ends late is not saved for the
+  /// next one.
+  bool _closed = false;
+
   @override
   Future<StudentProgress> build() async =>
       (await ref.watch(progressRepositoryProvider.future)).load();
@@ -26,19 +30,61 @@ class ProgressNotifier extends AsyncNotifier<StudentProgress> {
     String moduleId,
     AttemptResult result,
     GameRules rules,
-  ) => _inOrder(
-    () async =>
-        _store((await _current()).recordAttempt(moduleId, result, rules)),
-  );
+  ) async {
+    if (_closed) return;
+    await _inOrder(
+      () async =>
+          _store((await _current()).recordAttempt(moduleId, result, rules)),
+    );
+  }
 
   /// Records that the narration of a lesson was listened to the end (the
   /// narration medal, RN-30), unless it already was.
-  Future<void> recordNarrationCompleted(String moduleId, String lessonId) =>
-      _inOrder(() async {
-        final current = await _current();
-        if (current.lesson(moduleId, lessonId).narrationCompleted) return;
-        await _store(current.recordNarrationCompleted(moduleId, lessonId));
-      });
+  Future<void> recordNarrationCompleted(
+    String moduleId,
+    String lessonId,
+  ) async {
+    if (_closed) return;
+    await _inOrder(() async {
+      final current = await _current();
+      if (current.lesson(moduleId, lessonId).narrationCompleted) return;
+      await _store(current.recordNarrationCompleted(moduleId, lessonId));
+    });
+  }
+
+  /// Takes the progress out of memory, leaving it on the device. Nothing is
+  /// recorded until [reopen].
+  Future<void> close() {
+    _closed = true;
+    return _inOrder(() async {
+      await future;
+      state = AsyncData(StudentProgress.empty);
+    });
+  }
+
+  /// Deletes the progress on the device, with what waits to be sent.
+  /// Nothing is recorded until [reopen].
+  Future<void> wipe() {
+    _closed = true;
+    return _inOrder(() async {
+      await future;
+      final repository = await ref.read(progressRepositoryProvider.future);
+      await repository.save(StudentProgress.empty);
+      final queue = await ref.read(syncQueueProvider.future);
+      if (await queue.pending() case final pending?) {
+        await queue.markSent(pending);
+      }
+      state = AsyncData(StudentProgress.empty);
+    });
+  }
+
+  /// A student is on the device again: shows what is saved on it.
+  Future<void> reopen() => _inOrder(() async {
+    await future;
+    final repository = await ref.read(progressRepositoryProvider.future);
+    state = AsyncData(await repository.load());
+    _closed = false;
+  });
 
   /// Brings in what the sync saved on the device, recalculating the medals
   /// from the merged result (RN-35). It came from the server, so it is not

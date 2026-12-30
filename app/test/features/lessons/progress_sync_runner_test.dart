@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:app/features/classroom/data/supabase_config.dart';
 import 'package:app/features/lessons/data/data_providers.dart';
 import 'package:app/features/lessons/data/local_storage.dart';
 import 'package:app/features/lessons/data/progress_sync_runner.dart';
+import 'package:app/features/lessons/data/supabase_progress_remote.dart';
 import 'package:app/features/lessons/presentation/progress_notifier.dart';
 import 'package:app/features/lessons/presentation/progress_sync_providers.dart';
 import 'package:data/data.dart';
@@ -291,6 +293,7 @@ void main() {
         remote: remote,
       ),
       onSent: () async => sent++,
+      onStudentGone: (_) async => fail('a timeout is not a gone student'),
       timeout: const Duration(milliseconds: 10),
     );
 
@@ -301,6 +304,71 @@ void main() {
     remote.gate = null;
     await runner.run();
     expect(sent, 1);
+  });
+
+  Future<(ProgressSyncRunner, List<String>)> watched(
+    ProviderContainer c,
+    ProgressRemote remote,
+  ) async {
+    final events = <String>[];
+    final runner = ProgressSyncRunner(
+      load: () async => ProgressSync(
+        repository: await c.read(progressRepositoryProvider.future),
+        queue: await c.read(syncQueueProvider.future),
+        remote: remote,
+      ),
+      onSent: () async => events.add('sent'),
+      onStudentGone: (confirmed) async =>
+          events.add('gone, confirmed: $confirmed'),
+    );
+    return (runner, events);
+  }
+
+  for (final (fetch, confirmed) in [(false, true), (true, false)]) {
+    test(
+      'a student gone from the server is reported once, '
+      '${fetch ? 'on a fetch' : 'on a send'}, confirmed: $confirmed',
+      () async {
+        final remote = _FakeRemote()
+          ..failure = NoStudentException(confirmed: confirmed);
+        final c = container();
+        if (!fetch) await seed(c, _completed('l1'));
+        final (runner, events) = await watched(c, remote);
+
+        await runner.run(fetch: fetch);
+
+        expect(events, ['gone, confirmed: $confirmed']);
+      },
+    );
+  }
+
+  for (final error in <Exception>[
+    const SocketException('network is down'),
+    TimeoutException('no answer'),
+    Exception('server error'),
+  ]) {
+    test('a ${error.runtimeType} does not report a gone student', () async {
+      final remote = _FakeRemote()..failure = error;
+      final c = container();
+      await seed(c, _completed('l1'));
+      final (runner, events) = await watched(c, remote);
+
+      await runner.run();
+      await runner.run(fetch: true);
+
+      expect(events, isEmpty);
+      expect(await queued(c), _completed('l1'));
+    });
+  }
+
+  test('a run that reaches the server reports only what was sent', () async {
+    final c = container();
+    await seed(c, _completed('l1'));
+    final (runner, events) = await watched(c, _FakeRemote());
+
+    await runner.run();
+
+    expect(events, ['sent']);
   });
 
   test('a saved attempt starts a sync without waiting for it', () async {

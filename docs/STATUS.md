@@ -19,7 +19,6 @@ Updated: 2026-12-30, after Ryan merged #82 to #84 (the old "Estado atual" is in 
 ## Waiting on Ryan
 
 - Stage 14:
-  - A removed student's device keeps the saved student, with no way back to the entry screen (#78). Send it to the entry screen, and keep or drop the progress on the device?
   - Questions in #73 (already-joined ignores the code; unconfigured builds keep the simulated entry; privacy policy and the anonymous session; `SUPABASE_*` defines in `ci.yml`; entry timeout), #76 (teacher session on a shared computer; own messages for too many attempts and unconfirmed e-mail), #77 (catalog on a teacher's device; duplicate class after a dropped connection; error 42501), #78 (refused device change; count across modules) and #79 ("sessões" in the delete text; say the code stops working).
   - #83: apply its migration before a build with it ships; should teachers see medals; should the privacy page mention them. #84: is a send only on an attempt, start, entry or resume enough, or detect the network coming back (a new dependency)?
   - Class goal (RN-32): each student's lessons or each lesson once, only before the deadline? Should the server check scores?

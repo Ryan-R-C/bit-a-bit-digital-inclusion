@@ -34,6 +34,7 @@ final class _Server {
   int rpcStatusCode;
   int signUpStatusCode;
   bool offline;
+  int logoutStatusCode = 204;
   final requests = <http.Request>[];
 
   List<String> get calls => [
@@ -54,6 +55,11 @@ final class _Server {
     requests.add(request);
     if (offline) throw http.ClientException('no network', request.url);
     final (code, Object body) = switch (request.url.path) {
+      '/auth/v1/logout' when logoutStatusCode != 204 => (
+        logoutStatusCode,
+        {'msg': 'failed'},
+      ),
+      '/auth/v1/logout' => (204, <String, Object>{}),
       '/auth/v1/signup' when signUpStatusCode != 200 => (
         signUpStatusCode,
         {'msg': 'failed'},
@@ -189,6 +195,56 @@ void main() {
 
   test('a network failure propagates', () async {
     await expectLater(_join(_Server(offline: true)), throwsA(isA<Exception>()));
+  });
+
+  group('leave', () {
+    test('signs out of this device only', () async {
+      final server = _Server();
+      await _join(server);
+
+      await SupabaseClassroomGateway(server.client).leave();
+
+      expect(server.client.auth.currentSession, isNull);
+      final logout = server.requests.last;
+      expect(logout.url.path, '/auth/v1/logout');
+      expect(logout.url.queryParameters['scope'], 'local');
+    });
+
+    for (final status in [404, 500]) {
+      test('signs out even when the server answers $status', () async {
+        final server = _Server();
+        await _join(server);
+        server.logoutStatusCode = status;
+
+        await SupabaseClassroomGateway(server.client).leave();
+
+        expect(server.client.auth.currentSession, isNull);
+      });
+    }
+
+    test('signs out even without a network, and the next entry makes a new '
+        'anonymous session', () async {
+      final server = _Server();
+      await _join(server);
+      server.offline = true;
+
+      await SupabaseClassroomGateway(server.client).leave();
+      expect(server.client.auth.currentSession, isNull);
+
+      server
+        ..offline = false
+        ..requests.clear();
+      await _join(server);
+      expect(server.calls, [_signUp, _rpc]);
+    });
+
+    test('does nothing without a session', () async {
+      final server = _Server();
+
+      await SupabaseClassroomGateway(server.client).leave();
+
+      expect(server.requests, isEmpty);
+    });
   });
 
   group('classroomGatewayProvider', () {
