@@ -18,6 +18,9 @@ final class _JoinedStudentStore implements StudentStore {
 
   @override
   Future<void> save(Student student) async {}
+
+  @override
+  Future<void> clear() async {}
 }
 
 /// The session never finishes loading.
@@ -27,6 +30,9 @@ final class _PendingStudentStore implements StudentStore {
 
   @override
   Future<void> save(Student student) async {}
+
+  @override
+  Future<void> clear() async {}
 }
 
 /// Theme and text size of each run.

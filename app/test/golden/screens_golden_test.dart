@@ -244,4 +244,7 @@ final class _NoStudent implements StudentStore {
 
   @override
   Future<void> save(Student student) async {}
+
+  @override
+  Future<void> clear() async {}
 }

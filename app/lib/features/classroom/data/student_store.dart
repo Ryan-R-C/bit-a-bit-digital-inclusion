@@ -11,6 +11,9 @@ abstract interface class StudentStore {
   Future<Student?> load();
 
   Future<void> save(Student student);
+
+  /// Forgets the student of this device.
+  Future<void> clear();
 }
 
 /// [StudentStore] in the app database (sembast; IndexedDB on the web).
@@ -39,6 +42,9 @@ final class SembastStudentStore implements StudentStore {
     'nickname': student.nickname.value,
     'classroomId': student.classroomId,
   });
+
+  @override
+  Future<void> clear() => _record.delete(_db);
 }
 
 final studentStoreProvider = FutureProvider<StudentStore>(

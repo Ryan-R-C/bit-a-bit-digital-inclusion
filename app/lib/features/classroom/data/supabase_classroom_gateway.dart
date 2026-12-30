@@ -1,4 +1,5 @@
 import 'package:domain/domain.dart';
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'classroom_gateway.dart';
@@ -43,6 +44,19 @@ final class SupabaseClassroomGateway implements ClassroomGateway {
       'too_many_attempts' => const TooManyAttempts(),
       final status => throw ClassroomGatewayException(status),
     };
+  }
+
+  @override
+  Future<void> leave() async {
+    try {
+      // Removes the session on the device before asking the server.
+      // A request that never answers must not hold the sync that waits.
+      await _client.auth
+          .signOut(scope: SignOutScope.local)
+          .timeout(const Duration(seconds: 10));
+    } on Exception catch (error) {
+      debugPrint('Could not tell the server about the sign-out: $error');
+    }
   }
 
   static Joined _joined(Nickname nickname, Map<String, dynamic> answer) =>

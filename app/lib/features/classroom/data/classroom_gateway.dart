@@ -40,6 +40,10 @@ final class TooManyAttempts extends JoinResult {
 /// The door to the class: the only way a student enters (RN-02).
 abstract interface class ClassroomGateway {
   Future<JoinResult> join(ClassCode code, Nickname nickname);
+
+  /// Ends the session of this device, so the next entry is a new one. It
+  /// works without a network.
+  Future<void> leave();
 }
 
 /// Stand-in for builds without a Supabase project: accepts any valid code
@@ -50,6 +54,9 @@ final class SimulatedClassroomGateway implements ClassroomGateway {
   @override
   Future<JoinResult> join(ClassCode code, Nickname nickname) async =>
       Joined(Student(nickname: nickname, classroomId: code.value));
+
+  @override
+  Future<void> leave() async {}
 }
 
 final classroomGatewayProvider = Provider<ClassroomGateway>((ref) {

@@ -22,6 +22,9 @@ final class _MemoryStudentStore implements StudentStore {
 
   @override
   Future<void> save(Student student) async => saved = student;
+
+  @override
+  Future<void> clear() async => saved = null;
 }
 
 final class _FakeGateway implements ClassroomGateway {
@@ -37,6 +40,9 @@ final class _FakeGateway implements ClassroomGateway {
     if (failure case final failure?) throw failure;
     return result ?? Joined(Student(nickname: nickname, classroomId: 'c1'));
   }
+
+  @override
+  Future<void> leave() async {}
 }
 
 const _codeField = 'Código da turma';
