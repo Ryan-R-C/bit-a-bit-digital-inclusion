@@ -1,8 +1,9 @@
 import 'package:domain/domain.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// The session is not linked to a student, so there is nowhere to send the
-/// progress. It stays on the device.
+/// The session is not linked to a student, or there is no session left: the
+/// student was removed, their class was deleted or they moved to another
+/// device (RN-41, RN-42, RN-51). There is nowhere to send the progress.
 final class NoStudentException implements Exception {
   const NoStudentException();
 
@@ -59,9 +60,22 @@ final class SupabaseProgressRemote implements ProgressRemote {
 
   /// Row level security shows a student only their own row.
   Future<String> _studentId() async {
+    await _requireSession();
     final students = await _client.from('students').select('id');
     if (students.length != 1) throw const NoStudentException();
     return students.single['id'] as String;
+  }
+
+  /// The server deletes the session of a student it removes, so the token
+  /// refresh is refused and the client signs out. A refresh that could not
+  /// reach the server keeps the session, and its error is thrown.
+  Future<void> _requireSession() async {
+    try {
+      await _client.auth.getSession();
+    } on AuthException {
+      if (_client.auth.currentSession != null) rethrow;
+    }
+    if (_client.auth.currentSession == null) throw const NoStudentException();
   }
 
   static const _progressTable = 'lesson_progress';

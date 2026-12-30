@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -12,6 +13,28 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 const _studentId = '00000000-0000-0000-0000-0000000000d1';
 
+/// Gives [client] a saved session, as after joining a class. Its access
+/// token has expired with [expired].
+void _signIn(SupabaseClient client, {bool expired = false}) {
+  String part(Object json) =>
+      base64Url.encode(utf8.encode(jsonEncode(json))).replaceAll('=', '');
+  final expiry = expired ? 946684800 : 4102444800;
+  final token =
+      '${part({'alg': 'HS256'})}.'
+      '${part({'sub': 'user-1', 'exp': expiry})}.signature';
+  unawaited(
+    client.auth.setInitialSession(
+      jsonEncode({
+        'access_token': token,
+        'token_type': 'bearer',
+        'expires_in': 3600,
+        'refresh_token': 'refresh',
+        'user': {'id': 'user-1', 'is_anonymous': true},
+      }),
+    ),
+  );
+}
+
 /// Answers as PostgREST does and records the requests it gets.
 final class _Server {
   _Server({
@@ -21,7 +44,21 @@ final class _Server {
     this.rows = const [],
     this.medals = const [],
     this.failOn,
+    this.session = true,
+    this.expired = false,
+    this.refreshStatus,
+    this.offline,
   });
+
+  /// Whether the client has a saved session, and whether it has expired.
+  final bool session;
+  final bool expired;
+
+  /// What the token refresh answers, when the session has expired.
+  final int? refreshStatus;
+
+  /// What every request to the database throws.
+  final Exception? offline;
 
   final List<Map<String, Object?>> students;
   final List<Map<String, Object?>> rows;
@@ -38,17 +75,28 @@ final class _Server {
       'https://example.supabase.co',
       'test-key',
       httpClient: MockClient(_answer),
+      // Without the client's own retries, which wait seconds in between.
+      postgrestOptions: const PostgrestClientOptions(retryEnabled: false),
       authOptions: const AuthClientOptions(
         autoRefreshToken: false,
         authFlowType: AuthFlowType.implicit,
       ),
     );
     addTearDown(client.dispose);
+    if (session) _signIn(client, expired: expired);
     return SupabaseProgressRemote(client);
   }
 
   Future<http.Response> _answer(http.Request request) async {
     requests.add(request);
+    if (request.url.path == '/auth/v1/token') {
+      return http.Response(
+        '{"code": "refresh_token_not_found", "msg": "gone"}',
+        refreshStatus!,
+        request: request,
+      );
+    }
+    if (offline case final offline?) throw offline;
     final table = request.url.pathSegments.last;
     // postgrest reads the request back from the response.
     http.Response reply(String body, int status) =>
@@ -279,6 +327,68 @@ void main() {
     expect(server.writes, isEmpty);
   });
 
+  test('without a session the student is gone, and nothing is '
+      'requested', () async {
+    final server = _Server(session: false);
+
+    await expectLater(
+      server.remote().push(StudentProgress.empty),
+      throwsA(isA<NoStudentException>()),
+    );
+    expect(server.requests, isEmpty);
+  });
+
+  test('a refused token refresh means the student is gone, and the database '
+      'is not asked', () async {
+    final server = _Server(expired: true, refreshStatus: 400);
+
+    await expectLater(
+      server.remote().push(StudentProgress.empty),
+      throwsA(isA<NoStudentException>()),
+    );
+    expect(server.requests.map((request) => request.url.path), [
+      '/auth/v1/token',
+    ]);
+  });
+
+  test('a token refresh the server fails to answer is not a gone '
+      'student', () async {
+    // Retried for some seconds before giving up.
+    final server = _Server(expired: true, refreshStatus: 500);
+
+    await expectLater(
+      server.remote().push(StudentProgress.empty),
+      throwsA(
+        isA<Exception>().having(
+          (error) => error is NoStudentException,
+          'NoStudentException',
+          isFalse,
+        ),
+      ),
+    );
+  });
+
+  for (final error in <Exception>[
+    const SocketException('network is down'),
+    TimeoutException('no answer'),
+    http.ClientException('connection closed'),
+  ]) {
+    test('a ${error.runtimeType} is not a gone student', () async {
+      final server = _Server(offline: error);
+
+      await expectLater(
+        server.remote().push(StudentProgress.empty),
+        throwsA(
+          isA<Exception>().having(
+            (error) => error is NoStudentException,
+            'NoStudentException',
+            isFalse,
+          ),
+        ),
+      );
+    });
+  }
+
   for (final request in [
     'GET students',
     'POST lesson_progress',
@@ -298,7 +408,13 @@ void main() {
             keptMedals: {const PerfectLessonMedal()},
           ),
         ),
-        throwsA(isA<Exception>()),
+        throwsA(
+          isA<Exception>().having(
+            (error) => error is NoStudentException,
+            'NoStudentException',
+            isFalse,
+          ),
+        ),
       );
     });
   }
@@ -406,6 +522,7 @@ final class _FlakyServer {
       ),
     );
     addTearDown(client.dispose);
+    _signIn(client);
     return SupabaseProgressRemote(client);
   }
 

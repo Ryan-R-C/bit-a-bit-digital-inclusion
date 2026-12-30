@@ -1,5 +1,7 @@
 import 'package:domain/domain.dart';
 
+import 'supabase_progress_remote.dart';
+
 /// Runs the progress sync (RN-34 and RN-35) whenever something triggers it,
 /// one run at a time.
 ///
@@ -9,6 +11,7 @@ final class ProgressSyncRunner {
   ProgressSyncRunner({
     required this.load,
     required this.onSent,
+    required this.onStudentGone,
     this.timeout = const Duration(minutes: 1),
   });
 
@@ -18,6 +21,10 @@ final class ProgressSyncRunner {
   /// Called after the server progress was saved on the device (a send or a
   /// fetch).
   final Future<void> Function() onSent;
+
+  /// Called after a run found that the server no longer has the student of
+  /// this device.
+  final Future<void> Function() onStudentGone;
 
   /// How long a push may take before it counts as failed, so a request that
   /// never answers does not block the runs that come after it.
@@ -59,24 +66,35 @@ final class ProgressSyncRunner {
 
   Future<void> _runOnce({required bool fetch}) async {
     final sync = await load();
+    final remote = _WatchedRemote(sync.remote, timeout);
     final outcome = await ProgressSync(
       repository: sync.repository,
       queue: sync.queue,
-      remote: _TimedRemote(sync.remote, timeout),
+      remote: remote,
     ).run(fetch: fetch);
     if (outcome == SyncOutcome.sent || outcome == SyncOutcome.fetched) {
       await onSent();
     }
+    if (remote.studentGone) await onStudentGone();
   }
 }
 
-final class _TimedRemote implements ProgressRemote {
-  const _TimedRemote(this._remote, this._timeout);
+/// Gives up on a push that takes too long, and notes a student the server no
+/// longer has, which [ProgressSync] only reports as a failure.
+final class _WatchedRemote implements ProgressRemote {
+  _WatchedRemote(this._remote, this._timeout);
 
   final ProgressRemote _remote;
   final Duration _timeout;
+  bool studentGone = false;
 
   @override
-  Future<StudentProgress> push(StudentProgress progress) =>
-      _remote.push(progress).timeout(_timeout);
+  Future<StudentProgress> push(StudentProgress progress) async {
+    try {
+      return await _remote.push(progress).timeout(_timeout);
+    } on NoStudentException {
+      studentGone = true;
+      rethrow;
+    }
+  }
 }
