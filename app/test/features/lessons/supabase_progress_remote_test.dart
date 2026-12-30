@@ -1,10 +1,13 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:app/features/lessons/data/supabase_progress_remote.dart';
+import 'package:data/data.dart';
 import 'package:domain/domain.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:sembast/sembast_memory.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 const _studentId = '00000000-0000-0000-0000-0000000000d1';
@@ -203,5 +206,137 @@ void main() {
         throwsA(isA<Exception>()),
       );
     });
+  }
+
+  group('RN-34 a dropping network', () {
+    late _FlakyServer server;
+    late LocalProgressRepository repository;
+    late LocalSyncQueue queue;
+
+    setUp(() async {
+      server = _FlakyServer();
+      final db = await newDatabaseFactoryMemory().openDatabase('drop.db');
+      repository = LocalProgressRepository(db);
+      queue = LocalSyncQueue(db);
+    });
+
+    final waiting = StudentProgress(
+      lessons: [
+        LessonProgress(
+          moduleId: 'history',
+          lessonId: 'abacus',
+          best: LessonScore(correctCount: 3, questionCount: 4),
+          completed: true,
+          maxCorrectCount: 3,
+        ),
+      ],
+    );
+
+    Future<SyncOutcome> sync(SupabaseProgressRemote remote) => ProgressSync(
+      repository: repository,
+      queue: queue,
+      remote: remote,
+    ).run();
+
+    Future<void> seed() async {
+      await repository.save(waiting);
+      await queue.enqueue(waiting);
+    }
+
+    for (final error in <Exception>[
+      const SocketException('network is down'),
+      http.ClientException('connection closed'),
+    ]) {
+      test('${error.runtimeType} on the upsert fails the push and keeps the '
+          'queue', () async {
+        await seed();
+        server.drop = ('POST lesson_progress', error);
+        final remote = server.remote();
+
+        await expectLater(remote.push(waiting), throwsA(isA<Exception>()));
+        expect(await sync(remote), SyncOutcome.failed);
+        expect(await queue.pending(), waiting);
+        expect(await repository.load(), waiting);
+        expect(server.rows, isEmpty);
+
+        server.drop = null;
+        expect(await sync(remote), SyncOutcome.sent);
+        expect(await queue.pending(), isNull);
+        expect(await repository.load(), waiting);
+      });
+    }
+
+    test('when only the select fails after the upsert, the next push sends '
+        'the same rows and the result is right', () async {
+      await seed();
+      server.drop = (
+        'GET lesson_progress',
+        http.ClientException('connection closed'),
+      );
+      // Without the client's own retries, which wait seconds in between.
+      final remote = server.remote(retry: false);
+
+      expect(await sync(remote), SyncOutcome.failed);
+      expect(server.rows, hasLength(1));
+      expect(await queue.pending(), waiting);
+
+      server.drop = null;
+      expect(await sync(remote), SyncOutcome.sent);
+      expect(server.upserts, hasLength(2));
+      expect(server.upserts.last, server.upserts.first);
+      expect(server.rows, hasLength(1));
+      expect(await repository.load(), waiting);
+      expect(await queue.pending(), isNull);
+    });
+  });
+}
+
+/// Keeps what is upserted, one row per lesson, and drops the connection on
+/// one method and table while [drop] is set.
+final class _FlakyServer {
+  (String, Exception)? drop;
+  final rows = <Object?, Map<String, Object?>>{};
+  final upserts = <String>[];
+
+  SupabaseProgressRemote remote({bool retry = true}) {
+    final client = SupabaseClient(
+      'https://example.supabase.co',
+      'test-key',
+      httpClient: MockClient(_answer),
+      postgrestOptions: PostgrestClientOptions(retryEnabled: retry),
+      authOptions: const AuthClientOptions(
+        autoRefreshToken: false,
+        authFlowType: AuthFlowType.implicit,
+      ),
+    );
+    addTearDown(client.dispose);
+    return SupabaseProgressRemote(client);
+  }
+
+  Future<http.Response> _answer(http.Request request) async {
+    final table = request.url.pathSegments.last;
+    if (drop case (final call, final error)
+        when call == '${request.method} $table') {
+      throw error;
+    }
+    http.Response reply(Object? body, [int status = 200]) => http.Response(
+      body == null ? '' : jsonEncode(body),
+      status,
+      request: request,
+    );
+    if (request.method == 'POST') {
+      upserts.add(request.body);
+      for (final row in jsonDecode(request.body) as List<Object?>) {
+        final fields = row! as Map<String, Object?>;
+        rows[fields['lesson_id']] = fields;
+      }
+      return reply(null, 201);
+    }
+    if (table == 'students') {
+      return reply([
+        {'id': _studentId},
+      ]);
+    }
+    return reply(rows.values.toList());
   }
 }
