@@ -9,7 +9,7 @@
 - [ ] Modo de apresentação para aula com projetor (texto grande, sem dados de alunos na tela).
 - [ ] Enviar a fila de sincronização ao servidor quando a rede voltar; conflito "vale o maior progresso"; reenvio idempotente. O caso de uso no domínio (#68, na `main`) e a mescla no banco (#69, no #72); o cliente do Supabase e a entrada do aluno (#73), o envio ao servidor (#74) e a sincronização ligada no app, com busca no início, na entrada e na volta ao app (#75, RN-51), em PRs abertos.
 - [ ] Meta coletiva da turma (sem ranking individual).
-- [ ] Testes de sincronização com rede caindo e com dois aparelhos.
+- [ ] Testes de sincronização com rede caindo e com dois aparelhos. Feitos no #84 (aberto, sobre o #83, que guarda as medalhas no servidor): passaram no código atual, sem defeito encontrado.
 
 ## Critério de pronto
 
