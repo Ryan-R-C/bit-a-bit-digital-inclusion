@@ -1,23 +1,19 @@
 # Status — Bit a Bit
 
-Updated: 2026-12-25, after the fourth autonomous window (morning, São Paulo) (the old "Estado atual" is in `docs/memoria/historico-estado.md`).
+Updated: 2026-12-30, after Ryan merged the stage 14 stack (the old "Estado atual" is in `docs/memoria/historico-estado.md`).
 
 ## Where we are
 
-- On `main`: stages 0, 1, 4, 5a, 5b, 5c, 6, 7, 8, 9, 10, 13, 15 and 16 done; stage 2 and stage 17 partly done (the site is on `main`, not live). Stage 11 up to #64, stage 12 up to #67 (via #65 and #71), and stage 14's sync use case (#68) are on `main`. Status of each stage: `docs/plano/README.md`. Stage 14, open as one stack with green CI on each PR. Merge in this order, and only once each base is `main` (I switch the next base right after each merge):
-  1. [#72](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/72) brings #69 (progress never goes back on the server) and #70 (the previous STATUS) to `main`.
-  2. [#73](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/73) Supabase client and student entry through `join_classroom`; INTERNET permission in the release APK.
-  3. [#74](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/74) progress sent to the server (upsert migration).
-  4. [#75](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/75) sync running in the app; fetch on start, entry and resume (RN-51).
-  5. [#76](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/76) teacher sign-in ("Sou professor") and class list.
-  6. [#77](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/77) create a class and show its code.
-  7. [#78](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/78) class screen: students' progress, device change, removal.
-  8. [#79](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/79) class modules, deleting a class, the 7-day warning. Then this STATUS.
+- On `main`: stages 0, 1, 4, 5a, 5b, 5c, 6, 7, 8, 9, 10, 13, 15 and 16 done; stage 2 and stage 17 partly done (the site is on `main`, not live). Stage 11 up to #64, stage 12 up to #67, and stage 14 up to #72 are on `main`. Status of each stage: `docs/plano/README.md`.
+- On 25/12, #73 to #80 were merged into the stack's branches instead of `main`. [#82](https://github.com/Ryan-R-C/bit-a-bit-digital-inclusion/pull/82) brings them to `main` with no new code (only this STATUS and a merge of `main`):
+  - #73 Supabase client and student entry; INTERNET permission in the release APK. #74 progress sent to the server. #75 sync in the app, with fetch on start, entry and resume (RN-51).
+  - #76 teacher sign-in ("Sou professor") and class list. #77 create a class and its code. #78 class screen: progress, device change, removal. #79 modules, deleting a class, the 7-day warning. #80 the previous STATUS.
 - Decided by Ryan on 24–25/12 (in `docs/memoria/README.md`): `supabase_flutter`; the connection message; 1-minute push timeout; "Sou professor" link; no teacher sign-in with a student on the device; classes may start with no modules; #76's texts. Nothing was run against a real Supabase project yet (`docs/backend.md`).
+- The autonomous rotation ended on 27/12 (its routine is turned off).
 
 ## Next step (just one)
 
-- Ryan reviews the texts of #77, #78 and #79 and merges the stack in order.
+- Ryan merges #82; then he reviews the texts of #77 to #79 (now in the app) and answers the stage 14 questions below.
 
 ## Waiting on Ryan
 
