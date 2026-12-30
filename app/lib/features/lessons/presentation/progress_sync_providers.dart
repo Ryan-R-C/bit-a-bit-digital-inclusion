@@ -26,6 +26,7 @@ final progressSyncProvider = Provider<ProgressSyncRunner?>((ref) {
       remote: remote,
     ),
     onSent: () => ref.read(progressProvider.notifier).refreshFromDevice(),
-    onStudentGone: () => ref.read(sessionProvider.notifier).leave(),
+    onStudentGone: (confirmed) =>
+        ref.read(sessionProvider.notifier).leave(confirmed: confirmed),
   );
 });

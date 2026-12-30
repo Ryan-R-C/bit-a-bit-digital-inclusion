@@ -19,26 +19,48 @@ class SessionNotifier extends AsyncNotifier<Student?> {
   Future<Student?> build() async =>
       (await ref.watch(studentStoreProvider.future)).load();
 
+  /// Progress left by a student who was not confirmed gone stays for them
+  /// (same nickname, ignoring case, in the same class) and is deleted before
+  /// anyone else starts.
   Future<void> joined(Student student) async {
-    await (await ref.read(studentStoreProvider.future)).save(student);
-    ref.read(progressProvider.notifier).reopen();
+    final store = await ref.read(studentStoreProvider.future);
+    final progress = ref.read(progressProvider.notifier);
+    final previous = await store.previous();
+    if (previous != null &&
+        (previous.classroomId != student.classroomId ||
+            previous.nickname != student.nickname)) {
+      await progress.wipe();
+    }
+    await store.save(student);
+    await store.setPrevious(null);
+    await progress.reopen();
     ref.read(removedFromClassProvider.notifier).set(false);
     state = AsyncData(student);
   }
 
-  /// Back to the entry screen, because the server no longer has this
-  /// student. Their progress is deleted from the device, which may be shared
-  /// (RN-42); downloaded modules and settings stay. Does nothing with no
-  /// student on the device.
-  Future<void> leave() =>
-      _leaving ??= _leave().whenComplete(() => _leaving = null);
+  /// Back to the entry screen, because this device has no student on the
+  /// server any more. With [confirmed], the server said they are gone, and
+  /// their progress is deleted from the device, which may be shared (RN-42).
+  /// Otherwise it stays, hidden, until the next [joined]. Downloaded modules
+  /// and settings stay either way. Does nothing with no student on the
+  /// device.
+  Future<void> leave({required bool confirmed}) =>
+      _leaving ??= _leave(confirmed).whenComplete(() => _leaving = null);
 
-  Future<void> _leave() async {
+  Future<void> _leave(bool confirmed) async {
     final store = await ref.read(studentStoreProvider.future);
-    if (await store.load() == null) return;
+    final student = await store.load();
+    if (student == null) return;
     // The student goes last: if the app closes in between, the next sync
     // finds them gone again and finishes.
-    await ref.read(progressProvider.notifier).wipe();
+    final progress = ref.read(progressProvider.notifier);
+    if (confirmed) {
+      await progress.wipe();
+      await store.setPrevious(null);
+    } else {
+      await store.setPrevious(student);
+      await progress.close();
+    }
     ref.invalidate(attemptGainProvider);
     await store.clear();
     final signingOut = ref.read(classroomGatewayProvider).leave();

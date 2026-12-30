@@ -25,6 +25,12 @@ final class _MemoryStudentStore implements StudentStore {
 
   @override
   Future<void> clear() async => saved = null;
+
+  @override
+  Future<Student?> previous() async => null;
+
+  @override
+  Future<void> setPrevious(Student? student) async {}
 }
 
 final class _FakeGateway implements ClassroomGateway {

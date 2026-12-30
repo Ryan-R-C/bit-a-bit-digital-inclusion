@@ -1,14 +1,21 @@
 import 'package:domain/domain.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// The session is not linked to a student, or there is no session left: the
-/// student was removed, their class was deleted or they moved to another
-/// device (RN-41, RN-42, RN-51). There is nowhere to send the progress.
+/// The session is not linked to a student, or there is no session left.
+/// There is nowhere to send the progress.
 final class NoStudentException implements Exception {
-  const NoStudentException();
+  const NoStudentException({required this.confirmed});
+
+  /// Whether the server said the student is gone: they were removed, their
+  /// class was deleted or they moved to another device (RN-41, RN-42,
+  /// RN-51). When false, the session was lost and the student may still
+  /// exist.
+  final bool confirmed;
 
   @override
-  String toString() => 'NoStudentException: the session has no student.';
+  String toString() =>
+      'NoStudentException: the session has no student '
+      '(confirmed: $confirmed).';
 }
 
 /// The server side of the progress sync, on the `lesson_progress` and
@@ -62,21 +69,40 @@ final class SupabaseProgressRemote implements ProgressRemote {
   Future<String> _studentId() async {
     await _requireSession();
     final students = await _client.from('students').select('id');
-    if (students.length != 1) throw const NoStudentException();
+    if (students.length != 1) {
+      // No row for a live session: the student was deleted.
+      throw NoStudentException(confirmed: students.isEmpty);
+    }
     return students.single['id'] as String;
   }
 
   /// The server deletes the session of a student it removes, so the token
   /// refresh is refused and the client signs out. A refresh that could not
   /// reach the server keeps the session, and its error is thrown.
+  ///
+  /// The client also signs out on any other refusal, such as too many
+  /// requests, and a session it dropped before this call comes with no
+  /// reason: neither confirms that the student is gone.
   Future<void> _requireSession() async {
+    var confirmed = false;
     try {
       await _client.auth.getSession();
-    } on AuthException {
+    } on AuthException catch (error) {
       if (_client.auth.currentSession != null) rethrow;
+      confirmed = error is AuthApiException && _goneCodes.contains(error.code);
     }
-    if (_client.auth.currentSession == null) throw const NoStudentException();
+    if (_client.auth.currentSession == null) {
+      throw NoStudentException(confirmed: confirmed);
+    }
   }
+
+  /// What the refresh answers once the server has deleted the session of a
+  /// student.
+  static const _goneCodes = {
+    'refresh_token_not_found',
+    'session_not_found',
+    'user_not_found',
+  };
 
   static const _progressTable = 'lesson_progress';
   static const _medalsTable = 'kept_medals';

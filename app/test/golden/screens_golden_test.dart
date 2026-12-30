@@ -254,4 +254,10 @@ final class _NoStudent implements StudentStore {
 
   @override
   Future<void> clear() async {}
+
+  @override
+  Future<Student?> previous() async => null;
+
+  @override
+  Future<void> setPrevious(Student? student) async {}
 }

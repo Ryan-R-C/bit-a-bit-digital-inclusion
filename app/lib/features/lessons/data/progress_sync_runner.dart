@@ -23,8 +23,8 @@ final class ProgressSyncRunner {
   final Future<void> Function() onSent;
 
   /// Called after a run found that the server no longer has the student of
-  /// this device.
-  final Future<void> Function() onStudentGone;
+  /// this device; `confirmed` as in [NoStudentException.confirmed].
+  final Future<void> Function(bool confirmed) onStudentGone;
 
   /// How long a push may take before it counts as failed, so a request that
   /// never answers does not block the runs that come after it.
@@ -75,7 +75,7 @@ final class ProgressSyncRunner {
     if (outcome == SyncOutcome.sent || outcome == SyncOutcome.fetched) {
       await onSent();
     }
-    if (remote.studentGone) await onStudentGone();
+    if (remote.gone case final gone?) await onStudentGone(gone.confirmed);
   }
 }
 
@@ -86,14 +86,14 @@ final class _WatchedRemote implements ProgressRemote {
 
   final ProgressRemote _remote;
   final Duration _timeout;
-  bool studentGone = false;
+  NoStudentException? gone;
 
   @override
   Future<StudentProgress> push(StudentProgress progress) async {
     try {
       return await _remote.push(progress).timeout(_timeout);
-    } on NoStudentException {
-      studentGone = true;
+    } on NoStudentException catch (error) {
+      gone = error;
       rethrow;
     }
   }

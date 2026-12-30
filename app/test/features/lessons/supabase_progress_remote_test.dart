@@ -47,6 +47,7 @@ final class _Server {
     this.session = true,
     this.expired = false,
     this.refreshStatus,
+    this.refreshCode = 'refresh_token_not_found',
     this.offline,
   });
 
@@ -54,8 +55,10 @@ final class _Server {
   final bool session;
   final bool expired;
 
-  /// What the token refresh answers, when the session has expired.
+  /// What the token refresh answers, when the session has expired, and the
+  /// error code in its body.
   final int? refreshStatus;
+  final String refreshCode;
 
   /// What every request to the database throws.
   final Exception? offline;
@@ -91,8 +94,9 @@ final class _Server {
     requests.add(request);
     if (request.url.path == '/auth/v1/token') {
       return http.Response(
-        '{"code": "refresh_token_not_found", "msg": "gone"}',
+        jsonEncode({'code': refreshCode, 'message': 'refused'}),
         refreshStatus!,
+        headers: {'x-supabase-api-version': '2024-01-01'},
         request: request,
       );
     }
@@ -116,6 +120,9 @@ final class _Server {
   Iterable<http.Request> get writes =>
       requests.where((request) => request.method != 'GET');
 }
+
+Matcher _noStudent({required bool confirmed}) => isA<NoStudentException>()
+    .having((error) => error.confirmed, 'confirmed', confirmed);
 
 Map<String, Object?> _medal(String kind, [String moduleId = '']) => {
   'student_id': _studentId,
@@ -322,34 +329,49 @@ void main() {
 
     await expectLater(
       server.remote().push(StudentProgress.empty),
-      throwsA(isA<NoStudentException>()),
+      throwsA(_noStudent(confirmed: true)),
     );
     expect(server.writes, isEmpty);
   });
 
-  test('without a session the student is gone, and nothing is '
+  test('without a session the student is gone, unconfirmed, and nothing is '
       'requested', () async {
     final server = _Server(session: false);
 
     await expectLater(
       server.remote().push(StudentProgress.empty),
-      throwsA(isA<NoStudentException>()),
+      throwsA(_noStudent(confirmed: false)),
     );
     expect(server.requests, isEmpty);
   });
 
-  test('a refused token refresh means the student is gone, and the database '
-      'is not asked', () async {
-    final server = _Server(expired: true, refreshStatus: 400);
+  for (final (status, code, confirmed) in [
+    (400, 'refresh_token_not_found', true),
+    (400, 'session_not_found', true),
+    (404, 'user_not_found', true),
+    (429, 'over_request_rate_limit', false),
+    (400, 'refresh_token_already_used', false),
+    (400, 'session_expired', false),
+    (403, 'something_else', false),
+  ]) {
+    test('a token refresh refused with $code is a gone student, '
+        '${confirmed ? 'confirmed' : 'unconfirmed'}, and the database is not '
+        'asked', () async {
+      final server = _Server(
+        expired: true,
+        refreshStatus: status,
+        refreshCode: code,
+      );
 
-    await expectLater(
-      server.remote().push(StudentProgress.empty),
-      throwsA(isA<NoStudentException>()),
-    );
-    expect(server.requests.map((request) => request.url.path), [
-      '/auth/v1/token',
-    ]);
-  });
+      await expectLater(
+        server.remote().push(StudentProgress.empty),
+        throwsA(_noStudent(confirmed: confirmed)),
+      );
+      expect(server.requests.map((request) => request.url.path), [
+        '/auth/v1/token',
+      ]);
+    });
+  }
 
   test('a token refresh the server fails to answer is not a gone '
       'student', () async {

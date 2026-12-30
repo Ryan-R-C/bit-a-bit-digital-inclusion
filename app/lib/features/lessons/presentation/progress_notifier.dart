@@ -52,8 +52,18 @@ class ProgressNotifier extends AsyncNotifier<StudentProgress> {
     });
   }
 
-  /// Deletes the progress of the student who left this device, with what
-  /// waits to be sent. Nothing is recorded until [reopen].
+  /// Takes the progress out of memory, leaving it on the device. Nothing is
+  /// recorded until [reopen].
+  Future<void> close() {
+    _closed = true;
+    return _inOrder(() async {
+      await future;
+      state = AsyncData(StudentProgress.empty);
+    });
+  }
+
+  /// Deletes the progress on the device, with what waits to be sent.
+  /// Nothing is recorded until [reopen].
   Future<void> wipe() {
     _closed = true;
     return _inOrder(() async {
@@ -68,8 +78,13 @@ class ProgressNotifier extends AsyncNotifier<StudentProgress> {
     });
   }
 
-  /// A student is on the device again.
-  void reopen() => _closed = false;
+  /// A student is on the device again: shows what is saved on it.
+  Future<void> reopen() => _inOrder(() async {
+    await future;
+    final repository = await ref.read(progressRepositoryProvider.future);
+    state = AsyncData(await repository.load());
+    _closed = false;
+  });
 
   /// Brings in what the sync saved on the device, recalculating the medals
   /// from the merged result (RN-35). It came from the server, so it is not

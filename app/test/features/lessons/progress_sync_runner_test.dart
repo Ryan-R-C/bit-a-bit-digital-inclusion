@@ -293,7 +293,7 @@ void main() {
         remote: remote,
       ),
       onSent: () async => sent++,
-      onStudentGone: () async => fail('a timeout is not a gone student'),
+      onStudentGone: (_) async => fail('a timeout is not a gone student'),
       timeout: const Duration(milliseconds: 10),
     );
 
@@ -318,23 +318,28 @@ void main() {
         remote: remote,
       ),
       onSent: () async => events.add('sent'),
-      onStudentGone: () async => events.add('gone'),
+      onStudentGone: (confirmed) async =>
+          events.add('gone, confirmed: $confirmed'),
     );
     return (runner, events);
   }
 
-  for (final fetch in [false, true]) {
-    test('a student gone from the server is reported once, '
-        '${fetch ? 'on a fetch' : 'on a send'}', () async {
-      final remote = _FakeRemote()..failure = const NoStudentException();
-      final c = container();
-      if (!fetch) await seed(c, _completed('l1'));
-      final (runner, events) = await watched(c, remote);
+  for (final (fetch, confirmed) in [(false, true), (true, false)]) {
+    test(
+      'a student gone from the server is reported once, '
+      '${fetch ? 'on a fetch' : 'on a send'}, confirmed: $confirmed',
+      () async {
+        final remote = _FakeRemote()
+          ..failure = NoStudentException(confirmed: confirmed);
+        final c = container();
+        if (!fetch) await seed(c, _completed('l1'));
+        final (runner, events) = await watched(c, remote);
 
-      await runner.run(fetch: fetch);
+        await runner.run(fetch: fetch);
 
-      expect(events, ['gone']);
-    });
+        expect(events, ['gone, confirmed: $confirmed']);
+      },
+    );
   }
 
   for (final error in <Exception>[

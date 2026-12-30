@@ -2,7 +2,10 @@ import 'dart:async';
 
 import 'package:app/app.dart';
 import 'package:app/features/classroom/data/student_store.dart';
+import 'package:app/features/classroom/data/teacher_gateway.dart';
 import 'package:app/features/classroom/presentation/enter_class_screen.dart';
+import 'package:app/features/classroom/presentation/session.dart';
+import 'package:app/features/classroom/presentation/teacher_session.dart';
 import 'package:app/features/lessons/data/supabase_progress_remote.dart';
 import 'package:app/features/lessons/presentation/progress_sync_providers.dart';
 import 'package:domain/domain.dart';
@@ -26,7 +29,7 @@ final class _GoneRemote implements ProgressRemote {
   @override
   Future<StudentProgress> push(StudentProgress progress) async {
     await answer.future;
-    if (gone) throw const NoStudentException();
+    if (gone) throw const NoStudentException(confirmed: true);
     return progress;
   }
 }
@@ -101,6 +104,33 @@ void main() {
     // The new student starts on the first tab.
     expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, 0);
     handle.dispose();
+  });
+
+  testWidgets('the notice is gone once a teacher signs in', (tester) async {
+    final remote = _GoneRemote()..answer.complete();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          studentStoreProvider.overrideWith((ref) async => _joinedStore()),
+          progressRemoteProvider.overrideWithValue(remote),
+          teacherGatewayProvider.overrideWithValue(FakeTeacherGateway()),
+          ...emptyDeviceOverrides(),
+        ],
+        child: const App(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(_notice), findsOneWidget);
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(EnterClassScreen)),
+    );
+
+    await container
+        .read(teacherSessionProvider.notifier)
+        .signIn('teacher@school.example', 'secret');
+    await tester.pumpAndSettle();
+
+    expect(container.read(removedFromClassProvider), isFalse);
   });
 
   testWidgets('the entry screen of a new device has no notice', (tester) async {
