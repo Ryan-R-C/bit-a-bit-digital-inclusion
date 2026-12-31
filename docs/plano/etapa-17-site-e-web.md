@@ -9,7 +9,7 @@
 - [ ] Build web do app servido em `/app`, com cache para funcionar depois do primeiro acesso; testar os modos JavaScript e WebAssembly. Feito no PR do branch `etapa-17/web-app-offline`: o app abre sem rede depois da primeira visita, sob `/app/`, conferido em JavaScript e WebAssembly no Chromium (`docs/web.md`); Firefox, Safari e os computadores do laboratório não foram testados. A hospedagem espera a decisão 12.
 - [ ] Hospedagem estática e deploy pelo CI.
 - [ ] Lighthouse (acessibilidade e desempenho) no site e no app; teste com leitor de tela na web e registro das limitações. Lighthouse e árvore de acessibilidade medidos localmente no branch `etapa-17/lighthouse` (`docs/lighthouse.md`); falta o teste com NVDA/TalkBack.
-- [ ] Roteiro para testar nos computadores do laboratório (navegador e versão, tempo de carga, uso offline) e registro do resultado.
+- [ ] Roteiro para testar nos computadores do laboratório (navegador e versão, tempo de carga, uso offline) e registro do resultado. Roteiro escrito em `docs/lab-test-script.md` (em inglês, pela regra 7 do `CLAUDE.md`); falta executar na escola e registrar o resultado na memória. Quem executa, o endereço (precisa de HTTPS para o uso offline) e a autorização da escola ficam com o Ryan.
 
 ## Andamento
 

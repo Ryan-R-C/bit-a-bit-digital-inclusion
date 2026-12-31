@@ -105,6 +105,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - Etapa 14 (stack #72 to #79, open on 25/12): medals stored on the server, the class goal (RN-32, open), the presentation mode, sync tests with two devices against a real project, and what a removed student's device does (it keeps the saved student today; question in #78).
 - Jurídico: RN-51 e o que o Supabase registra por conta própria (IP no log de autenticação), para a política de privacidade.
 - "Em qual lição os alunos desistem", só agregado por turma (RN-45): registrar o início da tentativa à parte, na etapa 21 (o domínio descarta a tentativa abandonada).
+- **With Ryan (stage 17):** lab computers shared between students. A student has no way to leave the app, so the next student on the same computer may see the previous one's trail, nickname and progress, against RN-03. Also open: who runs `docs/lab-test-script.md`, from which address (offline use needs HTTPS), and the school's authorization.
 
 ## Índice das etapas
 
