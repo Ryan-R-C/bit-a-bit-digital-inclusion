@@ -125,6 +125,24 @@ void main() {
     expect(c.read(removedFromClassProvider), isTrue);
   });
 
+  test('signing out deletes the student, the progress and the queue, keeps '
+      'the content and the settings, and shows no notice', () async {
+    final c = container();
+    await c.read(sessionProvider.future);
+
+    await c.read(sessionProvider.notifier).signOut();
+
+    expect(await saved(), isNull);
+    expect(await stored(), StudentProgress.empty);
+    expect(await queued(), isNull);
+    expect(gateway.left, 1);
+    expect(c.read(sessionProvider).value, isNull);
+    expect(c.read(removedFromClassProvider), isFalse);
+    for (final MapEntry(:key, :value) in _kept.entries) {
+      expect(await _records.record(key).get(storage.db), value, reason: key);
+    }
+  });
+
   test('leaving keeps the downloaded content and the settings', () async {
     final c = container();
 

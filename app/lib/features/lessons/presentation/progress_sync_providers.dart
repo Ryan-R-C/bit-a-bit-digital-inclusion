@@ -30,3 +30,14 @@ final progressSyncProvider = Provider<ProgressSyncRunner?>((ref) {
         ref.read(sessionProvider.notifier).leave(confirmed: confirmed),
   );
 });
+
+/// Tries to send what waits on the device before the student signs out,
+/// and says whether nothing is left that the server lacks. False with no
+/// server, or when the send failed (offline, for instance).
+final sendBeforeSignOutProvider = Provider<Future<bool> Function()>(
+  (ref) => () async {
+    await ref.read(progressSyncProvider)?.run();
+    final queue = await ref.read(syncQueueProvider.future);
+    return await queue.pending() == null;
+  },
+);

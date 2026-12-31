@@ -44,10 +44,23 @@ class SessionNotifier extends AsyncNotifier<Student?> {
   /// Otherwise it stays, hidden, until the next [joined]. Downloaded modules
   /// and settings stay either way. Does nothing with no student on the
   /// device.
-  Future<void> leave({required bool confirmed}) =>
-      _leaving ??= _leave(confirmed).whenComplete(() => _leaving = null);
+  Future<void> leave({required bool confirmed}) => _leaving ??= _leave(
+    confirmed: confirmed,
+    removed: true,
+  ).whenComplete(() => _leaving = null);
 
-  Future<void> _leave(bool confirmed) async {
+  /// The student chose to leave ("Sair", for a shared computer): back to the
+  /// entry screen, with their progress deleted from the device as in
+  /// [leave] when confirmed, and no notice. The server keeps their progress;
+  /// to come back with the same nickname, here or on another device, the
+  /// teacher allows a change of device (RN-51). Send what is waiting first
+  /// (see `sendBeforeSignOutProvider`): what was not sent is lost.
+  Future<void> signOut() => _leaving ??= _leave(
+    confirmed: true,
+    removed: false,
+  ).whenComplete(() => _leaving = null);
+
+  Future<void> _leave({required bool confirmed, required bool removed}) async {
     final store = await ref.read(studentStoreProvider.future);
     final student = await store.load();
     if (student == null) return;
@@ -64,7 +77,7 @@ class SessionNotifier extends AsyncNotifier<Student?> {
     ref.invalidate(attemptGainProvider);
     await store.clear();
     final signingOut = ref.read(classroomGatewayProvider).leave();
-    ref.read(removedFromClassProvider.notifier).set(true);
+    ref.read(removedFromClassProvider.notifier).set(removed);
     state = const AsyncData(null);
     await signingOut;
   }

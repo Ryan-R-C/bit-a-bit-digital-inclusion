@@ -59,6 +59,7 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 25/12/2026 | The teacher enters through a "Sou professor" link on the student entry screen (shown only when Supabase is configured); no teacher sign-in while a student is on the device, since Supabase keeps one session per device | A teacher sign-in would drop the student's anonymous session | Ryan, etapa 14 (#76) |
 | 25/12/2026 | A class can be created with no modules; the teacher picks them later on the class screen | The catalog is empty until the modules are reviewed | Ryan, etapa 14 (#77) |
 | 30/12/2026 | Aluno que não existe mais no servidor (removido, turma apagada ou troca de aparelho liberada): o aparelho volta à tela de entrada e apaga o progresso guardado nele; os módulos baixados ficam. Se o servidor não confirma (sessão perdida por outro motivo), o progresso fica escondido até a próxima entrada: fica se o mesmo apelido entrar na mesma turma e é apagado se for outro aluno | O servidor já apagou o progresso (RN-42), os computadores do laboratório são compartilhados, e um aluno que ainda está na turma não perde o que não foi enviado | Ryan, ao revisar o #78 |
+| 31/12/2026 | Botão "Sair" para o aluno, na Trilha, para o computador compartilhado do laboratório (RN-03): pergunta antes, tenta enviar o que está na fila e volta à tela de entrada apagando o progresso do aparelho, sem aviso de remoção. Para voltar com o mesmo apelido, neste ou em outro aparelho, o professor libera a troca de aparelho a cada vez (RN-51). Sem conexão e com progresso não enviado, o app avisa que essa parte será perdida e sai se o aluno confirmar | Sem saída, o próximo aluno via a trilha do anterior | Ryan, 31/12/2026, entre três caminhos (guardar no computador, liberação a cada volta, sem botão) e três para o progresso não enviado |
 
 As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
 
@@ -105,7 +106,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - Etapa 14 (stack #72 to #79, open on 25/12): medals stored on the server, the class goal (RN-32, open), the presentation mode, sync tests with two devices against a real project, and what a removed student's device does (it keeps the saved student today; question in #78).
 - Jurídico: RN-51 e o que o Supabase registra por conta própria (IP no log de autenticação), para a política de privacidade.
 - "Em qual lição os alunos desistem", só agregado por turma (RN-45): registrar o início da tentativa à parte, na etapa 21 (o domínio descarta a tentativa abandonada).
-- **With Ryan (stage 17):** lab computers shared between students. A student has no way to leave the app, so the next student on the same computer may see the previous one's trail, nickname and progress, against RN-03. Also open: who runs `docs/lab-test-script.md`, from which address (offline use needs HTTPS), and the school's authorization.
+- **With Ryan (stage 17):** who runs `docs/lab-test-script.md`, from which address (offline use needs HTTPS), and the school's authorization. Shared lab computers now have the student "Sair" (decision of 31/12); the run checks whether students use it and how long the device changes take the teacher.
 
 ## Índice das etapas
 

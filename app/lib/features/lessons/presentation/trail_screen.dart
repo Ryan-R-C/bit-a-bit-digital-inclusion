@@ -3,6 +3,7 @@ import 'package:domain/domain.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../classroom/presentation/student_sign_out.dart';
 import '../data/data_providers.dart';
 import 'progress_notifier.dart';
 import 'trail_download.dart';
@@ -123,7 +124,10 @@ class _TrailScreenState extends ConsumerState<TrailScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Trilha')),
+      appBar: AppBar(
+        title: const Text('Trilha'),
+        actions: const [StudentSignOutButton()],
+      ),
       body: SafeArea(child: body),
     );
   }

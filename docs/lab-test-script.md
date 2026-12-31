@@ -75,10 +75,10 @@ Mark each step **OK**, **Problem** or **Blocker**, and write down what happened.
 
 ### 5. Another student on the same computer
 
-1. With the test student still in, imagine the next student sits down: open the app as they would.
-2. Write down what they would see (whose trail, nickname or progress).
-
-Students have no way to leave the app themselves. If computers are shared, the next student may see the previous student's trail, which would go against RN-03 ("Nenhum aluno vê o apelido, o progresso ou as respostas de outro aluno"). That is an open question for Ryan. This step only records what happens.
+1. With the test student still in, tap "Sair" on "Trilha", then "Sair" in the dialog. Expected: the entry screen, with no trail, nickname or progress of the test student.
+2. With the network off, do a lesson, then "Sair". Expected: the warning "Progresso não enviado"; "Cancelar" keeps the student, and "Sair mesmo assim" goes to the entry screen.
+3. Enter again with the same test nickname. Expected: the app refuses it and says to ask the teacher, who must allow a change of device (RN-51). After the teacher does, the same nickname gets its progress back.
+4. Write down whether students remember to tap "Sair" at the end of a class, and how long the teacher spends allowing changes of device at the start of the next one.
 
 ### 6. Keyboard
 
