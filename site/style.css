@@ -78,6 +78,9 @@ table {
     border-collapse: collapse;
     margin: 1rem 0;
 }
+.table-scroll {
+    overflow-x: auto; /* wide tables scroll alone, not the page */
+}
 th, td {
     border: 1px solid #C3CDD6; /* outlineVariant */
     padding: 0.75rem;
