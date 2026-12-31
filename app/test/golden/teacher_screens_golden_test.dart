@@ -5,6 +5,7 @@ import 'package:app/features/classroom/data/student_store.dart';
 import 'package:app/features/classroom/data/teacher_gateway.dart';
 import 'package:app/features/classroom/presentation/catalog_modules.dart';
 import 'package:app/features/classroom/presentation/class_code_screen.dart';
+import 'package:app/features/classroom/presentation/class_dates.dart';
 import 'package:app/features/classroom/presentation/class_modules_screen.dart';
 import 'package:app/features/classroom/presentation/class_screen.dart';
 import 'package:app/features/classroom/presentation/create_class_screen.dart';
@@ -18,8 +19,9 @@ import 'package:material_ui/material_ui.dart';
 import '../support/teacher_fakes.dart';
 import 'golden_support.dart';
 
-/// The teacher screens. Each image is as tall as its page, so nothing that is
-/// reached by scrolling is left out (see `golden_support.dart`).
+/// The teacher screens, their dialogs and the empty and offline home. Each
+/// screen image is as tall as its page, so nothing that is reached by
+/// scrolling is left out (see `golden_support.dart`).
 ///
 /// Update with `flutter test --update-goldens test/golden` and look at the
 /// images before committing.
@@ -43,7 +45,45 @@ void main() {
         _pumpTeacher(tester, ClassScreen(_morningClass), variant),
     'class_modules': (tester, variant) =>
         _pumpTeacher(tester, ClassModulesScreen(_morningClass), variant),
+    'teacher_home_empty': (tester, variant) => _pumpTeacher(
+      tester,
+      const TeacherHomeScreen(),
+      variant,
+      arrange: (gateway) => gateway.list = [],
+    ),
+    'teacher_home_offline': (tester, variant) => _pumpTeacher(
+      tester,
+      const TeacherHomeScreen(),
+      variant,
+      arrange: (gateway) => gateway.classesFailure = Exception('offline'),
+    ),
+    'student_options': _openOptions,
+    'remove_student': (tester, variant) async {
+      await _openOptions(tester, variant);
+      await _tap(tester, find.text('Remover da turma'));
+    },
+    'delete_class': (tester, variant) async {
+      await _pumpTeacher(tester, ClassScreen(_morningClass), variant);
+      await _tap(tester, find.text('Apagar turma'));
+    },
+    // The calendar; with the text at 200%, the text entry.
+    'date_picker': (tester, variant) async {
+      await _pumpTeacher(tester, const CreateClassScreen(), variant);
+      await _tap(tester, find.text('Escolher data'));
+    },
   });
+}
+
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _openOptions(WidgetTester tester, Variant variant) async {
+  await _pumpTeacher(tester, ClassScreen(_morningClass), variant);
+  await _tap(tester, find.byTooltip('Opções de Girassol'));
 }
 
 /// Pumps a teacher screen with a signed-in account, two classes and a catalog
@@ -51,8 +91,9 @@ void main() {
 Future<void> _pumpTeacher(
   WidgetTester tester,
   Widget home,
-  Variant variant,
-) async {
+  Variant variant, {
+  void Function(FakeTeacherGateway gateway)? arrange,
+}) async {
   final gateway = FakeTeacherGateway()
     ..hasTeacherSession = true
     ..list = [_morningClass, _afternoonClass]
@@ -64,10 +105,13 @@ Future<void> _pumpTeacher(
         StudentSummary(id: 's3', nickname: 'Pixel', completedLessons: 5),
       ],
     };
+  arrange?.call(gateway);
   await pumpGolden(tester, home, [
     teacherGatewayProvider.overrideWithValue(gateway),
     studentStoreProvider.overrideWith((ref) async => MemoryStudentStore()),
     catalogModulesProvider.overrideWith((ref) async => _modules),
+    // The picker marks today: 12:00 in São Paulo, 25/12/2026.
+    classClockProvider.overrideWithValue(() => DateTime.utc(2026, 12, 25, 15)),
   ], variant);
   await showWholePage(tester);
 }
