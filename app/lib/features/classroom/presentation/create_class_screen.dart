@@ -62,17 +62,26 @@ class _CreateClassScreenState extends ConsumerState<CreateClassScreen> {
           ? DatePickerEntryMode.inputOnly
           : DatePickerEntryMode.calendar,
       barrierLabel: 'Fechar',
-      builder: (context, child) => Localizations.override(
-        context: context,
-        delegates: const [datePickerPtBrDelegate],
-        // The picker gives its error one line, which cuts it with large text.
-        child: Theme(
-          data: Theme.of(context).copyWith(
-            inputDecorationTheme: const InputDecorationThemeData(
-              errorMaxLines: 4,
+      // The picker names no route, so a screen reader would open it without
+      // saying what it is.
+      builder: (context, child) => Semantics(
+        scopesRoute: true,
+        namesRoute: true,
+        explicitChildNodes: true,
+        label: 'Data de término',
+        child: Localizations.override(
+          context: context,
+          delegates: const [datePickerPtBrDelegate],
+          // The picker gives its error one line, which cuts it with large
+          // text.
+          child: Theme(
+            data: Theme.of(context).copyWith(
+              inputDecorationTheme: const InputDecorationThemeData(
+                errorMaxLines: 4,
+              ),
             ),
+            child: child!,
           ),
-          child: child!,
         ),
       ),
     );
