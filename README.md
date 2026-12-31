@@ -51,6 +51,8 @@ Builds, inside `app/`:
 
 ```bash
 flutter build web --release --no-web-resources-cdn --dart-define=CONTENT_BASE_URL=<address>
+# then, at the root, so that the app opens offline (docs/web.md):
+# tool/web/version_service_worker.py app/build/web
 flutter build apk --debug --dart-define=CONTENT_BASE_URL=<address>   # needs the Android SDK
 ```
 

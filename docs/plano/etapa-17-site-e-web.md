@@ -6,7 +6,7 @@
 ## Tarefas
 
 - [x] Site estático em HTML e CSS, sem JavaScript obrigatório, em `site/`: apresentação, guia do professor, política de privacidade (rascunho para validação jurídica). Feito em rascunho, sem publicar (PR #19).
-- [ ] Build web do app servido em `/app`, com cache para funcionar depois do primeiro acesso; testar os modos JavaScript e WebAssembly.
+- [ ] Build web do app servido em `/app`, com cache para funcionar depois do primeiro acesso; testar os modos JavaScript e WebAssembly. Feito no PR do branch `etapa-17/web-app-offline`: o app abre sem rede depois da primeira visita, sob `/app/`, conferido em JavaScript e WebAssembly no Chromium (`docs/web.md`); Firefox, Safari e os computadores do laboratório não foram testados. A hospedagem espera a decisão 12.
 - [ ] Hospedagem estática e deploy pelo CI.
 - [ ] Lighthouse (acessibilidade e desempenho) no site e no app; teste com leitor de tela na web e registro das limitações.
 - [ ] Roteiro para testar nos computadores do laboratório (navegador e versão, tempo de carga, uso offline) e registro do resultado.
