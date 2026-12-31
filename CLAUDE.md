@@ -8,7 +8,7 @@ This file is the full rule set for agents. `AGENTS.md` is a short summary of it 
 
 Read in this order when you need context:
 
-1. `docs/memoria/README.md`: the project's shared memory (decisions, findings, pitfalls, open items and the index of stages). **Always start there.**
+1. `docs/memoria/README.md`: the project's shared memory (decisions, findings, pitfalls, open items and the index of stages). **Always start there**, with `docs/STATUS.md`. `.claude/MEMORY.md` only points to these two, so every project has its memory in the same place; it holds no status of its own.
 2. `docs/memoria/etapa-NN.md`: what each stage left for the next ones.
 3. `docs/questoes-de-produto.md`: product questions, with the 12 blocking decisions. A copy of the document kept in Claude; do not edit without being asked.
 4. `docs/plano/`: implementation plan per stage (created in stage 0).
@@ -44,11 +44,26 @@ Each item of the "Implementation order" is a stage (`etapa`). Use `/proxima-etap
 3. **Implement** in small slices, test first.
 4. **Verify:** tests, static analysis and formatting (see "Commands").
 5. **Close:** update `docs/STATUS.md`, write `docs/memoria/etapa-NN.md`, update the index and the decisions in `docs/memoria/README.md`, commit and open the stage PR.
-6. **Compact:** ask Ryan to run `/compact`. After compaction, the `SessionStart` hook re-injects `docs/STATUS.md` and the memory; reread the memory before starting the next stage. If the context gets too full in the middle of a stage, run `/registrar-memoria` before compacting.
+6. **Compact:** a session cannot run `/compact` itself, so ask Ryan to run it, with a summary focused on the next step. Cloud sessions also compact on their own when the context fills up. Either way, the memory written in step 5 is what carries over. After compaction, the `SessionStart` hook re-injects `docs/STATUS.md` and the memory; reread the memory before starting the next stage. If the context gets too full in the middle of a stage, run `/registrar-memoria` first.
+
+Talk to Ryan in Portuguese. Decisions are his: list the options, with a recommendation if useful, and never pick one yourself.
+
+### Orchestrator and agent worktrees
+
+The main session coordinates and reviews; subagents implement.
+
+- Each task goes to a subagent in its own git worktree (the Agent tool with `isolation: "worktree"`), on its own branch, stacked on the previous open PR (see "Git and GitHub"). At most two subagents run at a time.
+- The prompt names the task, the base branch, the tests to write first, the commands to run and what not to touch (`ci.yml`, CLAUDE.md, AGENTS.md and settings, unless Ryan asked).
+- The orchestrator reviews the subagent's diff, runs the checks, merges the base branch in if it moved, opens the PR and lists any new screen text for Ryan.
+- Afterwards, remove the worktree (`git worktree remove --force .claude/worktrees/<name>`) and its local `worktree-*` branch. `.claude/worktrees/` is ignored by git.
+- Small changes to docs or memory, and fixes to a PR's CI, can be done by the orchestrator itself.
 
 ## Git and GitHub
 
-- One branch per stage, `etapa-NN/<slug>`, and one PR to `main` per stage. Never push directly to `main` and never merge a PR: Ryan reviews and merges.
+- One branch and one PR per task (stages use `etapa-NN/<slug>`). Never push directly to `main` and never merge a PR: Ryan reviews and merges.
+- **Stacked PRs.** A new PR branches from the branch of the last open PR and uses it as its base. Its description starts with its place in the stack and the merge order (e.g. "Stack: 1 of 2 on top of #90. Merge order: #90, this one, then #92"). Ryan merges one at a time, each only once its base shows `main`.
+- Right after a PR is merged, change the next PR's base to `main` (`gh api -X PATCH repos/{owner}/{repo}/pulls/<n> -f base=main`), merge `origin/main` into its branch (no rebase, no force push) and update the stack lines of the PRs that are still open. If a PR was merged into a stack branch instead of `main`, open a rescue PR from the top of the stack to `main`.
+- Present a PR as ready to merge only with CI green and no conflict.
 - Commits follow `type(scope): summary`, in English (e.g. `feat(domain): points per completed lesson`).
 - In cloud sessions GitHub's GraphQL API is not available, so `gh pr create` and `gh issue create` fail. Use REST: `gh api repos/{owner}/{repo}/pulls -f title='...' -f head="$(git branch --show-current)" -f base=main -F body=@/tmp/pr.md`.
 
@@ -99,7 +114,7 @@ The current status lives in `docs/STATUS.md` (at most 30 lines), which the `Sess
 ## Do not
 
 - Do not start a stage with an open dependency or blocker in `docs/plano/README.md` (e.g. stage 10 depends on 3 and 9).
-- Do not stack stages on one branch or mix in files from another stage; each stage branches off `origin/main`.
+- Do not mix files of different tasks in one PR; stack a new PR instead (see "Git and GitHub").
 - Do not commit reformatting of packages you did not touch.
 - Do not use hard-coded data, a `TODO` or a test without a real assertion to fake a delivery.
 - Do not lower the contrast or touch-target minimums to make a test pass.
