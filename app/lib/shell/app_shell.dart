@@ -56,6 +56,8 @@ class _AppShellState extends ConsumerState<AppShell> {
       );
     }
     if (session.value == null) {
+      // The next student starts on the first tab.
+      _index = 0;
       return ref.watch(teacherSessionProvider)
           ? const TeacherHomeScreen()
           : const EnterClassScreen();

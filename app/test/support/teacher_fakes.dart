@@ -159,4 +159,13 @@ final class MemoryStudentStore implements StudentStore {
 
   @override
   Future<void> save(Student student) async => saved = student;
+
+  @override
+  Future<void> clear() async => saved = null;
+
+  @override
+  Future<Student?> previous() async => null;
+
+  @override
+  Future<void> setPrevious(Student? student) async {}
 }

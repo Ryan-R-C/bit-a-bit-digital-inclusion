@@ -21,6 +21,15 @@ final class _Store implements StudentStore {
 
   @override
   Future<void> save(Student student) async => this.student = student;
+
+  @override
+  Future<void> clear() async => student = null;
+
+  @override
+  Future<Student?> previous() async => null;
+
+  @override
+  Future<void> setPrevious(Student? student) async {}
 }
 
 /// Has something waiting, or never anything with [waiting] false.

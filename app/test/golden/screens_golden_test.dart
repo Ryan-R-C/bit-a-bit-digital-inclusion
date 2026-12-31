@@ -5,6 +5,7 @@ import 'package:app/features/challenges/presentation/challenge_screen.dart';
 import 'package:app/features/challenges/presentation/lesson_end_screen.dart';
 import 'package:app/features/classroom/data/student_store.dart';
 import 'package:app/features/classroom/presentation/enter_class_screen.dart';
+import 'package:app/features/classroom/presentation/session.dart';
 import 'package:app/features/lessons/data/data_providers.dart';
 import 'package:app/features/lessons/presentation/lesson_screen.dart';
 import 'package:app/features/lessons/presentation/medals_screen.dart';
@@ -33,6 +34,12 @@ void main() {
     'enter_class': (tester, variant) =>
         pumpGolden(tester, const EnterClassScreen(), [
           studentStoreProvider.overrideWith((ref) async => _NoStudent()),
+          ...emptyDeviceOverrides(),
+        ], variant),
+    'enter_class_left': (tester, variant) =>
+        pumpGolden(tester, const EnterClassScreen(), [
+          studentStoreProvider.overrideWith((ref) async => _NoStudent()),
+          removedFromClassProvider.overrideWithBuild((ref, notifier) => true),
           ...emptyDeviceOverrides(),
         ], variant),
     'trail': (tester, variant) async {
@@ -244,4 +251,13 @@ final class _NoStudent implements StudentStore {
 
   @override
   Future<void> save(Student student) async {}
+
+  @override
+  Future<void> clear() async {}
+
+  @override
+  Future<Student?> previous() async => null;
+
+  @override
+  Future<void> setPrevious(Student? student) async {}
 }

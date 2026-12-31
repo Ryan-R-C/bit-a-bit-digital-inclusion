@@ -9,6 +9,11 @@ import 'problem_message.dart';
 import 'session.dart';
 import 'teacher_sign_in_screen.dart';
 
+/// Why a device with a student is asking for the code again.
+const _removedNotice =
+    'Você não está mais nesta turma neste aparelho. Para continuar, entre de '
+    'novo com o código da turma.';
+
 /// Screen 01 of the sketch: class code and nickname, nothing else (RN-01,
 /// RN-02, RN-50).
 class EnterClassScreen extends ConsumerStatefulWidget {
@@ -120,6 +125,10 @@ class _EnterClassScreenState extends ConsumerState<EnterClassScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (ref.watch(removedFromClassProvider)) ...[
+                    const ProblemMessage(_removedNotice),
+                    const SizedBox(height: SpaceTokens.lg),
+                  ],
                   Semantics(
                     header: true,
                     child: Text(

@@ -106,6 +106,7 @@ void main() {
               ),
               onSent: () =>
                   ref.read(progressProvider.notifier).refreshFromDevice(),
+              onStudentGone: (_) async => fail('the student is not gone'),
               timeout: timeout,
             ),
           ),
