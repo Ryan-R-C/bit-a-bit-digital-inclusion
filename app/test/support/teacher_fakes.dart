@@ -10,6 +10,7 @@ final class FakeTeacherGateway implements TeacherGateway {
   Exception? signInFailure;
   Exception? classesFailure;
   Completer<void>? signInGate;
+  Completer<void>? classesGate;
   bool teacher = true;
   List<TeacherClass> list = [];
   final signIns = <(String, String)>[];
@@ -53,6 +54,7 @@ final class FakeTeacherGateway implements TeacherGateway {
 
   @override
   Future<List<TeacherClass>> classes() async {
+    await classesGate?.future;
     if (classesFailure case final failure?) throw failure;
     return list;
   }
