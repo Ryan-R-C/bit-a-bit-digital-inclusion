@@ -94,7 +94,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - Decisão 12 (nome): escolher antes do logo (etapas 2 e 9), no máximo antes da etapa 17.
 - Figma ([arquivo](https://www.figma.com/design/XZM3Qz4ShCTDodF5e2sWeM)), envio adiado pelo Ryan: faltam cartão de módulo, cartão de lição e barra de navegação (já em código, etapa 9), a página de fundamentos, a vitrine do tema escuro e a exportação dos 13 ícones próprios em SVG. O esboço das telas está no PR #20.
 - `applicationId` definitivo (decisão 12) antes de qualquer envio ao Google Play: etapa 18.
-- Etapa 10 (refeita): botão "Próxima lição" no fim, termos do glossário destacados no texto e o tempo de espera depois de muitas tentativas de código ficaram de fora (detalhes em `etapa-10.md`).
+- Etapa 10 (refeita): termos do glossário destacados no texto e o tempo de espera depois de muitas tentativas de código ficaram de fora (detalhes em `etapa-10.md`). O botão "Próxima lição" no fim entrou no #35.
 - Narration: Ryan listens to each file and fills `reviewedBy` in its `audio.aiAssistance` (RN-12); check it in airplane mode on a device once a narrated module is in the catalog (details in `etapa-11.md`).
 - Com o Ryan: export do MongoDB do TCC (opcional, só referência) e registro do uso na escola em 2024 (até lá, não citar números de 2024).
 - Validação jurídica (ECA Digital e LGPD) antes do lançamento.
@@ -104,7 +104,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - Segurança e Golpes: revisar os exemplos datados até 09/12/2027 (tabela em `docs/conteudo/revisao-professor.md`); encaixar o catálogo do detector de golpes numa versão 2 do módulo quando o projeto existir.
 - Crédito das figuras próprias diz "Projeto Bit a Bit" (nome de trabalho): atualizar quando a decisão 12 fechar.
 - **Com o Ryan (`docs/backend.md`):** criar o projeto Supabase em `sa-east-1`, configurar a autenticação, aplicar as migrações, convidar os professores, publicar o conteúdo no bucket `content`, rodar `tool/content/check_origin.sh` e criar a variável `CONTENT_BASE_URL` no GitHub. Conferir que a entrada anônima funciona com o cadastro por e-mail desligado.
-- Etapa 14 (stack #72 to #79, open on 25/12): medals stored on the server, the class goal (RN-32, open), the presentation mode, sync tests with two devices against a real project, and what a removed student's device does (it keeps the saved student today; question in #78).
+- Stage 14: the class goal (RN-32, open), the presentation mode, and the sync tests against a real Supabase project. Medals on the server (#83), the sync tests with the network dropping and two devices (#84) and the removed student's device (#87) are on `main`; the student "Sair" is in #92.
 - Jurídico: RN-51 e o que o Supabase registra por conta própria (IP no log de autenticação), para a política de privacidade.
 - "Em qual lição os alunos desistem", só agregado por turma (RN-45): registrar o início da tentativa à parte, na etapa 21 (o domínio descarta a tentativa abandonada).
 - **With Ryan (stage 17):** who runs `docs/lab-test-script.md`, from which address (offline use needs HTTPS), and the school's authorization. Shared lab computers now have the student "Sair" (decision of 31/12); the run checks whether students use it and how long the device changes take the teacher.
