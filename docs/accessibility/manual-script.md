@@ -60,8 +60,14 @@ For each step, write in the table below what the screen reader said, and mark it
 3. "Leitura" tab: the reading settings are read with their states.
 4. Moving between tabs says which tab is selected.
 
-### 8. Large text, dark theme and color
-Repeat steps 2, 4 and 6 with:
+### 8. Sair
+1. On "Trilha", move to "Sair". Activate it. Expect the dialog "Sair da turma?" to be read with its text, then "Cancelar" and "Sair".
+2. "Cancelar" closes it and focus goes back to "Sair".
+3. In airplane mode, after a lesson: "Sair". Expect "Enviando seu progresso…" to be read, then the dialog "Progresso não enviado" with "Cancelar" and "Sair mesmo assim". Choose "Cancelar".
+4. With the network on: "Sair", then "Sair". Expect the entry screen, read from the title.
+
+### 9. Large text, dark theme and color
+Repeat steps 2, 4, 6 and 8 with:
 1. The largest font size on the phone (and display size), checking that nothing is cut or overlaps.
 2. The dark theme.
 3. Grayscale (Android: Settings > Accessibility > Color correction > Grayscale): right and wrong answers must still be clear without color.
