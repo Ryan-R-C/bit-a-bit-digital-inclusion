@@ -72,7 +72,7 @@ jobs:
         run: |
           python3 -I tool/test_check_rule_parity.py
           python3 -I tool/check_rule_parity.py
-      # Every RN cited in code, tests, SQL or tools exists in the rules file,
+      # Every RN cited in code, tests, SQL or tools exists in docs/rules/,
       # and docs/rules/traceability.md is current.
       - name: Check rule traceability
         run: |
