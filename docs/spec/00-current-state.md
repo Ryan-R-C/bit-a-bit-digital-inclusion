@@ -16,7 +16,7 @@ Flutter 3.50.1 (Dart workspace): `app/`, `packages/domain`, `packages/data`, `pa
 
 ## Sources of truth
 
-- `docs/regras-de-negocio.md`: business rules (RN-xx)
+- `docs/rules/`: business rules (RN-xx), one file per area
 - `docs/questoes-de-produto.md`: product decisions, open and closed
 - Plan: `docs/plano/` (steps; index in `docs/plano/README.md`).
 

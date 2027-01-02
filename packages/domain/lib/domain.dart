@@ -1,7 +1,7 @@
 /// Business rules of the app in pure Dart: lessons, challenges, progress,
 /// gamification and classroom.
 ///
-/// Each rule is tested and named after its RN in `docs/regras-de-negocio.md`.
+/// Each rule is tested and named after its RN in `docs/rules/`.
 /// This library must never import Flutter.
 library;
 

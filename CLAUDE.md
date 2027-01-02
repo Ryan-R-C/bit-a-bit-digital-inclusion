@@ -12,7 +12,7 @@ Read in this order when you need context:
 2. `docs/memoria/etapa-NN.md`: what each stage left for the next ones.
 3. `docs/questoes-de-produto.md`: product questions, with the 12 blocking decisions. A copy of the document kept in Claude; do not edit without being asked.
 4. `docs/plano/`: implementation plan per stage (created in stage 0).
-5. `docs/regras-de-negocio.md`: business rules (RN-01 to RN-50) and questions P-01 to P-08, answered on 05/12/2026.
+5. `docs/rules/`: business rules (RN-01 to RN-51), one file per area, and questions P-01 to P-08, answered on 05/12/2026. Start at `docs/rules/README.md`.
 6. TCC version (read only): `github.com/Ryan-R-C/computer-education-for-teenagers-app` and `github.com/Ryan-R-C/computer-education-backend`. Clone into `/tmp` with `git clone --depth 1`; never commit that code here.
 
 Most of these docs are still in Portuguese; they will be translated separately.
@@ -127,7 +127,7 @@ This repository adopted Trama in `ADOPTION` mode (`.trama/config.toml`). With th
 
 - **Install:** when you trust the folder, Claude Code offers the plugin declared in `.claude/settings.json`. By hand: `/plugin marketplace add Ryan-R-C/trama#trama-agent-v0.1.0` (the same ref as `.claude/settings.json`; Claude Code refuses another one) and `/plugin install trama-agent@trama`. The skills call `uv run trama`, so the CLI must be on the PATH: `uv tool install "git+https://github.com/Ryan-R-C/trama@trama-agent-v0.1.0#subdirectory=tools/trama"`, the same version as the plugin. It only works once the tag `trama-agent-v0.1.0`, which pins the plugin version, exists in the trama repository.
 - **Gates:** only the owner types `/trama-agent:approve spec docs/spec/02-rules.md` and `/trama-agent:approve plan <plan>`. No session runs `trama approve` or edits `.trama/approvals/`.
-- **Sources:** rules in `docs/regras-de-negocio.md` and `docs/questoes-de-produto.md`, indexed with their hashes in `docs/spec/02-rules.md`. Plan: `docs/plano/` (stages; index in `docs/plano/README.md`). Changed a rule? Update its hash in the same commit; that reopens the spec gate.
+- **Sources:** rules in `docs/rules/` (one file per area) and `docs/questoes-de-produto.md`, indexed with their hashes in `docs/spec/02-rules.md`. Plan: `docs/plano/` (stages; index in `docs/plano/README.md`). Changed a rule? Update its hash in the same commit; that reopens the spec gate.
 - **Plan:** when Trama calls `trama-agent:plan`, turn only the next piece of the project plan into tasks in `docs/plans/`. Do not replan the project.
 - **Implement:** a task, or a card in Approved or In Progress, is implemented with `/proxima-etapa` (one stage per branch, test first, stop for Ryan's ok before implementing). Do not use `trama-agent:implement`, which generates Python skeletons in the Trama scaffold format.
 - **Architecture:** ADR `docs/adr/0001` points to the decisions that already exist; do not call `trama-agent:architecture` to redesign.
