@@ -58,7 +58,7 @@ Database: `tool/db/test.sh` (needs `postgresql-16` and `postgresql-16-pgtap`, no
 
 ## Workflow
 
-- One branch and one PR per task (stages use `etapa-NN/<slug>`). PRs are stacked: a new one branches from the last open PR and uses it as its base, and its description gives its place in the stack and the merge order. After each merge, the next PR's base becomes `main` and `main` is merged into it (no rebase).
+- One branch and one PR per task (English `<type>/<short-description>` names, as CLAUDE.md "Branch names" says; stages use `feat/stage-NN-<slug>`). PRs are stacked: a new one branches from the last open PR and uses it as its base, and its description gives its place in the stack and the merge order. After each merge, the next PR's base becomes `main` and `main` is merged into it (no rebase).
 - Never push to `main` and never merge a PR: the owner reviews and merges, one at a time, once CI is green and there is no conflict.
 - The main session coordinates; each task goes to a subagent in its own git worktree (at most two at a time), and the main session reviews and opens the PR. Details in `CLAUDE.md`, "Orchestrator and agent worktrees".
 - Commits: `type(scope): summary`, in English.
