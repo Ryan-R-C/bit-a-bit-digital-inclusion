@@ -17,6 +17,6 @@ Bit a Bit's rules existed before Trama and stay in their own files: the business
 | `docs/rules/10-prohibitions.md` | business rules (RN-xx): prohibitions | `3206dbf1d409a71496c06799286fdf35597342307220800f1306d73202148c31` |
 | `docs/rules/11-platforms-stores-and-documentation.md` | business rules (RN-xx): platforms, stores and documentation | `4dd933ffda511036776ecc45feaecb4f6d749df543d800c043c3b926eff349e0` |
 | `docs/rules/12-questions.md` | answered questions P-01 to P-08 | `d0a0209654d1ab419a3176f41dac88abd467eb3c14d2fc319ae02123667d01e9` |
-| `docs/questoes-de-produto.md` | product decisions, open and closed | `9bd75ff66cf3e2a0ffd7168773953de97815394850d86ca9194b708b5606c64e` |
+| `docs/questoes-de-produto.md` | product decisions, open and closed | `1ed6e02868116bddd3ef5e94cdffbbd878634e0978844e9e2705d8536983a5f7` |
 
 Changed a source? Update its hash here in the same commit (`sha256sum <file>`). The spec approval stops being valid until the owner approves again, which is the point: no new rule gets in without the gate.
