@@ -88,6 +88,7 @@ As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status
 - 18/12/2026: **Formatação:** o `dart format` do workspace segue o SDK fixado (Dart 3.14, `sdk: ^3.14.0`); outra versão reformata `domain`, `data`, `content` e `app` e derruba o CI. Rode `flutter --version` antes e não faça commit de reformatação em massa. **Goldens:** o `flutter_test_config.dart` do `design_system` carrega a Atkinson e os ícones do Material do SDK; sem isso o golden sai com a fonte Ahem. Detalhes em `etapa-09.md`.
 - 19/12/2026: **Agentes em worktree** começam na `main` antiga, não no `HEAD` da sessão: o pedido precisa mandar fazer `git merge --ff-only <base>`. **Testes de widget com sembast** pedem `tester.runAsync` (`openDevice` e `settle` em `app/test/features/lessons/module_test_support.dart`); para a casca, `emptyDeviceOverrides()`. O branch `etapa-10/telas-do-aluno` é o do PR #15: não publique nele.
 - 04/12/2026: nas sessões do Claude Code na nuvem o GraphQL do GitHub não está disponível; use `gh api` (REST) para PRs e issues (aprendido no projeto Gradus).
+- 02/01/2027: the business rules moved from `docs/regras-de-negocio.md` (now a stub) to `docs/rules/`, one file per area, and they and `docs/questoes-de-produto.md` are now in English; the document in Claude stays in Portuguese. Text the app shows (buttons, module names, markings) stays in Portuguese, with an English gloss. Changed one of these files? Update its hash in `docs/spec/02-rules.md`.
 
 ## Pendências
 

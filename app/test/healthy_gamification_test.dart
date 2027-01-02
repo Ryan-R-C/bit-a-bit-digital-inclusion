@@ -3,12 +3,13 @@ import 'dart:io';
 import 'package:domain/domain.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Terms from the "Não usar" column of "Gamificação saudável" in
-/// docs/questoes-de-produto.md (also CLAUDE.md, rule 1): random reward boxes,
-/// daily streaks that punish, individual ranking, purchases, ads and virtual
-/// coins. Each one is matched as a whole word or phrase, ignoring case,
-/// accents and spacing. "sequência" alone is allowed, because the lessons
-/// speak of a sequence of steps; only the daily-streak phrases are out.
+/// Terms from the "Do not use" column (formerly "Não usar") of "Healthy
+/// gamification" in docs/questoes-de-produto.md (also CLAUDE.md, rule 1):
+/// random reward boxes, daily streaks that punish, individual ranking,
+/// purchases, ads and virtual coins. Each one is matched as a whole word or
+/// phrase, ignoring case, accents and spacing. "sequência" alone is allowed,
+/// because the lessons speak of a sequence of steps; only the daily-streak
+/// phrases are out.
 const forbiddenTerms = <String>[
   // Individual ranking.
   'ranking',
@@ -76,7 +77,7 @@ List<String> forbiddenTermsIn(String text) {
 }
 
 /// Whether [medal] is earned by coming back day after day, which RN-30 and
-/// the "Não usar" list rule out. The switch is exhaustive over the sealed
+/// the "Do not use" list rule out. The switch is exhaustive over the sealed
 /// [Medal], so a new kind of medal has to be classified here to compile.
 bool dependsOnDailyStreak(Medal medal) => switch (medal) {
   ModuleCompletedMedal() => false,

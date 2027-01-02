@@ -4,7 +4,7 @@ Criado na etapa 0 (04/12/2026), refinando a "Ordem de implementação" do `docs/
 
 ## Como ler
 
-- **Bloqueios abertos:** o que ainda impede a etapa de começar. Pode ser uma decisão de `docs/questoes-de-produto.md` (seção "Decisões bloqueantes") ou uma pergunta das RN (`P-NN` em `docs/rules/12-questions.md`). Enquanto houver bloqueio aberto, a etapa não começa (regra 5 do CLAUDE.md). Na etapa 1 (04/12/2026), 11 decisões foram fechadas e a 12 (nome) foi adiada.
+- **Bloqueios abertos:** o que ainda impede a etapa de começar. Pode ser uma decisão de `docs/questoes-de-produto.md` (seção "Blocking decisions") ou uma pergunta das RN (`P-NN` em `docs/rules/12-questions.md`). Enquanto houver bloqueio aberto, a etapa não começa (regra 5 do CLAUDE.md). Na etapa 1 (04/12/2026), 11 decisões foram fechadas e a 12 (nome) foi adiada.
 - **Espera externa:** etapas que dependem de gente fora da sessão (escola, alunos, testadores, lojas). A sessão prepara e registra; o resultado chega depois e é tratado na etapa seguinte.
 - **Status:** `feita`, `em andamento`, `bloqueada` (por bloqueio aberto) ou `a fazer`.
 

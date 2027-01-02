@@ -1,236 +1,236 @@
-# Inclusão Digital (TCC 2.0) — questões de produto
+# Inclusão Digital (TCC 2.0) — product questions
 
-> Fonte da verdade: documento "Inclusão Digital (TCC 2.0) — questões de produto" no Claude (https://claude.ai/artifact/QB36niKCDw3Y1SRpR2irHk), revisão 11, copiado para o repositório em 04/12/2026. Mudanças de produto são feitas lá ou aqui com aviso no `docs/memoria/README.md`.
+> Source of truth: the document "Inclusão Digital (TCC 2.0) — questões de produto" (product questions) in Claude (https://claude.ai/artifact/QB36niKCDw3Y1SRpR2irHk), revision 11, copied to the repository on 04/12/2026 and translated to English on 02/01/2027. Product changes are made there, or here with a notice in `docs/memoria/README.md`.
 
-A versão final do app de ensino de computação do TCC: novo layout, código reescrito em Flutter e publicação na web, na App Store e no Google Play, pronta para ser usada por escolas públicas.
+The final version of the TCC's computing education app: a new layout, code rewritten in Flutter and publication on the web, the App Store and Google Play, ready to be used by public schools.
 
-## Ideia e diferencial
+## Idea and differentiator
 
-A versão final transforma um protótipo de TCC, já usado por alunos de verdade, num produto publicado: o mesmo propósito, com conteúdo ampliado, num app que roda na web, no Android e no iPhone.
+The final version turns a TCC prototype, already used by real students, into a published product: the same purpose, with expanded content, in an app that runs on the web, on Android and on the iPhone.
 
-**O que muda em relação ao TCC**
+**What changes compared with the TCC**
 
-- **Layout:** design system novo, acessível, desenhado no Figma e levado para o código como componentes.
-- **Código:** Flutter com Clean Architecture, testes de widget e de layout, e CI publicando nas lojas.
-- **Conteúdo:** os três módulos revisados e novos módulos alinhados à BNCC Computação.
-- **Uso na escola:** papel de professor, com turmas e acompanhamento do progresso.
-- **Publicação:** App Store, Google Play e web.
+- **Layout:** a new, accessible design system, designed in Figma and carried into the code as components.
+- **Code:** Flutter with Clean Architecture, widget and layout tests, and CI publishing to the stores.
+- **Content:** the three modules revised, and new modules aligned with BNCC Computação.
+- **Use at school:** a teacher role, with classes and progress tracking.
+- **Publication:** App Store, Google Play and web.
 
-**Por que combina com o portfólio**
+**Why it fits the portfolio**
 
-- É a única peça mobile publicada em loja, e mostra UI/UX, que está no seu currículo mas não tem prova recente.
-- Já tem história de uso real, com alunos da Escola Monsenhor Seckler, em Porto Feliz.
-- Conversa com os outros projetos: um módulo de golpes digitais pode reaproveitar o catálogo do detector, e a narração em áudio vem da sua experiência com TTS.
-- **Custo a considerar:** Flutter é uma stack nova para você. O ganho é mostrar amplitude; o preço é a curva de aprendizado (decisão 2).
+- It is the only mobile piece published in a store, and it shows UI/UX, which is on your résumé but has no recent proof.
+- It already has a history of real use, with students of Escola Monsenhor Seckler, in Porto Feliz.
+- It connects with the other projects: a digital scams module can reuse the detector's catalog, and the audio narration comes from your experience with TTS.
+- **Cost to consider:** Flutter is a new stack for you. The gain is showing breadth; the price is the learning curve (decision 2).
 
-## Ponto de partida
+## Starting point
 
-O TCC já resolveu a parte mais difícil de validar: alunos de verdade usaram o app numa escola pública. A versão final reaproveita o propósito e o conteúdo, não o código.
+The TCC already solved the hardest part to validate: real students used the app in a public school. The final version reuses the purpose and the content, not the code.
 
-| Item | Versão do TCC (fev. 2024) |
+| Item | TCC version (Feb. 2024) |
 |---|---|
-| Objetivo | Ensinar fundamentos de computação com gamificação |
-| Conteúdo | História da Computação, História da Internet e Arquitetura de Computadores |
-| Stack | React, Node.js com Express e MongoDB |
-| Uso real | Alunos do ensino médio da Escola Monsenhor Seckler, em Porto Feliz (SP) |
-| Código | [computer-education-for-teenagers-app](https://github.com/Ryan-R-C/computer-education-for-teenagers-app) |
+| Goal | Teach computing fundamentals with gamification |
+| Content | História da Computação (History of Computing), História da Internet (History of the Internet) and Arquitetura de Computadores (Computer Architecture) |
+| Stack | React, Node.js with Express and MongoDB |
+| Real use | High school students of Escola Monsenhor Seckler, in Porto Feliz (SP) |
+| Code | [computer-education-for-teenagers-app](https://github.com/Ryan-R-C/computer-education-for-teenagers-app) |
 
-Esta tabela vem do seu currículo: o GitHub limitou o acesso e não consegui ler o repositório. O primeiro passo da implementação é um inventário da versão atual: telas, perguntas, regras de pontuação e dados guardados.
+This table comes from your résumé: GitHub limited access and I could not read the repository. The first step of the implementation is an inventory of the current version: screens, questions, scoring rules and stored data.
 
-**Já existe algo parecido:** o [BNCC+](https://www.bdm.ufpa.br/bitstreams/3431a758-232c-4ab2-a8fa-161fe29dc3fe/download), um trabalho da UFPA feito em Flutter para apoiar o ensino dos eixos da BNCC Computação em escolas públicas. Vale ler antes de desenhar o conteúdo, para aprender com a avaliação de usabilidade deles e se diferenciar.
+**Something similar already exists:** [BNCC+](https://www.bdm.ufpa.br/bitstreams/3431a758-232c-4ab2-a8fa-161fe29dc3fe/download), a UFPA work built in Flutter to support teaching the BNCC Computação axes in public schools. It is worth reading before designing the content, to learn from their usability evaluation and to stand apart from it.
 
-## Público e contexto de uso
+## Audience and context of use
 
-O app precisa funcionar no pior cenário da escola pública: celular de entrada, computador antigo no laboratório e internet que cai.
+The app has to work in the public school's worst case: an entry-level phone, an old computer in the lab and an internet connection that drops.
 
-- **Alunos:** ensino médio, em geral de 15 a 17 anos. São menores de idade, então valem as regras da seção de privacidade.
-- **Professores:** criam a turma, escolhem os módulos, acompanham o progresso e usam o app em aula, inclusive projetado.
-- **Aparelhos e rede:**
-  - celulares Android de entrada, com pouco espaço: o app precisa ser leve;
-  - computadores de laboratório com navegadores antigos: a versão web precisa de um plano para eles (seção de arquitetura);
-  - internet instável: depois do primeiro acesso, tudo funciona offline e o progresso sincroniza quando a rede volta.
-- **Acessibilidade:** leitor de tela, texto que aumenta sem quebrar o layout, bom contraste, nada que dependa só de cor, narração em áudio e linguagem simples. Inclusão digital que exclui quem enxerga mal ou lê com dificuldade não é inclusão.
+- **Students:** high school, usually 15 to 17 years old. They are minors, so the rules in the privacy section apply.
+- **Teachers:** create the class, choose the modules, follow the progress and use the app in class, including projected.
+- **Devices and network:**
+  - entry-level Android phones with little storage: the app has to be light;
+  - lab computers with old browsers: the web version needs a plan for them (architecture section);
+  - unstable internet: after the first access, everything works offline and progress syncs when the network comes back.
+- **Accessibility:** screen reader, text that grows without breaking the layout, good contrast, nothing that depends on color alone, audio narration and plain language. Digital inclusion that excludes people who see poorly or read with difficulty is not inclusion.
 
-## Conteúdo
+## Content
 
-Alinhar o conteúdo à BNCC Computação é o que faz uma escola adotar o app, e não só achar bonito. A norma foi oficializada pelo Parecer CNE/CEB nº 2/2022 e pela Resolução CNE/CEB nº 1/2022 e se organiza em três eixos: Pensamento Computacional, Mundo Digital e Cultura Digital ([Nova Escola](https://novaescola.org.br/bncc/conteudo/9/cultura-digital-tambem-e-competencia-presente-na-bncc)). As redes estão adaptando seus currículos agora, como mostram documentos de [São Paulo](https://acervodigital.sme.prefeitura.sp.gov.br/wp-content/uploads/2025/11/Diretrizes-complementares-para-a-implementacao-da-educacao-digital-e-computacao.pdf) e de [Belo Horizonte](https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/educacao/2026/resolucao-001-de-2026.pdf).
+Aligning the content with BNCC Computação is what makes a school adopt the app, rather than just find it pretty. The standard was made official by Parecer CNE/CEB nº 2/2022 (opinion) and Resolução CNE/CEB nº 1/2022 (resolution) and is organized into three axes: Computational Thinking (Pensamento Computacional), Digital World (Mundo Digital) and Digital Culture (Cultura Digital) ([Nova Escola](https://novaescola.org.br/bncc/conteudo/9/cultura-digital-tambem-e-competencia-presente-na-bncc)). School systems are adapting their curricula now, as documents from [São Paulo](https://acervodigital.sme.prefeitura.sp.gov.br/wp-content/uploads/2025/11/Diretrizes-complementares-para-a-implementacao-da-educacao-digital-e-computacao.pdf) and [Belo Horizonte](https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/educacao/2026/resolucao-001-de-2026.pdf) show.
 
-| Módulo | Eixo da BNCC Computação | Situação |
+| Module | BNCC Computação axis | Status |
 |---|---|---|
-| História da Computação | Cultura Digital | Revisar |
-| História da Internet | Mundo Digital e Cultura Digital | Revisar |
-| Arquitetura de Computadores | Mundo Digital | Revisar |
-| Pensamento computacional: decompor problemas, achar padrões e montar algoritmos em desafios | Pensamento Computacional | Novo |
-| Como a internet e os dados funcionam: redes, nuvem e onde ficam seus dados | Mundo Digital | Novo |
-| Segurança digital e golpes, com o catálogo do detector | Cultura Digital | Novo |
-| IA no dia a dia: o que é, onde erra e como reconhecer conteúdo falso | Mundo Digital e Cultura Digital | Novo |
+| História da Computação (History of Computing) | Digital Culture | Revise |
+| História da Internet (History of the Internet) | Digital World and Digital Culture | Revise |
+| Arquitetura de Computadores (Computer Architecture) | Digital World | Revise |
+| Pensamento computacional (Computational thinking): breaking problems down, finding patterns and building algorithms in challenges | Computational Thinking | New |
+| Como a internet e os dados funcionam (How the internet and data work): networks, the cloud and where your data lives | Digital World | New |
+| Segurança digital e golpes (Digital security and scams), with the detector's catalog | Digital Culture | New |
+| IA no dia a dia (AI in everyday life): what it is, where it gets things wrong and how to recognize fake content | Digital World and Digital Culture | New |
 
-O mapeamento é uma proposta. Antes de escrever cada módulo, confira as habilidades do ensino médio no documento oficial e valide com um professor.
+The mapping is a proposal. Before writing each module, check the high school skills in the official document and validate with a teacher.
 
-**Conteúdo como dado:** cada módulo é um conjunto de arquivos versionados (lições, desafios, glossário e áudio), separado do código. Um módulo novo não exige versão nova do app, e um professor pode propor correções.
+**Content as data:** each module is a set of versioned files (lessons, challenges, glossary and audio), separate from the code. A new module does not require a new version of the app, and a teacher can propose corrections.
 
-## Experiência e layout
+## Experience and layout
 
-A gamificação recompensa aprender, nunca prende a atenção por ansiedade. Isso é escolha de design e, para menores, também exigência legal.
+Gamification rewards learning and never holds attention through anxiety. That is a design choice and, for minors, also a legal requirement.
 
-**Gamificação saudável**
+**Healthy gamification**
 
-| Usar | Não usar |
+| Use | Do not use |
 |---|---|
-| Pontos e níveis por lição concluída | Caixas de recompensa aleatória (o ECA Digital proíbe) |
-| Medalhas por conquistas claras ("terminou o módulo de Internet") | Sequência diária que pune quem falta |
-| Trilha visual de progresso por módulo | Ranking individual público |
-| Desafios da turma, com meta coletiva | Compras, anúncios ou moedas virtuais |
+| Points and levels per completed lesson | Random reward boxes (ECA Digital forbids them) |
+| Medals for clear achievements ("terminou o módulo de Internet", finished the Internet module) | A daily streak that punishes those who miss a day |
+| A visual progress trail per module | Public individual ranking |
+| Class challenges, with a group goal | Purchases, ads or virtual coins |
 
 **Design system**
 
-- Tokens de cor, tipografia e espaçamento definidos no Figma e espelhados no código, com tema claro e escuro.
-- Componentes próprios (cartão de lição, desafio, medalha, barra de progresso) documentados num catálogo.
-- Ilustrações próprias, com personagens diversos.
+- Color, typography and spacing tokens defined in Figma and mirrored in the code, with a light and a dark theme.
+- Own components (lesson card, challenge, medal, progress bar) documented in a catalog.
+- Original illustrations, with diverse characters.
 
-**Acessibilidade**
+**Accessibility**
 
-- Descrição para leitor de tela em todos os elementos interativos.
-- Áreas de toque grandes, texto que aumenta sem quebrar telas e contraste adequado.
-- Narração de cada lição em áudio, gerada antes e baixada com o módulo, para funcionar offline e sem custo por uso.
-- Modo de leitura simplificada, com frases curtas.
+- A screen reader description on every interactive element.
+- Large touch targets, text that grows without breaking screens, and adequate contrast.
+- Audio narration of each lesson, generated in advance and downloaded with the module, so it works offline and with no per-use cost.
+- A simplified reading mode, with short sentences.
 
 **Offline**
 
-O aluno baixa o módulo inteiro de uma vez, por exemplo no Wi-Fi da escola. Lições, desafios e áudio funcionam sem internet, e o progresso sincroniza quando a rede volta.
+The student downloads the whole module at once, for example on the school's Wi-Fi. Lessons, challenges and audio work without internet, and progress syncs when the network comes back.
 
-## Arquitetura e código em Flutter
+## Architecture and code in Flutter
 
-Um só código Flutter atende Android, iPhone e web, com o domínio em Dart puro no centro e o conteúdo fora do app.
+A single Flutter codebase serves Android, iPhone and web, with the domain in pure Dart at the center and the content outside the app.
 
-> Diagrama no documento original: arquitetura do app · 3 plataformas, 3 camadas, conteúdo e backend separados.  
-> Android, iPhone (iOS) e web (em /app) usam um único código Flutter, em três camadas (apresentação: telas, design system e estado com Riverpod; domínio: lições, desafios, medalhas e progresso em Dart puro; dados: repositórios, banco local e fila de sincronização). Fora do app: pacotes de conteúdo versionados (baixados uma vez por módulo) e o backend (no diagrama, "API em Python (FastAPI)" com PostgreSQL e acesso por turma; ver a decisão 4, que recomenda Supabase).
+> Diagram in the original document: app architecture · 3 platforms, 3 layers, content and backend separate.  
+> Android, iPhone (iOS) and web (at /app) use a single Flutter codebase, in three layers (presentation: screens, design system and state with Riverpod; domain: lessons, challenges, medals and progress in pure Dart; data: repositories, local database and sync queue). Outside the app: versioned content packages (downloaded once per module) and the backend (in the diagram, "API em Python (FastAPI)" (Python API) with PostgreSQL and access per class; see decision 4, which recommends Supabase).
 
-O domínio não conhece Flutter nem banco de dados, então as regras de pontuação, medalhas e progresso são testadas isoladamente.
+The domain knows neither Flutter nor the database, so the scoring, medal and progress rules are tested in isolation.
 
-**Camadas e padrões**
+**Layers and patterns**
 
-- Clean Architecture organizada por funcionalidade (lições, desafios, turma), com as dependências apontando para o domínio.
-- Banco local para progresso e conteúdo baixado, com uma fila de sincronização. Em conflito, vale o maior progresso, porque progresso não volta atrás.
-- Design system como pacote separado dentro do repositório.
+- Clean Architecture organized by feature (lessons, challenges, class), with dependencies pointing to the domain.
+- A local database for progress and downloaded content, with a sync queue. In a conflict, the greater progress wins, because progress does not go backwards.
+- The design system as a separate package inside the repository.
 
-**Testes e entrega**
+**Tests and delivery**
 
-- Testes unitários do domínio e testes de widget das telas.
-- Testes de layout com imagens de referência (golden tests), que acusam qualquer mudança visual não intencional.
-- Diretrizes de acessibilidade dentro dos testes: contraste e área de toque.
-- Testes de integração nos fluxos principais e CI no GitHub Actions, com macOS para o build do iPhone.
+- Unit tests of the domain and widget tests of the screens.
+- Layout tests with reference images (golden tests), which catch any unintended visual change.
+- Accessibility guidelines inside the tests: contrast and touch target size.
+- Integration tests on the main flows and CI on GitHub Actions, with macOS for the iPhone build.
 
-**Os limites do Flutter na web**
+**Flutter's limits on the web**
 
-- **Acessibilidade:** é a maior lacuna do Flutter na web; leitores de tela têm comportamento inconsistente com o conteúdo desenhado em canvas ([Softaims](https://softaims.com/blog/flutter-web-desktop-production-ready-2026)). Para um app de inclusão, a web precisa de teste específico com leitor de tela, e o caminho acessível garantido é o app no celular.
-- **Carregamento:** o pacote inicial fica entre 1,5 e 2 MB compactado no modo JavaScript, e o modo WebAssembly só funciona em navegadores recentes (Chrome 119+, Firefox 120+, Safari 18+) ([Softaims](https://softaims.com/blog/flutter-web-desktop-production-ready-2026)). Os computadores do laboratório precisam ser testados cedo, com cache após o primeiro acesso.
-- **Busca no Google:** Flutter não serve para páginas de conteúdo. A apresentação, o guia do professor e a política de privacidade ficam num site em HTML, e o app fica em /app.
+- **Accessibility:** it is Flutter's biggest gap on the web; screen readers behave inconsistently with content drawn on a canvas ([Softaims](https://softaims.com/blog/flutter-web-desktop-production-ready-2026)). For an inclusion app, the web needs specific testing with a screen reader, and the guaranteed accessible path is the app on the phone.
+- **Loading:** the initial bundle is between 1.5 and 2 MB compressed in JavaScript mode, and WebAssembly mode only works in recent browsers (Chrome 119+, Firefox 120+, Safari 18+) ([Softaims](https://softaims.com/blog/flutter-web-desktop-production-ready-2026)). The lab computers need to be tested early, with caching after the first access.
+- **Google Search:** Flutter is not suited to content pages. The presentation, the teacher's guide and the privacy policy live on an HTML site, and the app lives at /app.
 
-## Privacidade e regras para menores
+## Privacy and rules for minors
 
-O jeito mais simples de cumprir as regras para menores é não precisar de dados pessoais dos alunos.
+The simplest way to comply with the rules for minors is to not need the students' personal data.
 
-**O que a lei exige agora**
+**What the law requires now**
 
-- O ECA Digital (Lei nº 15.211/2025) está em vigor desde 17 de março de 2026 ([Machado Meyer](https://www.machadomeyer.com.br/images/ebooks/Factsheet_ECA_Digital.pdf)).
-- Plataformas acessadas por menores precisam de verificação de idade e controle parental ([Congresso em Foco](https://www.congressoemfoco.com.br/noticia/117235/eca-digital-entra-em-vigor-o-que-muda-com-a-nova-lei)). A lei também proíbe caixas de recompensa ([Conjur](https://www.conjur.com.br/?p=867279)).
-- A ANPD fiscaliza a aplicação da lei ([Conjur](https://www.conjur.com.br/?p=893305)), e as multas chegam a R$ 50 milhões por infração ([Olhar Digital](https://olhardigital.com.br/2026/03/16/internet-e-redes-sociais/eca-digital-comeca-a-valer-na-terca-feira-17-saiba-o-que-muda-nas-redes/)).
-- A LGPD exige que dados de adolescentes sejam tratados no melhor interesse deles.
+- ECA Digital (Lei nº 15.211/2025) has been in force since 17 March 2026 ([Machado Meyer](https://www.machadomeyer.com.br/images/ebooks/Factsheet_ECA_Digital.pdf)).
+- Platforms used by minors need age verification and parental controls ([Congresso em Foco](https://www.congressoemfoco.com.br/noticia/117235/eca-digital-entra-em-vigor-o-que-muda-com-a-nova-lei)). The law also forbids reward boxes ([Conjur](https://www.conjur.com.br/?p=867279)).
+- ANPD enforces the law ([Conjur](https://www.conjur.com.br/?p=893305)), and fines reach R$ 50 million per violation ([Olhar Digital](https://olhardigital.com.br/2026/03/16/internet-e-redes-sociais/eca-digital-comeca-a-valer-na-terca-feira-17-saiba-o-que-muda-nas-redes/)).
+- LGPD requires teenagers' data to be processed in their best interest.
 
-**Decisões de desenho**
+**Design decisions**
 
-1. **Aluno sem cadastro pessoal.** Entra com o código da turma e um apelido. Sem e-mail, telefone, foto ou data de nascimento.
-2. **Sem recursos sociais.** Sem chat, perfil público ou conteúdo de aluno visível para outros alunos.
-3. **Sem anúncios, compras ou ferramentas de análise de terceiros.**
-4. **O professor é o adulto responsável no app.** Tem conta, acompanha a turma, e a escola informa os responsáveis antes do uso.
-5. **Dados com prazo.** O progresso fica guardado por turma e é apagado ao fim do ano letivo, ou antes, se a escola pedir.
+1. **No personal sign-up for students.** They enter with the class code and a nickname. No email, phone number, photo or date of birth.
+2. **No social features.** No chat, public profile or student content visible to other students.
+3. **No ads, purchases or third-party analytics tools.**
+4. **The teacher is the responsible adult in the app.** The teacher has an account and follows the class, and the school informs the parents or guardians before use.
+5. **Data with a deadline.** Progress is stored per class and deleted at the end of the school year, or earlier if the school asks.
 
-Como o app não tem conteúdo impróprio nem recursos sociais, é provável que as exigências mais pesadas não se apliquem. Mas isso depende das regras da ANPD e precisa de validação de alguém da área jurídica antes do lançamento; não sou advogado.
+Since the app has no inappropriate content and no social features, the heaviest requirements probably do not apply. But that depends on ANPD's rules and needs validation by someone from the legal field before launch; I am not a lawyer.
 
-**Lojas:** a Apple pede a classificação etária e as informações de privacidade; o Google pede a classificação de conteúdo e a seção de segurança dos dados ([FlutterFlow Docs](https://docs.flutterflow.io/ffx/store-requirements)). As duas exigem política de privacidade publicada.
+**Stores:** Apple asks for the age rating and the privacy information; Google asks for the content rating and the data safety section ([FlutterFlow Docs](https://docs.flutterflow.io/ffx/store-requirements)). Both require a published privacy policy.
 
-## Lançamento
+## Launch
 
-Publicar custa pouco em dinheiro e mais em prazo: o Google exige duas semanas de teste fechado antes da primeira publicação.
+Publishing costs little in money and more in time: Google requires two weeks of closed testing before the first publication.
 
-| Canal | Custo | O que exige |
+| Channel | Cost | What it requires |
 |---|---|---|
-| App Store | US$ 99 por ano ([Magora](https://magora-systems.com/apple-developer-fee/)). A Apple dispensa a taxa para organizações sem fins lucrativos, escolas e órgãos públicos que se qualificam ([Choicely](https://www.choicely.com/tutorials/how-much-does-it-cost-to-publish-an-app)) | Mac ou CI com macOS para compilar; TestFlight para o beta; revisão da Apple |
-| Google Play | US$ 25, uma vez só ([Magora](https://magora-systems.com/apple-developer-fee/)) | Conta pessoal nova precisa de teste fechado com pelo menos 12 testadores por 14 dias seguidos ([Google](https://support.google.com/googleplay/android-developer/answer/14151465)). Conta de organização fica isenta, mas exige D-U-N-S ([Choicely](https://www.choicely.com/blog/google-play-12-tester-rule)) |
-| Web | Hospedagem estática, com camada gratuita em vários serviços | Site em HTML com apresentação, guia do professor e política de privacidade; o app Flutter em /app |
+| App Store | US$ 99 a year ([Magora](https://magora-systems.com/apple-developer-fee/)). Apple waives the fee for qualifying nonprofits, schools and public bodies ([Choicely](https://www.choicely.com/tutorials/how-much-does-it-cost-to-publish-an-app)) | A Mac or CI with macOS to build; TestFlight for the beta; Apple's review |
+| Google Play | US$ 25, one time only ([Magora](https://magora-systems.com/apple-developer-fee/)) | A new personal account needs closed testing with at least 12 testers for 14 days in a row ([Google](https://support.google.com/googleplay/android-developer/answer/14151465)). An organization account is exempt, but requires a D-U-N-S number ([Choicely](https://www.choicely.com/blog/google-play-12-tester-rule)) |
+| Web | Static hosting, with a free tier on several services | An HTML site with the presentation, the teacher's guide and the privacy policy; the Flutter app at /app |
 
-**Os 12 testadores do Google** devem ser adultos (professores, colegas e família), não alunos menores. O piloto com alunos vem depois, com a escola.
+**Google's 12 testers** must be adults (teachers, colleagues and family), not underage students. The pilot with students comes later, with the school.
 
-**Etapas**
+**Steps**
 
-1. Beta fechado: TestFlight e teste fechado do Google Play, com os 12 testadores.
-2. Piloto com uma turma, com autorização da escola.
-3. Correções a partir do piloto.
-4. Publicação nas lojas e na web.
-5. Estudo de caso com os resultados do piloto.
+1. Closed beta: TestFlight and Google Play closed testing, with the 12 testers.
+2. Pilot with one class, with the school's authorization.
+3. Fixes based on the pilot.
+4. Publication in the stores and on the web.
+5. Case study with the pilot's results.
 
-## Decisões bloqueantes
+## Blocking decisions
 
-Doze decisões travam o resto. A 2 já tem a sua preferência (Flutter); as opções ficam registradas para o README explicar a escolha.
+Twelve decisions hold up everything else. Decision 2 already has your preference (Flutter); the options stay on record so the README can explain the choice.
 
-| # | Decisão | Opções | Recomendação | Status |
+| # | Decision | Options | Recommendation | Status |
 |---|---|---|---|---|
-| 1 | Objetivo | Só portfólio · produto para escolas · os dois | Portfólio com piloto real numa escola, sem compromisso de suporte de longo prazo | Fechada em 04/12/2026, como recomendado |
-| 2 | Tecnologia | Flutter · React Native (Expo) · PWA | Flutter, como você propôs: um código para as três plataformas e uma stack nova no portfólio. React Native aproveitaria seu React; PWA seria mais barato, mas sem lojas | Fechada em 04/12/2026: Flutter |
-| 3 | Gerência de estado | Riverpod · Bloc | Riverpod: menos código repetido e fácil de testar | Fechada em 04/12/2026: Riverpod |
-| 4 | Backend | Node e MongoDB atuais · Supabase · Firebase | Supabase: PostgreSQL com regras por turma no banco e login de professor pronto. O backend é pequeno, então o esforço vai para o app | Fechada em 04/12/2026: Supabase, com entrada anônima do aluno vinculada à turma. O diagrama da seção de arquitetura (FastAPI) ficou desatualizado |
-| 5 | Conta de aluno | Cadastro com e-mail · código da turma e apelido · sem conta | Código da turma e apelido | Fechada em 04/12/2026: código da turma e apelido |
-| 6 | Conteúdo no lançamento | Só os 3 módulos · os 3 e mais 4 novos · currículo completo | Os 3 revisados e os 4 novos | Fechada em 04/12/2026, com corte: os 3 revisados e 2 novos (pensamento computacional; segurança e golpes). "Como a internet e os dados funcionam" e "IA no dia a dia" ficam para depois do lançamento |
-| 7 | IA | Sem IA · tutor restrito ao conteúdo · IA só para o autor | IA só do lado do autor (rascunho de desafios e narração, revisados por você). Tutor para alunos só numa segunda versão, depois de revisão jurídica | Fechada em 04/12/2026: IA só do lado do autor, sempre com revisão humana |
-| 8 | Painel do professor | Sem painel · painel separado · papel de professor no próprio app | Papel de professor no próprio app, também na web | Fechada em 04/12/2026: papel de professor no próprio app, também na web |
-| 9 | Offline | Sempre online · offline depois do download do módulo | Offline depois do download do módulo | Fechada em 04/12/2026: offline depois do download do módulo |
-| 10 | Plataformas no lançamento | Web e Android · web, Android e iOS | Web e Android primeiro (taxa única, sem Mac); iOS em seguida | Fechada em 04/12/2026: web e Android primeiro; iOS depois |
-| 11 | Conta nas lojas | Pessoal · da escola ou de uma ONG parceira | Pessoal no Google Play; no iOS, avaliar parceria que permita a dispensa da taxa | Fechada em 04/12/2026: pessoal no Google Play; iOS por parceria. Contas e pagamento ficam com o Ryan na etapa do beta |
-| 12 | Nome | Inclusão Digital · Bit a Bit · Trilha Digital | Bit a Bit: curto, fácil de lembrar e fala de aprender aos poucos | Adiada em 04/12/2026: "Bit a Bit" e "Trilha Digital" têm conflito (ver `docs/memoria/etapa-01.md`). Escolher antes do logo (etapa 2) e no máximo antes da etapa 17 |
+| 1 | Goal | Portfolio only · product for schools · both | Portfolio with a real pilot at a school, with no commitment to long-term support | Closed on 04/12/2026, as recommended |
+| 2 | Technology | Flutter · React Native (Expo) · PWA | Flutter, as you proposed: one codebase for the three platforms and a new stack in the portfolio. React Native would build on your React; a PWA would be cheaper, but without stores | Closed on 04/12/2026: Flutter |
+| 3 | State management | Riverpod · Bloc | Riverpod: less repeated code and easy to test | Closed on 04/12/2026: Riverpod |
+| 4 | Backend | Current Node and MongoDB · Supabase · Firebase | Supabase: PostgreSQL with per-class rules in the database and teacher sign-in ready to use. The backend is small, so the effort goes into the app | Closed on 04/12/2026: Supabase, with anonymous student entry linked to the class. The diagram in the architecture section (FastAPI) is out of date |
+| 5 | Student account | Sign-up with email · class code and nickname · no account | Class code and nickname | Closed on 04/12/2026: class code and nickname |
+| 6 | Content at launch | Only the 3 modules · the 3 plus 4 new ones · full curriculum | The 3 revised and the 4 new ones | Closed on 04/12/2026, with a cut: the 3 revised and 2 new ones (computational thinking; security and scams). "Como a internet e os dados funcionam" (How the internet and data work) and "IA no dia a dia" (AI in everyday life) come after launch |
+| 7 | AI | No AI · tutor restricted to the content · AI for the author only | AI on the author's side only (drafts of challenges and narration, reviewed by you). A tutor for students only in a second version, after legal review | Closed on 04/12/2026: AI on the author's side only, always with human review |
+| 8 | Teacher dashboard | No dashboard · separate dashboard · teacher role in the app itself | Teacher role in the app itself, on the web too | Closed on 04/12/2026: teacher role in the app itself, on the web too |
+| 9 | Offline | Always online · offline after the module download | Offline after the module download | Closed on 04/12/2026: offline after the module download |
+| 10 | Platforms at launch | Web and Android · web, Android and iOS | Web and Android first (one-time fee, no Mac); iOS next | Closed on 04/12/2026: web and Android first; iOS later |
+| 11 | Store account | Personal · the school's or a partner NGO's | Personal on Google Play; on iOS, look into a partnership that allows the fee waiver | Closed on 04/12/2026: personal on Google Play; iOS through a partnership. Accounts and payment stay with Ryan in the beta stage |
+| 12 | Name | Inclusão Digital · Bit a Bit · Trilha Digital | Bit a Bit: short, easy to remember and speaks of learning little by little | Postponed on 04/12/2026: "Bit a Bit" and "Trilha Digital" have conflicts (see `docs/memoria/etapa-01.md`). Choose before the logo (stage 2) and at the latest before stage 17 |
 
-## Avaliação
+## Evaluation
 
-A manchete é de aprendizado, não de downloads: quanto os alunos de uma turma real melhoraram entre o pré e o pós-teste, num app que funciona offline num celular de entrada.
+The headline is about learning, not downloads: how much the students of a real class improved between the pre-test and the post-test, in an app that works offline on an entry-level phone.
 
-- **Aprendizado:** pré e pós-teste curtos por módulo, comparados por turma, só em números agregados.
-- **Uso:** módulos concluídos, tempo por lição e em qual lição os alunos desistem, para achar as lições ruins.
-- **Acessibilidade:** testes automáticos de contraste e área de toque, mais uma rodada manual com TalkBack, VoiceOver e leitor de tela na web.
-- **Desempenho:** tamanho do app, tempo de abertura num celular de entrada e tempo de carga da web num computador do laboratório.
-- **Professores:** entrevista curta depois do piloto.
-- **Ética:** piloto só com autorização da escola e aviso aos responsáveis, publicando apenas dados agregados.
+- **Learning:** short pre- and post-tests per module, compared per class, only in aggregate numbers.
+- **Usage:** modules completed, time per lesson and at which lesson students give up, to find the weak lessons.
+- **Accessibility:** automated contrast and touch target tests, plus a manual round with TalkBack, VoiceOver and a screen reader on the web.
+- **Performance:** app size, startup time on an entry-level phone and web load time on a lab computer.
+- **Teachers:** a short interview after the pilot.
+- **Ethics:** pilot only with the school's authorization and notice to the parents or guardians, publishing only aggregate data.
 
-## Ordem de implementação
+## Implementation order
 
-1. Inventário da versão do TCC e fechamento das decisões.
-2. Design system e protótipo no Figma, com um teste rápido com alguns alunos, mediado pela escola.
-3. Formato do conteúdo como dado e migração dos três módulos.
-4. App Flutter: domínio, dados offline e pacotes de conteúdo.
-5. Telas, gamificação e narração.
-6. Acessibilidade e testes (widget, layout e diretrizes de acessibilidade).
-7. Papel de professor, turmas e sincronização.
-8. Web: site em HTML e app em /app, testados nos computadores do laboratório.
-9. Beta fechado, com os 12 testadores do Google Play e o TestFlight.
-10. Piloto com uma turma e correções.
-11. Publicação, estudo de caso e post.
+1. Inventory of the TCC version and closing of the decisions.
+2. Design system and prototype in Figma, with a quick test with a few students, mediated by the school.
+3. The content-as-data format and migration of the three modules.
+4. Flutter app: domain, offline data and content packages.
+5. Screens, gamification and narration.
+6. Accessibility and tests (widget, layout and accessibility guidelines).
+7. Teacher role, classes and sync.
+8. Web: HTML site and app at /app, tested on the lab computers.
+9. Closed beta, with the 12 Google Play testers and TestFlight.
+10. Pilot with one class, and fixes.
+11. Publication, case study and post.
 
-**Fora de escopo agora:** tutor de IA para alunos, chat, ranking público, compras e outros idiomas.
+**Out of scope for now:** AI tutor for students, chat, public ranking, purchases and other languages.
 
-## Fontes
+## Sources
 
-- [BNCC Computação: os três eixos (Nova Escola)](https://novaescola.org.br/bncc/conteudo/9/cultura-digital-tambem-e-competencia-presente-na-bncc)
-- [Diretrizes de educação digital e computação (SME São Paulo)](https://acervodigital.sme.prefeitura.sp.gov.br/wp-content/uploads/2025/11/Diretrizes-complementares-para-a-implementacao-da-educacao-digital-e-computacao.pdf)
-- [Resolução 001/2026 (Prefeitura de Belo Horizonte)](https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/educacao/2026/resolucao-001-de-2026.pdf)
-- [BNCC+, app em Flutter para a BNCC Computação (UFPA)](https://www.bdm.ufpa.br/bitstreams/3431a758-232c-4ab2-a8fa-161fe29dc3fe/download)
+- [BNCC Computação: the three axes (Nova Escola)](https://novaescola.org.br/bncc/conteudo/9/cultura-digital-tambem-e-competencia-presente-na-bncc)
+- [Digital education and computing guidelines (SME São Paulo)](https://acervodigital.sme.prefeitura.sp.gov.br/wp-content/uploads/2025/11/Diretrizes-complementares-para-a-implementacao-da-educacao-digital-e-computacao.pdf)
+- [Resolution 001/2026 (Belo Horizonte City Hall)](https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/educacao/2026/resolucao-001-de-2026.pdf)
+- [BNCC+, a Flutter app for BNCC Computação (UFPA)](https://www.bdm.ufpa.br/bitstreams/3431a758-232c-4ab2-a8fa-161fe29dc3fe/download)
 - [ECA Digital: factsheet (Machado Meyer)](https://www.machadomeyer.com.br/images/ebooks/Factsheet_ECA_Digital.pdf)
-- [ECA Digital entra em vigor (Congresso em Foco)](https://www.congressoemfoco.com.br/noticia/117235/eca-digital-entra-em-vigor-o-que-muda-com-a-nova-lei)
-- [ECA Digital e jogos eletrônicos (Conjur)](https://www.conjur.com.br/?p=867279)
-- [ANPD e penalidades do ECA Digital (Conjur)](https://www.conjur.com.br/?p=893305)
-- [Multas do ECA Digital (Olhar Digital)](https://olhardigital.com.br/2026/03/16/internet-e-redes-sociais/eca-digital-comeca-a-valer-na-terca-feira-17-saiba-o-que-muda-nas-redes/)
-- [Exigências das lojas (FlutterFlow Docs)](https://docs.flutterflow.io/ffx/store-requirements)
-- [Taxas da Apple e do Google (Magora)](https://magora-systems.com/apple-developer-fee/)
-- [Custo de publicar e dispensa da Apple (Choicely)](https://www.choicely.com/tutorials/how-much-does-it-cost-to-publish-an-app)
-- [Teste fechado para contas pessoais novas (Google)](https://support.google.com/googleplay/android-developer/answer/14151465)
-- [Regra dos 12 testadores e contas de organização (Choicely)](https://www.choicely.com/blog/google-play-12-tester-rule)
-- [Flutter na web em 2026 (Softaims)](https://softaims.com/blog/flutter-web-desktop-production-ready-2026)
-- [Suporte a WebAssembly (documentação do Flutter)](https://docs.flutter.dev/to/wasm)
+- [ECA Digital comes into force (Congresso em Foco)](https://www.congressoemfoco.com.br/noticia/117235/eca-digital-entra-em-vigor-o-que-muda-com-a-nova-lei)
+- [ECA Digital and electronic games (Conjur)](https://www.conjur.com.br/?p=867279)
+- [ANPD and ECA Digital penalties (Conjur)](https://www.conjur.com.br/?p=893305)
+- [ECA Digital fines (Olhar Digital)](https://olhardigital.com.br/2026/03/16/internet-e-redes-sociais/eca-digital-comeca-a-valer-na-terca-feira-17-saiba-o-que-muda-nas-redes/)
+- [Store requirements (FlutterFlow Docs)](https://docs.flutterflow.io/ffx/store-requirements)
+- [Apple and Google fees (Magora)](https://magora-systems.com/apple-developer-fee/)
+- [Cost of publishing and Apple's waiver (Choicely)](https://www.choicely.com/tutorials/how-much-does-it-cost-to-publish-an-app)
+- [Closed testing for new personal accounts (Google)](https://support.google.com/googleplay/android-developer/answer/14151465)
+- [The 12-tester rule and organization accounts (Choicely)](https://www.choicely.com/blog/google-play-12-tester-rule)
+- [Flutter on the web in 2026 (Softaims)](https://softaims.com/blog/flutter-web-desktop-production-ready-2026)
+- [WebAssembly support (Flutter documentation)](https://docs.flutter.dev/to/wasm)
