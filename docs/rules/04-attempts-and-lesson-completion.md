@@ -1,11 +1,11 @@
-# Tentativas e conclusão de lição
+# Attempts and lesson completion
 
-| RN | Regra | Origem | Validar |
+| RN | Rule | Origin | Validate |
 |---|---|---|---|
-| RN-21 | Uma tentativa é responder uma vez cada pergunta da lição, do começo ao fim. O placar da tentativa começa zerado e conta todas as respostas, inclusive a última. | Proposta do Claude, aprovada pelo stakeholder, em nome do Ryan em 05/12/2026 (corrige os defeitos 1 e 2 do inventário) | — |
-| RN-22 | A lição é concluída quando uma tentativa tem pelo menos 70% de acertos, ou seja, acertos ÷ perguntas ≥ 0,70. Exemplos: 7 de 10 conclui; 4 de 6 (66,7%) não conclui; 5 de 6 conclui. | stakeholder, em nome do Ryan | professor |
-| RN-23 | O aluno pode refazer qualquer lição quantas vezes quiser, concluída ou não. | stakeholder, em nome do Ryan | professor |
-| RN-24 | Vale a melhor tentativa: o resultado guardado da lição é o maior percentual de acertos já obtido, e uma lição concluída nunca deixa de estar concluída. | stakeholder, em nome do Ryan | professor |
-| RN-25 | Errar nunca tira pontos já ganhos. Uma tentativa pior que a melhor não muda pontos, nível, medalhas nem progresso. | stakeholder, em nome do Ryan | professor |
-| RN-26 | O módulo é concluído quando todas as suas lições estão concluídas. O progresso do módulo é lições concluídas ÷ lições do módulo e nunca passa de 100%. | Inventário (corrige o defeito 4) | — |
-| RN-27 | As lições de um módulo são feitas em ordem: a próxima lição só abre quando a anterior é concluída. Os módulos ficam livres entre si. A trava é regra do domínio; o pacote de conteúdo só guarda a ordem das lições. | stakeholder, em nome do Ryan, resposta à P-02 em 05/12/2026 | professor |
+| RN-21 | An attempt is answering each question of the lesson once, from start to finish. The attempt's score starts at zero and counts every answer, including the last one. | Claude's proposal, approved by the stakeholder, on Ryan's behalf, on 05/12/2026 (fixes defects 1 and 2 in the inventory) | — |
+| RN-22 | The lesson is completed when an attempt has at least 70% right answers, that is, right answers ÷ questions ≥ 0.70. Examples: 7 of 10 completes it; 4 of 6 (66.7%) does not; 5 of 6 completes it. | stakeholder, on Ryan's behalf | teacher |
+| RN-23 | The student can redo any lesson as many times as they like, completed or not. | stakeholder, on Ryan's behalf | teacher |
+| RN-24 | The best attempt counts: the lesson's stored result is the highest percentage of right answers ever reached, and a completed lesson never stops being completed. | stakeholder, on Ryan's behalf | teacher |
+| RN-25 | A wrong answer never takes away points already earned. An attempt worse than the best one does not change points, level, medals or progress. | stakeholder, on Ryan's behalf | teacher |
+| RN-26 | The module is completed when all its lessons are completed. The module's progress is completed lessons ÷ lessons in the module and never goes above 100%. | Inventory (fixes defect 4) | — |
+| RN-27 | The lessons of a module are done in order: the next lesson only opens when the previous one is completed. Modules are not locked to one another. The lock is a domain rule; the content package only stores the order of the lessons. | stakeholder, on Ryan's behalf, answer to P-02 on 05/12/2026 | teacher |

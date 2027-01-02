@@ -1,7 +1,7 @@
-# Offline e sincronização
+# Offline and sync
 
-| RN | Regra | Origem | Validar |
+| RN | Rule | Origin | Validate |
 |---|---|---|---|
-| RN-33 | O aluno baixa o módulo inteiro de uma vez (lições, imagens, glossário e áudio). Depois do download, o módulo funciona sem internet. | D9; Produto (offline) | — |
-| RN-34 | O progresso é gravado primeiro no aparelho e entra numa fila de sincronização que sobrevive ao fechamento do app. A fila é enviada quando a rede volta. | D9; Produto (arquitetura) | — |
-| RN-35 | Em conflito entre o aparelho e o servidor, vale o maior progresso, lição por lição: a lição fica concluída se estiver concluída em algum lado, e o resultado guardado é a melhor tentativa entre os dois. Pontos, nível e medalhas são recalculados a partir desse resultado, e nada volta atrás. | Produto ("vale o maior progresso"); RN-24 | — |
+| RN-33 | The student downloads the whole module at once (lessons, images, glossary and audio). After the download, the module works without internet. | D9; Product (offline) | — |
+| RN-34 | Progress is saved on the device first and goes into a sync queue that survives the app being closed. The queue is sent when the network comes back. | D9; Product (architecture) | — |
+| RN-35 | In a conflict between the device and the server, the greater progress wins, lesson by lesson: the lesson is completed if it is completed on either side, and the stored result is the best attempt of the two. Points, level and medals are recalculated from that result, and nothing goes backwards. | Product ("the greater progress wins"); RN-24 | — |
