@@ -1,32 +1,33 @@
-# Regras de negócio
+# Business rules
 
-Escritas na etapa 1 (04/12/2026), depois do fechamento das decisões. O domínio (etapa 7), o backend (etapa 13) e o formato do conteúdo (etapa 4) implementam estas regras; cada teste de regra cita o número da RN.
+Written in stage 1 (04/12/2026), after the decisions were closed. The domain (stage 7), the backend (stage 13) and the content format (stage 4) implement these rules; each rule test cites the RN number.
 
-## Como ler
+## How to read
 
-- **Origem:** de onde vem a regra.
-  - `D1` a `D12`: as decisões de `docs/questoes-de-produto.md`.
-  - `Produto`: o próprio documento de produto.
-  - `stakeholder, em nome do Ryan`: resposta dada pelo stakeholder em nome do Ryan, em 04/12/2026 (registrada em `docs/memoria/etapa-01.md`) ou, nas perguntas P-01 a P-08, em 05/12/2026.
-  - `Inventário`: comportamento do TCC descrito em `docs/inventario-tcc.md`.
-  - `Proposta`: regra proposta pelo Claude. Só vale depois do ok do stakeholder, em nome do Ryan, registrado na própria linha.
-- **Validar:** `professor` (validar com um professor antes do piloto), `jurídico` (validar com alguém da área jurídica antes do lançamento).
-- **Perguntas** ficam no fim, com a etapa que bloqueavam e a resposta. Uma regra que depende de pergunta aberta diz isso.
-- Mudar uma RN exige registrar a mudança na memória, com data e origem. Não reaproveite números de regras apagadas.
+- **Origin:** where the rule comes from.
+  - `D1` to `D12`: the decisions in `docs/questoes-de-produto.md`.
+  - `Produto` (written "Product" in the tables): the product document itself.
+  - `stakeholder, em nome do Ryan` (written "stakeholder, on Ryan's behalf"): an answer given by the stakeholder on Ryan's behalf, on 04/12/2026 (recorded in `docs/memoria/etapa-01.md`) or, for questions P-01 to P-08, on 05/12/2026.
+  - `Inventário` (written "Inventory"): TCC behavior described in `docs/inventario-tcc.md`.
+  - `Proposta` (written "Claude's proposal"): a rule proposed by Claude. It only holds after the stakeholder's ok, on Ryan's behalf, recorded in the row itself.
+- **Validate:** `professor` (written "teacher": validate with a teacher before the pilot), `jurídico` (written "legal": validate with someone from the legal field before launch).
+- **Questions** are at the end (`12-questions.md`), with the stage they were blocking and the answer. A rule that depends on an open question says so.
+- Changing an RN requires recording the change in memory, with date and origin. Do not reuse the numbers of deleted rules.
+- Text that the student or the teacher sees in the app (a button label, a module name, a marking) stays in Portuguese, as the app shows it, with an English gloss in parentheses.
 
 ## Areas
 
 One file per area, in this order. The generated [traceability table](traceability.md) lists where code, tests, SQL and tools cite each rule.
 
-1. [Entrada do aluno](01-student-entry.md)
-2. [Conteúdo](02-content.md)
-3. [Perguntas e correção](03-questions-and-grading.md)
-4. [Tentativas e conclusão de lição](04-attempts-and-lesson-completion.md)
-5. [Pontos, níveis e medalhas](05-points-levels-and-medals.md)
-6. [Turma e meta coletiva](06-class-and-group-goal.md)
-7. [Offline e sincronização](07-offline-and-sync.md)
-8. [Professor](08-teacher.md)
-9. [Retenção e exclusão de dados](09-data-retention-and-deletion.md)
-10. [Proibições](10-prohibitions.md)
-11. [Plataformas, lojas e documentação](11-platforms-stores-and-documentation.md)
-12. [Perguntas](12-questions.md)
+1. [Student entry](01-student-entry.md)
+2. [Content](02-content.md)
+3. [Questions and grading](03-questions-and-grading.md)
+4. [Attempts and lesson completion](04-attempts-and-lesson-completion.md)
+5. [Points, levels and medals](05-points-levels-and-medals.md)
+6. [Class and group goal](06-class-and-group-goal.md)
+7. [Offline and sync](07-offline-and-sync.md)
+8. [Teacher](08-teacher.md)
+9. [Data retention and deletion](09-data-retention-and-deletion.md)
+10. [Prohibitions](10-prohibitions.md)
+11. [Platforms, stores and documentation](11-platforms-stores-and-documentation.md)
+12. [Questions](12-questions.md)

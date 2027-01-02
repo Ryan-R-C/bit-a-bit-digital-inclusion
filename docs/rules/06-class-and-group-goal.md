@@ -1,5 +1,5 @@
-# Turma e meta coletiva
+# Class and group goal
 
-| RN | Regra | Origem | Validar |
+| RN | Rule | Origin | Validate |
 |---|---|---|---|
-| RN-32 | A turma tem desafios com meta coletiva. O que os alunos veem do desafio é só o total da turma, sem identificar nenhum aluno. O professor define a meta: um número de lições concluídas pela turma até uma data. Os alunos veem só a barra da turma. | Produto (gamificação); RN-03; stakeholder, em nome do Ryan, resposta à P-06 em 05/12/2026 | jurídico |
+| RN-32 | The class has challenges with a group goal. All the students see of a challenge is the class total, without identifying any student. The teacher sets the goal: a number of lessons completed by the class by a date. The students see only the class's bar. | Product (gamification); RN-03; stakeholder, on Ryan's behalf, answer to P-06 on 05/12/2026 | legal |

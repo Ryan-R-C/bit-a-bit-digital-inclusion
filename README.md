@@ -97,7 +97,7 @@ docs/                    status, plan, shared memory, business rules, product qu
 - [`docs/STATUS.md`](docs/STATUS.md): where the project is now.
 - [`docs/memoria/`](docs/memoria/README.md): shared memory, one file per stage (Portuguese).
 - [`docs/plano/`](docs/plano/README.md): implementation plan per stage (Portuguese).
-- [`docs/rules/`](docs/rules/README.md): business rules RN-01 to RN-51, one file per area (Portuguese).
+- [`docs/rules/`](docs/rules/README.md): business rules RN-01 to RN-51, one file per area.
 - [`docs/design-system.md`](docs/design-system.md): design system, with the contrast table (Portuguese).
 - [`content/README.md`](content/README.md): content format and authoring rules (Portuguese).
 - [`docs/conteudo/revisao-professor.md`](docs/conteudo/revisao-professor.md): teacher review checklist for each module (Portuguese).

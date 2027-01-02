@@ -1,6 +1,6 @@
 # App, content and sync
 
-How Bit a Bit fits together, drawn from the code. The rules are in `docs/rules/` (RN-xx, one file per area, in Portuguese); when a diagram and a rule disagree, the rule wins. Fix the diagram in the same PR.
+How Bit a Bit fits together, drawn from the code. The rules are in `docs/rules/` (RN-xx, one file per area); when a diagram and a rule disagree, the rule wins. Fix the diagram in the same PR.
 
 ## Components
 
