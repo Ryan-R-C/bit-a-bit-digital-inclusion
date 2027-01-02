@@ -7,12 +7,12 @@ Updated: 2026-12-31, after Ryan merged #85 to #91 (the old "Estado atual" is in 
 - On `main`: stages 0, 1, 4, 5a, 5b, 5c, 6, 7, 8, 9, 10, 13, 15 and 16 done; stages 2, 11, 12, 14 and 17 in part. Status of each stage: `docs/plano/README.md`.
 - Stage 14 on `main`: Supabase client and student entry, progress sync (RN-51), teacher sign-in, classes, codes, the class screen, modules, deleting a class (#73 to #79, via #82); medals kept on the server (#83) and sync tests with the network dropping and two devices (#84, no bug found), both via #85.
 - 31/12: #86 and #89 (teacher screens: goldens at 200%, dialogs and states, guideline tests); #87 (a removed student's device goes back to the entry screen; decided by Ryan on 30/12, in `docs/memoria/README.md`); #88 (the web app opens offline after the first visit, `docs/web.md`); #90 (Lighthouse: the site scores 100 for accessibility, `docs/lighthouse.md`); #91 (the lab computer test script, `docs/lab-test-script.md`).
-- Open: #92, the student "Sair" for shared computers (decided by Ryan on 31/12), then #93, the workflow rules for all projects (stacked PRs, `.claude/MEMORY.md`, agent worktrees), stacked on it.
+- Open: #92, the student "Sair" for shared computers (decided by Ryan on 31/12), then #93, the workflow rules for all projects (stacked PRs, `.claude/MEMORY.md`, agent worktrees), then #94, the plan table brought up to date, each stacked on the one before.
 - Nothing was run against a real Supabase project yet (`docs/backend.md`).
 
 ## Next step (just one)
 
-- Ryan merges #92, then #93, then answers the questions below, starting with the ones in #87 to #93.
+- Ryan merges #92, #93 and #94, in that order, then answers the questions below, starting with the ones in #87 to #93.
 
 ## Waiting on Ryan
 
