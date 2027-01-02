@@ -1,0 +1,8 @@
+# Pontos, níveis e medalhas
+
+| RN | Regra | Origem | Validar |
+|---|---|---|---|
+| RN-28 | O aluno ganha pontos por lição concluída. Refazer uma lição só rende pontos se a nova tentativa for melhor que a melhor anterior. Repetir uma lição não acumula pontos. Uma lição concluída vale 10 pontos, mais 1 ponto por acerto, contando o maior número de acertos já obtido na lição. Assim, os pontos não caem quando uma atualização do módulo muda o número de perguntas e a melhor tentativa passa a ser uma com menos acertos. | Produto (gamificação: "pontos e níveis por lição concluída"); stakeholder, em nome do Ryan (melhor tentativa); stakeholder, em nome do Ryan, resposta à P-03 em 05/12/2026; stakeholder, em nome do Ryan, depois da etapa 7 (maior número de acertos, registrado em 09/12/2026) | professor |
+| RN-29 | O nível do aluno vem dos pontos acumulados e nunca diminui. O aluno sobe um nível a cada 50 pontos. As faixas ficam no pacote de regras, não no código. | Produto (gamificação); RN-25; stakeholder, em nome do Ryan, resposta à P-04 em 05/12/2026 | — |
+| RN-30 | Medalhas premiam conquistas claras e previsíveis, como "terminou o módulo de Internet". Toda medalha mostra antes como se ganha. Não há medalha aleatória. As medalhas são três: uma por módulo concluído; uma por chegar a 100% de acertos numa lição, em qualquer tentativa (premia a persistência, não o acerto de primeira); e uma por usar a narração em áudio numa lição inteira. | Produto (gamificação); stakeholder, em nome do Ryan, resposta à P-05 em 05/12/2026 (com o ajuste dos 100%) | professor |
+| RN-31 | Pontos, nível e medalhas são vistos só pelo próprio aluno e pelo professor da turma. | Produto (privacidade); CLAUDE.md, regra 1 | jurídico |

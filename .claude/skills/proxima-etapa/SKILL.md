@@ -8,7 +8,7 @@ disable-model-invocation: true
 Work on stage $ARGUMENTS of the "Implementation order" in CLAUDE.md. If no number was given, use the stage that `docs/STATUS.md` names as next.
 
 1. **Get your bearings.** Read `docs/memoria/README.md`, the memory of the last stage (`docs/memoria/etapa-NN.md`), `docs/STATUS.md` and the stage file in `docs/plano/`. Run `git log --oneline -15` and `git status` and check what already exists in the code. If the written status does not match the code, say so before going on.
-2. **Check the blockers.** List the decisions in `docs/questoes-de-produto.md` (or RNs in `docs/regras-de-negocio.md`) the stage depends on. If any is open, stop and ask; do not invent.
+2. **Check the blockers.** List the decisions in `docs/questoes-de-produto.md` (or RNs in `docs/rules/`) the stage depends on. If any is open, stop and ask; do not invent.
 3. **Present a short plan and wait for my ok.** What the stage delivers, files you will create, planned tests and ambiguous points (which become questions).
 4. **Create the branch** `etapa-NN/<slug>` from the branch of the last open PR (stacked PRs, see "Git and GitHub" in CLAUDE.md), or from `origin/main` if none is open.
 5. **Implement in small slices, test first,** delegating each slice to a subagent in its own worktree as in "Orchestrator and agent worktrees" in CLAUDE.md. For each slice: write the test, see it fail, implement, see it pass. Follow the "Non-negotiable rules" in CLAUDE.md (minors, accessibility, offline, content as data).

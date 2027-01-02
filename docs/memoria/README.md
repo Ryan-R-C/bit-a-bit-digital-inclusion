@@ -62,7 +62,7 @@ O hook `SessionStart` mostra o resumo deste arquivo no início de cada sessão e
 | 31/12/2026 | Botão "Sair" para o aluno, na Trilha, para o computador compartilhado do laboratório (RN-03): pergunta antes, tenta enviar o que está na fila e volta à tela de entrada apagando o progresso do aparelho, sem aviso de remoção. Para voltar com o mesmo apelido, neste ou em outro aparelho, o professor libera a troca de aparelho a cada vez (RN-51). Sem conexão e com progresso não enviado, o app avisa que essa parte será perdida e sai se o aluno confirmar | Sem saída, o próximo aluno via a trilha do anterior | Ryan, 31/12/2026, entre três caminhos (guardar no computador, liberação a cada volta, sem botão) e três para o progresso não enviado |
 | 31/12/2026 | Regras para todos os projetos: `CLAUDE.md` com o fluxo de trabalho; memória no repositório (`.claude/MEMORY.md` só aponta para `docs/STATUS.md` e `docs/memoria/`); pedir `/compact` ao fim de cada etapa, depois de atualizar a memória; a sessão principal coordena e revisa, e cada tarefa vai para um subagente numa worktree própria (no máximo dois ao mesmo tempo); PRs empilhados, com a ordem de merge na descrição | Várias sessões do Claude Code trabalham nos projetos do Ryan, e cada uma precisa retomar de onde parou | Ryan, 31/12/2026, por outra sessão (texto dele copiado pelo servidor) |
 
-As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/regras-de-negocio.md`.
+As decisões bloqueantes estão em `docs/questoes-de-produto.md` (coluna "Status"); as regras, em `docs/rules/` (um arquivo por área).
 
 ## Achados e armadilhas
 
