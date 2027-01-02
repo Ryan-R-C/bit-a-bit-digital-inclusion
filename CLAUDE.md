@@ -60,7 +60,7 @@ The main session coordinates and reviews; subagents implement.
 
 ## Git and GitHub
 
-- One branch and one PR per task (stages use `etapa-NN/<slug>`). Never push directly to `main` and never merge a PR: Ryan reviews and merges.
+- One branch and one PR per task (named as "Branch names" says; stages use `feat/stage-NN-<slug>`). Never push directly to `main` and never merge a PR: Ryan reviews and merges.
 - **Stacked PRs.** A new PR branches from the branch of the last open PR and uses it as its base. Its description starts with its place in the stack and the merge order (e.g. "Stack: 1 of 2 on top of #90. Merge order: #90, this one, then #92"). Ryan merges one at a time, each only once its base shows `main`.
 - Right after a PR is merged, change the next PR's base to `main` (`gh api -X PATCH repos/{owner}/{repo}/pulls/<n> -f base=main`), merge `origin/main` into its branch (no rebase, no force push) and update the stack lines of the PRs that are still open. If a PR was merged into a stack branch instead of `main`, open a rescue PR from the top of the stack to `main`.
 - Present a PR as ready to merge only with CI green and no conflict.
@@ -133,3 +133,10 @@ This repository adopted Trama in `ADOPTION` mode (`.trama/config.toml`). With th
 - **Architecture:** ADR `docs/adr/0001` points to the decisions that already exist; do not call `trama-agent:architecture` to redesign.
 - **Without the CLI:** if `uv run trama` fails (CLI not installed), follow this `CLAUDE.md` as before and tell the owner. Never treat a gate as approved.
 - **Review:** run the commands in the Commands section and CI; the `registrar-memoria` skill writes the memory before `/compact`; then `trama-agent:review <ID>` writes `docs/reviews/<ID>.md`.
+
+## Branch names
+
+- Name every branch in English, as `<type>/<short-description>` in lowercase kebab-case: `feat/spec-index`, `fix/lost-queue-reservation`, `docs/rule-traceability`.
+- Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`, `style`, and `swarm` for parallel swarm tasks.
+- A stage or roadmap task goes in the description, after the type: `feat/stage-04-presidio-anonymizer`, `feat/t-11-trama-plan`.
+- No Portuguese words, no generated names such as `claude/modest-shannon-m98ybh`, and no bare numbers such as `pr-8`. If a tool creates a branch with such a name, rename it before the first push (`git branch -m <new-name>`).
