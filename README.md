@@ -19,10 +19,11 @@ This is the final version of the app from Ryan Costa's undergraduate final proje
 
 ## Status
 
-In development, not released yet. The domain rules, the offline data layer, the content format and validator, the design system in code, the backend schema (Supabase) and the student screens are in place; the five content modules are drafts waiting for human review and teacher validation. Narration, the teacher's side and sync, the site, the Google Play release, the beta and the school pilot are still ahead.
+In development, not released yet. The domain rules, the offline data layer, the content format and validator, the design system in code, the backend schema (Supabase) and the student screens are in place; the five content modules are drafts waiting for human review and teacher validation. The teacher's side (sign-in, classes, codes, removing a student) and the two-way progress sync with Supabase are in the code and tested, but nothing has run against a real Supabase project yet. Reviewed narration, the site, the Google Play release, the beta and the school pilot are still ahead.
 
 - Current status: [`docs/STATUS.md`](docs/STATUS.md).
 - Plan, with every stage and its status: [`docs/plano/README.md`](docs/plano/README.md) (Portuguese).
+- How the app, the content and Supabase fit together, and how progress syncs: [`docs/architecture/app-and-sync.md`](docs/architecture/app-and-sync.md).
 
 ## Stack
 
@@ -33,7 +34,7 @@ In development, not released yet. The domain rules, the offline data layer, the 
 - **Backend:** Supabase (PostgreSQL) with per-class access rules in the database, teacher login and anonymous student sign-in tied to a class; no custom API. Migrations are tested with pgTAP.
 - **CI:** GitHub Actions (format, analyze, tests, coverage, database tests on PostgreSQL 16 and on the Supabase CLI, web and Android builds).
 
-![Offline-first data flow: versioned content checked in CI is served as catalog.json, rules.json and modules from a content server, each module is downloaded with size and SHA-256 checks into the Flutter app (domain, data with the local sembast store and sync queue, design system, features); syncing progress with Supabase is the next stage, and on conflict the higher progress wins lesson by lesson (RN-35)](docs/assets/offline-first.png)
+![Offline-first data flow: versioned content checked in CI is served as catalog.json, rules.json and modules from a content server, each module is downloaded with size and SHA-256 checks into the Flutter app (domain, data with the local sembast store and sync queue, design system, features); progress syncs both ways with Supabase, and on conflict the higher progress wins lesson by lesson (RN-35)](docs/assets/offline-first.png)
 
 ## Getting started
 
