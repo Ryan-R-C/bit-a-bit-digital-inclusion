@@ -7,3 +7,6 @@ coverage/
 
 # Output of failed golden tests (flutter test)
 **/test/**/failures/
+
+# Worktrees of subagents (CLAUDE.md, "Orchestrator and agent worktrees")
+.claude/worktrees/

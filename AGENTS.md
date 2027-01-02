@@ -18,7 +18,7 @@ A Flutter app that teaches computing to Brazilian public-school students aged 15
 - `supabase/`: database migrations and pgTAP tests (Supabase/PostgreSQL backend).
 - `tool/`: check scripts (`check_coverage.sh`, `check_web_build.sh`, `db/test.sh`, `content/`).
 - `docs/`: `STATUS.md` (current status), `memoria/` (shared memory per stage), `plano/` (plan per stage), business rules and product questions. Most of these are still in Portuguese.
-- `.claude/`: Claude Code settings, the `SessionStart` hook and the skills `proxima-etapa` and `registrar-memoria`.
+- `.claude/`: Claude Code settings, the `SessionStart` hook, the skills `proxima-etapa` and `registrar-memoria`, and `MEMORY.md`, which points to `docs/STATUS.md` and `docs/memoria/`.
 
 ## Commands
 
@@ -58,10 +58,11 @@ Database: `tool/db/test.sh` (needs `postgresql-16` and `postgresql-16-pgtap`, no
 
 ## Workflow
 
-- One branch per task (stages use `etapa-NN/<slug>`, from `origin/main`) and one PR per branch, to `main`.
-- Never push to `main` and never merge a PR: the owner reviews and merges.
+- One branch and one PR per task (stages use `etapa-NN/<slug>`). PRs are stacked: a new one branches from the last open PR and uses it as its base, and its description gives its place in the stack and the merge order. After each merge, the next PR's base becomes `main` and `main` is merged into it (no rebase).
+- Never push to `main` and never merge a PR: the owner reviews and merges, one at a time, once CI is green and there is no conflict.
+- The main session coordinates; each task goes to a subagent in its own git worktree (at most two at a time), and the main session reviews and opens the PR. Details in `CLAUDE.md`, "Orchestrator and agent worktrees".
 - Commits: `type(scope): summary`, in English.
-- Before starting, read `docs/STATUS.md` and the memory in `docs/memoria/README.md`; update both when you close a stage.
+- Before starting, read `docs/STATUS.md` and the memory in `docs/memoria/README.md`; update both when you close a stage, then ask the owner to run `/compact`. Talk to the owner in Portuguese.
 
 ## Definition of done
 
